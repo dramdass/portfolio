@@ -32,7 +32,7 @@ Build OutcomeRouter to pay for work that passes agreed checks. Open Harness Benc
 
 - Built and launched a real-time natural-language search API with optimized LLM calls, sub-second p90 search latency (required by the customer proxy’s hard timeout), and a 99.9% uptime SLA. At peak, Tako served 10M+ queries through two customers.
 
-- Built a search agent atop a semantic knowledge graph in OpenSearch, with classifier models for entity and query-intent recognition. Developed search and LLM evaluations using nDCG, pass@k, and side-by-side testing; benchmarks informed selection of Celeritas.
+- Built a search agent atop a semantic knowledge graph in OpenSearch, with classifier models for entity and query-intent recognition. Developed search and LLM evaluations using nDCG, pass@k, and side-by-side testing; benchmarks informed selection of Cerebras.
 
 - Built a business analyst agent that generated and executed code for just-in-time analysis against a data warehouse, then an always-on proactive agent. Helped lead product development from early architecture to GA.
 
