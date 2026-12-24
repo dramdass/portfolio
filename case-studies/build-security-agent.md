@@ -1,6 +1,6 @@
 # When the eval is wrong: a build-security agent
 
-**Context:** Upbound · Project Champagne part 3 · 2026
+**Context:** Upbound · Project Champagne Part 3 · Oct 12, 2026 (publication)
 
 **My role:** Principal AI Engineer; authored evaluation and findings
 

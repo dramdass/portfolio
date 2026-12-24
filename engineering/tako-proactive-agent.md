@@ -1,6 +1,6 @@
 # Always-on proactive intelligence agent — Engineering document
 
-**Context:** Tako · founding engineer · 2024–26
+**Context:** Tako · Jul 2024–Jan 2026 (employment; stage dates not specified)
 
 **My role:** Founding engineer; proactive agent development
 

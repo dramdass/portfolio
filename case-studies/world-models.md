@@ -1,6 +1,6 @@
 # What should a world model remember?
 
-**Context:** Independent research · work in progress · 2026
+**Context:** Independent research · 2026 · ongoing
 
 **My role:** Independent research exploration
 

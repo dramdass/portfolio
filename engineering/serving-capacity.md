@@ -1,6 +1,6 @@
 # Capacity testing a self-hosted coding model — Engineering document
 
-**Context:** Upbound · Modelplane · 2026
+**Context:** Upbound · Project Champagne Part 5 · Oct 26, 2026 (publication)
 
 **My role:** Principal AI Engineer; serving evaluation and publication
 

@@ -1,6 +1,6 @@
 # Fine-tuning, retrieval and model adaptation — Engineering document
 
-**Context:** VMware AI Labs · 2022–24
+**Context:** VMware AI Labs · Mar 2022–Jul 2024 (director tenure)
 
 **My role:** Director of Engineering; technical oversight and architecture
 

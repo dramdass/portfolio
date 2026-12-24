@@ -2,7 +2,7 @@
 
 I'm a Principal AI Engineer at Upbound and an independent AI consultant. I build production AI systems and evaluate how well they work: inference, model and agent routing, real-time search, structured-data analysis and reliability. Before Tako and Upbound I led multidisciplinary engineering at VMware AI Labs.
 
-[Website](https://dramdass.com) · [Résumé (PDF)](hiring/Dennis-Ramdass-Resume.pdf) · [Résumé (Markdown)](hiring/Dennis-Ramdass-Resume.md) · [Selected writing](Writing.md)
+[Website](https://dramdass.com) · [Résumé (PDF)](hiring/Dennis-Ramdass-Resume.pdf) · [Résumé (Markdown)](hiring/Dennis-Ramdass-Resume.md) · [Selected writing](Writing.md) · [Career & project timeline](Timeline.md)
 
 ## Start here
 
@@ -13,9 +13,9 @@ These are the strongest documented examples of my work. Each pairs a concise cas
 | [Project Champagne: capacity](case-studies/serving-capacity.md) | 32 GPUs, 20 replay sessions within service targets; cost per session rather than tokens | [Engineering](engineering/serving-capacity.md) |
 | [Build-security agent evaluation](case-studies/build-security-agent.md) | Deterministic artifact checks; identified model, infrastructure and grader defects | [Engineering](engineering/build-security-agent.md) |
 | [Modelplane fleet API](case-studies/modelplane.md) | Open-source control plane; stable workload contract without per-engine schemas | [Engineering](engineering/modelplane.md) |
-| [Tako: search to proactive intelligence](case-studies/tako.md) | Sub-second API, 99.9% uptime SLA; 10M+ total product queries at peak | [Four systems](engineering/tako.md) |
+| [Tako: search to proactive intelligence](case-studies/tako.md) | Sub-second p90 API, 99.9% uptime SLA; 10M+ product queries at peak | [Four systems](engineering/tako.md) |
 | [Decision models](case-studies/decision-models.md) | 97.7% vs 98.0% sampled spam accuracy; 96% lower estimated cost, with important caveats | [Engineering](engineering/decision-models.md) |
-| [Engineering leadership at VMware](case-studies/vmware-leadership.md) | 25+ engineers; incubation, platform delivery, GenAI applications | [Program notes](engineering/vmware-leadership.md) |
+| [Engineering leadership at VMware](case-studies/vmware-leadership.md) | Grew team 15 to 25; incubation, platform delivery, GenAI applications | [Program notes](engineering/vmware-leadership.md) |
 
 ## Inference experiments and model routing
 

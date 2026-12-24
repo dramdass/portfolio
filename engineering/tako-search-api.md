@@ -1,6 +1,6 @@
 # Sub-second real-time natural-language search API — Engineering document
 
-**Context:** Tako · founding engineer · 2024–26
+**Context:** Tako · Jul 2024–Jan 2026 (employment; stage dates not specified)
 
 **My role:** Founding engineer; search API development and launch
 
@@ -23,7 +23,7 @@ A question such as "compare inflation in Canada and the US over the last five ye
 
 ## What the public record can support
 
-The system delivered the under-one-second search behavior subject to the external proxy, with the stated uptime SLA. The exact historical model, call graph, cache hit rates, stage-level timings, percentile distribution and uptime accounting window are not included in the available historical evidence. I would use a real sanitized trace to show which call optimization moved the critical path, rather than claim a particular caching/parallelization technique without it.
+The historical résumé records search latency below one second at p90, with the customer-visible proxy constraint, with the stated uptime SLA. The exact historical model, call graph, cache hit rates, stage-level timings, full percentile distribution and uptime accounting window are not included in the available historical evidence. I would use a real sanitized trace to show which call optimization moved the critical path, rather than claim a particular caching/parallelization technique without it.
 
 ## Sources and related work
 

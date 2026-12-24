@@ -1,6 +1,6 @@
 # Learning which language model to call
 
-**Context:** Research publication · 2024–25
+**Context:** VMware/Broadcom research · preprint Dec 12, 2024 · AAAI SEAS 2025
 
 **My role:** Co-author with Dimitrios Sikeridis and Pranay Pareek
 

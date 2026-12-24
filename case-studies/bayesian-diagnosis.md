@@ -1,6 +1,6 @@
 # Bayesian diagnosis and storage infrastructure
 
-**Context:** MIT · NetApp · 2009–14
+**Context:** MIT thesis, 2009 · NetApp, Jun 2008–Apr 2014
 
 **My role:** Master's researcher; later senior software engineer
 

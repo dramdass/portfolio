@@ -1,6 +1,6 @@
 # Reducing inference cold-start time
 
-**Context:** NVIDIA Run:ai workshop · Upbound · 2026
+**Context:** Upbound · NVIDIA Run:ai workshop · Dec 16, 2026
 
 **My role:** Modelplane maintainer; worked with Nic Cope and upstream contributors
 

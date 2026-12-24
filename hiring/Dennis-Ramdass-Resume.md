@@ -8,7 +8,7 @@
 
 ## **Current roles**
 
-### **Upbound · Principal AI Engineer · 2026–present**
+### **Upbound · Principal AI Engineer · Mar 2026–present**
 
 - Maintain Modelplane and co-design the API teams use to run models across serving engines and deployment setups. [API design](https://modelplane.ai/blog/how-we-designed-modelplane)
 
@@ -28,29 +28,29 @@ Build OutcomeRouter to pay for work that passes agreed checks. Open Harness Benc
 
 ## **Previous roles**
 
-### **Tako · Founding Engineer · 2024–2026**
+### **Tako · Founding Engineer · Jul 2024–Jan 2026**
 
-- Built and launched a real-time natural-language search API with optimized LLM calls, sub-second search latency (required by the customer proxy’s hard timeout), and a 99.9% uptime SLA. At peak, Tako served 10M+ queries through two customers.
+- Built and launched a real-time natural-language search API with optimized LLM calls, sub-second p90 search latency (required by the customer proxy’s hard timeout), and a 99.9% uptime SLA. At peak, Tako served 10M+ queries through two customers.
 
 - Built a search agent atop a semantic knowledge graph in OpenSearch, with classifier models for entity and query-intent recognition. Developed search and LLM evaluations using nDCG, pass@k, and side-by-side testing; benchmarks informed selection of Celeritas.
 
-- Built a business analyst agent that generated and executed code for just-in-time analysis against a data warehouse, then an always-on proactive agent. Joined as employee #5 and helped lead product development from early architecture to GA.
+- Built a business analyst agent that generated and executed code for just-in-time analysis against a data warehouse, then an always-on proactive agent. Helped lead product development from early architecture to GA.
 
-### **VMware · Engineering leadership and AI Labs · 2018–2024**
+### **VMware · Engineering leadership and AI Labs · May 2018–Jul 2024**
 
-- Director of Engineering, AI Labs (2022–2024); acting Senior Director (May–Sep 2023). Led a multi-disciplinary engineering organization of 25+ and owned technical strategy, hiring, budgeting, and customer/executive engagement.
+- Director of Engineering, AI Labs (Mar 2022–Jul 2024); acting Senior Director (May–Sep 2023). Grew the engineering team from 15 to 25 and owned technical strategy, hiring, budgeting, and customer/executive engagement.
 
 - Led generative AI applications for VMware Private AI Foundation, including internal coding assistants using fine-tuned code LLMs, retrieval-augmented generation, scalable inference endpoints, and enterprise governance.
 
 - Built Project Trinidad (eBPF/OpenTelemetry security analytics and anomaly-detection evaluations) and contributed to edge computing work, including Project Keswick.
 
-- Early core developer and technical lead of VMware’s Kubernetes platform (2018–2022); led a development team delivering Tanzu Kubernetes Grid Service.
+- Lead for Project Pacific (Jan 2019–Jun 2020), VM Service (Jun 2020–Feb 2021) and GPU enablement/VM Operator (Feb 2021 onward); led a 20-developer team delivering Tanzu Kubernetes Grid Service.
 
-### **Bracket Computing · 2014–2018**
+### **Bracket Computing · May 2014–May 2018**
 
 - Staff engineer; built the Server Guard proof of concept, which became a flagship hypervisor-layer threat-defense product; measured detection without instrumenting applications. Led architecture and product pivots prior to VMware’s acquisition.
 
-### **NetApp · 2009–2014**
+### **NetApp · Jun 2008–Apr 2014**
 
 - Senior software engineer; applied Bayesian-network machine learning to storage diagnostics and built an early version of NetApp’s public cloud storage device.
 
@@ -62,7 +62,7 @@ Co-authored [PickLLM](https://arxiv.org/abs/2412.12170), which evaluates reinfor
 
 Independent research in progress: world models and evaluation methods (unpublished).
 
-### **MIT · 2005–2009**
+### **MIT · Sep 2004–Jun 2009**
 
 **Massachusetts Institute of Technology** · B.Sc. and M.Eng. in Electrical Engineering and Computer Science. Minor in Mathematics. [Thesis on Bayesian networks for expert diagnosis](https://dspace.mit.edu/entities/publication/5ec81a82-87a7-45a4-bd74-ef3375ed4389)
 

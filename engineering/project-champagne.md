@@ -1,6 +1,6 @@
 # Project Champagne: operating our own inference stack — Engineering document
 
-**Context:** Upbound · Project Champagne · 2026
+**Context:** Upbound · Project Champagne · Sep 28–Nov 2, 2026 (series publication)
 
 **My role:** Principal AI Engineer; co-owned technical work, authored Parts 3 and 5
 

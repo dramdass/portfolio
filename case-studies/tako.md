@@ -1,12 +1,12 @@
 # Tako: from fast search to proactive AI intelligence
 
-**Context:** Tako · founding engineer · 2024–26
+**Context:** Tako · Jul 2024–Jan 2026
 
 **My role:** Founding engineer; search, applied AI, evaluation and product delivery
 
 I joined Tako as a founding engineer and built four successive capabilities around structured data. The central idea was to make intelligence useful to an application, not merely generate plausible prose.
 
-1. **[Search API](tako-search-api.md):** optimize the LLM request path so a real-time integration returned in under a second, with a 99.9% uptime SLA. A customer's proxy deadline made the latency budget non-negotiable.
+1. **[Search API](tako-search-api.md):** optimize the LLM request path so a real-time integration met a sub-second p90 latency target, with a 99.9% uptime SLA. A customer's proxy deadline made the latency budget non-negotiable.
 2. **[Semantic search agent](tako-search-agent.md):** use a semantic knowledge graph in OpenSearch and classifier models to translate ambiguous questions into retrieval and ranking over structured evidence.
 3. **[Business analyst agent](tako-business-analyst.md):** generate and run code against warehouse data for analysis that did not already exist as a card or dashboard.
 4. **[Always-on proactive agent](tako-proactive-agent.md):** extend analytical capability from on-demand questions to ongoing work.

@@ -1,6 +1,6 @@
 # Speech inference to a structured workflow — Engineering document
 
-**Context:** Upbound · Modelplane · 2026
+**Context:** Upbound · Modelplane · Dec 10, 2026 (publication)
 
 **My role:** Principal AI Engineer; deployment, validation and demo write-up
 

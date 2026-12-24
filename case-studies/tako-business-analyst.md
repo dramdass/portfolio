@@ -1,6 +1,6 @@
 # A business analyst agent that writes code against data
 
-**Context:** Tako · founding engineer · 2024–26
+**Context:** Tako · Jul 2024–Jan 2026 (employment; stage dates not specified)
 
 **My role:** Founding engineer; business analyst agent development
 
@@ -10,7 +10,7 @@ I built a Tako agent that performed just-in-time analysis by generating and exec
 
 The conceptual change was from selecting a preexisting result to creating an inspectable computation. For instance, a request to compare growth rates and identify the biggest contributor requires aligning periods, calculating differences, defining aggregation and ranking contributors. The code and data should make those decisions recoverable.
 
-I have not disclosed warehouse credentials, customer datasets, execution policy internals or historical task-success statistics. Public product documentation describes current structured analytics capabilities, while this write-up covers the historical work.
+I have not disclosed warehouse credentials, customer datasets, execution policy internals or historical task-success statistics. My earlier résumé reports <5 seconds p90 on the analyst and visualization agent; the complete measurement conditions are not disclosed. Public product documentation describes current structured analytics capabilities, while this write-up covers the historical work.
 
 ## Sources and related work
 
