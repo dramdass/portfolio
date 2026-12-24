@@ -4,6 +4,12 @@
 
 **My role:** Founding engineer; proactive agent development
 
+## Architecture diagram
+
+![Proactive intelligence | act or remain quiet](../diagrams/tako-proactive-agent.svg)
+
+*Only always-on proactive analysis is confirmed. Triggers, state, filtering and notification policies are illustrative engineering decisions, not asserted Tako internals.* [Diagram source](../diagrams/tako-proactive-agent.dot).
+
 ## What is confirmed
 
 I built an always-on proactive agent following the warehouse analyst work. That is the historical implementation claim. It is not a claim about the exact scheduler, source feeds, interval, delivery mechanism, or measured usage. The overall Tako query figure should not be attributed to the proactive agent.

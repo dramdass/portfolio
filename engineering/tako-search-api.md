@@ -4,6 +4,12 @@
 
 **My role:** Founding engineer; search API development and launch
 
+## Architecture diagram
+
+![Real-time search | request path under a hard deadline](../diagrams/tako-search-api.svg)
+
+*The direction represents a simplified logical path, not verified internal call order. Sub-second p90 and the uptime SLA are separate historical metrics.* [Diagram source](../diagrams/tako-search-api.dot).
+
 ## Hard deadline and response contract
 
 The service was a real-time natural-language search endpoint with optimized LLM requests. The hard external deadline was one second; the uptime SLA was 99.9%. The product-level query count is described in [Tako overview](tako.md).

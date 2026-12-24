@@ -1,0 +1,19 @@
+digraph architecture {
+graph [bgcolor="#ffffff", pad="0.24", rankdir=TB, nodesep="0.35", ranksep="0.48", splines=polyline, fontname="DejaVu Sans", labelloc=t, label="Proactive intelligence | act or remain quiet\nIllustrative design · not a historical implementation diagram", fontsize=18, fontcolor="#14243b"];
+node [shape=box, style="rounded,filled", color="#91a6bf", fillcolor="#eef4fb", fontcolor="#152d4e", fontname="DejaVu Sans", fontsize=13, margin="0.20,0.13", penwidth=1.3];
+edge [color="#587087", fontcolor="#43566a", fontname="DejaVu Sans", fontsize=10, arrowsize=0.72, penwidth=1.35];
+n0 [label="Changing observations\ncandidate signal", fillcolor="#e0eeff", color="#427ac3"];
+n1 [label="State and relevance policy\nis analysis warranted?"];
+n2 [label="Analysis\ninvestigate against available data"];
+n3 [label="Decision\ndoes result justify interruption?", fillcolor="#fff4dd", color="#c2913f"];
+n4 [label="Surface a finding\nsource and rationale"];
+n5 [label="Remain quiet\nupdate state", fillcolor="#e6f2ee", color="#57a18a"];
+n0 -> n1;
+n1 -> n2 [label="investigate"];
+n1 -> n5 [label="not relevant"];
+n2 -> n3;
+n3 -> n4 [label="actionable"];
+n3 -> n5 [label="not actionable"];
+n5 -> n1 [label="future observation"];
+{rank=same; n4; n5;}
+}

@@ -4,6 +4,12 @@
 
 **My role:** Founding engineer; semantic search and agent development
 
+## Architecture diagram
+
+![Semantic search | classification and graph retrieval](../diagrams/tako-search-agent.svg)
+
+*Classifier models and OpenSearch are confirmed components; exact ranking algorithms and the detailed request path are not disclosed.* [Diagram source](../diagrams/tako-search-agent.dot).
+
 ## Retrieval problem
 
 The agent combines a semantic knowledge graph in OpenSearch and classifiers. The graph is the locus of structured knowledge; classification and an LLM help interpret the question. The exact index schema, model training objectives and ranking features are not disclosed.

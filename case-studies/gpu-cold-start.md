@@ -12,6 +12,19 @@ I also worked on upstream changes to parallel S3 downloads and a snapshot compat
 
 The outcome was a useful distinction between loading model files and restoring initialized execution state, with a design direction for Modelplane. The numbers are workshop observations, not a fleet-wide latency claim.
 
+## Architecture and evidence
+
+![Inference readiness | checkpoint and restore](../diagrams/gpu-cold-start.svg)
+
+*The measured cold-start components sum to 110 seconds; snapshot creation is a separate one-time cost. The three restored readiness measurements are individual runs.* [Diagram source](../diagrams/gpu-cold-start.dot).
+
+
+## Measured results
+
+![Measured cold readiness and three separate checkpoint restore runs.](../diagrams/cold-start-results.svg)
+
+*Measured cold readiness and three separate checkpoint restore runs.*
+
 ## Sources and related work
 
 - [NVIDIA workshop results and PRs](https://modelplane.ai/blog/run-ai-workshop)

@@ -4,6 +4,12 @@
 
 **My role:** Principal AI Engineer; deployment, validation and demo write-up
 
+## Architecture diagram
+
+![Speech inference | multipart routing and extraction](../diagrams/speech-pipeline.svg)
+
+*The two-model workflow is a demonstration rather than a production claims system. The parity and direct-throughput tests use different measurement boundaries.* [Diagram source](../diagrams/speech-pipeline.dot).
+
 ## Routing and parity
 
 Cohere's 2B vLLM checkpoint is ~4GB; the L40S has 48GB. The deployment uses the publisher's compatible image and the OpenAI transcription interface. Client → gateway → per-model picker → vLLM ASR, then transcript → same gateway → MiMo extraction.

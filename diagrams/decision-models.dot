@@ -1,0 +1,22 @@
+digraph architecture {
+graph [bgcolor="#ffffff", pad="0.24", rankdir=TB, nodesep="0.35", ranksep="0.48", splines=polyline, fontname="DejaVu Sans", labelloc=t, label="Decision model | separate signal from policy\nPublished experiment · December 2026", fontsize=18, fontcolor="#14243b"];
+node [shape=box, style="rounded,filled", color="#91a6bf", fillcolor="#eef4fb", fontcolor="#152d4e", fontname="DejaVu Sans", fontsize=13, margin="0.20,0.13", penwidth=1.3];
+edge [color="#587087", fontcolor="#43566a", fontname="DejaVu Sans", fontsize=10, arrowsize=0.72, penwidth=1.35];
+n0 [label="Message", fillcolor="#e0eeff", color="#427ac3"];
+n1 [label="Parallel predicates\npromotion · prize · link\ncall to action · personal message"];
+n2 [label="OTel 26B · 4-bit\nvLLM on one L40S"];
+n3 [label="Yes/no token scores\nP(Yes) / [P(Yes) + P(No)]"];
+n4 [label="Explicit policy code\ncombine predicate decisions", fillcolor="#fff4dd", color="#c2913f"];
+n5 [label="Predicted label\nspam or not spam"];
+n6 [label="Held evaluation set\nbalanced 600 items per task"];
+n7 [label="Reference labels\naccuracy + FP/FN + cost", fillcolor="#fff4dd", color="#c2913f", fillcolor="#e6f2ee", color="#57a18a"];
+n0 -> n1;
+n1 -> n2;
+n2 -> n3;
+n3 -> n4;
+n4 -> n5;
+n6 -> n0 [label="sample"];
+n5 -> n7 [label="compare"];
+n6 -> n7;
+{rank=same; n4; n6;}
+}

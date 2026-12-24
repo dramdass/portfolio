@@ -1,0 +1,22 @@
+digraph architecture {
+graph [bgcolor="#ffffff", pad="0.24", rankdir=TB, nodesep="0.35", ranksep="0.48", splines=polyline, fontname="DejaVu Sans", labelloc=t, label="Serving capacity | replay and acceptance\nPublished experiment · October 2026", fontsize=18, fontcolor="#14243b"];
+node [shape=box, style="rounded,filled", color="#91a6bf", fillcolor="#eef4fb", fontcolor="#152d4e", fontname="DejaVu Sans", fontsize=13, margin="0.20,0.13", penwidth=1.3];
+edge [color="#587087", fontcolor="#43566a", fontname="DejaVu Sans", fontsize=10, arrowsize=0.72, penwidth=1.35];
+n0 [label="Production usage summary\n4,800 typical requests/day", fillcolor="#e0eeff", color="#427ac3"];
+n1 [label="AgentX replay workload\npublic synthetic/hash-derived traces"];
+n2 [label="Closed-loop replay\nsessions wait for responses"];
+n3 [label="Modelplane gateway\nvLLM or SGLang deployment"];
+n4 [label="Metrics\nTTFT P90 ≤ 5.3 s · slow tail ≥ 10 tok/s\nerrors < 2%"];
+n5 [label="Decision\n15-session target · 20-session stress", fillcolor="#fff4dd", color="#c2913f"];
+n6 [label="vLLM baseline\n16 GPUs / 2 nodes"];
+n7 [label="SGLang candidate\n32 GPUs / 4 nodes", fillcolor="#e6f2ee", color="#57a18a"];
+n0 -> n1 [label="characterize, not raw trace"];
+n1 -> n2;
+n2 -> n3 [label="requests"];
+n3 -> n2 [label="responses"];
+n7 -> n3;
+n6 -> n3;
+n3 -> n4 [label="OTel measurements"];
+n4 -> n5;
+{rank=same; n6; n7;}
+}

@@ -1,0 +1,19 @@
+digraph architecture {
+graph [bgcolor="#ffffff", pad="0.24", rankdir=TB, nodesep="0.35", ranksep="0.48", splines=polyline, fontname="DejaVu Sans", labelloc=t, label="Build-security evaluation | independent acceptance\nPublished experiment · October 2026", fontsize=18, fontcolor="#14243b"];
+node [shape=box, style="rounded,filled", color="#91a6bf", fillcolor="#eef4fb", fontcolor="#152d4e", fontname="DejaVu Sans", fontsize=13, margin="0.20,0.13", penwidth=1.3];
+edge [color="#587087", fontcolor="#43566a", fontname="DejaVu Sans", fontsize=10, arrowsize=0.72, penwidth=1.35];
+n0 [label="Fixture\nGo dependency tree + pinned Grype DB", fillcolor="#e0eeff", color="#427ac3"];
+n1 [label="Agent harness\nClaude Code skills"];
+n2 [label="Artifacts\nscan · plan · dependency edits · rescan"];
+n3 [label="Independent grader\nrequired versions + artifact checks", fillcolor="#fff4dd", color="#c2913f"];
+n4 [label="Mutation tests\ndeliberately incorrect outputs"];
+n5 [label="Outcome\npass / attributable failure", fillcolor="#e6f2ee", color="#57a18a"];
+n0 -> n1;
+n1 -> n2;
+n0 -> n3 [label="reference conditions"];
+n2 -> n3 [label="observed outputs"];
+n4 -> n3 [label="validate the grader"];
+n3 -> n5;
+{rank=same; n1; n4;}
+{rank=same; n2; n3;}
+}

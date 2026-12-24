@@ -12,6 +12,13 @@ The rigorous comparison was the Muse recipe at the InferenceX benchmark point. M
 
 The measurements were made directly against the engines, unlike the short-prompt demo through the gateway. That distinction, and counting output separately from cached input, makes the comparison useful.
 
+## Architecture and evidence
+
+![Day-zero inference | comparable measurement paths](../diagrams/new-models.svg)
+
+*The dashboard and benchmark use distinct data paths. Simulated accepted-draft throughput must not be conflated with actual generated-token throughput.* [Diagram source](../diagrams/new-models.dot).
+
+
 ## Sources and related work
 
 - [Muse and Ergo experiment, including manifests and raw exports](https://modelplane.ai/blog/muse-and-ergo-on-spot-b300)

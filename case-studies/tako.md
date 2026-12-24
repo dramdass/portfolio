@@ -15,6 +15,13 @@ At peak the Tako product served 10M+ queries through two customer integrations. 
 
 The progression matters for consulting and new products: the first system optimizes the critical path, the second manages semantic ambiguity, the third needs trustworthy computation, and the last introduces the additional judgment of *when* to act. Each deserves different evidence and a different model budget.
 
+## Architecture and evidence
+
+![Tako | four successive product capabilities](../diagrams/tako.svg)
+
+*The four stages are a product evolution, not a claim that each replaced or called the previous implementation. Customer identities and internal wiring are omitted.* [Diagram source](../diagrams/tako.dot).
+
+
 ## Sources and related work
 
 - [Public Tako Search API](https://docs.tako.com/api-reference/search-v3)

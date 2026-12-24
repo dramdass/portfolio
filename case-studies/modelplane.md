@@ -14,6 +14,13 @@ The work is open source, and v0.8 followed the CNCF Sandbox acceptance vote. Ser
 
 This is the API design and its actual operational consequences, not an assertion that every topology or cloud is supported.
 
+## Architecture and evidence
+
+![Modelplane | fleet and workload API](../diagrams/modelplane.svg)
+
+*The API separates platform fleet configuration from application workloads. Request routing and declarative reconciliation are separate planes.* [Diagram source](../diagrams/modelplane.dot).
+
+
 ## Sources and related work
 
 - [Modelplane API design, July 2026](https://modelplane.ai/blog/how-we-designed-modelplane)

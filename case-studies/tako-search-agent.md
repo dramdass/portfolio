@@ -12,6 +12,13 @@ We evaluated retrieval with ranking metrics such as nDCG, pass@k for multiple at
 
 The public graph interface now provides a useful demonstration of the distinction between resolving nodes and obtaining the data they cover. I don't claim the current graph endpoints or graph statistics are the exact version I built.
 
+## Architecture and evidence
+
+![Semantic search | classification and graph retrieval](../diagrams/tako-search-agent.svg)
+
+*Classifier models and OpenSearch are confirmed components; exact ranking algorithms and the detailed request path are not disclosed.* [Diagram source](../diagrams/tako-search-agent.dot).
+
+
 ## Sources and related work
 
 - [Public Tako Search API](https://docs.tako.com/api-reference/search-v3)

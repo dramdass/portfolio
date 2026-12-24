@@ -12,6 +12,13 @@ Consider a simple query about a data time series. A customer needs the actual se
 
 The API was part of the broader Tako product that served 10M+ queries through two customers. Other latency percentiles, optimization configuration and customer logs are not public.
 
+## Architecture and evidence
+
+![Real-time search | request path under a hard deadline](../diagrams/tako-search-api.svg)
+
+*The direction represents a simplified logical path, not verified internal call order. Sub-second p90 and the uptime SLA are separate historical metrics.* [Diagram source](../diagrams/tako-search-api.dot).
+
+
 ## Sources and related work
 
 - [Public Tako Search API](https://docs.tako.com/api-reference/search-v3)

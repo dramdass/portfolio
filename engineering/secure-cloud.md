@@ -4,6 +4,12 @@
 
 **My role:** Staff Software Engineer; technical lead and forward-deployed engineer
 
+## Architecture diagram
+
+![Bracket Computing | guest and hypervisor boundary](../diagrams/secure-cloud.svg)
+
+*The public patent describes an intermediary guest manager between operating system and hypervisor; this drawing abstracts that boundary without exposing proprietary mechanisms.* [Diagram source](../diagrams/secure-cloud.dot).
+
 ## Architectural evidence
 
 The public Threat Defense Techniques patent (US9892256B1) names Jason Lango, Dennis Ramdass and James Voll and describes defenses using an intermediary guest manager between the guest operating system and hypervisor. That layer changes the trust boundary relative to instrumentation embedded in the workload. A related tag-based network policy patent represents another platform control effort.

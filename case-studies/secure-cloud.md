@@ -10,6 +10,13 @@ The product idea was to use a platform layer between a guest and hypervisor, whe
 
 The patent establishes an invention and inventorship, not a detection rate or customer outcome. The broader product pivot and acquisition were team accomplishments, and I haven't disclosed customer deployments, internal threat datasets or quantitative performance figures.
 
+## Architecture and evidence
+
+![Bracket Computing | guest and hypervisor boundary](../diagrams/secure-cloud.svg)
+
+*The public patent describes an intermediary guest manager between operating system and hypervisor; this drawing abstracts that boundary without exposing proprietary mechanisms.* [Diagram source](../diagrams/secure-cloud.dot).
+
+
 ## Sources and related work
 
 - [Threat defense patent](https://patents.google.com/patent/US9892256B1/en)

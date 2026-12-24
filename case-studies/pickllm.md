@@ -12,6 +12,13 @@ On the paper's benchmark sessions the best cost-focused variant lowered total co
 
 The paper is a useful earlier expression of my inference-economics work: learn how to choose a resource based on evaluated outcome, not just model size.
 
+## Architecture and evidence
+
+![PickLLM | learning a selection policy](../diagrams/pickllm.svg)
+
+*The policy learns from measured outcomes under weighted quality, latency and cost. Reported savings depend on the comparison baseline.* [Diagram source](../diagrams/pickllm.dot).
+
+
 ## Sources and related work
 
 - [PickLLM paper, full text](https://arxiv.org/html/2412.12170v1)

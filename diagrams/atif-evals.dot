@@ -1,0 +1,22 @@
+digraph architecture {
+graph [bgcolor="#ffffff", pad="0.24", rankdir=TB, nodesep="0.35", ranksep="0.48", splines=polyline, fontname="DejaVu Sans", labelloc=t, label="ATIF-evals | trace to calibrated benchmark\nPublic implementation · December 2026", fontsize=18, fontcolor="#14243b"];
+node [shape=box, style="rounded,filled", color="#91a6bf", fillcolor="#eef4fb", fontcolor="#152d4e", fontname="DejaVu Sans", fontsize=13, margin="0.20,0.13", penwidth=1.3];
+edge [color="#587087", fontcolor="#43566a", fontname="DejaVu Sans", fontsize=10, arrowsize=0.72, penwidth=1.35];
+n0 [label="Harness logs\nClaude · Pi · Codex · Inspect · OTel", fillcolor="#e0eeff", color="#427ac3"];
+n1 [label="ATIF converter + validator\none normalized trajectory per file"];
+n2 [label="Human review interface\ntrace-linked notes + failure modes"];
+n3 [label="Deterministic dataset builder\ndevelopment and held-out labels"];
+n4 [label="Inspect scorer\ncode check or LLM judge"];
+n5 [label="Calibration\nTPR / TNR against held-out labels"];
+n6 [label="Harbor benchmark\nsame scorer on live tasks"];
+n7 [label="Report\nmeasured agreement and results", fillcolor="#e6f2ee", color="#57a18a"];
+n0 -> n1;
+n1 -> n2;
+n2 -> n3;
+n3 -> n4 [label="development"];
+n3 -> n5 [label="held-out"];
+n4 -> n5;
+n5 -> n6 [label="calibrated scorer"];
+n6 -> n7;
+{rank=same; n4; n5;}
+}

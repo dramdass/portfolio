@@ -4,6 +4,12 @@
 
 **My role:** Director of Engineering, Americas; Acting Senior Director in 2023
 
+## Architecture diagram
+
+![VMware | progression from platform to portfolio](../diagrams/vmware-leadership.svg)
+
+*A career and program map, not a software topology. Dates distinguish platform assignments from organization leadership and the overlapping acting role.* [Diagram source](../diagrams/vmware-leadership.dot).
+
 ## Engineering chronology
 
 - **May–Dec 2018, AppDefense:** multi-tenant security control plane; automated AWS multi-region infrastructure using Terraform, zero-downtime releases, operational monitoring and remediation using Go and AWS managed services. Deployed independent regions in Sydney and Tokyo.

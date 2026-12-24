@@ -10,7 +10,16 @@ The public repository lists **539 validated tasks**, checks, and an Inspect eval
 
 I care about the cost per accepted result rather than only cost per attempt. A low-cost model that repeatedly fails can be more expensive than a reliable model. A versioned, independent grader plus an auditable execution record is the measurement boundary that permits that analysis. The benchmark repository provides the task fixtures, not a universal claim that it measures all software engineering.
 
+## Architecture and evidence
+
+![OutcomeRouter | independent acceptance boundary](../diagrams/agent-evals.svg)
+
+*Open Harness Bench supplies 539 validated tasks; the formal model checks settlement invariants. The diagram is not a claim that private commercial routing is public or production deployed.* [Diagram source](../diagrams/agent-evals.dot).
+
+
 ## Sources and related work
+
+- [ATIF-evals: trajectory-based failure discovery and calibrated scorers](atif-evals.md)
 
 - [OutcomeRouter/open](https://github.com/OutcomeRouter/open)
 - [Engineering deep dive](../engineering/agent-evals.md)
