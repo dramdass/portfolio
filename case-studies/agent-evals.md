@@ -26,6 +26,8 @@ The [bounded settlement model](https://github.com/OutcomeRouter/open/tree/main/f
 
 *Open Harness Bench supplies 539 validated tasks; the formal model checks settlement invariants. The diagram is not a claim that private commercial routing is public or production deployed.* [Diagram source](../diagrams/agent-evals.dot).
 
+See [formal verification across systems](formal-verification.md).
+
 ## Sources
 
 - [ATIF-evals: trajectory-based failure discovery and calibrated scorers](atif-evals.md)
