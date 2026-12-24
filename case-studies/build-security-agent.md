@@ -2,13 +2,13 @@
 
 **Context:** Upbound · Project Champagne Part 3 · Oct 12, 2026 (publication)
 
-**My role:** Principal AI Engineer; authored evaluation and findings
+**My role:** Principal AI Engineer, authored evaluation and findings
 
 **The decision:** can a self-hosted open model safely replace the hosted model in a Go dependency remediation agent?
 
 A scanner report supplies an objectively checkable situation. One agent proposed a dependency bump from 0.46 to 0.54, even though the report required 0.56. A believable plan could therefore pass a format check and produce a PR without fixing the vulnerability.
 
-I built and authored an evaluation using Inspect and deterministic checks over the artifacts produced by the agent's local skills. It exposed three separate classes of errors: models selecting wrong versions; the surrounding harness or inference path interrupting otherwise valid work; and validators that accepted invalid results. Fixing the experimental apparatus was part of the work.
+I built an Inspect evaluation with deterministic checks on artifacts from the agent’s local skills. It exposed wrong dependency versions, interrupted runs caused by the harness or inference path, and graders that accepted invalid repairs.
 
 Across 13 local scan/plan/fix cases, three trials per model, MiMo-V2.6-Flash and Sonnet 4.5 passed 11 cases on every repeat; Qwen3.8-27B did so for nine. Qwen's slow reasoning triggered timeouts, and raising layered idle limits made a previously failing replay succeed. The benchmark was too small to rank these models confidently, and remote GitHub/registry steps were deliberately excluded.
 
@@ -22,17 +22,16 @@ A plan giving an apparently plausible version can be inconsistent with the scann
 
 A trace ended at precisely the proxy's 60-second idle limit rather than recording a wrong choice. ModelService timeout alone did not control every load balancer. Qwen completed 4/11 gateway replay requests at the old limit and 5/5 after the change. These unequal replay samples demonstrate a resolved blocker, not a new 100% model-quality estimate. Infrastructure-aborted results were rerun rather than attributed to the worker.
 
-Unattended remediation needs repeat reliability. Check intermediate state, source changes and the final scan separately; a model that occasionally passes is not interchangeable with one that always handles the particular fixture. The benchmark stopped at local stages, so publish/registry side effects still need independent end-to-end validation. [Trial counts and grader controls](../engineering/build-security-agent.md) document the tested contract.
+Unattended remediation needs repeat reliability. Check intermediate state, source changes and the final scan separately. A model that occasionally passes is not interchangeable with one that always handles the particular fixture. The benchmark stopped at local stages, so publish/registry side effects still need independent end-to-end validation. [Trial counts and grader controls](../engineering/build-security-agent.md) document the tested contract.
 
-## Architecture and evidence
+## Architecture
 
 ![Build-security evaluation | independent acceptance](../diagrams/build-security-agent.svg)
 
 *The grader tests outcomes, not persuasive plans. Mutation controls test whether the grader itself detects a wrong artifact.* [Diagram source](../diagrams/build-security-agent.dot).
 
-
-## Sources and related work
+## Sources
 
 - [Project Champagne Part 3: original evaluation](https://www.upbound.io/blog/drinking-our-own-champagne-part-3-use-case-1-the-build-security-agent)
 - [Inspect evaluation framework](https://inspect.aisi.org.uk/)
-- [Engineering deep dive](../engineering/build-security-agent.md)
+- [Engineering notes](../engineering/build-security-agent.md)

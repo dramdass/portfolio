@@ -1,10 +1,10 @@
-# ATIF-evals: from agent traces to calibrated benchmarks — Engineering document
+# ATIF-evals: from agent traces to calibrated benchmarks (engineering notes)
 
 **Context:** Independent open-source project · v0.1.1, Dec 10, 2026
 
 **My role:** Author and maintainer
 
-[Architecture diagram and case study](../case-studies/atif-evals.md) · [Editable diagram](../diagrams/atif-evals.dot)
+[Case study and diagram](../case-studies/atif-evals.md) · [Diagram source](../diagrams/atif-evals.dot)
 
 ## Data contract
 
@@ -31,7 +31,7 @@ The repository's 12-run labeled quickstart is synthetic, so it demonstrates the 
 
 The API-free quickstart runs the converter against 12 synthetic Claude traces, creates development and test splits, builds Inspect tasks, scores the objective check, and produces Harbor tasks. Its recorded TPR/TNR for the unnecessary-search check are 1.00/0.67. The false positive identifies an improvement to the check, not model failure. Optional GRADER configuration adds the subjective judge; no provider API is called by default. Harbor's live verifier reads the trajectory from /logs/agent/trajectory.json. The examples are local/synthetic and not a privacy or production performance claim. [Quickstart inputs, annotations and check](https://github.com/dramdass/atif-evals/tree/main/examples/quickstart).
 
-## Sources and related work
+## Sources
 
 - [Public design](https://github.com/dramdass/atif-evals/blob/main/docs/design.md)
 - [Harness recipes](https://github.com/dramdass/atif-evals/tree/main/harnesses)

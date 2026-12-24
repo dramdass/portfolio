@@ -1,10 +1,10 @@
-# Capacity testing a self-hosted coding model — Engineering document
+# Capacity testing a self-hosted coding model (engineering notes)
 
 **Context:** Upbound · Project Champagne Part 5 · Oct 26, 2026 (publication)
 
-**My role:** Principal AI Engineer; serving evaluation and publication
+**My role:** Principal AI Engineer, serving evaluation and publication
 
-[Architecture diagram and case study](../case-studies/serving-capacity.md) · [Editable diagram](../diagrams/serving-capacity.dot)
+[Case study and diagram](../case-studies/serving-capacity.md) · [Diagram source](../diagrams/serving-capacity.dot)
 
 ## Workload and acceptance contract
 
@@ -17,7 +17,7 @@ Two weeks of pilot observation informed the workload profile. The baseline was 1
 | Request/abandoned-turn error rate | <2% |
 | Target / stress concurrency | 15 / 20 sessions |
 
-The rig ran preflight, correctness smoke tests and stepped load sweeps, keeping each candidate within a two-hour experimental window. It compared common gateway and engine metrics mapped through Modelplane, rather than depending on a particular agent harness.
+The rig ran preflight, correctness smoke tests and stepped load sweeps, keeping each candidate within a two-hour experimental window. It compared common gateway and engine metrics mapped through Modelplane, rather than depending on an agent harness.
 
 ## What changed the decision
 
@@ -50,7 +50,7 @@ One sweep per recipe; synthetic trace tokens alter draft acceptance. The upper c
 
 [#613](https://github.com/modelplaneai/modelplane/pull/613) adds DRA-aware GPU metric attribution via pod labels and the collector. Its PR explicitly excludes managed GKE exporter and notes real GPU verification still pending at the time. GPU attribution, serving correctness and throughput have separate evidence boundaries.
 
-## Sources and related work
+## Sources
 
 - [Project Champagne Part 5: original experiment](https://www.upbound.io/blog/drinking-our-own-champagne-part-5-what-does-it-take-to-grow-a-self-hosted-coding-model-from-pilot-to-team)
 - [Modelplane API design, July 2026](https://modelplane.ai/blog/how-we-designed-modelplane)

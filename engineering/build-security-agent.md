@@ -1,14 +1,14 @@
-# When the eval is wrong: a build-security agent — Engineering document
+# When the eval is wrong: a build-security agent (engineering notes)
 
 **Context:** Upbound · Project Champagne Part 3 · Oct 12, 2026 (publication)
 
-**My role:** Principal AI Engineer; authored evaluation and findings
+**My role:** Principal AI Engineer, authored evaluation and findings
 
-[Architecture diagram and case study](../case-studies/build-security-agent.md) · [Editable diagram](../diagrams/build-security-agent.dot)
+[Case study and diagram](../case-studies/build-security-agent.md) · [Diagram source](../diagrams/build-security-agent.dot)
 
 ## Evaluation contract
 
-Rather than score an answer with another LLM, Inspect starts the real skill container against pinned Go modules and a fixed Grype database. Intermediate files flow between skills; the grader computes the required dependency versions from the scan report, inspects actual modified files, re-scans after a fix, checks source state and verifies no unintended Git commits. Four local stages are gradable; remote publishing was excluded.
+Rather than score an answer with another LLM, Inspect starts the real skill container against pinned Go modules and a fixed Grype database. Intermediate files flow between skills. The grader computes the required dependency versions from the scan report, inspects actual modified files, re-scans after a fix, checks source state and verifies no unintended Git commits. Four local stages are gradable; remote publishing was excluded.
 
 | Stage (latest round) | MiMo | Qwen3.8 | Sonnet 4.5 |
 |---|---:|---:|---:|
@@ -39,7 +39,7 @@ Use merged human fixes as positive controls and altered fixes as negative contro
 
 The original publication contains more detailed trace examples, including model latency and the different failure modes. The practical conclusion was not model equivalence but identifying the safer failure behavior and the need for repeat reliability in unattended automation.
 
-## Sources and related work
+## Sources
 
 - [Project Champagne Part 3: original evaluation](https://www.upbound.io/blog/drinking-our-own-champagne-part-3-use-case-1-the-build-security-agent)
 - [Inspect evaluation framework](https://inspect.aisi.org.uk/)

@@ -1,14 +1,14 @@
-# Sub-second real-time natural-language search API — Engineering document
+# Sub-second real-time natural-language search API (engineering notes)
 
-**Context:** Tako · Jul 2024–Jan 2026 (employment; stage dates not specified)
+**Context:** Tako · Jul 2024–Jan 2026 (employment)
 
-**My role:** Founding engineer; search API development and launch
+**My role:** Founding engineer, search API development and launch
 
-[Architecture diagram and case study](../case-studies/tako-search-api.md) · [Editable diagram](../diagrams/tako-search-api.dot)
+[Case study and diagram](../case-studies/tako-search-api.md) · [Diagram source](../diagrams/tako-search-api.dot)
 
 ## Hard deadline and response contract
 
-The service was a real-time natural-language search endpoint with optimized LLM requests. The hard external deadline was one second; the uptime SLA was 99.9%. The product-level query count is described in [Tako overview](tako.md).
+The service was a real-time natural-language search endpoint with optimized LLM requests. The hard external deadline was one second. The uptime SLA was 99.9%. The product-level query count is described in [Tako overview](tako.md).
 
 A request-path budget is constrained as follows (a design equation, not measured stage timings):
 
@@ -21,13 +21,13 @@ It follows that inference latency alone is an inadequate performance measure. Th
 
 ## Response example (illustrative)
 
-A question such as "compare inflation in Canada and the US over the last five years" requires the matching entities, metric, time range, aligned observations and provenance. Returning fabricated figures is not recovery from timeout. The current public Search API documents data result cards and the underlying downloadable content; it provides an example of the product category, not confirmation of historical endpoint schemas.
+A question such as "compare inflation in Canada and the US over the last five years" requires the matching entities, metric, time range, aligned observations and provenance. Returning fabricated figures is not recovery from timeout. The current public Search API documents data result cards and the underlying downloadable content. It provides an example of the product category, not confirmation of historical endpoint schemas.
 
 ## What the public record can support
 
-The historical résumé records search latency below one second at p90, with the customer-visible proxy constraint, with the stated uptime SLA. The exact historical model, call graph, cache hit rates, stage-level timings, full percentile distribution and uptime accounting window are not included in the available historical evidence. I would use a real sanitized trace to show which call optimization moved the critical path, rather than claim a particular caching/parallelization technique without it.
+The historical résumé records <1s p90 search latency and the customer proxy deadline, with a 99.9% uptime SLA. The model, call graph, cache hit rates, stage timings and uptime accounting window are unpublished.
 
-## Sources and related work
+## Sources
 
 - [Public Tako Search API](https://docs.tako.com/api-reference/search-v3)
 - [Product and structured data contract](https://tako.com/search/)

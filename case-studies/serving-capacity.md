@@ -2,7 +2,7 @@
 
 **Context:** Upbound · Project Champagne Part 5 · Oct 26, 2026 (publication)
 
-**My role:** Principal AI Engineer; serving evaluation and publication
+**My role:** Principal AI Engineer, serving evaluation and publication
 
 **The decision:** could ten engineering pilot users become a team of fifteen without worsening the responsiveness of their coding agents?
 
@@ -22,16 +22,15 @@ The split prefill/decode experiment stalled over non-RDMA KV transfer. SGLang wa
 
 ## Cost per useful session
 
-The baseline was $28.80/hour for about ten passing sessions; the candidate was $57.60/hour for at least twenty. This gives roughly $2.88 per sustained passing session-hour in both cases, despite doubled GPU allocation. The candidate cost more per million tokens. That is not a contradiction; a lower token unit cost need not yield a lower cost for a responsive engineering session.
+The baseline was $28.80/hour for about ten passing sessions. The candidate was $57.60/hour for at least twenty. This gives roughly $2.88 per sustained passing session-hour in both cases, despite doubled GPU allocation. The candidate cost more per million tokens. That is not a contradiction. A lower token unit cost need not yield a lower cost for a responsive engineering session.
 
-Malformed tool outputs also occurred while serving metrics looked healthy. A subsequent observe-only schema-mismatch metric was proposed ([#638](https://github.com/modelplaneai/modelplane/pull/638)); it was not merged at the time of this review. The measured candidate supported a canary with correctness testing under live load, not a claim that twenty people had already been onboarded. [Full recipe table and experiment contract](../engineering/serving-capacity.md).
+Malformed tool outputs also occurred while serving metrics looked healthy. A subsequent observe-only schema-mismatch metric was proposed ([#638](https://github.com/modelplaneai/modelplane/pull/638)). It was not merged at the time of this review. The measured candidate supported a canary with correctness testing under live load, not a claim that twenty people had already been onboarded. [Full recipe table and experiment contract](../engineering/serving-capacity.md).
 
-## Architecture and evidence
+## Architecture
 
 ![Serving capacity | replay and acceptance](../diagrams/serving-capacity.svg)
 
 *A replay client drives the application-shaped load; telemetry determines the acceptance boundary. Twenty sessions was the last tested stress step, not a maximum-capacity claim.* [Diagram source](../diagrams/serving-capacity.dot).
-
 
 ## Measured results
 
@@ -39,8 +38,8 @@ Malformed tool outputs also occurred while serving metrics looked healthy. A sub
 
 *Observed passing session counts and GPU cost per passing session-hour across the tested serving recipes.*
 
-## Sources and related work
+## Sources
 
 - [Project Champagne Part 5: original experiment](https://www.upbound.io/blog/drinking-our-own-champagne-part-5-what-does-it-take-to-grow-a-self-hosted-coding-model-from-pilot-to-team)
 - [Modelplane API design, July 2026](https://modelplane.ai/blog/how-we-designed-modelplane)
-- [Engineering deep dive](../engineering/serving-capacity.md)
+- [Engineering notes](../engineering/serving-capacity.md)

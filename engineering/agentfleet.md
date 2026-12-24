@@ -1,10 +1,10 @@
-# AgentFleet: competing engineering approaches — Engineering document
+# AgentFleet: competing engineering approaches (engineering notes)
 
 **Context:** Independent open-source prototype · public commit Dec 4, 2025
 
 **My role:** Author and maintainer
 
-[Architecture diagram and case study](../case-studies/agentfleet.md) · [Editable diagram](../diagrams/agentfleet.dot)
+[Case study and diagram](../case-studies/agentfleet.md) · [Diagram source](../diagrams/agentfleet.dot)
 
 ## Components
 
@@ -21,9 +21,9 @@
 
 Branch isolation makes each candidate reproducible and reviewable without copying one agent's uncommitted changes into another candidate. Evaluation criteria precede the implementation so that the ranking is not chosen to favor the resulting code. The supervisor is not independent human ground truth: a generated test may still be incomplete or wrong, and weighted criteria reflect the chosen objective.
 
-The public code supports interactive and speculative decision modes, persistent worktrees, local repositories or cloning a GitHub repository, and optional automatic pull requests. The ranking proposes a candidate; it does not demonstrate deployment readiness. Human review and independent hidden or adversarial checks remain valuable.
+The public code supports interactive and speculative decision modes, persistent worktrees, local repositories or cloning a GitHub repository, and optional automatic pull requests. The ranking proposes a candidate. It does not demonstrate deployment readiness. Human review and independent hidden or adversarial checks remain valuable.
 
-## Sources and related work
+## Sources
 
 - [Repository and example](https://github.com/dramdass/agentfleet)
 - [Case study](../case-studies/agentfleet.md)

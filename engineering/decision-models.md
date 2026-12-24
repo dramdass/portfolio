@@ -1,14 +1,14 @@
-# When a one-token model is enough — Engineering document
+# When a one-token model is enough (engineering notes)
 
 **Context:** Upbound · Modelplane · Dec 4, 2026 (publication)
 
-**My role:** Principal AI Engineer; experiment and write-up
+**My role:** Principal AI Engineer, experiment and write-up
 
-[Architecture diagram and case study](../case-studies/decision-models.md) · [Editable diagram](../diagrams/decision-models.dot)
+[Case study and diagram](../case-studies/decision-models.md) · [Diagram source](../diagrams/decision-models.dot)
 
 ## Mechanism and experiment
 
-A shared Modelplane endpoint served OTel-2.0-Decision-26B-A4B (4-bit, one L40S) and MiMo-V2.6-Flash (two RTX PRO 6000s). OTel emits a single token at temperature zero. From the top token probabilities, the evaluator normalizes Yes against Yes+No and thresholds at 0.5. Five calls run concurrently, sharing the text prefix; a deterministic rule combines their binary values. Opus answered the five predicates together using JSON.
+A shared Modelplane endpoint served OTel-2.0-Decision-26B-A4B (4-bit, one L40S) and MiMo-V2.6-Flash (two RTX PRO 6000s). OTel emits a single token at temperature zero. From the top token probabilities, the evaluator normalizes Yes against Yes+No and thresholds at 0.5. Five calls run concurrently, sharing the text prefix. A deterministic rule combines their binary values. Opus answered the five predicates together using JSON.
 
 The datasets were UCI SMS spam and Civil Comments. Each used 300 positive and 300 negative cases sampled with seed 0. The toxicity labels excluded ambiguous rater scores. The predicates were fixed ahead of the run.
 
@@ -24,7 +24,7 @@ The benchmark prices GPU capacity ($1.861/hour) divided by measured fully queued
 
 [Measured results figure](../diagrams/decision-results.svg). Balanced spam benchmark accuracy and estimated fully queued decision cost; cost is workload dependent..
 
-## Sources and related work
+## Sources
 
 - [Decision-model experiment](https://modelplane.ai/blog/decision-models-on-modelplane)
 - [Case study](../case-studies/decision-models.md)

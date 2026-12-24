@@ -8,8 +8,8 @@ Principal AI Engineer at Upbound and Modelplane maintainer. I build and evaluate
 
 - **Inference systems:** [Modelplane control plane](case-studies/modelplane.md) and [implementation evidence](engineering/modelplane.md), including [GPU rollout lifecycle](https://github.com/modelplaneai/modelplane/pull/717), [readiness and generation](https://github.com/modelplaneai/modelplane/pull/570), and [capacity at service targets](case-studies/serving-capacity.md).
 - **Agent and evaluation infrastructure:** [build-security agent evaluation](case-studies/build-security-agent.md), [ATIF-evals](case-studies/atif-evals.md), and [OutcomeRouter acceptance checks](case-studies/agent-evals.md). See the reproducible [selection ablation](https://github.com/OutcomeRouter/open/tree/main/benchmarks/open-harness-bench).
-- **Production search and agents:** [Tako](case-studies/tako.md) — real-time natural-language search, semantic graph retrieval, warehouse-backed analysis and proactive intelligence.
-- **Engineering leadership:** [VMware](case-studies/vmware-leadership.md) — technical program delivery and AI Labs leadership, following hands-on platform engineering.
+- **Production search and agents:** [Tako](case-studies/tako.md) (real-time search, semantic graph retrieval, warehouse-backed analysis and an always-on agent).
+- **Engineering leadership:** [VMware](case-studies/vmware-leadership.md) (platform engineering, technical programs and AI Labs leadership).
 
 ## Case studies
 
@@ -38,6 +38,7 @@ Principal AI Engineer at Upbound and Modelplane maintainer. I build and evaluate
 | [Proactive intelligence](case-studies/tako-proactive-agent.md) | [Historical scope and constraints](engineering/tako-proactive-agent.md) |
 | [OutcomeRouter](case-studies/agent-evals.md) | [Independent acceptance, cost per pass and settlement](engineering/agent-evals.md) |
 | [ATIF-evals](case-studies/atif-evals.md) | [Trace conversion and calibration](engineering/atif-evals.md) |
+| [ATIF Analytics](https://github.com/dramdass/atif-analytics) | [Live collaboration atlas](https://dramdass.com/chat-analytics/) |
 | [AgentFleet](case-studies/agentfleet.md) | [Competing implementations and decision trails](engineering/agentfleet.md) |
 
 ### Independent research and prior engineering
@@ -54,4 +55,4 @@ Principal AI Engineer at Upbound and Modelplane maintainer. I build and evaluate
 
 [Diagram gallery](diagrams/README.md) · [Publications and talks](Writing.md) · [Cover letter (Markdown)](hiring/Dennis-Ramdass-Cover-Letter.md) · [Cover letter (PDF)](hiring/Dennis-Ramdass-Cover-Letter.pdf)
 
-Published experiments, code, PRs and historical career notes are scoped separately. Proposals and reconstructed diagrams are marked. Employer and customer implementation details not cleared for release are omitted.
+Case studies distinguish published experiments, historical work and proposals. Diagrams label illustrative architecture.

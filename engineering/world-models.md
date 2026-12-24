@@ -1,10 +1,10 @@
-# What should a world model remember? — Engineering document
+# What should a world model remember? (engineering notes)
 
 **Context:** Independent research · 2026 · ongoing
 
 **My role:** Independent research exploration
 
-[Architecture diagram and case study](../case-studies/world-models.md) · [Editable diagram](../diagrams/world-models.dot)
+[Case study and diagram](../case-studies/world-models.md) · [Diagram source](../diagrams/world-models.dot)
 
 ## Research note: information and action budgets
 
@@ -14,9 +14,9 @@ The useful comparison separates memory representation from planner, observation 
 
 Important experimental hygiene: fixed seeds and paired inputs, matched action and clock budgets, strong recency/recurrent baselines, held-out environment compositions, and labeling any supplied structure. These are methodological constraints. Detailed methods, source code and experimental results are not released.
 
-No performance claim is made here; this note provides the research question and why it matters for interactive agents.
+Results are unpublished.
 
-## Sources and related work
+## Sources
 
 - [Career history](../hiring/Dennis-Ramdass-Resume.md)
 - [Case study](../case-studies/world-models.md)

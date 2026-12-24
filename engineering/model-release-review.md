@@ -1,10 +1,10 @@
-# Model releases as evidence-backed decisions — Engineering document
+# Model releases as evidence-backed decisions (engineering notes)
 
 **Context:** Independent public RFC · Nov 25, 2026
 
 **My role:** Author
 
-[Architecture diagram and case study](../case-studies/model-release-review.md) · [Editable diagram](../diagrams/model-release-review.dot)
+[Case study and diagram](../case-studies/model-release-review.md) · [Diagram source](../diagrams/model-release-review.dot)
 
 ## Proposed review boundary
 
@@ -17,9 +17,9 @@ The proposed review separates the claim, the evidence, the people affected, and 
 | Empowerment | What actions can affected people take, and how can restrictions be challenged? |
 | Collaboration | How can affected people influence decisions, and how are disagreements recorded? |
 
-The review output should make the assumptions and unresolved trade-offs inspectable. New evidence may change a decision, so review is revisitable rather than a one-time claim of compliance. This is a draft governance process; the diagram is a conceptual rendering of the RFC principles, not a deployed system.
+The review output should make the assumptions and unresolved trade-offs inspectable. New evidence may change a decision, so review is revisitable rather than a one-time claim of compliance. This is a draft governance process. The diagram is a conceptual rendering of the RFC principles, not a deployed system.
 
-## Sources and related work
+## Sources
 
 - [RFC 0001 and RFC 0002](https://github.com/dramdass/model-release-review)
 - [Case study](../case-studies/model-release-review.md)

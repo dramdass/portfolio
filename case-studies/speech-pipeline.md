@@ -2,7 +2,7 @@
 
 **Context:** Upbound · Modelplane · Dec 10, 2026 (publication)
 
-**My role:** Principal AI Engineer; deployment, validation and demo write-up
+**My role:** Principal AI Engineer, deployment, validation and demo write-up
 
 **I wanted to know whether a newly released speech model worked through our infrastructure and whether it was usable in a larger workflow.** I served Cohere Transcribe 2 on one L40S, compared it with the publisher's reference output, then connected transcription to MiMo for a structured claim demonstration.
 
@@ -18,15 +18,14 @@ Chat requests used JSON; transcription used multipart uploads. The old endpoint 
 
 The experiment has three different evidence boundaries: multilingual transcription against a reference, direct GPU concurrency without the gateway, and an end-to-end structured claims demonstration. Even when a transcript is correct and extraction produces valid fields, identifiers can be wrong. The demo identified exactly that limitation. A production decision would require independently verifying records and measuring noisy, long audio and failed multipart requests. Read the [parity and throughput evidence](../engineering/speech-pipeline.md).
 
-## Architecture and evidence
+## Architecture
 
 ![Speech inference | multipart routing and extraction](../diagrams/speech-pipeline.svg)
 
 *The two-model workflow is a demonstration rather than a production claims system. The parity and direct-throughput tests use different measurement boundaries.* [Diagram source](../diagrams/speech-pipeline.dot).
 
-
-## Sources and related work
+## Sources
 
 - [Transcribe 2 deployment and benchmark](https://modelplane.ai/blog/cohere-transcribe-2-day-zero)
 - [Modelplane v0.8 release](https://modelplane.ai/blog/modelplane-v0-8)
-- [Engineering deep dive](../engineering/speech-pipeline.md)
+- [Engineering notes](../engineering/speech-pipeline.md)

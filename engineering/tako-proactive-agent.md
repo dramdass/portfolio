@@ -1,26 +1,26 @@
-# Always-on proactive intelligence agent — Engineering document
+# Always-on proactive intelligence agent (engineering notes)
 
-**Context:** Tako · Jul 2024–Jan 2026 (employment; stage dates not specified)
+**Context:** Tako · Jul 2024–Jan 2026 (employment)
 
-**My role:** Founding engineer; proactive agent development
+**My role:** Founding engineer, proactive agent development
 
-[Architecture diagram and case study](../case-studies/tako-proactive-agent.md) · [Editable diagram](../diagrams/tako-proactive-agent.dot)
+[Case study and diagram](../case-studies/tako-proactive-agent.md) · [Diagram source](../diagrams/tako-proactive-agent.dot)
 
-## What is confirmed
+## Historical scope
 
-I built an always-on proactive agent following the warehouse analyst work. That is the historical implementation claim. It is not a claim about the exact scheduler, source feeds, interval, delivery mechanism, or measured usage. The overall Tako query figure should not be attributed to the proactive agent.
+I built this agent after the warehouse analyst. Its scheduler, feeds, delivery mechanism and usage metrics are unpublished.
 
-## Why the problem is technically distinct
+## Evaluation design
 
-Illustrative workflow: an ongoing monitor notices an unexpected deviation in a financial measure, obtains source data, generates the relevant comparison, and determines if it warrants a notification. A robust system would avoid notifying again when nothing materially changed and recheck data freshness before surfacing it. Returning a correct result for a user-requested query is a different objective from deciding whether to run and interrupt.
+A monitoring agent could detect a deviation in a metric, retrieve source data, calculate a comparison and decide whether to notify. Repeated alerts require deduplication, and results need freshness checks. This is an illustrative workflow.
 
-A meaningful evaluation would replay meaningful changes and routine fluctuations, with failures for missed actionable events, stale/incorrect facts and repeated low-value alerts. A correct computed result without useful timing is insufficient. This example and evaluation are conceptual; they are not a recovered internal design.
+An evaluation could replay meaningful and routine changes, measuring missed events, stale facts and repeated low-value alerts.
 
 ## Evidence needed for a full retrospective
 
-A redacted trigger→analysis→notification trace, including a non-alert case, the state lifetime and a measured cost/latency/utility outcome would let me describe the actual implementation instead of inventing it. Until then this is a concise career note rather than a full architecture report.
+A sanitized alert and non-alert trace, state lifetime, and measured cost, latency and usefulness would support a retrospective.
 
-## Sources and related work
+## Sources
 
 - [Analyst agent](tako-business-analyst.md)
 - [Tako overview](tako.md)

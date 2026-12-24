@@ -1,10 +1,10 @@
-# Learning which language model to call — Engineering document
+# Learning which language model to call (engineering notes)
 
 **Context:** VMware/Broadcom research · preprint Dec 12, 2024 · AAAI SEAS 2025
 
 **My role:** Co-author with Dimitrios Sikeridis and Pranay Pareek
 
-[Architecture diagram and case study](../case-studies/pickllm.md) · [Editable diagram](../diagrams/pickllm.dot)
+[Case study and diagram](../case-studies/pickllm.md) · [Diagram source](../diagrams/pickllm.dot)
 
 ## Router formulation
 
@@ -18,9 +18,9 @@ The paper studies a gradient-ascent learning automaton and stateless epsilon-gre
 - Latency-oriented trial: 52% reduction compared with random selection in the best case studied.
 - Quality scores were competitive in the tested topic datasets but used judges rather than an objective verifier for every task. Cost and latency vary significantly by model/version/pricing.
 
-The experiments learn per-session preferences; a stateless learner cannot represent detailed conversation context or changing workloads directly. The paper leaves contextual/model-based routing as future work. See sections 3–4 for the exact reward normalization, update rules, setup and results, rather than treating these aggregate gains as guarantees.
+The experiments learn per-session preferences. A stateless learner cannot represent detailed conversation context or changing workloads directly. The paper leaves contextual/model-based routing as future work. See sections 3–4 for the exact reward normalization, update rules, setup and results, rather than treating these aggregate gains as guarantees.
 
-## Sources and related work
+## Sources
 
 - [PickLLM paper, full text](https://arxiv.org/html/2412.12170v1)
 - [AAAI SEAS 2025 accepted papers](https://seasworkshop.github.io/aaai25/accepted_papers.html)

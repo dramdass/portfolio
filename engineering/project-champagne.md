@@ -1,10 +1,10 @@
-# Project Champagne: operating our own inference stack — Engineering document
+# Project Champagne: operating our own inference stack (engineering notes)
 
 **Context:** Upbound · Project Champagne · Sep 28–Nov 2, 2026 (series publication)
 
-**My role:** Principal AI Engineer; co-owned technical work, authored Parts 3 and 5
+**My role:** Principal AI Engineer, co-owned technical work, authored Parts 3 and 5
 
-[Architecture diagram and case study](../case-studies/project-champagne.md) · [Editable diagram](../diagrams/project-champagne.dot)
+[Case study and diagram](../case-studies/project-champagne.md) · [Diagram source](../diagrams/project-champagne.dot)
 
 ## Two distinct measurement systems
 
@@ -18,9 +18,9 @@ My Part 5 work uses two distinct datasets: pilot usage to characterize load, and
 - Correctness tests need to run at serving load as well as in isolation; malformed tool output was invisible to basic throughput dashboards.
 - Modelplane's engine-neutral resource shape let the team change recipes rapidly. MetricMapping translated different engines' metrics into a common comparison surface.
 
-The team published all six articles and the modelplane source. This document is an index to the two workstreams I authored, not a third imitation of their experiments.
+The team published all six articles and the Modelplane source.
 
-## Sources and related work
+## Sources
 
 - [Project Champagne Part 3: original evaluation](https://www.upbound.io/blog/drinking-our-own-champagne-part-3-use-case-1-the-build-security-agent)
 - [Project Champagne Part 5: original experiment](https://www.upbound.io/blog/drinking-our-own-champagne-part-5-what-does-it-take-to-grow-a-self-hosted-coding-model-from-pilot-to-team)
