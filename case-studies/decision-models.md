@@ -1,6 +1,6 @@
 # When a one-token model is enough
 
-**Context:** Upbound · Modelplane · 2026
+**Context:** Upbound · Modelplane · Dec 4, 2026 (publication)
 
 **My role:** Principal AI Engineer; experiment and write-up
 

@@ -1,6 +1,6 @@
 # A control plane for inference fleets
 
-**Context:** Upbound · open source · 2026
+**Context:** Upbound · Mar 2026–present · API design published Jul 14; v0.8 Dec 22, 2026
 
 **My role:** Core maintainer; API design, serving experiments and release writing
 

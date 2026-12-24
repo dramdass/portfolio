@@ -1,17 +1,25 @@
 # From research prototypes to engineering programs — Engineering document
 
-**Context:** VMware · Advanced Development / AI Labs · 2018–24
+**Context:** VMware · May 2018–Jul 2024; AI Labs director Mar 2022–Jul 2024
 
 **My role:** Director of Engineering, Americas; Acting Senior Director in 2023
+
+## Engineering chronology
+
+- **May–Dec 2018, AppDefense:** multi-tenant security control plane; automated AWS multi-region infrastructure using Terraform, zero-downtime releases, operational monitoring and remediation using Go and AWS managed services. Deployed independent regions in Sydney and Tokyo.
+- **Jan 2019–Jun 2020, Project Pacific:** subteam technical lead for native vSphere Kubernetes cluster lifecycle. Implemented Go controllers, APIs and tools based on Kubernetes Cluster API; the supervisor cluster provided declarative management of workload clusters. Public Pacific announcement was August 2019, vSphere with Tanzu followed in 2020.
+- **Jun 2020–Feb 2021, VM service:** declarative Kubernetes-managed virtual machine infrastructure.
+- **Feb 2021 onward, Project Thunder:** led work on open-sourcing VM Operator and enabling NVIDIA GPUs for Tanzu Kubernetes Grid Service. VMware published GPU support in 2021. This is earlier infrastructure/systems work, not the AI Labs director period.
+- **Mar 2022–Jul 2024, Director AI Labs:** Trinidad technical delivery and technology transfer; Keswick/Edge Cloud Orchestrator, with public 2023 announcement; generative AI RAG and fine-tuned code assistants. Acting Senior Director May–Sep 2023.
 
 ## Technical program portfolio and ownership
 
 | Program | My work | What can be inspected |
 |---|---|---|
-| Kubernetes / Tanzu | Early core developer, delivery lead | Career history; product engineering |
+| Kubernetes / Tanzu (2019–22) | Core developer, delivery lead; managed 20-developer scrum team | Pacific, VM Service, GPU support |
 | Project Trinidad | Built eBPF telemetry sensor; led program | Published team FML experiment; anomaly-detection patent records |
-| Project Keswick | Edge-platform incubation and partner/transfer work | Career history |
-| AI Labs | Director, 25+ engineers, acting Sr Director May–Sep 2023 | Applied AI program scope, hiring/strategy/budget responsibility |
+| Project Keswick (director period; 2023 announcement) | Technical delivery, product transfer and partner program | VMware Edge Cloud Orchestrator public announcement |
+| AI Labs (Mar 2022–Jul 2024) | Director; grew team from 15 to 25, acting Sr Director May–Sep 2023 | Applied AI program scope, hiring/strategy/budget responsibility |
 
 ## Trinidad: one real technical decision
 
@@ -31,3 +39,7 @@ Scope increased from an individual contributor building platform internals to te
 - [Anomaly detection for microservices application](https://patents.google.com/patent/US20230409412A1/en)
 - [Model adaptation program](model-adaptation.md)
 - [Case study](../case-studies/vmware-leadership.md)
+
+- [Project Pacific announcement](https://blogs.vmware.com/tanzu/project-pacific-kubernetes-to-the-core/)
+- [Tanzu GPU support, 2021](https://blogs.vmware.com/tanzu/tanzu-kubernetes-grid-supports-gpus-across-clouds/)
+- [Project Keswick in Edge Cloud Orchestrator, 2023](https://blogs.vmware.com/sase/2023/10/10/future-proofing-for-ai-vmware-edge-with-vsan-leads-enterprises-to-the-next-frontier/)

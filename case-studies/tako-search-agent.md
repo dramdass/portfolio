@@ -1,6 +1,6 @@
 # Search agent over a semantic knowledge graph
 
-**Context:** Tako · founding engineer · 2024–26
+**Context:** Tako · Jul 2024–Jan 2026 (employment; stage dates not specified)
 
 **My role:** Founding engineer; semantic search and agent development
 
@@ -8,7 +8,7 @@ Natural-language search is not only similarity search. A single entity name can 
 
 I built Tako's semantic search agent using an OpenSearch-backed knowledge graph plus classifier models. This gave the agent structured relationships and a way to interpret recurring queries instead of relying exclusively on unconstrained LLM knowledge. The product returned structured answers and visualizations backed by data.
 
-We evaluated retrieval with ranking metrics such as nDCG, pass@k for multiple attempts, and side-by-side judgments. Ranking relevance and multi-attempt answer success measure different things; the numerical dataset results are not included here.
+We evaluated retrieval with ranking metrics such as nDCG, pass@k for multiple attempts, and side-by-side judgments. The 2026 résumé records head-query nDCG above 0.8; the exact cutoff, labeled corpus and comparison conditions are not disclosed. Ranking relevance and multi-attempt answer success are different measures.
 
 The public graph interface now provides a useful demonstration of the distinction between resolving nodes and obtaining the data they cover. I don't claim the current graph endpoints or graph statistics are the exact version I built.
 

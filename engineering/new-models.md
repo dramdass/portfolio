@@ -1,6 +1,6 @@
 # Day-zero serving and comparative benchmarks — Engineering document
 
-**Context:** Upbound · Modelplane · 2026
+**Context:** Upbound · Modelplane · Dec 2–4, 2026
 
 **My role:** Principal AI Engineer; deployment, benchmark and published analysis
 

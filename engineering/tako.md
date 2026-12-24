@@ -1,6 +1,6 @@
 # Tako: from fast search to proactive AI intelligence — Engineering document
 
-**Context:** Tako · founding engineer · 2024–26
+**Context:** Tako · Jul 2024–Jan 2026
 
 **My role:** Founding engineer; search, applied AI, evaluation and product delivery
 
@@ -18,7 +18,7 @@ This is a product evolution, not a deployment topology. A particular request nee
 
 | Capability | Concrete work | Evidence boundary |
 |---|---|---|
-| Search | Optimized LLM calls in the synchronous API | <1s latency; 99.9% contractual uptime SLA |
+| Search | Optimized LLM calls in the synchronous API | <1s p90 latency; 99.9% contractual uptime SLA |
 | Search agent | OpenSearch semantic knowledge graph + classifiers | nDCG, pass@k and side-by-side evaluation |
 | Analysis | Generated code run against warehouse data | Reproducible analysis artifacts, not a reported accuracy rate |
 | Proactive | Always-on intelligence | Capability, not a measured agent retention or alert-quality claim |

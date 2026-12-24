@@ -1,6 +1,6 @@
 # A startup pivot to cloud threat defense — Engineering document
 
-**Context:** Bracket Computing · 2014–18
+**Context:** Bracket Computing · May 2014–May 2018
 
 **My role:** Staff Software Engineer; technical lead and forward-deployed engineer
 
