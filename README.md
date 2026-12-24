@@ -41,6 +41,7 @@ Principal AI Engineer at Upbound and Modelplane maintainer. I build and evaluate
 | [OutcomeRouter](case-studies/agent-evals.md) | [Independent acceptance, cost per pass and settlement](engineering/agent-evals.md) |
 | [ATIF-evals](case-studies/atif-evals.md) | [Trace conversion and calibration](engineering/atif-evals.md) |
 | [ATIF Analytics](https://github.com/dramdass/atif-analytics) | [Live collaboration atlas](https://dramdass.com/chat-analytics/) |
+| [Authorization-aware retrieval (2023)](case-studies/rbac-retrieval.md) | [Metadata-filtered Chroma prototype](https://github.com/dramdass/langchain-rbac-ask-the-doc) |
 | [AgentFleet](case-studies/agentfleet.md) | [Competing implementations and decision trails](engineering/agentfleet.md) |
 
 ### Independent research and prior engineering
@@ -58,3 +59,8 @@ Principal AI Engineer at Upbound and Modelplane maintainer. I build and evaluate
 [Diagram gallery](diagrams/README.md) · [Publications and talks](Writing.md) · [Cover letter (Markdown)](hiring/Dennis-Ramdass-Cover-Letter.md) · [Cover letter (PDF)](hiring/Dennis-Ramdass-Cover-Letter.pdf)
 
 Case studies distinguish published experiments, historical work and proposals. Diagrams label illustrative architecture.
+
+## Other public personal experiments
+
+- [Hacker News For You](https://github.com/dramdass/hackernews-for-you) (2025): design for semantic story retrieval, memory and graph recommendations. Proposed, not implemented.
+- [Facts-only](https://github.com/dramdass/facts-only) (2023): expert-classified evidence and a fact-checking chatbot experiment.
