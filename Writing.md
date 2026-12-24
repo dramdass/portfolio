@@ -1,6 +1,6 @@
 # Selected writing by Dennis Ramdass
 
-## Upbound: Project Champagne (my articles)
+## Upbound: self-hosted inference (my articles)
 
 - [Part 3 · The build security agent](https://www.upbound.io/blog/drinking-our-own-champagne-part-3-use-case-1-the-build-security-agent) — Dennis Ramdass · Oct 12, 2026. Deterministic artifact checks and an investigation into whether failures came from models, infrastructure, harnesses or the graders.
 
@@ -28,7 +28,7 @@
 - [PickLLM: Context-Aware RL-Assisted Large Language Model Routing](https://arxiv.org/abs/2412.12170) — Dimitrios Sikeridis, Dennis Ramdass, Pranay Pareek.
 - [Designing Bayesian networks for highly expert-involved problem diagnosis domains](https://dspace.mit.edu/entities/publication/5ec81a82-87a7-45a4-bd74-ef3375ed4389) — MIT M.Eng. thesis, 2009.
 
-## Project Champagne: other team articles
+## Self-hosted inference: other team articles
 
 - [Part 1 · What it takes to own your intelligence](https://www.upbound.io/blog/drinking-our-own-champagne-what-it-takes-to-own-your-intelligence) — Sumbry · Sep 28, 2026. Why the team began serving its own models and defined initial use cases and operational goals.
 

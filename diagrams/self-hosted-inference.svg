@@ -9,7 +9,7 @@
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(17.28 463.28)">
 <title>architecture</title>
 <polygon fill="#ffffff" stroke="transparent" points="-17.28,17.28 -17.28,-463.28 561.78,-463.28 561.78,17.28 -17.28,17.28"/>
-<text text-anchor="middle" x="272.25" y="-427.6" font-family="DejaVu Sans" font-size="18.00" fill="#14243b">Project Champagne | engineering feedback loop</text>
+<text text-anchor="middle" x="272.25" y="-427.6" font-family="DejaVu Sans" font-size="18.00" fill="#14243b">Self-hosted inference | engineering feedback loop</text>
 <text text-anchor="middle" x="272.25" y="-407.6" font-family="DejaVu Sans" font-size="18.00" fill="#14243b">Published project synthesis · September–November 2026</text>
 <!-- n0 -->
 <g id="node1" class="node">

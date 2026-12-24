@@ -1,6 +1,6 @@
-# Project Champagne: operating our own inference stack
+# Self-hosted inference: operating our own serving stack
 
-**Context:** Upbound · Project Champagne · Sep 28–Nov 2, 2026 (series publication)
+**Context:** Upbound · Self-hosted inference · Sep 28–Nov 2, 2026 (series publication)
 
 **My role:** Principal AI Engineer, co-owned technical work, authored Parts 3 and 5
 
@@ -25,15 +25,15 @@ The studies qualified a candidate serving recipe for a canary. See the linked ca
 
 ## Architecture
 
-![Project Champagne | engineering feedback loop](../diagrams/project-champagne.svg)
+![Self-hosted inference | engineering feedback loop](../diagrams/self-hosted-inference.svg)
 
-*The two studies measure different properties of the same serving stack. Passing either one alone is insufficient to qualify a configuration.* [Diagram source](../diagrams/project-champagne.dot).
+*The two studies measure different properties of the same serving stack. Passing either one alone is insufficient to qualify a configuration.* [Diagram source](../diagrams/self-hosted-inference.dot).
 
 ## Sources
 
-- [Project Champagne Part 3: original evaluation](https://www.upbound.io/blog/drinking-our-own-champagne-part-3-use-case-1-the-build-security-agent)
-- [Project Champagne Part 5: original experiment](https://www.upbound.io/blog/drinking-our-own-champagne-part-5-what-does-it-take-to-grow-a-self-hosted-coding-model-from-pilot-to-team)
+- [Original build-security agent evaluation](https://www.upbound.io/blog/drinking-our-own-champagne-part-3-use-case-1-the-build-security-agent)
+- [Original serving-capacity experiment](https://www.upbound.io/blog/drinking-our-own-champagne-part-5-what-does-it-take-to-grow-a-self-hosted-coding-model-from-pilot-to-team)
 - [Complete series](../Writing.md)
-- [Engineering notes](../engineering/project-champagne.md)
+- [Engineering notes](../engineering/self-hosted-inference.md)
 
-[Recorded AI collaboration evidence](https://dramdass.com/chat-analytics/#project-project-champagne) (aggregate associations, not individual private traces or proof of outcomes).
+[Recorded AI collaboration evidence](https://dramdass.com/chat-analytics/#project-self-hosted-inference) (aggregate associations, not individual private traces or proof of outcomes).

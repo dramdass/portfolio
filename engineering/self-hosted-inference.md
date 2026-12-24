@@ -1,10 +1,10 @@
-# Project Champagne: operating our own inference stack (engineering notes)
+# Self-hosted inference: operating our own serving stack (engineering notes)
 
-**Context:** Upbound · Project Champagne · Sep 28–Nov 2, 2026 (series publication)
+**Context:** Upbound · Self-hosted inference · Sep 28–Nov 2, 2026 (series publication)
 
 **My role:** Principal AI Engineer, co-owned technical work, authored Parts 3 and 5
 
-[Case study and diagram](../case-studies/project-champagne.md) · [Diagram source](../diagrams/project-champagne.dot)
+[Case study and diagram](../case-studies/self-hosted-inference.md) · [Diagram source](../diagrams/self-hosted-inference.dot)
 
 ## Two distinct measurement systems
 
@@ -22,7 +22,7 @@ The team published all six articles and the Modelplane source.
 
 ## Sources
 
-- [Project Champagne Part 3: original evaluation](https://www.upbound.io/blog/drinking-our-own-champagne-part-3-use-case-1-the-build-security-agent)
-- [Project Champagne Part 5: original experiment](https://www.upbound.io/blog/drinking-our-own-champagne-part-5-what-does-it-take-to-grow-a-self-hosted-coding-model-from-pilot-to-team)
+- [Original build-security agent evaluation](https://www.upbound.io/blog/drinking-our-own-champagne-part-3-use-case-1-the-build-security-agent)
+- [Original serving-capacity experiment](https://www.upbound.io/blog/drinking-our-own-champagne-part-5-what-does-it-take-to-grow-a-self-hosted-coding-model-from-pilot-to-team)
 - [Complete series](../Writing.md)
-- [Case study](../case-studies/project-champagne.md)
+- [Case study](../case-studies/self-hosted-inference.md)

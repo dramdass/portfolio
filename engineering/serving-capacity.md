@@ -1,6 +1,6 @@
 # Capacity testing a self-hosted coding model (engineering notes)
 
-**Context:** Upbound · Project Champagne Part 5 · Oct 26, 2026 (publication)
+**Context:** Upbound · serving-capacity study · Oct 26, 2026 (publication)
 
 **My role:** Principal AI Engineer, serving evaluation and publication
 
@@ -52,6 +52,6 @@ One sweep per recipe; synthetic trace tokens alter draft acceptance. The upper c
 
 ## Sources
 
-- [Project Champagne Part 5: original experiment](https://www.upbound.io/blog/drinking-our-own-champagne-part-5-what-does-it-take-to-grow-a-self-hosted-coding-model-from-pilot-to-team)
+- [Original serving-capacity experiment](https://www.upbound.io/blog/drinking-our-own-champagne-part-5-what-does-it-take-to-grow-a-self-hosted-coding-model-from-pilot-to-team)
 - [Modelplane API design, July 2026](https://modelplane.ai/blog/how-we-designed-modelplane)
 - [Case study](../case-studies/serving-capacity.md)

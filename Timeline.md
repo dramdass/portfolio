@@ -32,7 +32,7 @@ Employment dates come from historical résumés. Article dates are publication d
 | Published | Work |
 |---|---|
 | Jul 14 | [Modelplane API design](case-studies/modelplane.md) |
-| Sep 28–Nov 2 | [Project Champagne series](case-studies/project-champagne.md): Parts 3 (Oct 12) and 5 (Oct 26) authored by me |
+| Sep 28–Nov 2 | [self-hosted inference series](case-studies/self-hosted-inference.md): Parts 3 (Oct 12) and 5 (Oct 26) authored by me |
 | Nov 5 | Inference Day panels |
 | Dec 3–4 | [Muse/Ergo](case-studies/new-models.md), deployed Dec 2 |
 | Dec 4 | [Decision models](case-studies/decision-models.md) |

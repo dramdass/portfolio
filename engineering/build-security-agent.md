@@ -1,6 +1,6 @@
 # When the eval is wrong: a build-security agent (engineering notes)
 
-**Context:** Upbound · Project Champagne Part 3 · Oct 12, 2026 (publication)
+**Context:** Upbound · build-security agent evaluation · Oct 12, 2026 (publication)
 
 **My role:** Principal AI Engineer, authored evaluation and findings
 
@@ -41,6 +41,6 @@ The original publication contains more detailed trace examples, including model 
 
 ## Sources
 
-- [Project Champagne Part 3: original evaluation](https://www.upbound.io/blog/drinking-our-own-champagne-part-3-use-case-1-the-build-security-agent)
+- [Original build-security agent evaluation](https://www.upbound.io/blog/drinking-our-own-champagne-part-3-use-case-1-the-build-security-agent)
 - [Inspect evaluation framework](https://inspect.aisi.org.uk/)
 - [Case study](../case-studies/build-security-agent.md)

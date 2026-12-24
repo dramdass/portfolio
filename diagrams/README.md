@@ -5,7 +5,7 @@ These figures distinguish published systems, historical architecture sketches, a
 | Diagram | Evidence scope | Engineering note | Source |
 |---|---|---|---|
 | [Modelplane – fleet and workload API](modelplane.svg) | Published API architecture · July 2026 | [Engineering](../engineering/modelplane.md) | [DOT](modelplane.dot) |
-| [Project Champagne – engineering feedback loop](project-champagne.svg) | Published project synthesis · September–November 2026 | [Engineering](../engineering/project-champagne.md) | [DOT](project-champagne.dot) |
+| [Self-hosted inference – engineering feedback loop](self-hosted-inference.svg) | Published project synthesis · September–November 2026 | [Engineering](../engineering/self-hosted-inference.md) | [DOT](self-hosted-inference.dot) |
 | [Build-security evaluation – independent acceptance](build-security-agent.svg) | Published experiment · October 2026 | [Engineering](../engineering/build-security-agent.md) | [DOT](build-security-agent.dot) |
 | [Serving capacity – replay and acceptance](serving-capacity.svg) | Published experiment · October 2026 | [Engineering](../engineering/serving-capacity.md) | [DOT](serving-capacity.dot) |
 | [Decision model – separate signal from policy](decision-models.svg) | Published experiment · December 2026 | [Engineering](../engineering/decision-models.md) | [DOT](decision-models.dot) |
