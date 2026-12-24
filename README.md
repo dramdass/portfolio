@@ -7,7 +7,7 @@ Principal AI Engineer at Upbound and Modelplane maintainer. I build and evaluate
 ## Start here
 
 - **Inference systems:** [Modelplane control plane](case-studies/modelplane.md) and [implementation evidence](engineering/modelplane.md), including [GPU rollout lifecycle](https://github.com/modelplaneai/modelplane/pull/717), [readiness and generation](https://github.com/modelplaneai/modelplane/pull/570), and [capacity at service targets](case-studies/serving-capacity.md).
-- **Agent and evaluation infrastructure:** [build-security agent evaluation](case-studies/build-security-agent.md), [ATIF-evals](case-studies/atif-evals.md), and [OutcomeRouter acceptance checks](case-studies/agent-evals.md). See the reproducible [selection ablation](https://github.com/OutcomeRouter/open/tree/main/benchmarks/open-harness-bench).
+- **Agent and evaluation infrastructure:** [build-security agent evaluation](case-studies/build-security-agent.md), [ATIF-evals](case-studies/atif-evals.md), and [OutcomeRouter acceptance checks](case-studies/agent-evals.md). [Open Harness Bench](case-studies/open-harness-bench.md) compares model upgrades, context, action filters, and handoffs on fixed cases.
 - **Production search and agents:** [Tako](case-studies/tako.md) (real-time search, semantic graph retrieval, warehouse-backed analysis and an always-on agent).
 - **Formal verification:** [Modelplane checkpoint recovery and OutcomeRouter contract protocols](case-studies/formal-verification.md), including bounded TLC model checks and guard-removal counterexamples.
 - **Engineering leadership:** [VMware](case-studies/vmware-leadership.md) (platform engineering, technical programs and AI Labs leadership).
@@ -39,8 +39,10 @@ Principal AI Engineer at Upbound and Modelplane maintainer. I build and evaluate
 | [Business analyst agent](case-studies/tako-business-analyst.md) | [Warehouse computation](engineering/tako-business-analyst.md) |
 | [Proactive intelligence](case-studies/tako-proactive-agent.md) | [Historical scope and constraints](engineering/tako-proactive-agent.md) |
 | [OutcomeRouter](case-studies/agent-evals.md) | [Independent acceptance, cost per pass and settlement](engineering/agent-evals.md) |
+| [Open Harness Bench](case-studies/open-harness-bench.md) | [Paired harness-layer experiments and replay commands](engineering/open-harness-bench.md) |
 | [ATIF-evals](case-studies/atif-evals.md) | [Trace conversion and calibration](engineering/atif-evals.md) |
 | [ATIF Analytics](https://github.com/dramdass/atif-analytics) | [Live collaboration atlas](https://dramdass.com/chat-analytics/) |
+| [ATIF Visuals](https://github.com/dramdass/atif-visuals) | Reusable aggregate flow diagrams, schema and digest checks |
 | [Authorization-aware retrieval (2023)](case-studies/rbac-retrieval.md) | [Metadata-filtered Chroma prototype](https://github.com/dramdass/langchain-rbac-ask-the-doc) |
 | [AgentFleet](case-studies/agentfleet.md) | [Competing implementations and decision trails](engineering/agentfleet.md) |
 

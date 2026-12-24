@@ -1,6 +1,6 @@
 # Architecture diagrams
 
-These figures distinguish published systems, historical architecture sketches, and illustrative research. They are not a substitute for the source evidence or a claim that undisclosed implementation details are known. Blue nodes mark inputs or system components; amber marks checks, policy or decision boundaries. Green often marks an output. Each figure has editable Graphviz source.
+These figures distinguish published systems, historical architecture sketches, and illustrative research. They are not a substitute for the source evidence or a claim that undisclosed implementation details are known. Blue nodes mark inputs or system components; amber marks checks, policy or decision boundaries. Green often marks an output. The figures have editable Graphviz or SVG source.
 
 | Diagram | Evidence scope | Engineering note | Source |
 |---|---|---|---|
@@ -23,6 +23,7 @@ These figures distinguish published systems, historical architecture sketches, a
 | [Bracket Computing – guest and hypervisor boundary](secure-cloud.svg) | Conceptual topology from public patent · 2014–2018 | [Engineering](../engineering/secure-cloud.md) | [DOT](secure-cloud.dot) |
 | [Bayesian diagnosis – combine expertise and evidence](bayesian-diagnosis.svg) | Thesis methodology · MIT 2009 | [Engineering](../engineering/bayesian-diagnosis.md) | [DOT](bayesian-diagnosis.dot) |
 | [OutcomeRouter – independent acceptance boundary](agent-evals.svg) | Public implementation and formal model · 2026 | [Engineering](../engineering/agent-evals.md) | [DOT](agent-evals.dot) |
+| [Open Harness Bench – fixed-case comparison](open-harness-bench.svg) | Public benchmark and experimental branch · November 2026 | [Engineering](../engineering/open-harness-bench.md) | [SVG source](open-harness-bench.svg) |
 | [World-model research – information versus action](world-models.svg) | Research question · 2026 · illustrative, unpublished | [Engineering](../engineering/world-models.md) | [DOT](world-models.dot) |
 | [ATIF-evals – trace to calibrated benchmark](atif-evals.svg) | Public implementation · December 2026 | [Engineering](../engineering/atif-evals.md) | [DOT](atif-evals.dot) |
 | [AgentFleet – parallel implementation tournament](agentfleet.svg) | Public prototype · December 2025 | [Engineering](../engineering/agentfleet.md) | [DOT](agentfleet.dot) |

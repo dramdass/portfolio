@@ -18,11 +18,14 @@ Employment dates come from historical résumés. Article dates are publication d
 | Dec 12 2024 / 2025 | PickLLM preprint / AAAI SEAS workshop. Publication dates overlap the Tako period, but the paper is VMware/Broadcom-affiliated research, not a Tako project. |
 | Dec 4, 2025 (public commit) | [AgentFleet](case-studies/agentfleet.md), independent open-source prototype during the Tako employment period |
 | Mar 2026–present | Upbound Principal AI Engineer and Modelplane maintainer |
-| 2026, independent work | [OutcomeRouter/Open Harness Bench](case-studies/agent-evals.md) and [world-model research](case-studies/world-models.md), independent of employer projects |
+| 2026, independent work | [OutcomeRouter](case-studies/agent-evals.md) and [world-model research](case-studies/world-models.md), independent of employer projects |
 | Jun 1, 2026 (public commit) | [BioBrain](case-studies/biobrain.md), independent public research prototype |
+| Nov 23–28, 2026 (public commits) | [Open Harness Bench](case-studies/open-harness-bench.md), independent paired experiments; additional harness-layer research on a public experimental branch |
 | Nov 25, 2026 (public commit) | [Model-release review](case-studies/model-release-review.md), independent draft RFCs |
 | Dec 10, 2026 (public commit) | [ATIF-evals v0.1.1](case-studies/atif-evals.md), independent open-source tooling |
+| Dec 24, 2026 | [ATIF-evals v0.1.2–v0.1.3](https://github.com/dramdass/atif-evals/tree/v0.1.3), shared collaboration window, blind classifier review and tracker |
 | Dec 24, 2026 | [ATIF Analytics](https://github.com/dramdass/atif-analytics), local-first collaboration measurements and [live website](https://dramdass.com/chat-analytics/) |
+| Dec 24, 2026 | [ATIF Visuals v0.1.0](https://github.com/dramdass/atif-visuals/tree/v0.1.0), reusable charts and conversation-flow visualizations |
 
 ## 2026 publications
 

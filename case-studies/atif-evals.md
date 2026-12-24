@@ -1,22 +1,33 @@
 # ATIF-evals: from agent traces to calibrated benchmarks
 
-**Context:** Independent open-source project · v0.1.1, Dec 10, 2026
+**Context**: independent open-source project · December 2026
 
-**My role:** Author and maintainer
+**My role**: author and maintainer
 
 Agent evaluation has a plumbing problem: logs from Claude Code, Codex, Pi, Inspect, and other harnesses differ, even when the underlying failure modes are the same. If each project invents its own trace schema and grading pipeline, results are hard to reproduce or compare.
 
-I built atif-evals to bring agent trajectories into Harbor's Agent Trajectory Interchange Format (ATIF), make them reviewable, and turn annotated failures into calibrated Inspect evals and Harbor benchmarks. The approach follows Hamel Husain and Shreya Shankar's evals skills. My contribution is the reusable mechanical pipeline between those activities.
+I built atif-evals to normalize agent trajectories into Harbor's Agent Trajectory Interchange Format (ATIF). The project turns annotated failures into calibrated Inspect evals and Harbor benchmarks. The approach follows Hamel Husain and Shreya Shankar's evals skills. My contribution is the reusable mechanical pipeline between those activities.
 
 The pipeline measures agreement with held-out human labels. Use code for objective failures and a model judge for failures requiring interpretation. The public quickstart contains 12 synthetic labeled runs and a local code check.
 
 ## Use error analysis to test the evaluator
 
-The synthetic quickstart deliberately shows where an evaluator is wrong. Each example asks the agent to modify a named YAML recipe and report that it parses. Human labels distinguish a needless search for the named file from a claim of validity without a parse check. The former has an objective command-pattern check, whereas the latter needs interpretation.
+The synthetic quickstart deliberately shows where an evaluator is wrong. Each prompt directs the agent to edit a YAML recipe and report that it parses. Human reviewers label needless searches for the recipe and claims of validity without a parse check. The former has an objective command-pattern check, whereas the latter needs interpretation.
 
-The initial check flags commands starting with common search tools. On its held-out labels, it detects three positives and misses none, but incorrectly labels one negative: TPR 1.00, TNR 0.67. That false positive searched within the named recipe, which the reviewer considered reasonable. The example explains how to refine the check; validation on the same held-out examples after refinement is not an independent new test.
+The initial check flags commands starting with common search tools. On its held-out labels, it detects three positives and misses none, but incorrectly labels one negative: TPR 1.00, TNR 0.67. That false positive searched within the recipe, which the reviewer considered reasonable. The example explains how to refine the check. Reusing these held-out examples after refinement does not constitute an independent test.
 
 The deterministic workflow produces normalized trajectories, review evidence, splits, an Inspect task and Harbor tasks. Live agents supply their trajectory for the calibrated verifier at the task boundary. The [quickstart](https://github.com/dramdass/atif-evals/tree/main/examples/quickstart) includes code, labels and an API-free demo, rather than claim production-scale grader quality.
+
+## Shared collaboration review and outcome checks
+
+[v0.1.2](https://github.com/dramdass/atif-evals/tree/v0.1.2) adds Harbor
+job outcome conversion, task-resampled estimates, and blind topic review.
+The shared response-window API distinguishes a tool action from a response
+and records when the source cannot establish either. ATIF Analytics uses
+this contract to measure recorded collaboration without exposing messages.
+The deterministic Terminal-Bench tracker reports labeled outcomes separately
+from conversion coverage. A pinned public trial smoke test verified
+download and conversion. It does not establish a leaderboard-wide rate.
 
 ## Architecture
 
@@ -27,6 +38,6 @@ The deterministic workflow produces normalized trajectories, review evidence, sp
 ## Sources
 
 - [Public project](https://github.com/dramdass/atif-evals)
-- [Design](https://github.com/dramdass/atif-evals/blob/main/docs/design.md)
+- [Design](https://github.com/dramdass/atif-evals/blob/v0.1.2/docs/design.md)
 - [Quickstart](https://github.com/dramdass/atif-evals/tree/main/examples/quickstart)
 - [Engineering notes](../engineering/atif-evals.md)
