@@ -33,3 +33,4 @@ The TLA+ model includes both guard and no-guard configurations and exposes the c
 
 - [OutcomeRouter/open](https://github.com/OutcomeRouter/open)
 - [Case study](../case-studies/agent-evals.md)
+- [Open Harness Bench: paired harness experiments](open-harness-bench.md)

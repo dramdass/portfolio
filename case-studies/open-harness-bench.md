@@ -1,0 +1,84 @@
+# Open Harness Bench: measuring changes to agent harnesses
+
+**Context:** independent · OutcomeRouter · November 2026
+
+**My role:** founder, benchmark design and engineering
+
+Changing an agent's model, context, tools, and reviewer at once makes it hard to
+explain why the result changed. I built Open Harness Bench to compare those
+choices against fixed cases and verifiers.
+
+The [public benchmark](https://github.com/OutcomeRouter/open/tree/0897cbbedc8a486c2aeae305699ecf2589f5c7ec/benchmarks/open-harness-bench)
+includes 539 coding tasks audited separately from the FizzBuzz demonstration,
+an Inspect runner, and a paired selection experiment. A
+[public experimental branch](https://github.com/OutcomeRouter/open/tree/b1554fa24dac5964b68f812680cdeff428e57ba2/benchmarks/open-harness-bench)
+extends the experiments to stateful agents, model upgrades, handoffs, and
+worker availability. The branch is not a released OutcomeRouter service.
+
+## A test that changes the selection
+
+Passing the examples in a prompt doesn't establish a solution. In the
+FizzBuzz demonstration, both scripted workers pass the examples and one passes
+the final check. In the 90-task synthetic selection experiment, both arms see the
+same two proposals in the same order. Selecting the first proposal that
+passes the examples yields 46 passes on final checks. Showing the selector
+one fresh input and its known answer yields 89. Repeating a visible example
+instead leaves the count at 46.
+
+This measures selection given a correct candidate and an independent oracle.
+It measures neither model intelligence nor the availability of an oracle for
+production tasks. The
+[paired results](https://github.com/OutcomeRouter/open/blob/0897cbbedc8a486c2aeae305699ecf2589f5c7ec/benchmarks/open-harness-bench/results/selection-ablation.json)
+include the one missed case.
+
+## Harness layers interact
+
+In the experimental exchange simulator, a new worker takes over after the
+customer revokes approval. I varied two factors independently: whether the
+worker inherits the previous conversation and whether a filter excludes invalid actions from its choices. Each condition gets 16 cases and two sampling
+seeds.
+
+| Worker context | Action filter | Qwen3-1.7B verified | Qwen3-4B verified |
+|---|---|---:|---:|
+| Previous history | None | 0/32 | 0/32 |
+| Fresh context | None | 16/32 | 0/32 |
+| Previous history | State-aware | 0/32 | 0/32 |
+| Fresh context | State-aware | 32/32 | 32/32 |
+
+Sources: [1.7B recorded actions](https://github.com/OutcomeRouter/open/blob/b1554fa24dac5964b68f812680cdeff428e57ba2/benchmarks/open-harness-bench/results/prefix-interaction-probe-deployed.json)
+and [4B recorded actions](https://github.com/OutcomeRouter/open/blob/b1554fa24dac5964b68f812680cdeff428e57ba2/benchmarks/open-harness-bench/results/prefix-interaction-probe.json).
+
+The filter alone did not recover the larger checkpoint. Neither did resetting
+context alone. The combined change did.
+
+A separate held-out upgrade study compares 18 episodes per arm. The
+unchanged 4B upgrade completed six, while retaining the 1.7B checkpoint
+completed all 18. A state-aware action filter restored the 4B checkpoint to
+18 completions with 45 model calls, versus 57 for rollback.
+[Recorded comparison and frozen configuration](https://github.com/OutcomeRouter/open/blob/b1554fa24dac5964b68f812680cdeff428e57ba2/benchmarks/open-harness-bench/results/upgrade-repair-handoff.json).
+
+## A negative result: second reviewers
+
+I also tested the assumption that a fresh reviewer improves a workflow
+decision. I used the same Qwen3-1.7B checkpoint and two-call budget for
+self-review and handoff across ten synthetic cases, with two seeds per case.
+The shared drafts matched in every pair.
+
+Self-review passed 8/20 attempts and handoff passed 2/20. The task-weighted
+difference was −30 percentage points, with a paired 95% interval of −60 to
+0. Handoff reduced unverified apply proposals from four to two, but it also
+blocked valid work. It changed the reviewer instruction and message format
+together, so the experiment does not isolate reviewer independence.
+[Paired decisions](https://github.com/OutcomeRouter/open/blob/b1554fa24dac5964b68f812680cdeff428e57ba2/benchmarks/open-harness-bench/results/workflow-handoff.json).
+
+These experiments use simulated state and small case sets. They show why I
+measure the complete harness and examine failures, rather than rank models
+from one outcome.
+
+## Architecture
+
+![Fixed cases, changed harness layers, independent verifier and paired result](../diagrams/open-harness-bench.svg)
+
+[Engineering notes and commands](../engineering/open-harness-bench.md) ·
+[OutcomeRouter acceptance and settlement](agent-evals.md) ·
+[Formal verification](formal-verification.md)
