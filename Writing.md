@@ -41,3 +41,9 @@
 ## Speaking
 
 - [Inference Day agenda and panel details](https://modelplane.ai/inference-day#agenda) — November 5, 2026. Panels: Serving Inference at Scale and Running Inference in Production. [Recordings](https://youtube.com/playlist?list=PLHLXcy9xgAWQ).
+
+- [CNCF Cloud Native Live: Modelplane demo with Nic Cope](https://www.youtube.com/live/lvBpRW-4os8) — October 28, 2026.
+
+## Engineering communication
+
+- [IMPACT framework](https://github.com/dramdass/impact-framework) — an opinionated rubric for designing and evaluating technical demonstrations: introduction, main message, pain points, insight, call to action and takeaways. [Original rubric infographic](https://github.com/dramdass/impact-framework/blob/main/assets/rubric.png).
