@@ -4,27 +4,16 @@
 
 **My role:** Co-author with Dimitrios Sikeridis and Pranay Pareek
 
-Co-authored research on reinforcement-learning-assisted routing across LLMs with quality, latency and cost objectives.
+In 2024, Dimitrios Sikeridis, Pranay Pareek and I co-authored PickLLM, a study of choosing between available language models while adapting to an application's cost, latency and response-quality preferences.
 
-**AAAI 2025** — SEAS workshop.
+Instead of querying every model for every prompt, the router explores alternatives and learns which tends to be preferable for the current session. The paper compares a learning automaton using gradient-ascent updates with stateless epsilon-greedy Q-learning; a customizable score combines measured quality, price and latency.
 
-## The problem
+On the paper's benchmark sessions the best cost-focused variant lowered total cost by approximately 60% relative to the specified high-cost comparison, and a latency-focused trial reduced mean latency by 52% relative to random routing. These were separate experiments, not simultaneous universal savings. Quality was evaluated with external scoring models against four-member model pools and dataset prompts.
 
-Multiple LLMs differ in task-specific ability, serving latency and cost. A single fixed model can be the wrong choice, especially when the router sees tasks with different difficulty.
+The paper is a useful earlier expression of my inference-economics work: learn how to choose a resource based on evaluated outcome, not just model size.
 
-## What we explored
+## Sources and related work
 
-PickLLM studies adaptive model selection through reinforcement-learning approaches, including a learning automaton and stateless Q-learning. The router's objective considers response quality together with the cost and latency of a model call.
-
-## Why it connects to my current work
-
-Model routing is a smaller version of an engineering allocation problem: decide which resource to use under a quality constraint, collect outcome evidence and improve the decision. That connects directly to decision-model benchmarks and the cost of a passing agent result.
-
-## Evidence
-
-The paper is public and provides the detailed experimental setup. The project is co-authored research, not solely my work, and its findings should be read within the paper's benchmark conditions.
-
-## Evidence & references
-
-- [PickLLM paper](https://arxiv.org/abs/2412.12170)
-- [AAAI SEAS accepted papers](https://seasworkshop.github.io/aaai25/accepted_papers.html)
+- [PickLLM paper, full text](https://arxiv.org/html/2412.12170v1)
+- [AAAI SEAS 2025 accepted papers](https://seasworkshop.github.io/aaai25/accepted_papers.html)
+- [Engineering deep dive](../engineering/pickllm.md)

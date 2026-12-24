@@ -4,49 +4,32 @@
 
 **My role:** Modelplane maintainer; worked with Nic Cope and upstream contributors
 
-Published Run:ai workshop experiment from December 16, 2026. Specific pod, engine, model and L4 node.
+## Experiment
 
-## System boundary and architecture
+Qwen3-8B, vLLM 0.35, one L4, EKS, EFS for weights/checkpoint; filesystem cache cleared between runs. Measured elapsed pod creation to Ready, including container setup, API process and engine startup. vLLM sleep-mode checkpoint/resume routes let Snapshot preserve the initialized GPU workload.
 
-Conceptual flow:
+| Measurement | Seconds |
+|---|---:|
+| Cold total | 110 |
+| Weights portion | 16 |
+| Compile, CUDA graphs, KV-cache setup | 43 |
+| Remaining pod/API initialization | 51 |
+| Restores | 21 / 21 / 22 |
+| Capture (20 GB) | 163 |
 
-1. Create serving pod
-2. Download/load weights
-3. Runtime initialization
-4. Checkpoint ready GPU pod
-5. Restore compatible pod → Ready
+In a distinct vLLM 0.31 loader experiment, Model Streamer and default both reached Ready in 149s. The loader is not necessarily the bottleneck.
 
-## Design choices and trade-offs
+## Upstream work
 
-- Measure start-to-readiness as a system metric. Characterize downloads separately from initialization so the intervention targets the actual bottleneck.
-- Checkpoint a ready workload rather than assuming faster downloads solve initialization. Restore only on compatible GPU, driver, kernel and CPU; fallback to a normal start when compatibility fails.
-- Evaluate amortization: capture plus storage costs, frequency of replacement, time saved at restore and operational failure behavior. Upstream contributions and joint work are credited rather than conflated into personal output.
+- Model Streamer [#520](https://github.com/dsx-ai-factory/model-streamer/pull/520) uses shared S3 transfer scheduling across objects. Eight-file median fell from 0.54 to 0.29s; full 16.4GB model from 37.5 to 34.5s (three runs each).
+- Snapshot [#1544](https://github.com/ai-dynamo/snapshot/issues/1544) and [#1547](https://github.com/ai-dynamo/snapshot/pull/1547): move compatibility fingerprint into the project that understands capture constraints. Keeping engine command/image and hardware/software match is essential to avoid an invalid restore.
+- KAI Scheduler contributions were Nic's GPU-sharing work, not my cold-start implementation.
 
-## Measurement and delivery evidence
+## Decision
 
-| Dimension | Setup / scope | Observation |
-|---|---|---|
-| Cold observation | Qwen3-8B, vLLM, one NVIDIA L4 | 110 seconds from pod creation to Ready (one run) |
-| Restore trials | Three timed compatible restores | 21 s, 21 s, 22 s |
-| Capture | One checkpoint | 163 s capture; about 20 GB stored |
-| Separate loader test | Discussed in published write-up | Faster weight transfer did not materially reduce the tested end-to-end ready time |
+Each restore saved ~89s in the test. Capture overhead is separate; storage, transfer bandwidth, compatible-node availability and expected replacement frequency determine the economics. Treat one cold measurement as directional until repeated on representative workloads. The key and normal-start fallback are orchestration design requirements, not established production results.
 
-## Verification and reproduction plan
+## Sources and related work
 
-Checks to reproduce or extend the work, not represented as completed unless documented.
-
-- Record the event timestamps and exact container/driver/kernel revisions. Reproduce cold and restore paths on the same hardware; run multiple cold baselines and collect distributions.
-- Test the cold fallback when a snapshot is missing, invalid, or hardware-incompatible; verify correctness of actual requests after the readiness signal.
-- Quantify capture and storage overhead, restore transfer, autoscaling/capacity behavior, and failure recovery. Do not compare snapshots on different workloads as if controlled.
-
-## Limitations and failure modes
-
-One cold observation and three restores on specific hardware. Captured state requires matching system characteristics. Time saved does not include universally applicable costs.
-
-## Next experiment or documentation task
-
-Repeat across model sizes and engine versions; test expected cost per scaling event under actual traffic and the correctness/failure fallback.
-
-## Evidence and references
-
-- [Workshop measurements and contribution links](https://modelplane.ai/blog/run-ai-workshop)
+- [NVIDIA workshop results and PRs](https://modelplane.ai/blog/run-ai-workshop)
+- [Case study](../case-studies/gpu-cold-start.md)

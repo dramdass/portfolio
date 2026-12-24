@@ -4,38 +4,23 @@
 
 **My role:** Founding engineer; search, applied AI, evaluation and product delivery
 
-Built four successive capabilities: a real-time search API, semantic knowledge graph search agent, warehouse-grounded analyst and always-on proactive agent.
+I joined Tako as a founding engineer and built four successive capabilities around structured data. The central idea was to make intelligence useful to an application, not merely generate plausible prose.
 
-**10M+ queries** — reported peak product scale through two customers.
+1. **[Search API](tako-search-api.md):** optimize the LLM request path so a real-time integration returned in under a second, with a 99.9% uptime SLA. A customer's proxy deadline made the latency budget non-negotiable.
+2. **[Semantic search agent](tako-search-agent.md):** use a semantic knowledge graph in OpenSearch and classifier models to translate ambiguous questions into retrieval and ranking over structured evidence.
+3. **[Business analyst agent](tako-business-analyst.md):** generate and run code against warehouse data for analysis that did not already exist as a card or dashboard.
+4. **[Always-on proactive agent](tako-proactive-agent.md):** extend analytical capability from on-demand questions to ongoing work.
 
-## Why Tako
+At peak the Tako product served 10M+ queries through two customer integrations. The figure is product-wide, not the throughput of one agent; the measurement interval is not specified.
 
-Tako answered natural-language questions with structured, visual and reproducible information. The external integration required speed and reliability; internally we wanted the system to handle increasing levels of analytical autonomy without losing trust.
+The progression matters for consulting and new products: the first system optimizes the critical path, the second manages semantic ambiguity, the third needs trustworthy computation, and the last introduces the additional judgment of *when* to act. Each deserves different evidence and a different model budget.
 
-## Stage 1: real-time search API
+## Sources and related work
 
-I built the real-time natural-language search API with optimized LLM calls. The customer proxy had a hard timeout, so the design requirement was under one second of search latency and a 99.9% uptime SLA. This drove optimization of the actual customer-facing request path.
-
-## Stage 2: semantic retrieval agent
-
-I then built a search agent with a semantic knowledge graph in OpenSearch and classifier models to interpret and resolve queries, retrieve structured evidence and rank relevant results. The search work was evaluated with relevance and task-success measures, including nDCG and side-by-side comparisons.
-
-## Stage 3: a business analyst that codes
-
-Next came a business analyst agent that performed just-in-time analysis by generating and executing code aimed at a data warehouse, enabling new analyses instead of predefined dashboard views. Reproducibility, data lineage and grounded calculation were core concerns.
-
-## Stage 4: proactive intelligence
-
-The always-on proactive agent extended this from on-demand analysis to an ongoing analytical experience. I see a connection between these capabilities: first meet a strict service-level contract, then add semantic reasoning, tools and analysis, and finally decide when it is useful to act proactively.
-
-## Scale and contribution
-
-At peak, Tako served more than ten million queries through two customer integrations, as reported by me. The aggregation period is not specified, and this figure belongs to the product rather than a single component. I was a founding engineer and helped deliver the search API and the later agents; the broader product and customer outcomes were a team effort.
-
-## Evidence & references
-
-- [Real-time API](https://github.com/dramdass/portfolio/blob/main/case-studies/tako-search-api.md)
-- [Semantic search agent](https://github.com/dramdass/portfolio/blob/main/case-studies/tako-search-agent.md)
-- [Business analyst agent](https://github.com/dramdass/portfolio/blob/main/case-studies/tako-business-analyst.md)
-- [Always-on proactive agent](https://github.com/dramdass/portfolio/blob/main/case-studies/tako-proactive-agent.md)
-- [Career overview](/resume/)
+- [Public Tako Search API](https://docs.tako.com/api-reference/search-v3)
+- [Public Tako Data Graph documentation](https://docs.tako.com/documentation/integrating-tako/data-graph/overview)
+- [Search service](tako-search-api.md)
+- [Semantic retrieval](tako-search-agent.md)
+- [Analysis](tako-business-analyst.md)
+- [Proactive agent](tako-proactive-agent.md)
+- [Engineering deep dive](../engineering/tako.md)

@@ -4,27 +4,21 @@
 
 **My role:** Director of Engineering, Americas; Acting Senior Director in 2023
 
-Director of Engineering and former technical lead, spanning people, strategy, incubation and product transfer.
+I moved from early core development of VMware's Kubernetes platform into incubating new systems and leading multidisciplinary engineering. As Director of Engineering in AI Labs (2022–24), I led an organization of more than 25 engineers; during May–September 2023 I served as acting Senior Director. I was responsible for technical investment choices, hiring, budgets and executive/customer engagement, not only a project architecture.
 
-**25+** — engineers in the team as it grew.
+Three programs illustrate the changing scope:
 
-## The mandate
+- Earlier, as a technical lead, I helped deliver Tanzu Kubernetes Grid Service.
+- At xLabs I built Project Trinidad's eBPF sensor and worked with ML engineers on security telemetry and anomaly detection. The team investigated federated training across applications to share learning without centrally moving customer data.
+- I contributed to Project Keswick edge incubation and led applied generative-AI programs including fine-tuned coding assistants and retrieval applications.
 
-VMware xLabs incubated technologies ahead of the product roadmap, then worked with business units to bring validated ideas into products. I moved from architect and technical lead into directing a multidisciplinary AI engineering organization.
+My technical contribution and the wider team's work are different things. Trinidad's federated-learning research was led by the team's ML specialists; its public write-up credits Yujing Chen. The leadership challenge was creating an organization that could investigate specialized technologies, make investment and transfer decisions and work with receiving teams.
 
-## People and strategy
+## Sources and related work
 
-I built and grew teams, hired AI/ML specialists, developed managers and engineers, set priorities with product and program partners, and worked across US and international teams. During an acting Senior Director assignment I was responsible for investment choices, budgets, strategy, executive communication and customer demos. I value clear context, autonomy, and giving credit to the people doing the work.
-
-## Selected programs
-
-Project Trinidad explored security telemetry using eBPF, OpenTelemetry and anomaly detection, with technology transferred to Tanzu. I also led technical delivery of the edge-platform incubation known as Project Keswick, working with partners and the receiving business unit. In an earlier role I was a core early developer of VMware's Kubernetes platform and led a delivery team for Tanzu Kubernetes Grid Service.
-
-## Engineering judgment
-
-Incubation means quickly validating a differentiated technical idea without confusing a demo with a product. Agree on the evidence, identify operational constraints, make the build-versus-buy trade-off, then bring customer and product teams into the decision. My role combined direct technical contribution with enabling teams, rather than claiming sole credit for their work.
-
-## Evidence & references
-
-- [Career timeline and education](/resume/)
-- [VMware xLabs team context](https://blogs.vmware.com/opensource/2022/05/10/women-in-open-source-tasha-drew/)
+- [Career history](../hiring/Dennis-Ramdass-Resume.md)
+- [Project Trinidad federated-learning experiments, Yujing Chen](https://blogs.vmware.com/opensource/2022/08/31/federated-learning-with-openfl-for-microservices-applications-2/)
+- [Anomalous API calls patent application](https://patents.google.com/patent/US20230409714A1/en)
+- [Anomaly detection for microservices application](https://patents.google.com/patent/US20230409412A1/en)
+- [Model adaptation program](model-adaptation.md)
+- [Engineering deep dive](../engineering/vmware-leadership.md)

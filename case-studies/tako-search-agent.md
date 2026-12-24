@@ -4,28 +4,17 @@
 
 **My role:** Founding engineer; semantic search and agent development
 
-Combined an OpenSearch-backed semantic knowledge graph, classifier models, and LLM-powered query understanding to resolve and retrieve the right data.
+Natural-language search is not only similarity search. A single entity name can refer to different organizations; the metric might be defined differently at different sources; an apparently related result might not contain the requested observation.
 
-**0.8+ nDCG** — reported head-query relevance benchmark.
+I built Tako's semantic search agent using an OpenSearch-backed knowledge graph plus classifier models. This gave the agent structured relationships and a way to interpret recurring queries instead of relying exclusively on unconstrained LLM knowledge. The product returned structured answers and visualizations backed by data.
 
-## The problem
+We evaluated retrieval with ranking metrics such as nDCG, pass@k for multiple attempts, and side-by-side judgments. Ranking relevance and multi-attempt answer success measure different things; the numerical dataset results are not included here.
 
-Natural-language queries often hide entity ambiguity and retrieval intent. Similar words can refer to different products, companies, metrics, people or time series; a generated answer can be wrong even when its surface text is convincing.
+The public graph interface now provides a useful demonstration of the distinction between resolving nodes and obtaining the data they cover. I don't claim the current graph endpoints or graph statistics are the exact version I built.
 
-## What I built
+## Sources and related work
 
-I built a search agent around a semantic knowledge graph in OpenSearch, using classifier models alongside LLMs. The graph supported entity and semantic resolution, and the classifiers helped determine how to interpret a query and find the appropriate evidence. The system turned a question into a structured retrieval problem rather than treating text generation as retrieval.
-
-## Evaluation
-
-The search work used metrics including normalized discounted cumulative gain for ranked results, pass@k and side-by-side comparisons. My résumé reports head-query nDCG above 0.8. It is a historical product benchmark; the exact labeled set and measurement definition should be confirmed before external publication.
-
-## Next layer
-
-Retrieval was the foundation for an analytical agent that could reason across data rather than simply returning a search result. The engineering challenge became maintaining lineage and reproducibility while increasing the scope of tasks the system could handle.
-
-## Evidence & references
-
-- [Search API](https://github.com/dramdass/portfolio/blob/main/case-studies/tako-search-api.md)
-- [Business analyst agent](https://github.com/dramdass/portfolio/blob/main/case-studies/tako-business-analyst.md)
-- [Tako overview](https://github.com/dramdass/portfolio/blob/main/case-studies/tako.md)
+- [Public Tako Search API](https://docs.tako.com/api-reference/search-v3)
+- [Public Tako Data Graph documentation](https://docs.tako.com/documentation/integrating-tako/data-graph/overview)
+- [Search API](tako-search-api.md)
+- [Engineering deep dive](../engineering/tako-search-agent.md)

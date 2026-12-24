@@ -4,56 +4,39 @@
 
 **My role:** Founding engineer; search, applied AI, evaluation and product delivery
 
-Tako product progression as a founding engineer, confirmed by Dennis. Product-level figures are reported historical context, not externally audited.
+## Four layers, four evaluation boundaries
 
-## System boundary and architecture
+```mermaid
+flowchart LR
+  Q[Natural-language query] --> A[Real-time API]
+  A --> B[Semantic retrieval agent]
+  B --> C[Warehouse-grounded analyst]
+  C --> D[Proactive intelligence]
+```
 
-Conceptual flow:
+This is a product evolution, not a deployment topology. A particular request need not traverse all four systems.
 
-1. Real-time natural-language API
-2. OpenSearch semantic graph search agent
-3. JIT warehouse analyst
-4. Always-on proactive agent
-5. External customer integrations
-
-## Design choices and trade-offs
-
-- Architect the capabilities as a progression rather than starting with a general autonomy claim. First satisfy a hard service contract for immediate customer requests, then add semantic retrieval and reasoning.
-- Treat retrieval, structured knowledge, classification and code execution as distinct parts of the system with distinct checks. Preserve evidence across the boundaries so later analysis can be reproduced.
-- Grow toward an always-on experience only when the reactive system has trustworthy analysis. A proactive agent must evaluate when to surface an insight as well as correctness of the underlying result.
-- Publish product-level scale with scope and measurement caveats. The customer relationships and product outcomes are joint work; do not equate scale or an SLA with a measured availability result.
-
-## Measurement and delivery evidence
-
-| Dimension | Setup / scope | Observation |
+| Capability | Concrete work | Evidence boundary |
 |---|---|---|
-| Search API | Optimized LLM calls; customer proxy hard-timeout | <1 second latency; 99.9% uptime SLA |
-| Scale | Two customer integrations | Reported 10M+ peak queries, period not specified |
-| Search agent | OpenSearch semantic knowledge graph + classifiers | Relevance measured via nDCG, pass@k and side-by-side comparisons |
-| Analyst agent | Code-based JIT analysis using warehouse data | Reproducibility and data lineage |
-| Proactive agent | Always-on intelligence | User-confirmed product stage; no agent-specific performance number stated |
+| Search | Optimized LLM calls in the synchronous API | <1s latency; 99.9% contractual uptime SLA |
+| Search agent | OpenSearch semantic knowledge graph + classifiers | nDCG, pass@k and side-by-side evaluation |
+| Analysis | Generated code run against warehouse data | Reproducible analysis artifacts, not a reported accuracy rate |
+| Proactive | Always-on intelligence | Capability, not a measured agent retention or alert-quality claim |
 
-## Verification and reproduction plan
+The product served more than 10 million queries through two integrations during its peak period. It is a historical figure; exact aggregation period and attribution are unspecified.
 
-Checks to reproduce or extend the work, not represented as completed unless documented.
+## Why separate them?
 
-- Latency and availability: define exact proxy deadline, request-level latency percentiles, error/timeout rates and SLA window. Use customer-visible observations, not internal model timing.
-- Search: evaluate query interpretation, entity resolution, ranking relevance and evidence grounding on head/tail and held-out queries.
-- Analyst: compare generated computation with reference warehouse results, numeric correctness, lineage and reproducibility; evaluate permission boundaries.
-- Proactive: test repeated events, meaningful change, false alerts, notification relevance and cost per usable insight. Document which checks were historically run versus the proposed future evaluation.
+A customer-facing deadline prevents a synchronous path from doing arbitrary long reasoning. Entity/metric ambiguity is a retrieval problem before it is a generation problem. Novel analytical questions need actual computation and data lineage. Proactive agents add a decision about whether to spend computation and interrupt a user. Combining those distinct contracts into one generic LLM benchmark would obscure what each one is for.
 
-## Limitations and failure modes
+Current Tako product documents illustrate the public-facing structured-data and graph interfaces; they are not evidence that a particular version of the current implementation is identical to my historical work. The following linked deep dives identify what I built versus what would need additional cleared artifacts for a more precise historical reconstruction.
 
-Dennis reported the scale of 10M+ queries and customer integrations; period/split and permission to publish externally are not established. The search constraint is <1s and SLA 99.9%, not older résumé figures. No proprietary customer data or model internals included.
+## Sources and related work
 
-## Next experiment or documentation task
-
-Deepen each of the four linked engineering documents with approved examples, architecture diagrams, benchmark evidence and precise measurement windows.
-
-## Evidence and references
-
-- [Real-time API](https://github.com/dramdass/portfolio/blob/main/case-studies/tako-search-api.md)
-- [Semantic search agent](https://github.com/dramdass/portfolio/blob/main/case-studies/tako-search-agent.md)
-- [Business analyst agent](https://github.com/dramdass/portfolio/blob/main/case-studies/tako-business-analyst.md)
-- [Always-on proactive agent](https://github.com/dramdass/portfolio/blob/main/case-studies/tako-proactive-agent.md)
-- [Career overview](/resume/)
+- [Public Tako Search API](https://docs.tako.com/api-reference/search-v3)
+- [Public Tako Data Graph documentation](https://docs.tako.com/documentation/integrating-tako/data-graph/overview)
+- [Search service](tako-search-api.md)
+- [Semantic retrieval](tako-search-agent.md)
+- [Analysis](tako-business-analyst.md)
+- [Proactive agent](tako-proactive-agent.md)
+- [Case study](../case-studies/tako.md)

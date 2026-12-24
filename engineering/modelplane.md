@@ -4,52 +4,38 @@
 
 **My role:** Core maintainer; API design, serving experiments and release writing
 
-Public open-source control-plane design and December release; roles and design credit are shared with the Modelplane team.
+## Control plane and data plane
 
-## System boundary and architecture
+```mermaid
+flowchart LR
+  A[Platform: InferenceCluster / InferenceClass] --> C[Crossplane-based control cluster]
+  B[Developer: ModelDeployment / ModelService] --> C
+  C --> D[ModelReplica / ModelEndpoint]
+  E[Client] --> F[Control-plane Gateway API gateway]
+  F --> G[Workload-cluster gateway]
+  G --> H[Engine pods]
+  D --> G
+```
 
-Conceptual flow:
+The control cluster has no accelerators. Desired resource composition and placement are distinct from the request data path. Both gateways can rewrite the route so the external model name stays stable when engine names change. Devices are selected using counts and CEL predicates, independent of the provisioning provider.
 
-1. Desired model deployment
-2. Fleet control plane
-3. Placement across clusters
-4. Engine-specific pods / routers
-5. OpenAI-compatible endpoint
+## Engineering choices
 
-## Design choices and trade-offs
-
-- Keep cluster lifecycle separate from model deployment lifecycle to allow owned and bring-your-own clusters.
-- Keep compute constraints and engine member definitions explicit. Engine-specific settings remain where maintainers can evolve them rather than forcing a single parameter schema.
-- Use controllers to reconcile desired and current state. Fleet placement and routing need health and capacity evidence; avoid claiming that a deployment is ready because its manifest was accepted.
-- Support heterogeneous accelerator, topology and storage choices. Large model deployments expose weight staging and cache-offload tradeoffs that should be represented without leaking unnecessary cluster implementation detail.
-
-## Measurement and delivery evidence
-
-| Dimension | Setup / scope | Observation |
+| Choice | Why | Accepted drawback |
 |---|---|---|
-| API abstraction | InferenceCluster / ModelDeployment | Describe the fleet and required model-serving workload |
-| Engine freedom | vLLM / SGLang / other engines | Separate workload intent from engine-specific flags |
-| Release v0.8 | UpCloud; audio routing; node-local NVMe | Add provisioning, routing and storage/probe capabilities; not blanket readiness |
+| Container image and args, not per-engine schemas | New engine flags do not need fleet API releases | Invalid args can crash at runtime |
+| Topology expressed as engine/member shapes | One structure describes standalone, distributed and disaggregated roles | July v0.1 gang placement was restricted to one pool per engine |
+| Crossplane composites and composition functions | Reuse declarative infrastructure lifecycle | Placement must reconcile external state, not assume instantaneous allocation |
 
-## Verification and reproduction plan
+Scheduling and DRA allocate resources at workload clusters; July 2026 documentation notes poor packing for some single-GPU requests and a lack of cross-pool fabric awareness. Those are scope-labeled historical constraints, not an assertion about the current release.
 
-Checks to reproduce or extend the work, not represented as completed unless documented.
+## Pressure from real deploys
 
-- Test the same portable deployment contract with distinct engine configurations and cluster providers. Check observed readiness, selected placements, failure recovery and request routing.
-- Exercise health probes, loss of a cluster, weight staging, incompatible storage and unavailable GPUs; verify that failure status is visible and the remaining fleet continues to serve.
-- Track latency and capacity with representative workload traces. An integration that deploys a pod is not by itself a verified inference service.
+The v0.8 release exposed the operational side of the API: model workloads can stage weights using init containers, mount NVMe by a volume claim on `modelplane-local`, customize port and health probes, and observe staged provisioning status. A GPU-request change previously left a stale resource-claim template; the rollout now uses a new template ([#710](https://github.com/modelplaneai/modelplane/issues/710)). The endpoint picker upgrade removed a speech API parsing limitation. The future session-affinity work is documented separately from shipped features.
 
-## Limitations and failure modes
+## Sources and related work
 
-The CNCF Sandbox vote is a community milestone, not a guarantee of operational maturity. Specific providers and engines need their own compatible configurations; no universal performance figures are implied.
-
-## Next experiment or documentation task
-
-Publish a topology-specific reproduction with manifest, engine revision, driver, routing configuration, benchmark traffic and failures.
-
-## Evidence and references
-
-- [Fleet API design](https://modelplane.ai/blog/how-we-designed-modelplane)
-- [v0.8 release notes](https://modelplane.ai/blog/modelplane-v0-8)
-- [Open-source repository](https://github.com/modelplaneai/modelplane)
-- [CNCF vote record](https://github.com/cncf/sandbox/issues/550#issuecomment-7732475607)
+- [Modelplane API design, July 2026](https://modelplane.ai/blog/how-we-designed-modelplane)
+- [Modelplane v0.8 release](https://modelplane.ai/blog/modelplane-v0-8)
+- [Source code](https://github.com/modelplaneai/modelplane)
+- [Case study](../case-studies/modelplane.md)
