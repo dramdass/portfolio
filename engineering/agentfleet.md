@@ -4,11 +4,7 @@
 
 **My role:** Author and maintainer
 
-## Architecture diagram
-
-![AgentFleet | parallel implementation tournament](../diagrams/agentfleet.svg)
-
-*Git worktrees isolate competing implementations; criteria precede coding, but generated tests still need scrutiny.* [Diagram source](../diagrams/agentfleet.dot).
+[Architecture diagram and case study](../case-studies/agentfleet.md) · [Editable diagram](../diagrams/agentfleet.dot)
 
 ## Components
 

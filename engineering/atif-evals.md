@@ -4,11 +4,7 @@
 
 **My role:** Author and maintainer
 
-## Architecture diagram
-
-![ATIF-evals | trace to calibrated benchmark](../diagrams/atif-evals.svg)
-
-*Normalize once, annotate failures with evidence, and reuse the independently calibrated scorer across harnesses.* [Diagram source](../diagrams/atif-evals.dot).
+[Architecture diagram and case study](../case-studies/atif-evals.md) · [Editable diagram](../diagrams/atif-evals.dot)
 
 ## Data contract
 
@@ -30,6 +26,10 @@ The reproducible pieces are deterministic: parsing, validation, dataset splits, 
 ## Evidence and limits
 
 The repository's 12-run labeled quickstart is synthetic, so it demonstrates the end-to-end mechanism, not grader accuracy at production scale. A new project still needs representative traces, reliable labels, well-defined failure modes, and evidence of scorer agreement. Training data and reinforcement-learning rewards are explicitly out of scope.
+
+## Reproduction artifacts
+
+The API-free quickstart runs the converter against 12 synthetic Claude traces, creates development and test splits, builds Inspect tasks, scores the objective check, and produces Harbor tasks. Its recorded TPR/TNR for the unnecessary-search check are 1.00/0.67. The false positive identifies an improvement to the check, not model failure. Optional GRADER configuration adds the subjective judge; no provider API is called by default. Harbor's live verifier reads the trajectory from /logs/agent/trajectory.json. The examples are local/synthetic and not a privacy or production performance claim. [Quickstart inputs, annotations and check](https://github.com/dramdass/atif-evals/tree/main/examples/quickstart).
 
 ## Sources and related work
 

@@ -1,58 +1,57 @@
-# Dennis Ramdass | AI infrastructure & engineering
+# Dennis Ramdass | AI systems engineering
 
-I'm a Principal AI Engineer at Upbound and an independent AI consultant. I build production AI systems and evaluate how well they work: inference, model and agent routing, real-time search, structured-data analysis and reliability. Before Tako and Upbound I led multidisciplinary engineering at VMware AI Labs.
+Principal AI Engineer at Upbound and Modelplane maintainer. I build and evaluate inference systems, agents and structured-data applications. Previously founding engineer at Tako and Director of Engineering at VMware AI Labs.
 
-[Website](https://dramdass.com) · [Résumé (PDF)](hiring/Dennis-Ramdass-Resume.pdf) · [Résumé (Markdown)](hiring/Dennis-Ramdass-Resume.md) · [Selected writing](Writing.md) · [Career & project timeline](Timeline.md)
-
-[Architecture diagram gallery](diagrams/README.md) · 24 evidence-scoped diagrams, with editable sources.
+[Website](https://dramdass.com) · [Résumé (Markdown)](hiring/Dennis-Ramdass-Resume.md) · [Résumé (PDF)](hiring/Dennis-Ramdass-Resume.pdf) · [Writing](Writing.md) · [Career timeline](Timeline.md)
 
 ## Start here
 
-These are the strongest documented examples of my work. Each pairs a concise case with a deeper engineering note and links to original sources.
+- **Inference systems:** [Modelplane control plane](case-studies/modelplane.md) and [implementation evidence](engineering/modelplane.md), including [GPU rollout lifecycle](https://github.com/modelplaneai/modelplane/pull/717), [readiness and generation](https://github.com/modelplaneai/modelplane/pull/570), and [capacity at service targets](case-studies/serving-capacity.md).
+- **Agent and evaluation infrastructure:** [build-security agent evaluation](case-studies/build-security-agent.md), [ATIF-evals](case-studies/atif-evals.md), and [OutcomeRouter acceptance checks](case-studies/agent-evals.md). See the reproducible [selection ablation](https://github.com/OutcomeRouter/open/tree/main/benchmarks/open-harness-bench).
+- **Production search and agents:** [Tako](case-studies/tako.md) — real-time natural-language search, semantic graph retrieval, warehouse-backed analysis and proactive intelligence.
+- **Engineering leadership:** [VMware](case-studies/vmware-leadership.md) — technical program delivery and AI Labs leadership, following hands-on platform engineering.
 
-| Case study | Evidence or decision | Deep dive |
-|---|---|---|
-| [Project Champagne: capacity](case-studies/serving-capacity.md) | 32 GPUs, 20 replay sessions within service targets; cost per session rather than tokens | [Engineering](engineering/serving-capacity.md) |
-| [Build-security agent evaluation](case-studies/build-security-agent.md) | Deterministic artifact checks; identified model, infrastructure and grader defects | [Engineering](engineering/build-security-agent.md) |
-| [Modelplane fleet API](case-studies/modelplane.md) | Open-source control plane; stable workload contract without per-engine schemas | [Engineering](engineering/modelplane.md) |
-| [Tako: search to proactive intelligence](case-studies/tako.md) | Sub-second p90 API, 99.9% uptime SLA; 10M+ product queries at peak | [Four systems](engineering/tako.md) |
-| [Decision models](case-studies/decision-models.md) | 97.7% vs 98.0% sampled spam accuracy; 96% lower estimated cost, with important caveats | [Engineering](engineering/decision-models.md) |
-| [Engineering leadership at VMware](case-studies/vmware-leadership.md) | Grew team 15 to 25; incubation, platform delivery, GenAI applications | [Program notes](engineering/vmware-leadership.md) |
+## Case studies
 
-## Inference experiments and model routing
+### Inference, serving and model selection
 
-- [Project Champagne overview](case-studies/project-champagne.md) · [Method](engineering/project-champagne.md)
-- [Checkpoint restore: 110s → 21s on an L4](case-studies/gpu-cold-start.md) · [Engineering](engineering/gpu-cold-start.md)
-- [Muse and Ergo on Spot B300s; real vs simulated decoding](case-studies/new-models.md) · [Engineering](engineering/new-models.md)
-- [Speech model deployment and validation](case-studies/speech-pipeline.md) · [Engineering](engineering/speech-pipeline.md)
-- [PickLLM research: reinforcement-learning model routing](case-studies/pickllm.md) · [Engineering](engineering/pickllm.md)
+| Work | Engineering detail |
+|---|---|
+| [Modelplane](case-studies/modelplane.md) | [API, reconciliation, routing, code and design PRs](engineering/modelplane.md) |
+| [Project Champagne](case-studies/project-champagne.md) | [Experimental boundaries](engineering/project-champagne.md) |
+| [Capacity study](case-studies/serving-capacity.md) | [Workload and decision table](engineering/serving-capacity.md) |
+| [GPU checkpoint restore](case-studies/gpu-cold-start.md) | [Experiments and formal lifecycle proposal](engineering/gpu-cold-start.md) |
+| [Deploying Muse and Ergo](case-studies/new-models.md) | [Manifest and comparative benchmarks](engineering/new-models.md) |
+| [Speech inference](case-studies/speech-pipeline.md) | [Routing, validation and throughput](engineering/speech-pipeline.md) |
+| [Decision models](case-studies/decision-models.md) | [Classification, error analysis and economics](engineering/decision-models.md) |
+| [PickLLM](case-studies/pickllm.md) | [Model routing research methodology](engineering/pickllm.md) |
 
-## Tako: four system stages
+### Agents, evaluation and data
 
-- [Sub-second search API](case-studies/tako-search-api.md) · [Engineering](engineering/tako-search-api.md)
-- [Semantic search with graph and classifiers](case-studies/tako-search-agent.md) · [Engineering](engineering/tako-search-agent.md)
-- [Warehouse-backed business analyst agent](case-studies/tako-business-analyst.md) · [Engineering](engineering/tako-business-analyst.md)
-- [Always-on proactive agent](case-studies/tako-proactive-agent.md) · [Scope note](engineering/tako-proactive-agent.md)
+| Work | Engineering detail |
+|---|---|
+| [Build-security agent](case-studies/build-security-agent.md) | [Artifact checks and failure attribution](engineering/build-security-agent.md) |
+| [Tako](case-studies/tako.md) | [Product and measurement boundaries](engineering/tako.md) |
+| [Natural-language search API](case-studies/tako-search-api.md) | [Deadline and response contract](engineering/tako-search-api.md) |
+| [Semantic search agent](case-studies/tako-search-agent.md) | [Graph and evaluation boundaries](engineering/tako-search-agent.md) |
+| [Business analyst agent](case-studies/tako-business-analyst.md) | [Warehouse computation](engineering/tako-business-analyst.md) |
+| [Proactive intelligence](case-studies/tako-proactive-agent.md) | [Historical scope and constraints](engineering/tako-proactive-agent.md) |
+| [OutcomeRouter](case-studies/agent-evals.md) | [Independent acceptance, cost per pass and settlement](engineering/agent-evals.md) |
+| [ATIF-evals](case-studies/atif-evals.md) | [Trace conversion and calibration](engineering/atif-evals.md) |
+| [AgentFleet](case-studies/agentfleet.md) | [Competing implementations and decision trails](engineering/agentfleet.md) |
 
-## Open-source agent research and evaluation tooling
+### Independent research and prior engineering
 
-- [ATIF-evals: traces to calibrated benchmarks](case-studies/atif-evals.md) · [Engineering](engineering/atif-evals.md)
-- [AgentFleet: parallel engineering tournaments](case-studies/agentfleet.md) · [Engineering](engineering/agentfleet.md)
-- [BioBrain: symbolic active inference](case-studies/biobrain.md) · [Engineering](engineering/biobrain.md)
-- [Model-release review RFC](case-studies/model-release-review.md) · [Engineering](engineering/model-release-review.md)
+| Work | Engineering detail |
+|---|---|
+| [VMware engineering leadership](case-studies/vmware-leadership.md) | [Program chronology and public work](engineering/vmware-leadership.md) |
+| [Model adaptation and RAG](case-studies/model-adaptation.md) | [VMware program scope](engineering/model-adaptation.md) |
+| [BioBrain](case-studies/biobrain.md) | [Symbolic active inference architecture](engineering/biobrain.md) |
+| [World-model research](case-studies/world-models.md) | [Research question and limits](engineering/world-models.md) |
+| [Model-release review](case-studies/model-release-review.md) | [Draft RFC](engineering/model-release-review.md) |
+| [Bracket Computing](case-studies/secure-cloud.md) | [Cloud threat-defense architecture](engineering/secure-cloud.md) |
+| [MIT and NetApp](case-studies/bayesian-diagnosis.md) | [Bayesian diagnosis and storage infrastructure](engineering/bayesian-diagnosis.md) |
 
-## Independent research and prior engineering
+[Diagram gallery](diagrams/README.md) · [Publications and talks](Writing.md) · [Cover letter (Markdown)](hiring/Dennis-Ramdass-Cover-Letter.md) · [Cover letter (PDF)](hiring/Dennis-Ramdass-Cover-Letter.pdf)
 
-- [OutcomeRouter / Open Harness Bench](case-studies/agent-evals.md) · [Open artifacts](engineering/agent-evals.md)
-- [Ongoing world-model research](case-studies/world-models.md) · [Research note](engineering/world-models.md) (unpublished, no performance claim)
-- [Fine-tuned code models and model adaptation at VMware](case-studies/model-adaptation.md) · [Program scope](engineering/model-adaptation.md)
-- [Bracket Computing: hypervisor-layer threat defense](case-studies/secure-cloud.md) · [Engineering](engineering/secure-cloud.md)
-- [MIT/NetApp: Bayesian diagnosis and storage infrastructure](case-studies/bayesian-diagnosis.md) · [Research and patents](engineering/bayesian-diagnosis.md)
-
-## Hiring and consulting
-
-- [Résumé Markdown](hiring/Dennis-Ramdass-Resume.md) · [PDF](hiring/Dennis-Ramdass-Resume.pdf)
-- [Cover letter Markdown](hiring/Dennis-Ramdass-Cover-Letter.md) · [PDF](hiring/Dennis-Ramdass-Cover-Letter.pdf)
-- [Technical writing and conference material](Writing.md)
-
-Published research and engineering articles supply experimental evidence. Career-era project notes are based on my work and clearly distinguish public evidence from historical details not released. Customer names are anonymized. Costs and performance figures apply to their described setup and measurement, not arbitrary production workloads.
+Published experiments, code, PRs and historical career notes are scoped separately. Proposals and reconstructed diagrams are marked. Employer and customer implementation details not cleared for release are omitted.

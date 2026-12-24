@@ -10,6 +10,12 @@ The distinction is important. Correct analysis is necessary but not sufficient f
 
 I built the agent after the warehouse analyst. The exact runtime, event sources and alert-quality metrics are not public. The engineering note explains the additional evaluation boundary that makes the system different from on-demand analysis.
 
+## Allow the system to decide not to act
+
+A change in a metric may reflect missing data, routine fluctuation or a consequential event. The proactive agent adds a decision about when to investigate. Correct conventional answers are not sufficient: a stream of correct but low-value notifications can still be a poor product.
+
+An illustrative verification design would replay meaningful changes and benign variations and measure actionable-event recall, false alerts, duplicates, stale data and cost per useful result. An appropriate decision to remain quiet is not a failure. These are the additional constraints of a proactive interface, rather than a claim about Tako's private state machine, event feeds, scheduling or notification policies. A sanitized trace of an alert and a non-alert outcome would establish the specific implementation.
+
 ## Architecture and evidence
 
 ![Proactive intelligence | act or remain quiet](../diagrams/tako-proactive-agent.svg)

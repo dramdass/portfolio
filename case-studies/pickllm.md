@@ -12,6 +12,12 @@ On the paper's benchmark sessions the best cost-focused variant lowered total co
 
 The paper is a useful earlier expression of my inference-economics work: learn how to choose a resource based on evaluated outcome, not just model size.
 
+## The routing objective depends on the application
+
+The paper treats model selection as an action and the observed response as feedback. Reward is a weighted, normalized combination of quality, cost and latency. A cost-sensitive application therefore need not converge to the same choice as a latency-sensitive one. The study used a gradient learning automaton and stateless epsilon-greedy Q-learning to adapt the selection over a session; it did not train the LLM weights.
+
+The key comparison is between selection policies under the same model pool, data and reward weights. A per-session learner cannot directly represent complex evolving conversation state or changing cost/latency distributions; a contextual router and held-out workloads are natural follow-on experiments, not shipped PickLLM features. Use the [full paper](https://arxiv.org/html/2412.12170v1) for the exact reward, learning rules and baselines. The reported cost and latency benefits use different comparison baselines and should never be combined into one headline.
+
 ## Architecture and evidence
 
 ![PickLLM | learning a selection policy](../diagrams/pickllm.svg)

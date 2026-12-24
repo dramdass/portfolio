@@ -4,16 +4,11 @@
 
 **My role:** Founding engineer; business analyst agent development
 
-## Architecture diagram
-
-![Analyst agent | just-in-time analysis](../diagrams/tako-business-analyst.svg)
-
-*The confirmed components are a semantic data layer, generated code, warehouse data and sandbox execution. Exact tools and safeguards are not released.* [Diagram source](../diagrams/tako-business-analyst.dot).
+[Architecture diagram and case study](../case-studies/tako-business-analyst.md) · [Editable diagram](../diagrams/tako-business-analyst.dot)
 
 ## Data-to-result boundary
 
 The core historical work was a code-execution analyst backed by warehouse data and semantic context. Instead of instructing an LLM to invent a derived answer, the agent created an executable computation against source data. The output could include analysis code and source artifacts.
-
 
 The diagram illustrates the established functional relationships, not proprietary service deployment or security topology.
 

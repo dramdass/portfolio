@@ -15,6 +15,14 @@ My authored parts were the build-security evaluation and the serving-capacity st
 
 The broader seven-week project was team work. Parts 1, 2 and 6 were Sumbry's; Part 4 was Dalorion Johnson's. All six parts are in [Selected Writing](../Writing.md).
 
+## Three independent failure boundaries
+
+A model may produce an invalid repair with HTTP 200; a correctly reasoning model may lose its connection before producing artifacts; and an incorrect grader can mark either attempt as successful. The Part 3 study separates those boundaries by freezing fixtures, running real agent skills, checking the resulting state, and mutating the outputs to verify that the grader rejects wrong repairs. Part 5 adds a distinct operating contract: can the same workload run at a useful session count within an agreed latency, interactivity and error budget?
+
+Modelplane made changes of serving recipe possible without changing the external client contract. That did not make engine, retry, gateway or parser behavior irrelevant. These change what a client observes and whether the benchmark actually ran. We needed both correctness and capacity tests, run against the intended topology.
+
+The useful output was a candidate recipe and a method for qualifying it in a canary, not a universal model ranking. The [build-security](build-security-agent.md) and [capacity](serving-capacity.md) cases contain the evidence rather than reproducing their experimental tables here.
+
 ## Architecture and evidence
 
 ![Project Champagne | engineering feedback loop](../diagrams/project-champagne.svg)

@@ -12,6 +12,12 @@ We evaluated retrieval with ranking metrics such as nDCG, pass@k for multiple at
 
 The public graph interface now provides a useful demonstration of the distinction between resolving nodes and obtaining the data they cover. I don't claim the current graph endpoints or graph statistics are the exact version I built.
 
+## Resolve the objects before ranking the evidence
+
+Embedding similarity by itself may place a chart that looks related above the correct data series. A semantic search agent has to resolve questions about organizations, periods, measures and quantities; the OpenSearch-backed graph supplies structured relationships, while classifier models help interpret recurring query types. A system that returns a nearby metric without identifying the correct entity can be fast and fluent but wrong.
+
+Consider a hypothetical question about revenue per employee in two fiscal years: matching the company and locating both measures is separate from ranking relevant observations and checking units and periods. Candidate recall, ranking metrics and final answer grounding would catch different failure modes. This example motivates the architecture, not a captured historical trace. I worked with nDCG, pass@k and side-by-side tests; my historical head-query nDCG exceeded 0.8 but the judged corpus and cutoff are not public. The current product's graph ID interface helps explain the contract without claiming a particular historical schema.
+
 ## Architecture and evidence
 
 ![Semantic search | classification and graph retrieval](../diagrams/tako-search-agent.svg)

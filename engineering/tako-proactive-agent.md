@@ -4,11 +4,7 @@
 
 **My role:** Founding engineer; proactive agent development
 
-## Architecture diagram
-
-![Proactive intelligence | act or remain quiet](../diagrams/tako-proactive-agent.svg)
-
-*Only always-on proactive analysis is confirmed. Triggers, state, filtering and notification policies are illustrative engineering decisions, not asserted Tako internals.* [Diagram source](../diagrams/tako-proactive-agent.dot).
+[Architecture diagram and case study](../case-studies/tako-proactive-agent.md) · [Editable diagram](../diagrams/tako-proactive-agent.dot)
 
 ## What is confirmed
 

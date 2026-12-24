@@ -4,11 +4,7 @@
 
 **My role:** Co-author with Dimitrios Sikeridis and Pranay Pareek
 
-## Architecture diagram
-
-![PickLLM | learning a selection policy](../diagrams/pickllm.svg)
-
-*The policy learns from measured outcomes under weighted quality, latency and cost. Reported savings depend on the comparison baseline.* [Diagram source](../diagrams/pickllm.dot).
+[Architecture diagram and case study](../case-studies/pickllm.md) · [Editable diagram](../diagrams/pickllm.dot)
 
 ## Router formulation
 

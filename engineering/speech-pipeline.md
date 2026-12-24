@@ -4,11 +4,7 @@
 
 **My role:** Principal AI Engineer; deployment, validation and demo write-up
 
-## Architecture diagram
-
-![Speech inference | multipart routing and extraction](../diagrams/speech-pipeline.svg)
-
-*The two-model workflow is a demonstration rather than a production claims system. The parity and direct-throughput tests use different measurement boundaries.* [Diagram source](../diagrams/speech-pipeline.dot).
+[Architecture diagram and case study](../case-studies/speech-pipeline.md) · [Editable diagram](../diagrams/speech-pipeline.dot)
 
 ## Routing and parity
 
@@ -30,6 +26,14 @@ A load job bypassed the gateway and sampled clips with slight silence padding to
 ## Demonstration boundary
 
 The recorded TTS call played utterance by utterance; lines came back in 0.5–1.7s, extraction took ~9s. Identifiers were wrong even though the claim had the expected schema. Real deployment requires record reconciliation and noisy/long-audio evaluation; no such production study was performed here. Original article links parity scripts, manifests and raw sweep results.
+
+## Integration changes that shipped
+
+- [#728](https://github.com/modelplaneai/modelplane/pull/728): picker v0.9.0 had no multipart transcription parser. v1.1.0 forwards the body unchanged and uses llm-d.ai/v1 configuration. Both Unified and PrefillDecode configurations pass validation. The PR reports L40S reference testing and notes intermittent multipart errors; it does not claim that all end-to-end failure cases were resolved.
+- [#733](https://github.com/modelplaneai/modelplane/pull/733): align RBAC and sidecar examples; picker limits include 32 MiB/body, 60-second receiving timeout and 256 MiB held-body capacity. The example engine limit now matches the picker. Existing clusters can have CRDs absent on newly provisioned clusters.
+- [#736](https://github.com/modelplaneai/modelplane/pull/736): update the metrics fixture from v0.9.0 to a scrape of actual v1.1.0 traffic; correct an unanchored bucket-label match that mistook a role label for a histogram bucket boundary.
+
+Together, these address integration boundaries and regression tests, not transcription accuracy itself.
 
 ## Sources and related work
 

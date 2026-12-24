@@ -12,6 +12,12 @@ The rigorous comparison was the Muse recipe at the InferenceX benchmark point. M
 
 The measurements were made directly against the engines, unlike the short-prompt demo through the gateway. That distinction, and counting output separately from cached input, makes the comparison useful.
 
+## From benchmark recipe to deployable configuration
+
+Muse used four B300 GPUs with SGLang and DFlash; Ergo used eight with a digest-pinned vLLM nightly and DSpark. The BYO EKS nodes needed DRA rather than the old GPU plugin and sufficiently large weight staging disks. In [#711](https://github.com/modelplaneai/modelplane/pull/711) I published the working manifests with internal labels removed and the prerequisites documented. The manifest validator learned to accept digest-pinned prerelease vLLM builds. Validation also exposed the GPU-claim resize problem that later became [#717](https://github.com/modelplaneai/modelplane/pull/717).
+
+The common gateway demo tested serving, streaming and tool calls. The separate benchmark bypassed the gateway for comparability and used long-conversation AgentX replay. By measuring actual decoded outputs separately from simulated speculative acceptance, I avoided treating a performance reproduction as a task-quality result. The published [recipe and raw exports](https://modelplane.ai/blog/muse-and-ergo-on-spot-b300) let readers inspect what ran; the [engineering note](../engineering/new-models.md) lists the configurations and observations.
+
 ## Architecture and evidence
 
 ![Day-zero inference | comparable measurement paths](../diagrams/new-models.svg)

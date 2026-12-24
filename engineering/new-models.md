@@ -4,11 +4,7 @@
 
 **My role:** Principal AI Engineer; deployment, benchmark and published analysis
 
-## Architecture diagram
-
-![Day-zero inference | comparable measurement paths](../diagrams/new-models.svg)
-
-*The dashboard and benchmark use distinct data paths. Simulated accepted-draft throughput must not be conflated with actual generated-token throughput.* [Diagram source](../diagrams/new-models.dot).
+[Architecture diagram and case study](../case-studies/new-models.md) · [Editable diagram](../diagrams/new-models.dot)
 
 ## Deployment boundary
 
@@ -33,6 +29,12 @@ One run per row. Muse simulated acceptance length 4.05 versus ~3.4 actual; simul
 ## Bugs and fixes
 
 BYO setup required removing the old GPU device plugin in favor of DRA. Weight staging consumed 1.5 TB root disks; enabling parallel Hugging Face transfer improved the observed download rate. Resizing Muse from an eight-GPU to four-GPU replica exposed a stale ResourceClaimTemplate ([#710](https://github.com/modelplaneai/modelplane/issues/710)); v0.8 fixes the rollout. Full recipes, benchmark client and raw exports are linked in the original article. It is a useful reproduction, not a randomized engine competition between equivalent models.
+
+## Code and manifest evidence
+
+[#711](https://github.com/modelplaneai/modelplane/pull/711) merged working Muse/Ergo recipes on BYO EKS Spot B300s Dec 3; [#712](https://github.com/modelplaneai/modelplane/pull/712) backported them to release 0.7. The PR describes serving, streaming and tool calls via InferenceGateway, 38 Muse and 41 Ergo benchmark sessions, and a successful 190-manifest validation run. It explicitly excludes internal labels, requires sufficient disk space for weights and distinguishes a digest-pinned prerelease image from a stable release.
+
+The immutable four-vs-eight-GPU resize issue was addressed in [#717](https://github.com/modelplaneai/modelplane/pull/717), with a new hash-keyed claim template and rollout tests. It is separate from the benchmark numbers above.
 
 ## Sources and related work
 

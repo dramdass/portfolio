@@ -4,11 +4,7 @@
 
 **My role:** Principal AI Engineer; serving evaluation and publication
 
-## Architecture diagram
-
-![Serving capacity | replay and acceptance](../diagrams/serving-capacity.svg)
-
-*A replay client drives the application-shaped load; telemetry determines the acceptance boundary. Twenty sessions was the last tested stress step, not a maximum-capacity claim.* [Diagram source](../diagrams/serving-capacity.dot).
+[Architecture diagram and case study](../case-studies/serving-capacity.md) · [Editable diagram](../diagrams/serving-capacity.dot)
 
 ## Workload and acceptance contract
 
@@ -46,11 +42,13 @@ The nominal capacity cost uses $28.80/hour for 16 GPUs and $57.60/hour for 32. T
 
 One sweep per recipe; synthetic trace tokens alter draft acceptance. The upper ceiling was not measured. The proposed rollout was a live canary with correctness tests running concurrently under load. This distinction matters because the study found tool-call errors that latency metrics did not expose.
 
-## Measured results
+[Measured results figure](../diagrams/capacity-results.svg). Observed passing session counts and GPU cost per passing session-hour across the tested serving recipes..
 
-![Observed passing session counts and GPU cost per passing session-hour across the tested serving recipes.](../diagrams/capacity-results.svg)
+## Production-observability follow through
 
-*Observed passing session counts and GPU cost per passing session-hour across the tested serving recipes.*
+[#548](https://github.com/modelplaneai/modelplane/pull/548) was the active-request visibility change associated with client cancellation and stuck generations. [#638](https://github.com/modelplaneai/modelplane/pull/638) subsequently proposed observing tool-call schema failures at the fleet gateway. The gateway sees the input tool declarations and returned tool call; parser-converted empty arguments may otherwise look like a successful request. The proposed counter and mapping were observe-only and required upstream support; the PR is closed without merge, so this is evidence of a diagnosis and design, not an installed metric.
+
+[#613](https://github.com/modelplaneai/modelplane/pull/613) adds DRA-aware GPU metric attribution via pod labels and the collector. Its PR explicitly excludes managed GKE exporter and notes real GPU verification still pending at the time. GPU attribution, serving correctness and throughput have separate evidence boundaries.
 
 ## Sources and related work
 

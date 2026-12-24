@@ -4,14 +4,9 @@
 
 **My role:** Principal AI Engineer; co-owned technical work, authored Parts 3 and 5
 
-## Architecture diagram
-
-![Project Champagne | engineering feedback loop](../diagrams/project-champagne.svg)
-
-*The two studies measure different properties of the same serving stack. Passing either one alone is insufficient to qualify a configuration.* [Diagram source](../diagrams/project-champagne.dot).
+[Architecture diagram and case study](../case-studies/project-champagne.md) · [Editable diagram](../diagrams/project-champagne.dot)
 
 ## Two distinct measurement systems
-
 
 My Part 3 work isolates task correctness and end state. The benchmark executes a real CVE remediation skill on frozen test modules, uses deterministic artifact checks, records why the run stopped, and tests its own grader with controls. It found that reasoning models could appear to fail because of idle limits across the network. Compare [the evidence](build-security-agent.md).
 

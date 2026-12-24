@@ -4,11 +4,7 @@
 
 **My role:** Staff Software Engineer; technical lead and forward-deployed engineer
 
-## Architecture diagram
-
-![Bracket Computing | guest and hypervisor boundary](../diagrams/secure-cloud.svg)
-
-*The public patent describes an intermediary guest manager between operating system and hypervisor; this drawing abstracts that boundary without exposing proprietary mechanisms.* [Diagram source](../diagrams/secure-cloud.dot).
+[Architecture diagram and case study](../case-studies/secure-cloud.md) · [Editable diagram](../diagrams/secure-cloud.dot)
 
 ## Architectural evidence
 

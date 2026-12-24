@@ -15,6 +15,12 @@ At peak the Tako product served 10M+ queries through two customer integrations. 
 
 The progression matters for consulting and new products: the first system optimizes the critical path, the second manages semantic ambiguity, the third needs trustworthy computation, and the last introduces the additional judgment of *when* to act. Each deserves different evidence and a different model budget.
 
+## Different stages, different product contracts
+
+A partner can integrate a search result only if it arrives before the partner's proxy deadline. The semantic search agent needs correct entity and metric resolution before its result can be grounded. The warehouse-backed analyst needs correct execution, not just plausible generated prose. An always-on proactive agent must also decide when to investigate or interrupt, without waiting for a new prompt.
+
+I built these capabilities in succession, not as a single end-to-end pipeline that every request traverses. Shared product expertise included evaluating search quality, model choices and user-facing latency. The contractual uptime SLA, API p90 latency and peak query count should be reported at their actual boundaries, not attributed to the later agents. The linked systems explain the separate technical constraints; exact stage dates and proprietary implementation traces are not published.
+
 ## Architecture and evidence
 
 ![Tako | four successive product capabilities](../diagrams/tako.svg)
