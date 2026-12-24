@@ -4,28 +4,17 @@
 
 **My role:** Founding engineer; business analyst agent development
 
-Built a just-in-time analysis agent that used coding and data warehouse access to answer new analytical questions, rather than relying on a fixed set of dashboards.
+A search system can find facts, but it cannot always answer new quantitative questions with already materialized results. A business analyst must combine observations, calculate something novel, and explain the answer.
 
-**JIT analysis** — code-based, warehouse-grounded analysis.
+I built a Tako agent that performed just-in-time analysis by generating and executing code against warehouse data. The project used a semantic data layer and sandboxed execution, with artifacts including sources and the analysis code. The analytic product could return reproducible analytical and visual results.
 
-## The problem
+The conceptual change was from selecting a preexisting result to creating an inspectable computation. For instance, a request to compare growth rates and identify the biggest contributor requires aligning periods, calculating differences, defining aggregation and ranking contributors. The code and data should make those decisions recoverable.
 
-Search can retrieve the right facts, but a business question often requires combining data, transforming it and calculating something that was not materialized ahead of time. The user needs a trustworthy analytical result, not just a fluent summary.
+I have not disclosed warehouse credentials, customer datasets, execution policy internals or historical task-success statistics. Public product documentation describes current structured analytics capabilities, while this write-up covers the historical work.
 
-## What I built
+## Sources and related work
 
-I developed an analyst agent that did just-in-time analysis using coding directed at a data warehouse. The product supported natural-language questions, model-generated analysis code and visual answers, grounded in real data. The earlier résumé describes a sandboxed coding agent and semantic layer with reproducible analysis, source files, source code and reasoning.
-
-## The engineering challenge
-
-Ensure that an analytical answer is traceable: which data was used, what transformation was applied, what units and date range were selected, and whether the calculation can be reproduced. Keep data access within the intended scope. Distinguish incomplete data from genuine zeroes, and make computation an inspectable artifact.
-
-## What followed
-
-Once the analyst can perform work on demand, the next question is when it should run without prompting. The proactive agent extended the product from reactive search and analysis toward ongoing intelligence.
-
-## Evidence & references
-
-- [Semantic search agent](https://github.com/dramdass/portfolio/blob/main/case-studies/tako-search-agent.md)
-- [Proactive agent](https://github.com/dramdass/portfolio/blob/main/case-studies/tako-proactive-agent.md)
-- [Tako overview](https://github.com/dramdass/portfolio/blob/main/case-studies/tako.md)
+- [Tako Connect analytics product](https://tako.com/tako-connect/)
+- [Current public Tako Agent API](https://developer.tako.com/agent/)
+- [Semantic search agent](tako-search-agent.md)
+- [Engineering deep dive](../engineering/tako-business-analyst.md)

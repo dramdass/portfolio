@@ -4,50 +4,17 @@
 
 **My role:** Master's researcher; later senior software engineer
 
-MIT thesis and NetApp career-era work, with patent references. No proprietary storage diagnostic data.
+## Archived technical problem
 
-## System boundary and architecture
+Problems in complex storage systems may have multiple possible causes and little training data for each. The thesis examines deriving Bayesian-network parameters from expert domain knowledge in a way that controls the human elicitation burden. A Bayesian network represents dependencies and conditional probabilities, allowing inference about diagnoses under uncertain evidence.
 
-Conceptual flow:
+The thesis is the primary source for the formal model, elicitation methodology and experimental discussion. Its public MIT abstract establishes the problem and contribution. The dissertation is linked rather than copied, and this summary does not invent new quantitative results.
 
-1. Expert knowledge and observations
-2. Bayesian network structure
-3. Conditional probabilities
-4. Posterior diagnosis
-5. Evidence-driven remediation
+My subsequent platform work involved cloud storage, virtualized data alignment and storage monitoring/control. Patent records provide separate evidence of inventions and co-inventorship; they do not establish that the thesis model was deployed in those products.
 
-## Design choices and trade-offs
+## Sources and related work
 
-- Capture dependency assumptions separately from observations. Expert involvement can inform model structure and interpretation; noisy observations should update rather than overwrite belief.
-- Treat diagnosis as a distribution over possible causes, not a deterministic label. Design explanations and evidence collection so domain experts can challenge recommendations.
-- Translate probabilistic results into an engineering workflow: collect measurements, compare competing hypotheses, inspect what evidence would change the decision.
-
-## Measurement and delivery evidence
-
-| Dimension | Setup / scope | Observation |
-|---|---|---|
-| Thesis | 2009 MIT M.Eng. | Bayesian networks for highly expert-involved diagnosis domains |
-| NetApp | Storage performance / platform | Applied probabilistic reasoning and worked on storage infrastructure |
-| Public records | Selected patents | Virtualized data alignment and storage monitoring |
-
-## Verification and reproduction plan
-
-Checks to reproduce or extend the work, not represented as completed unless documented.
-
-- Consult the thesis for exact formalism and evaluation. Distinguish structural assumptions, parameter estimates and independent evidence.
-- Measure calibration and diagnostic accuracy on held-out cases; compare to expert rules and simple baselines. Stress test missing observations and changed workloads.
-- Preserve reproducibility and model limitations when applying a diagnosis system to an operational environment.
-
-## Limitations and failure modes
-
-The thesis is archival research and the career summary is high-level. It does not report new benchmark results or proprietary implementation details.
-
-## Next experiment or documentation task
-
-Link the public thesis to the modern throughline: uncertainty-aware decision systems, evidence collection, evaluation and operational use.
-
-## Evidence and references
-
-- [MIT thesis](https://dspace.mit.edu/entities/publication/5ec81a82-87a7-45a4-bd74-ef3375ed4389)
+- [MIT thesis record, 2009](https://dspace.mit.edu/entities/publication/5ec81a82-87a7-45a4-bd74-ef3375ed4389)
 - [Storage monitoring patent](https://patents.justia.com/patent/9231957)
 - [Virtualized data alignment patent](https://patents.justia.com/patent/9280289)
+- [Case study](../case-studies/bayesian-diagnosis.md)

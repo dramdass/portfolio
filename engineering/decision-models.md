@@ -4,48 +4,23 @@
 
 **My role:** Principal AI Engineer; experiment and write-up
 
-Published December 2026 experiment. The measurement unit is a labeled decision, not a token or free-form response.
+## Mechanism and experiment
 
-## System boundary and architecture
+A shared Modelplane endpoint served OTel-2.0-Decision-26B-A4B (4-bit, one L40S) and MiMo-V2.6-Flash (two RTX PRO 6000s). OTel emits a single token at temperature zero. From the top token probabilities, the evaluator normalizes Yes against Yes+No and thresholds at 0.5. Five calls run concurrently, sharing the text prefix; a deterministic rule combines their binary values. Opus answered the five predicates together using JSON.
 
-Conceptual flow:
+The datasets were UCI SMS spam and Civil Comments. Each used 300 positive and 300 negative cases sampled with seed 0. The toxicity labels excluded ambiguous rater scores. The predicates were fixed ahead of the run.
 
-1. Labeled SMS / comment
-2. Fixed one- or five-question prompt
-3. Model gateway / vLLM
-4. Yes/no scores and policy
-5. Decision vs. human label
+## What the error analysis changed
 
-## Design choices and trade-offs
+- Spam: a broad single question mislabeled many ordinary personal messages. Explicit positive indicators gated by nonpersonal content reduced false positives to 3 from 55.
+- Toxicity: OTel's broad question scored 74.0% vs 75.3% for Opus; the five-predicate OR rule fell to 67.5%. One predicate accounted for 123 clean-only false positives. Removing it after observing results improved measured accuracy but is exploratory, not an independent validation.
+- Repeated five-predicate runs changed eight final decisions despite temperature zero; a separate batch-invariance test removed a small number of flips on its particular audit-log task.
 
-- Use an explicit deterministic aggregation rule so policy is inspectable and can be versioned. For spam, a personal-message check gates a combination of prize, action, promotion and link checks.
-- Send the same item and five prewritten questions, run the narrow requests in parallel, and account for all requests. One request returned one token and scored Yes relative to Yes plus No using returned probabilities.
-- Compare a small serving model with a large open model and a frontier model using the same seed and labeled examples. Avoid adjusting questions after inspecting the test run.
+## Economics and reproducibility
 
-## Measurement and delivery evidence
+The benchmark prices GPU capacity ($1.861/hour) divided by measured fully queued decision throughput, against billed input/output API tokens for alternatives. It includes all five OTel calls, not just the selected output. At low arrival rates, idle capacity can erase the advantage. A balanced spam set also inflates apparent real-world precision: a deployment with low prevalence must recalculate it at that base rate. See the original article for confidence intervals and the full result table.
 
-| Dimension | Setup / scope | Observation |
-|---|---|---|
-| Spam | 600 balanced items | OTel one broad question: 89.2%; five questions: 97.7%; Opus five: 98.0% |
-| Toxicity | 600 balanced items | A single question was closer to Opus; combining five questions reduced accuracy |
-| Cost | per 1,000 decisions | Estimated from L40S on-demand rate and full-queue throughput or API list prices; spam five-question comparison ~96% lower |
+## Sources and related work
 
-## Verification and reproduction plan
-
-Checks to reproduce or extend the work, not represented as completed unless documented.
-
-- Reproduce from the public datasets and the published seed, model identifiers, runtime settings and rule. Preserve each question's output and latency, not just the final label.
-- Measure accuracy, confusion matrices, per-class error, cost per decision, and latency. Use a paired comparison or bootstrap interval when comparing classifiers.
-- Hold out a genuinely untouched traffic sample, sweep thresholds using development data, and measure confidence calibration. Do not use balanced-dataset accuracy as an estimate of real-world spam prevalence.
-
-## Limitations and failure modes
-
-Scope: two narrow classification tasks, sampled test sets, one hardware/pricing configuration. Full-queue hardware cost is not end-to-end deployment cost. Decomposition may hurt, as shown by toxicity; the model is not a general substitute for frontier reasoning.
-
-## Next experiment or documentation task
-
-Add abstention and routing thresholds; measure the additional cost of human escalation, workload mix, and false-positive/negative tradeoffs.
-
-## Evidence and references
-
-- [Experiment, methodology and results](https://modelplane.ai/blog/decision-models-on-modelplane)
+- [Decision-model experiment](https://modelplane.ai/blog/decision-models-on-modelplane)
+- [Case study](../case-studies/decision-models.md)

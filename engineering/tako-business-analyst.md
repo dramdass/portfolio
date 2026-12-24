@@ -4,50 +4,31 @@
 
 **My role:** Founding engineer; business analyst agent development
 
-Historical Tako data analyst agent, as described by Dennis and his résumé: JIT analysis using coding directed at a data warehouse.
+## Data-to-result boundary
 
-## System boundary and architecture
+The core historical work was a code-execution analyst backed by warehouse data and semantic context. Instead of instructing an LLM to invent a derived answer, the agent created an executable computation against source data. The output could include analysis code and source artifacts.
 
-Conceptual flow:
+```mermaid
+flowchart LR
+  U[Question] --> A[Analysis agent]
+  S[Semantic context] --> A
+  A --> C[Generated code]
+  W[Warehouse source data] --> C
+  C --> R[Computed result / visualization]
+  C --> P[Inspectable code and provenance]
+```
 
-1. Natural-language analytic question
-2. Semantic retrieval + warehouse metadata
-3. Generate analysis code
-4. Sandbox / governed data access
-5. Validated calculation and visual output
+The diagram illustrates the established functional relationships, not proprietary service deployment or security topology.
 
-## Design choices and trade-offs
+## Illustrated analytical test
 
-- Translate the business question into an observable computation. Select relevant dataset, dimensions, time range and units, then use code to transform the data; don't equate text synthesis with analysis.
-- Keep the execution environment constrained: only authorized data and permissions, bounded compute, explicit output artifacts, and traceability. This describes design considerations; the exact customer configuration is not disclosed.
-- Make the result reproducible. A reviewer should be able to inspect the selected source, algorithm and calculation; flag discrepancies or unavailable data rather than inventing results.
+Suppose a business wants month-over-month revenue growth by region, comparing comparable periods and showing the driver of change. One acceptable computation would retrieve aligned region/month rows; exclude incomplete periods; aggregate revenue in the same currency; calculate relative growth with zero-baseline handling; and return both the table and its chart. The visual discrepancy from incomplete or duplicated rows is a deterministic error regardless of whether a model writes polished prose.
 
-## Measurement and delivery evidence
+A useful benchmark would persist source rows, generated code, result and testable expected responses. That is proposed evaluation methodology, not a claim that a particular benchmark had that form in the historical product. The source record establishes JIT code-based analysis and reproducible outputs. This preserves the boundary between the real capability and how I would verify it today.
 
-| Dimension | Setup / scope | Observation |
-|---|---|---|
-| Execution | Code-based just-in-time analysis | No fixed precomputed dashboard required for every question |
-| Data | Warehouse-backed inputs / semantic layer | Analysis grounded in actual data with lineage |
-| Reproducibility | Historical product description | Source files, code, and reasoning preserved; no additional latency or accuracy claims |
+## Sources and related work
 
-## Verification and reproduction plan
-
-Checks to reproduce or extend the work, not represented as completed unless documented.
-
-- Build a suite of warehouse-grounded analytical questions with known reference queries/results. Check numerical answers, units, filters, time range, join semantics and reproducibility.
-- Inspect generated code and source provenance. Test nulls, missing data, duplicate rows, aggregation pitfalls and ambiguous user requests; add cases where a chart looks plausible but is false.
-- Test security boundaries and data-scope enforcement without exposing customer datasets. Measure execution time, resource consumption and cost per usable analytical result.
-
-## Limitations and failure modes
-
-Historical internal product, without disclosed warehouse vendor configuration, source code, datasets or independently verified analyst performance. Proposed checks are not claims of the original implementation.
-
-## Next experiment or documentation task
-
-Publish a redacted example with synthetic warehouse data, generated analysis code, reference answer, chart and evaluation outcome.
-
-## Evidence and references
-
-- [Semantic search agent](https://github.com/dramdass/portfolio/blob/main/case-studies/tako-search-agent.md)
-- [Proactive agent](https://github.com/dramdass/portfolio/blob/main/case-studies/tako-proactive-agent.md)
-- [Tako overview](https://github.com/dramdass/portfolio/blob/main/case-studies/tako.md)
+- [Tako Connect analytics product](https://tako.com/tako-connect/)
+- [Current public Tako Agent API](https://developer.tako.com/agent/)
+- [Semantic search agent](tako-search-agent.md)
+- [Case study](../case-studies/tako-business-analyst.md)

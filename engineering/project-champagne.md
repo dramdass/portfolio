@@ -4,59 +4,36 @@
 
 **My role:** Principal AI Engineer; co-owned technical work, authored Parts 3 and 5
 
-Published Upbound team project, Sept–Nov 2026: real engineering workloads using self-hosted Modelplane. Dennis authored Parts 3 and 5; other posts are explicitly attributed.
+## Two distinct measurement systems
 
-## System boundary and architecture
+```mermaid
+flowchart LR
+    A[Engineering workloads] --> B[Agent harness / client]
+    B --> C[Modelplane gateway]
+    C --> D[Serving engine]
+    D --> E[GPU fleet]
+    B --> F[Artifacts + deterministic checks]
+    C --> G[Service telemetry]
+    D --> G
+    F --> H[Correctness decision]
+    G --> I[Capacity / economics decision]
+```
 
-Conceptual flow:
+My Part 3 work isolates task correctness and end state. The benchmark executes a real CVE remediation skill on frozen test modules, uses deterministic artifact checks, records why the run stopped, and tests its own grader with controls. It found that reasoning models could appear to fail because of idle limits across the network. Compare [the evidence](build-security-agent.md).
 
-1. Internal engineering use cases
-2. Model / GPU / engine selection
-3. Modelplane deployments + gateway
-4. Real users and controlled evals
-5. Observe, test, tune and roll out
+My Part 5 work uses two distinct datasets: pilot usage to characterize load, and public AgentX traces for repeatable trials. It holds acceptance thresholds constant while changing engine, context limits, replica count, and topology. Measure mixed workload capacity and errors; compare cost per held session, not peak tokens. See [the decision table](serving-capacity.md).
 
-## Design choices and trade-offs
+## Integration lessons from the team
 
-- Run the project as real users would: a control plane above independently operated GPU clusters, real internal use cases, and upstream fixes rather than a hidden fork.
-- Separate three operating roles: platform team for fleet/gateway, inference operator for models/engine and cache behavior, and consumers for task-level quality. Make the responsibility for diagnosis explicit.
-- Use model-level and system-level evaluation independently. A HTTP 200 does not prove a streaming completion; a ready resource does not prove a usable model; a plausible task artifact does not prove correctness.
-- Set rollout acceptance metrics before tests, track latency/errors/cost under representative load and preserve a rollback path. Treat pilot feedback as evidence, not the only evaluator.
+- Engine, routing, credentials and model must be debugged as independent failure boundaries.
+- Correctness tests need to run at serving load as well as in isolation; malformed tool output was invisible to basic throughput dashboards.
+- Modelplane's engine-neutral resource shape let the team change recipes rapidly. MetricMapping translated different engines' metrics into a common comparison surface.
 
-## Measurement and delivery evidence
+The team published all six articles and the modelplane source. This document is an index to the two workstreams I authored, not a third imitation of their experiments.
 
-| Dimension | Setup / scope | Observation |
-|---|---|---|
-| Stage 1 | Modelplane internal dogfooding | Chat, agentic coding, build-security use cases; split control plane and GPU infrastructure |
-| POCs | Heterogeneous GPUs, v0.4 then 0.5 pre-release | Two proofs exposed silent stream, readiness, capacity and metrics failures |
-| Part 3 (Dennis) | Local build-security skills | Artifact-based deterministic grading; separate harness/infrastructure/grader errors |
-| Part 5 (Dennis) | Coding-model capacity | Four-node SGLang configuration met target; two nodes did not in tested recipes |
-| Retrospective (Sumbry) | Same-model copy test | Engine change isolated a reliability problem; 30% vs 100% in the published diagnostic, not a general benchmark |
+## Sources and related work
 
-## Verification and reproduction plan
-
-Checks to reproduce or extend the work, not represented as completed unless documented.
-
-- Reproduce the public studies using their configurations and task definitions. Compare engine behavior with identical weights/hardware when possible; test stream completion and long calls.
-- Collect fleet placement/health and model-level metrics, errors and client-visible latency; add functional probes that exercise the actual request path.
-- Evaluate tasks with independent graders, inspect failures, and use staged deployments and load tests before promotion. Keep the 7-week retrospective in team attribution.
-
-## Limitations and failure modes
-
-Team project; articles describe specific POCs, narrow evals and capacity experiments. The test copying names was diagnostic, not a general claim about model quality. Private production traces and customer data are not included.
-
-## Next experiment or documentation task
-
-Build a consolidated, reproducible inference-engineering report: machine/config version, task eval, serving load test, fault injection and economic outcome.
-
-## Evidence and references
-
-- [Part 1 · What it takes to own your intelligence](https://www.upbound.io/blog/drinking-our-own-champagne-what-it-takes-to-own-your-intelligence)
-- [Part 2 · Finding the corks](https://www.upbound.io/blog/drinking-our-own-champagne-part-2-finding-the-corks)
-- [Part 3 · The build security agent](https://www.upbound.io/blog/drinking-our-own-champagne-part-3-use-case-1-the-build-security-agent)
-- [Part 4 · Candling the bottles](https://www.upbound.io/blog/drinking-our-own-champagne-part-4-candling-the-bottles)
-- [Part 5 · From a self-hosted model pilot to a team](https://www.upbound.io/blog/drinking-our-own-champagne-part-5-what-does-it-take-to-grow-a-self-hosted-coding-model-from-pilot-to-team)
-- [Part 6 · The model was rarely the problem](https://www.upbound.io/blog/drinking-our-own-champagne-part-6-the-model-was-rarely-the-problem)
-- [My Modelplane writing](https://github.com/dramdass/portfolio/blob/main/Writing.md)
-- [Capacity case](https://github.com/dramdass/portfolio/blob/main/case-studies/serving-capacity.md)
-- [Agent evaluation case](https://github.com/dramdass/portfolio/blob/main/case-studies/build-security-agent.md)
+- [Project Champagne Part 3: original evaluation](https://www.upbound.io/blog/drinking-our-own-champagne-part-3-use-case-1-the-build-security-agent)
+- [Project Champagne Part 5: original experiment](https://www.upbound.io/blog/drinking-our-own-champagne-part-5-what-does-it-take-to-grow-a-self-hosted-coding-model-from-pilot-to-team)
+- [Complete series](../Writing.md)
+- [Case study](../case-studies/project-champagne.md)

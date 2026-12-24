@@ -4,51 +4,30 @@
 
 **My role:** Director of Engineering, Americas; Acting Senior Director in 2023
 
-Engineering leadership case covering VMware xLabs and AI Labs. Descriptive role evidence is from the résumé; private HR metrics and customer details are excluded.
+## Technical program portfolio and ownership
 
-## System boundary and architecture
-
-Conceptual flow:
-
-1. Technical thesis and customer need
-2. Incubation experiment
-3. Engineering / research team
-4. Milestone & readiness review
-5. Transfer to receiving product group
-
-## Design choices and trade-offs
-
-- Use a portfolio of small, time-bounded experiments to decide what differentiated technologies deserve investment. Separate technically validated prototypes from productizable systems.
-- Build a cross-functional team with technical ICs, managers, research, product and program leadership. Set measurable technical and customer outcomes; create conditions for teams to execute autonomously.
-- Balance roadmap and transfer constraints: interfaces, ownership, reliability, supportability, documentation and receiving team capacity. Encourage build-versus-buy and consider opportunity cost.
-- For anomaly detection, separate telemetry ingestion and behavioral signal extraction from the model/evaluation path. Assess false-positive cost as well as sensitivity before handoff; do not share proprietary security data or claims.
-
-## Measurement and delivery evidence
-
-| Dimension | Setup / scope | Observation |
+| Program | My work | What can be inspected |
 |---|---|---|
-| Organization | Director, Americas AI Labs | Managed engineering and AI/ML hiring; acted as Senior Director in 2023 |
-| Project Trinidad | eBPF telemetry and anomaly detection | Technical leadership; mature work transferred to Tanzu |
-| Project Keswick | Edge platform incubation | Partner programs and technology transfer |
-| Earlier role | Tanzu Kubernetes Grid Service | Core early developer and technical delivery lead |
+| Kubernetes / Tanzu | Early core developer, delivery lead | Career history; product engineering |
+| Project Trinidad | Built eBPF telemetry sensor; led program | Published team FML experiment; anomaly-detection patent records |
+| Project Keswick | Edge-platform incubation and partner/transfer work | Career history |
+| AI Labs | Director, 25+ engineers, acting Sr Director May–Sep 2023 | Applied AI program scope, hiring/strategy/budget responsibility |
 
-## Verification and reproduction plan
+## Trinidad: one real technical decision
 
-Checks to reproduce or extend the work, not represented as completed unless documented.
+The project targeted API traffic visibility and anomaly detection across microservices. Team member Yujing Chen's public article describes an evolution from per-application centralized models to OpenFL horizontal federated learning, with matching feature spaces and local datasets. The team tested point anomalies on Online Boutique and sequence anomalies on HotROD demonstration applications. Chen developed feature-processing blocks and explored privacy protection and aggregation.
 
-- For an incubation milestone, review architecture, experiment evidence, risk register, operational plan, customer feedback, and next funding decision.
-- For product transfer, align receiving ownership, non-functional requirements, deployment and rollback plans, documentation and open defects.
-- Evaluate leadership with team development, retention and delivery measures where their definitions and publication permission are confirmed. Keep individual feedback private.
+My technical work was the eBPF telemetry/sensor and engineering leadership; Chen's modeling work is attributed to her. The article describes preliminary results, not production detection or measured privacy guarantees. Related published patent applications describe anomalous API call techniques, microservice anomaly detection and protecting anomaly detection systems.
 
-## Limitations and failure modes
+## What the leadership record establishes
 
-Historical team work, not individual ownership of every outcome. No unsupported exact hiring, retention or security efficacy figures are disclosed; confirm numerical scope before external use.
+Scope increased from an individual contributor building platform internals to technical lead and then director responsible for investment, multidisciplinary execution, people and cross-organizational coordination. No private headcount breakdowns, personnel records, budget totals, transfer adoption numbers or fabricated program-level lift are included.
 
-## Next experiment or documentation task
+## Sources and related work
 
-Add individually reviewed narratives of one project transfer, one team-growth decision and one unsuccessful bet, with evidence permissible to share.
-
-## Evidence and references
-
-- [Career timeline and education](/resume/)
-- [VMware xLabs team context](https://blogs.vmware.com/opensource/2022/05/10/women-in-open-source-tasha-drew/)
+- [Career history](../hiring/Dennis-Ramdass-Resume.md)
+- [Project Trinidad federated-learning experiments, Yujing Chen](https://blogs.vmware.com/opensource/2022/08/31/federated-learning-with-openfl-for-microservices-applications-2/)
+- [Anomalous API calls patent application](https://patents.google.com/patent/US20230409714A1/en)
+- [Anomaly detection for microservices application](https://patents.google.com/patent/US20230409412A1/en)
+- [Model adaptation program](model-adaptation.md)
+- [Case study](../case-studies/vmware-leadership.md)

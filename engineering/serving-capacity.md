@@ -4,49 +4,44 @@
 
 **My role:** Principal AI Engineer; serving evaluation and publication
 
-Published October 2026 capacity study of an engineering-team coding-agent pilot; separate workload replay, not live canary.
+## Workload and acceptance contract
 
-## System boundary and architecture
+Two weeks of pilot observation informed the workload profile. The baseline was 16 RTX PRO 6000 GPUs, one multi-node vLLM deployment, prefix caching and multi-token prediction. Median prompt length was 59K tokens; p90 was 125K. For repeated load, the test used public AgentX coding traces, with long- and short-prompt cohorts and a mix approximating pilot traffic. AgentX is closed loop: a slower configuration gets fewer requests.
 
-Conceptual flow:
+| Acceptance measure | Threshold |
+|---|---:|
+| P90 time to first token | ≤5.3 s |
+| Stream interactivity at the slow end | ≥10 tokens/s |
+| Request/abandoned-turn error rate | <2% |
+| Target / stress concurrency | 15 / 20 sessions |
 
-1. Captured engineering traces
-2. Replay at controlled concurrency
-3. Gateway / engine topology
-4. Latency, failures, output
-5. Compare predeclared pass criteria
+The rig ran preflight, correctness smoke tests and stepped load sweeps, keeping each candidate within a two-hour experimental window. It compared common gateway and engine metrics mapped through Modelplane, rather than depending on a particular agent harness.
 
-## Design choices and trade-offs
+## What changed the decision
 
-- Use session concurrency, not active-user count, as the variable. Coding agents may launch several subagents and long tool-rich calls.
-- Record server-side latency and interactivity, errors, refusals and abandonment. Choose a pass/fail line before testing and report configurations that fail it.
-- Replay the same workload against alternative configurations; isolate changes where possible. Distinguish an engine's tokens per GPU from usable cost per engineering session.
+| Setup | GPUs | Held sessions, mixed replay | GPU $/session-hour |
+|---|---:|---:|---:|
+| vLLM baseline | 16 | ~10 | 2.88 |
+| SGLang | 16 | ~11 | 2.72 |
+| two vLLM copies | 32 | ~14 (uncertain at 15) | 4.03 |
+| two SGLang copies + HiCache | 32 | ~19 | 3.00 |
+| two SGLang copies | 32 | ≥20 (highest tested) | ≤2.88 |
 
-## Measurement and delivery evidence
+The nominal capacity cost uses $28.80/hour for 16 GPUs and $57.60/hour for 32. The winner had *higher* token cost than baseline ($0.78 vs $0.63 per million including cached input). The appropriate unit for onboarding engineers was cost at the session SLO, not lowest cost per token.
 
-| Dimension | Setup / scope | Observation |
-|---|---|---|
-| Existing pilot | GLM-5.3, about ten engineers | ~4,800 requests typical day; ~6,100 peak day in cited study |
-| Target | 15 simultaneous sessions | Tested two-node recipes did not clearly reach the goal |
-| Promising recipe | Two SGLang replicas / four nodes / 32 GPUs | Met replay targets through 20 concurrent sessions at roughly pilot cost per session-hour |
+## Incidents and measurement fixes
 
-## Verification and reproduction plan
+- Context truncation looked good because rejected turns vanished from the latency distribution. Rejections were included in errors.
+- The split-engine experiment transferred KV cache over non-RDMA networking and stalled. It was abandoned.
+- Client cancellations did not always propagate to the engine. Unbounded generations occupied capacity after callers left. We bounded generation length and added visibility into live gateway requests ([#548](https://github.com/modelplaneai/modelplane/pull/548)).
+- Workers with short prompts generated more concurrent subagent requests; prompt length alone was insufficient to forecast fleet load.
 
-Checks to reproduce or extend the work, not represented as completed unless documented.
+## Limits
 
-- Preserve timestamps, request structure, concurrency schedule, engine and router versions, GPU allocation and run cost. Compare all configurations using the same traffic mix and pass criteria.
-- Track the tail, not only the mean: first-token latency, streaming interactivity, error rate and abandoned work. Record refusal or quality signals separately from transport errors.
-- Repeat runs across seeds and time windows; add a live canary with controlled exposure before calling the selected recipe production-ready. Verify output/task quality as well as performance.
+One sweep per recipe; synthetic trace tokens alter draft acceptance. The upper ceiling was not measured. The proposed rollout was a live canary with correctness tests running concurrently under load. This distinction matters because the study found tool-call errors that latency metrics did not expose.
 
-## Limitations and failure modes
+## Sources and related work
 
-Single runs per recipe and one traffic mix; only server-side evidence where client traces were unavailable. The result does not establish quality for every task, nor a generalizable capacity limit.
-
-## Next experiment or documentation task
-
-Run repeated replays plus live canaries and quantify utilization, cost per session-hour, cost per accepted task and correctness under contention.
-
-## Evidence and references
-
-- [Published capacity study](https://www.upbound.io/blog/drinking-our-own-champagne-part-5-what-does-it-take-to-grow-a-self-hosted-coding-model-from-pilot-to-team)
-- [Modelplane](https://modelplane.ai/)
+- [Project Champagne Part 5: original experiment](https://www.upbound.io/blog/drinking-our-own-champagne-part-5-what-does-it-take-to-grow-a-self-hosted-coding-model-from-pilot-to-team)
+- [Modelplane API design, July 2026](https://modelplane.ai/blog/how-we-designed-modelplane)
+- [Case study](../case-studies/serving-capacity.md)

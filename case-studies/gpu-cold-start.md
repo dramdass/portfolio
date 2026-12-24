@@ -4,26 +4,15 @@
 
 **My role:** Modelplane maintainer; worked with Nic Cope and upstream contributors
 
-Measured where startup time went, then tested checkpoint restore rather than optimizing only weight downloads.
+At NVIDIA's Run:ai OSS workshop I investigated cold-start latency for inference engines. Nic Cope tackled GPU sharing; my question was whether weight-loading changes were worth pursuing when engines still spend time initializing kernels and memory.
 
-**110s → 21s** — cold start vs. first checkpoint restore.
+On an EKS node, one L4 running Qwen3-8B was ready in 110 seconds from a cold start. Weight loading accounted for 16 seconds, compilation/cache setup for 43, and remaining pod/API startup for 51. Restoring from NVIDIA Snapshot took 21, 21 and 22 seconds. Capturing the checkpoint took 163 seconds and occupied about 20 GB. A separate loader comparison found no end-to-end readiness gain.
 
-## The problem
+I also worked on upstream changes to parallel S3 downloads and a snapshot compatibility key. That key is important: an orchestrator must select a compatible node *before* creating a restore pod, since the snapshot implementation did not fall back to a cold start on incompatibility.
 
-An inference engine needs weights, GPU memory, compiled kernels and cache setup before it can serve. That makes autoscaling and recovery slow. We wanted to separate time spent downloading weights from time spent initializing the runtime.
+The outcome was a useful distinction between loading model files and restoring initialized execution state, with a design direction for Modelplane. The numbers are workshop observations, not a fleet-wide latency claim.
 
-## Experiment
+## Sources and related work
 
-At the Run:ai open-source workshop I tested Qwen3-8B with vLLM on an Amazon EKS node with one L4 GPU. NVIDIA Snapshot captures a running GPU workload and can restore it on a compatible node. I measured the time from pod creation to Ready in a cold run and three restores, alongside the cost of creating and storing the checkpoint.
-
-## Result and trade-off
-
-The cold observation was 110 seconds. Restores took 21, 21 and 22 seconds. The capture took 163 seconds and used about 20 GB of storage. That is an experiment with one cold run, specific hardware and software, and compatibility constraints; checkpointing is not free and is not always the appropriate deployment strategy.
-
-## Engineering outcome
-
-The workshop produced contributions across NVIDIA Snapshot, Model Streamer and KAI Scheduler, as well as a design direction for Modelplane. Nic Cope worked on GPU sharing while I focused on engine start-up. For more details, the write-up explains the negative weight-loading result as well as the successful checkpoint experiment.
-
-## Evidence & references
-
-- [Workshop measurements and contribution links](https://modelplane.ai/blog/run-ai-workshop)
+- [NVIDIA workshop results and PRs](https://modelplane.ai/blog/run-ai-workshop)
+- [Engineering deep dive](../engineering/gpu-cold-start.md)

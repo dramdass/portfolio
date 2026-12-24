@@ -4,26 +4,21 @@
 
 **My role:** Principal AI Engineer; experiment and write-up
 
-I benchmarked narrow decisions against a frontier model and tested when decomposing the question helps.
+**Can a small model replace the expensive judgment call inside an agent?** I tried it on two classification problems that behave very differently: spam and toxicity.
 
-**96% lower** — modeled cost per spam decision.
+I served a 4-bit OTel decision model (26B mixture-of-experts, 4B active) with vLLM on one L40S. Its output is a yes/no token, with probabilities available for an explicit policy rule. For spam, five independent predicates (promotion, prize, link, call to action, and personal message) were far better than asking one broad question.
 
-## The problem
+| Spam approach (600 balanced items) | Accuracy | Median latency | $/1K decisions |
+|---|---:|---:|---:|
+| OTel, one | 89.2% | 0.30s | $0.016 |
+| OTel, five | 97.7% | 0.39s | $0.059 |
+| Opus 5.5, five | 98.0% | 2.24s | $1.521 |
 
-Not every decision inside an agent workflow warrants a large reasoning model. The harder question is whether a smaller classifier preserves the decision quality that the workflow needs, rather than merely producing cheaper tokens.
+The five-check policy removed most false positives (55 down to 3). By contrast, decomposing toxicity reduced accuracy from 74.0% to 67.5%; a loose hostility predicate over-triggered.
 
-## What I built
+The cost comparison uses saturated local GPU throughput against API list pricing, not a fully loaded TCO. A large open model, MiMo, was similarly priced on the task. The interesting result isn't that small models always win; it's that task structure and the policy rule determine whether decomposition pays off.
 
-I served a 4-bit decision model on one NVIDIA L40S, using vLLM through the Modelplane gateway. The experiment compared a single yes/no question with five narrower questions combined in explicit policy code. We compared against a large open model and Claude Opus 5.5 on two human-labeled public datasets: SMS spam and Civil Comments toxicity, with 600 sampled examples for each task.
+## Sources and related work
 
-## What the results said
-
-On the sampled spam task, decomposition raised the decision model's accuracy to 97.7%, compared with 98.0% for Opus under the same questioning strategy. Estimated cost per decision was 96% lower. On toxicity, the single-question approach was closer to Opus; decomposition made the small model worse. That negative result mattered: a finer-grained question is not automatically a better question.
-
-## How I would use it
-
-Use the end-to-end decision as the evaluation unit. Keep the acceptance policy separate from the model, measure accuracy and cost on the actual distribution, and escalate ambiguous outcomes to a stronger model or a human. The study is scoped to these datasets, these models, and the published pricing assumptions; it is not an assurance for arbitrary moderation or agent tasks.
-
-## Evidence & references
-
-- [Experiment, methodology and results](https://modelplane.ai/blog/decision-models-on-modelplane)
+- [Decision-model experiment](https://modelplane.ai/blog/decision-models-on-modelplane)
+- [Engineering deep dive](../engineering/decision-models.md)

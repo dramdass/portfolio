@@ -1,43 +1,49 @@
-# Dennis Ramdass | Engineering Portfolio
+# Dennis Ramdass | AI infrastructure & engineering
 
-I build AI infrastructure and applied AI systems, from model serving, evaluation, and inference economics to production search and autonomous agents. Previously I led multidisciplinary engineering organizations at VMware. This portfolio presents selected work, published writing, and engineering documents that distinguish delivered outcomes from hypotheses and future experiments.
+I'm a Principal AI Engineer at Upbound and an independent AI consultant. I build production AI systems and evaluate how well they work: inference, model and agent routing, real-time search, structured-data analysis and reliability. Before Tako and Upbound I led multidisciplinary engineering at VMware AI Labs.
 
-[Website](https://dramdass.com) · [Personal GitHub](https://github.com/dramdass) · [Modelplane writing](https://modelplane.ai/blog/authors/dennis-ramdass)
+[Website](https://dramdass.com) · [Résumé (PDF)](hiring/Dennis-Ramdass-Resume.pdf) · [Résumé (Markdown)](hiring/Dennis-Ramdass-Resume.md) · [Selected writing](Writing.md)
 
-## Selected case studies
+## Start here
 
-- [Project Champagne: operating our own inference stack](case-studies/project-champagne.md) · [Engineering document](engineering/project-champagne.md)
-- [When the eval is wrong: a build-security agent](case-studies/build-security-agent.md) · [Engineering document](engineering/build-security-agent.md)
-- [When a one-token model is enough](case-studies/decision-models.md) · [Engineering document](engineering/decision-models.md)
-- [A control plane for inference fleets](case-studies/modelplane.md) · [Engineering document](engineering/modelplane.md)
-- [Capacity testing a self-hosted coding model](case-studies/serving-capacity.md) · [Engineering document](engineering/serving-capacity.md)
-- [Reducing inference cold-start time](case-studies/gpu-cold-start.md) · [Engineering document](engineering/gpu-cold-start.md)
-- [Day-zero serving and comparative benchmarks](case-studies/new-models.md) · [Engineering document](engineering/new-models.md)
-- [Speech inference to a structured workflow](case-studies/speech-pipeline.md) · [Engineering document](engineering/speech-pipeline.md)
-- [Evaluating the whole agent harness](case-studies/agent-evals.md) · [Engineering document](engineering/agent-evals.md)
-- [What should a world model remember?](case-studies/world-models.md) · [Engineering document](engineering/world-models.md)
-- [Fine-tuning, retrieval and model adaptation](case-studies/model-adaptation.md) · [Engineering document](engineering/model-adaptation.md)
-- [Learning which language model to call](case-studies/pickllm.md) · [Engineering document](engineering/pickllm.md)
-- [Tako: from fast search to proactive AI intelligence](case-studies/tako.md) · [Engineering document](engineering/tako.md)
-- [From research prototypes to engineering programs](case-studies/vmware-leadership.md) · [Engineering document](engineering/vmware-leadership.md)
-- [A startup pivot to cloud threat defense](case-studies/secure-cloud.md) · [Engineering document](engineering/secure-cloud.md)
-- [Bayesian diagnosis and storage infrastructure](case-studies/bayesian-diagnosis.md) · [Engineering document](engineering/bayesian-diagnosis.md)
-- [Sub-second real-time natural-language search API](case-studies/tako-search-api.md) · [Engineering document](engineering/tako-search-api.md)
-- [Search agent over a semantic knowledge graph](case-studies/tako-search-agent.md) · [Engineering document](engineering/tako-search-agent.md)
-- [A business analyst agent that writes code against data](case-studies/tako-business-analyst.md) · [Engineering document](engineering/tako-business-analyst.md)
-- [Always-on proactive intelligence agent](case-studies/tako-proactive-agent.md) · [Engineering document](engineering/tako-proactive-agent.md)
+These are the strongest documented examples of my work. Each pairs a concise case with a deeper engineering note and links to original sources.
 
-## Hiring
+| Case study | Evidence or decision | Deep dive |
+|---|---|---|
+| [Project Champagne: capacity](case-studies/serving-capacity.md) | 32 GPUs, 20 replay sessions within service targets; cost per session rather than tokens | [Engineering](engineering/serving-capacity.md) |
+| [Build-security agent evaluation](case-studies/build-security-agent.md) | Deterministic artifact checks; identified model, infrastructure and grader defects | [Engineering](engineering/build-security-agent.md) |
+| [Modelplane fleet API](case-studies/modelplane.md) | Open-source control plane; stable workload contract without per-engine schemas | [Engineering](engineering/modelplane.md) |
+| [Tako: search to proactive intelligence](case-studies/tako.md) | Sub-second API, 99.9% uptime SLA; 10M+ total product queries at peak | [Four systems](engineering/tako.md) |
+| [Decision models](case-studies/decision-models.md) | 97.7% vs 98.0% sampled spam accuracy; 96% lower estimated cost, with important caveats | [Engineering](engineering/decision-models.md) |
+| [Engineering leadership at VMware](case-studies/vmware-leadership.md) | 25+ engineers; incubation, platform delivery, GenAI applications | [Program notes](engineering/vmware-leadership.md) |
 
-- [Résumé Markdown](hiring/Dennis-Ramdass-Resume.md)
-- [Cover letter Markdown](hiring/Dennis-Ramdass-Cover-Letter.md)
-- [Selected writing](Writing.md)
+## Inference experiments and model routing
 
-## Downloads
+- [Project Champagne overview](case-studies/project-champagne.md) · [Method](engineering/project-champagne.md)
+- [Checkpoint restore: 110s → 21s on an L4](case-studies/gpu-cold-start.md) · [Engineering](engineering/gpu-cold-start.md)
+- [Muse and Ergo on Spot B300s; real vs simulated decoding](case-studies/new-models.md) · [Engineering](engineering/new-models.md)
+- [Speech model deployment and validation](case-studies/speech-pipeline.md) · [Engineering](engineering/speech-pipeline.md)
+- [PickLLM research: reinforcement-learning model routing](case-studies/pickllm.md) · [Engineering](engineering/pickllm.md)
 
-- [Résumé PDF](hiring/Dennis-Ramdass-Resume.pdf)
-- [Cover letter PDF](hiring/Dennis-Ramdass-Cover-Letter.pdf)
+## Tako: four system stages
 
-## About these documents
+- [Sub-second search API](case-studies/tako-search-api.md) · [Engineering](engineering/tako-search-api.md)
+- [Semantic search with graph and classifiers](case-studies/tako-search-agent.md) · [Engineering](engineering/tako-search-agent.md)
+- [Warehouse-backed business analyst agent](case-studies/tako-business-analyst.md) · [Engineering](engineering/tako-business-analyst.md)
+- [Always-on proactive agent](case-studies/tako-proactive-agent.md) · [Scope note](engineering/tako-proactive-agent.md)
 
-The case studies describe the delivered systems and my role; engineering documents detail architecture, trade-offs, evidence and proposed verification. Company results are attributed to teams and bounded to their reported measurement scope. Customer names are anonymized. Ongoing research is identified as such; no unpublished manuscript, private checkpoint, customer data or proprietary source code is included.
+## Independent research and prior engineering
+
+- [OutcomeRouter / Open Harness Bench](case-studies/agent-evals.md) · [Open artifacts](engineering/agent-evals.md)
+- [Ongoing world-model research](case-studies/world-models.md) · [Research note](engineering/world-models.md) (unpublished, no performance claim)
+- [Fine-tuned code models and model adaptation at VMware](case-studies/model-adaptation.md) · [Program scope](engineering/model-adaptation.md)
+- [Bracket Computing: hypervisor-layer threat defense](case-studies/secure-cloud.md) · [Engineering](engineering/secure-cloud.md)
+- [MIT/NetApp: Bayesian diagnosis and storage infrastructure](case-studies/bayesian-diagnosis.md) · [Research and patents](engineering/bayesian-diagnosis.md)
+
+## Hiring and consulting
+
+- [Résumé Markdown](hiring/Dennis-Ramdass-Resume.md) · [PDF](hiring/Dennis-Ramdass-Resume.pdf)
+- [Cover letter Markdown](hiring/Dennis-Ramdass-Cover-Letter.md) · [PDF](hiring/Dennis-Ramdass-Cover-Letter.pdf)
+- [Technical writing and conference material](Writing.md)
+
+Published research and engineering articles supply experimental evidence. Career-era project notes are based on my work and clearly distinguish public evidence from historical details not released. Customer names are anonymized. Costs and performance figures apply to their described setup and measurement, not arbitrary production workloads.

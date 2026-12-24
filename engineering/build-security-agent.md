@@ -4,49 +4,41 @@
 
 **My role:** Principal AI Engineer; authored evaluation and findings
 
-Dennis’s October 12 Upbound article: evaluation of internal build-security workflows using open models, with deterministic grading of the local steps.
+## Evaluation contract
 
-## System boundary and architecture
+Rather than score an answer with another LLM, Inspect starts the real skill container against pinned Go modules and a fixed Grype database. Intermediate files flow between skills; the grader computes the required dependency versions from the scan report, inspects actual modified files, re-scans after a fix, checks source state and verifies no unintended Git commits. Four local stages are gradable; remote publishing was excluded.
 
-Conceptual flow:
+| Stage (latest round) | MiMo | Qwen3.8 | Sonnet 4.5 |
+|---|---:|---:|---:|
+| Scan | 14/15 | 15/15 | 15/15 |
+| Plan | 12/12 | 9/12 | 12/12 |
+| Fix | 11/12 | 9/12 | 8/12 |
+| All three repeats passed | 11/13 | 9/13 | 11/13 |
 
-1. Scanner input / reference
-2. Skill 1…4 produce artifacts
-3. Local file/state checks
-4. Scanner & plan validation
-5. Classify failures before model conclusions
+MiMo ran on two RTX PRO 6000s, Qwen on one L40S (FP8), both vLLM; Sonnet via hosted API. These are small denominators and selected task fixtures, not security-effectiveness estimates.
 
-## Design choices and trade-offs
+## Debugging the experiment
 
-- Start from the objective checks engineers already apply: does the dependency change actually satisfy the scanner and fix the intended issue? Separate plan correctness from output format.
-- Have each skill write artifacts the next stage consumes. The grader sees the artifacts rather than trusting a textual assertion. File mentions do not demonstrate that a file was written.
-- Diagnose results by checking whether the harness, infrastructure or grader failed before evaluating model capability. Hold all but the intended variable stable as much as possible.
+A dynamic scanner database changed the ground truth between runs (a previously clean Go version acquired 13 advisories). Pinning the database fixed comparison validity. An apparent failure to produce the scan artifact traced to a skill waiting for a missing result; common context requiring file verification resolved it without maintaining model-specific forks.
 
-## Measurement and delivery evidence
+A proxy showed exactly 60-second silent failures on large reasoning requests. Adjusting the ModelService timeout alone wasn't enough: two load balancers and retry behavior were also implicated.
 
-| Dimension | Setup / scope | Observation |
-|---|---|---|
-| Scope | Four local stages | Remote GitHub and registry stages excluded from evaluation |
-| Grader | Deterministic checks of produced files, versions and scanner outcomes | Avoid grading surface fluency or assertions of completion |
-| Result | Small benchmark runs | Open model comparable on measured stages; other misses often timeouts, not uniformly model failures |
+| Gateway replay | Completed |
+|---|---:|
+| MiMo, 60s idle | 3/3 |
+| Qwen, 60s idle | 4/11 |
+| Qwen, 30m idle | 5/5 |
 
-## Verification and reproduction plan
+A separate helper-model stall was addressed by using MiMo for the helper. Infrastructure-aborted trials were recorded as unmeasured and rerun, not assigned a model-error score.
 
-Checks to reproduce or extend the work, not represented as completed unless documented.
+## Grader validation
 
-- Use reference tasks with known outcomes and inspect each stage. Check the required artifact exists, it contains the specific correct data, and the scanner/evidence agrees.
-- Record traces and explicit stop reasons; distinguish wall-clock timeout, engine error, permission failure, harness bug, grader bug, and real task failure. Maintain known positive/negative grader fixtures.
-- Repeat on held-out tasks and report pass rate, timeout/error rate, wall clock and cost. Do not extrapolate local-stage success into full remote-workflow reliability.
+Use merged human fixes as positive controls and altered fixes as negative controls: insufficient versions, missing dependency, or a false assertion that no fix exists. This revealed a missing check. Hide fixture labels from the worker; otherwise a model can recognize the scenario rather than solve it. Check the final scanner state because a valid minimum on one release branch can remain vulnerable on another.
 
-## Limitations and failure modes
+The original publication contains more detailed trace examples, including model latency and the different failure modes. The practical conclusion was not model equivalence but identifying the safer failure behavior and the need for repeat reliability in unattended automation.
 
-Small study with local-step scope and particular model/serving configurations. It is not a claim that autonomous security changes should be accepted without review.
+## Sources and related work
 
-## Next experiment or documentation task
-
-Freeze a repeatable task set, audit graders against human review, and add authorized integration tests for the remaining stages where appropriate.
-
-## Evidence and references
-
-- [Author's Upbound article](https://www.upbound.io/blog/drinking-our-own-champagne-part-3-use-case-1-the-build-security-agent)
-- [Project Champagne overview](https://github.com/dramdass/portfolio/blob/main/case-studies/project-champagne.md)
+- [Project Champagne Part 3: original evaluation](https://www.upbound.io/blog/drinking-our-own-champagne-part-3-use-case-1-the-build-security-agent)
+- [Inspect evaluation framework](https://inspect.aisi.org.uk/)
+- [Case study](../case-studies/build-security-agent.md)

@@ -4,49 +4,22 @@
 
 **My role:** Founding engineer; proactive agent development
 
-Historical always-on proactive agent, confirmed by Dennis. No invented scheduler, event source, metrics or shipment claims.
+## What is confirmed
 
-## System boundary and architecture
+I built an always-on proactive agent following the warehouse analyst work. That is the historical implementation claim. It is not a claim about the exact scheduler, source feeds, interval, delivery mechanism, or measured usage. The overall Tako query figure should not be attributed to the proactive agent.
 
-Conceptual flow:
+## Why the problem is technically distinct
 
-1. Ongoing data or context change
-2. Relevance / novelty decision
-3. Invoke search or analysis
-4. Verify resulting evidence
-5. Surface useful insight or remain silent
+Illustrative workflow: an ongoing monitor notices an unexpected deviation in a financial measure, obtains source data, generates the relevant comparison, and determines if it warrants a notification. A robust system would avoid notifying again when nothing materially changed and recheck data freshness before surfacing it. Returning a correct result for a user-requested query is a different objective from deciding whether to run and interrupt.
 
-## Design choices and trade-offs
+A meaningful evaluation would replay meaningful changes and routine fluctuations, with failures for missed actionable events, stale/incorrect facts and repeated low-value alerts. A correct computed result without useful timing is insufficient. This example and evaluation are conceptual; they are not a recovered internal design.
 
-- Design for a different success criterion than reactive queries: the agent must decide when an event is important enough to warrant work or a notification. An unnecessary interruption is a failure even if the analysis is technically correct.
-- Maintain state across repeated work, deduplicate unchanged findings, preserve the scope of authorized data and evaluate freshness at time of delivery. These are engineering requirements, not unsupported statements about the existing scheduler.
-- Invoke the analysis agent only when the question is meaningful; validate outputs against data and expose evidence. Make silence a valid outcome when no change matters.
+## Evidence needed for a full retrospective
 
-## Measurement and delivery evidence
+A redacted trigger→analysis→notification trace, including a non-alert case, the state lifetime and a measured cost/latency/utility outcome would let me describe the actual implementation instead of inventing it. Until then this is a concise career note rather than a full architecture report.
 
-| Dimension | Setup / scope | Observation |
-|---|---|---|
-| Product evolution | Always-on proactive agent | Movement beyond user-triggered request and analysis |
-| Assessment unit | Potential recurring-workflow measure | Insight usefulness, correctness, timeliness, interruption cost — proposed metrics, not historical results |
-| Scale context | Tako overall | Reported 10M+ queries through customer integrations; not attributable solely to proactive agent |
+## Sources and related work
 
-## Verification and reproduction plan
-
-Checks to reproduce or extend the work, not represented as completed unless documented.
-
-- Replay a historical sequence with labeled high-value changes and non-events. Measure false alerts, missed insights, delivery latency, duplicate rates and correctness of generated analysis.
-- Evaluate notification usefulness with human reviewers; track accepted insights vs interruptions and compute cost per actionable result.
-- Test repeated events, stale context, delayed data, downstream errors and permission changes. Verify no external effects beyond authorized notification scope.
-
-## Limitations and failure modes
-
-No private implementation specifics, proactive-agent accuracy, costs or adoption figures established. This is a project overview and proposed evaluation framework.
-
-## Next experiment or documentation task
-
-Add a shareable event-to-insight example and acceptance test suite with a reliable negative/no-notification case.
-
-## Evidence and references
-
-- [Business analyst agent](https://github.com/dramdass/portfolio/blob/main/case-studies/tako-business-analyst.md)
-- [Tako product overview](https://github.com/dramdass/portfolio/blob/main/case-studies/tako.md)
+- [Analyst agent](tako-business-analyst.md)
+- [Tako overview](tako.md)
+- [Case study](../case-studies/tako-proactive-agent.md)

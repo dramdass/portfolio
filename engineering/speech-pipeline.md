@@ -4,48 +4,29 @@
 
 **My role:** Principal AI Engineer; deployment, validation and demo write-up
 
-Public December 2026 demo and transcription comparison, not a production insurance workflow.
+## Routing and parity
 
-## System boundary and architecture
+Cohere's 2B vLLM checkpoint is ~4GB; the L40S has 48GB. The deployment uses the publisher's compatible image and the OpenAI transcription interface. Client → gateway → per-model picker → vLLM ASR, then transcript → same gateway → MiMo extraction.
 
-Conceptual flow:
+The default picker lacked multipart parsing; override v1.1.0 worked. Two failures on 84 concurrent gateway requests were multipart parsing errors; direct engine testing did not exhibit those errors. [Modelplane issue #692](https://github.com/modelplaneai/modelplane/issues/692) and [PR #728](https://github.com/modelplaneai/modelplane/pull/728) document the route.
 
-1. Recorded audio
-2. Cohere Transcribe 2 / L40S
-3. Transcript via gateway
-4. Chat model extracts schema
-5. Human-reviewed claim fields
+| Validation | Result |
+|---|---|
+| FLEURS | 28 clips, 14 languages, seven runs |
+| Error vs human transcripts | 11.46–11.73%; reference 11.55% |
+| Agreement with model reference | 26–28 clips of 28 after normalization |
+| Single-clip median from laptop | 1.6s |
 
-## Design choices and trade-offs
+## Throughput is not latency
 
-- Treat speech and text models as independent deployments accessible through one model-name gateway. A speech endpoint needs compatible multipart request parsing, so check the routing path as well as the engine.
-- Validate the transcript before extraction and make the structured fields reviewable. A transcription may be semantically fluent while losing critical characters in identifiers.
-- Require source-linked extraction for high-impact fields, flag missing evidence and route uncertain fields to a human. The demonstration does not authorize automated claim decisions.
+A load job bypassed the gateway and sampled clips with slight silence padding to prevent cached reuse. At one request in flight the GPU processed 86 audio hours/hour. At 64: 864, p95 2.4s. At 128: 978, p95 4.3s. More concurrency did not add throughput. `1.861 / 978 ≈ $0.0019` per audio hour excludes gateway, cluster operation and the extraction model; idle GPU cost remains.
 
-## Measurement and delivery evidence
+## Demonstration boundary
 
-| Dimension | Setup / scope | Observation |
-|---|---|---|
-| Model | Cohere Transcribe 2, 2B | One L40S served with a matching vLLM image |
-| Validation | Cohere reference transcripts | Compare output/error rate; recorded-call demo had identifier/name errors |
-| GPU economics | Throughput-based estimate | About $0.002 GPU time per audio hour, excludes extraction and workflow costs |
+The recorded TTS call played utterance by utterance; lines came back in 0.5–1.7s, extraction took ~9s. Identifiers were wrong even though the claim had the expected schema. Real deployment requires record reconciliation and noisy/long-audio evaluation; no such production study was performed here. Original article links parity scripts, manifests and raw sweep results.
 
-## Verification and reproduction plan
+## Sources and related work
 
-Checks to reproduce or extend the work, not represented as completed unless documented.
-
-- Use a reference set with varied audio, language, accents and noise. Record WER, entity accuracy and time-to-transcript. Include spelled identifiers, numerals and names.
-- Measure throughput at fixed in-flight concurrency with identical clips and report audio-seconds processed per elapsed time and hardware rate. Include extraction costs when assessing end-to-end economics.
-- Check output schema, missing/incorrect identifiers, provenance and review outcomes. Use redacted or consented data and do not expose customer records.
-
-## Limitations and failure modes
-
-A reference-clip and synthetic workflow demonstration. Costs omit orchestration, extraction, storage and review; quality and compliance of a real insurance process were not established.
-
-## Next experiment or documentation task
-
-Create a held-out domain set, measure entity-level errors, and design review/abstention contracts before any operational use.
-
-## Evidence and references
-
-- [Deployment, transcripts and demo](https://modelplane.ai/blog/cohere-transcribe-2-day-zero)
+- [Transcribe 2 deployment and benchmark](https://modelplane.ai/blog/cohere-transcribe-2-day-zero)
+- [Modelplane v0.8 release](https://modelplane.ai/blog/modelplane-v0-8)
+- [Case study](../case-studies/speech-pipeline.md)

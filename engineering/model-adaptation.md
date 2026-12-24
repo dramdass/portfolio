@@ -4,47 +4,20 @@
 
 **My role:** Director of Engineering; technical oversight and architecture
 
-Historical VMware AI Labs experience and proposed reproducible documentation framework. No private models, data, training logs or invented results.
+## Program scope
 
-## System boundary and architecture
+| Delivered area | Role |
+|---|---|
+| Fine-tuned code models for internal coding assistants | Technical program leadership |
+| RAG applications for VMware Private AI | Architecture and application direction |
+| Serving infrastructure and tooling | Cross-team technical strategy |
 
-Conceptual flow:
+A model adaptation dossier would be incomplete without base model and version; training data provenance; train/eval splits; optimizer/training configuration; prompt/RAG baseline; held-out task score; inference cost; and deployment evidence. These details are not established in the public record available here.
 
-1. Task & approved data
-2. Prompt/RAG baseline
-3. Candidate adaptation
-4. Frozen evaluation suite
-5. Cost/quality/deploy decision
+I separate program outcomes (what the team worked on and my leadership) from scientific outcomes (measured lift or reproducibility of model adaptation). I won't claim PEFT, specific hyperparameters or a successful numerical comparison unless I can point to the actual experiment.
 
-## Design choices and trade-offs
+## Sources and related work
 
-- Separate knowledge acquisition from behavioral adaptation. Retrieval can supply documents that change frequently; fine-tuning can target recurring task behavior and format; a larger general model may outperform both.
-- Use a simple prompt and RAG baseline with source citations before adding a training pipeline. For parameter-efficient tuning, version the base model, dataset, splits, objective, adapter and checkpoint.
-
-## Measurement and delivery evidence
-
-| Dimension | Setup / scope | Observation |
-|---|---|---|
-| Historical scope | Private AI RAG applications / internal coding assistants | Director-level technical direction and architecture |
-| Fine-tuning | Fine-tuned code LLM assistants | Resume documents program; no verified public training recipe or numeric result |
-| Proposed study | Prompt vs retrieval vs PEFT | Use fixed held-out tasks and same serving budget; not yet measured here |
-
-## Verification and reproduction plan
-
-Checks to reproduce or extend the work, not represented as completed unless documented.
-
-- Review data rights and decontaminate examples against the held-out suite. Keep source lineage and avoid leaking proprietary or personal text into checkpoints.
-- Score task completion, factual grounding, format adherence, calibration and robustness along with inference latency, memory and serving cost. Compare to equal baseline budgets.
-- Track training compute, preprocessing costs, data version, evaluation errors and rollback procedures; use a held-out evaluation after selection. Publish only a reproducible experiment with approved data.
-
-## Limitations and failure modes
-
-The historical program involved fine-tuned code models, but private checkpoints and numerical outcomes are not available for publication. The suggested evaluation plan is a future documentation template, not a completed training run.
-
-## Next experiment or documentation task
-
-Add one recent public fine-tuning project with model, dataset, training configuration, baseline metrics, held-out results and evidence of deployment.
-
-## Evidence and references
-
-- [VMware career context](/resume/)
+- [Career history](../hiring/Dennis-Ramdass-Resume.md)
+- [Related leadership case](vmware-leadership.md)
+- [Case study](../case-studies/model-adaptation.md)

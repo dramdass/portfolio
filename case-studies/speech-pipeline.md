@@ -4,26 +4,16 @@
 
 **My role:** Principal AI Engineer; deployment, validation and demo write-up
 
-Served an open-weight transcription model and integrated it into a multi-model claims demo.
+**I wanted to know whether a newly released speech model worked through our infrastructure and whether it was usable in a larger workflow.** I served Cohere Transcribe 2 on one L40S, compared it with the publisher's reference output, then connected transcription to MiMo for a structured claim demonstration.
 
-**$0.002** — estimated GPU cost per audio hour at measured throughput.
+The first problem was routing, not model quality: the endpoint picker could not parse the multipart speech request. An override to llm-d-router v1.1.0 made it work, although two of 84 parallel uploads failed and succeeded on retry.
 
-## The problem
+On 28 FLEURS clips, the error rate across seven runs was 11.46–11.73%, compared with Cohere's reference output at 11.55%. The separate GPU sweep plateaued around 978 audio hours/hour, implying about $0.0019 per audio hour for a continuously busy on-demand L40S.
 
-A new speech model is useful only when the rest of the workflow can call it reliably, validate the transcript, and use the result. I wanted to demonstrate model placement and routing, not just a raw transcription benchmark.
+A scripted 63-second call made the failure concrete: the transcript confounded a letter and digit in a policy number and altered a surname. A valid-looking JSON claim could still be wrong. This was clean synthetic audio, not a real insurance claims evaluation or production automation result.
 
-## What I built
+## Sources and related work
 
-I deployed Cohere Transcribe 2 on an L40S, tested its output against Cohere reference transcripts and connected the speech endpoint to a separate chat model through one Modelplane gateway. The demonstration turned a recorded call into structured claim information with fields and follow-up flags.
-
-## What the measurement means
-
-At the measured throughput, the GPU-time estimate was about $0.002 per audio hour. The transcription errors on spelled identifiers and names are exactly the kind to preserve in an evaluation suite. This was a demonstration, not a claims-quality or medical/financial compliance claim; the cost excludes the remainder of the workflow.
-
-## Transferable lesson
-
-Build evaluation into the boundary between model output and action. A fluent transcript can still corrupt an identifier. An extraction step needs source grounding, schema validation and uncertainty or human-review paths.
-
-## Evidence & references
-
-- [Deployment, transcripts and demo](https://modelplane.ai/blog/cohere-transcribe-2-day-zero)
+- [Transcribe 2 deployment and benchmark](https://modelplane.ai/blog/cohere-transcribe-2-day-zero)
+- [Modelplane v0.8 release](https://modelplane.ai/blog/modelplane-v0-8)
+- [Engineering deep dive](../engineering/speech-pipeline.md)

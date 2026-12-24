@@ -4,28 +4,13 @@
 
 **My role:** Founder, independent side project; evaluation design
 
-Compare agent configurations on the same tasks, checks and budgets rather than rewarding a plausible-looking answer.
+My independent project OutcomeRouter treats a task as work with an agreed check and settlement criteria, rather than a conversation whose completion is determined by the worker. Open Harness Bench, its open evaluation component, gives agent setups the same tasks and acceptance checks.
 
-**Cost / pass** — the comparison unit.
+The public repository lists **539 validated tasks**, checks, and an Inspect evaluation. The project also publishes a TLA+ settlement model, checking invariants such as payment only after acceptance, approval binding to the correct contract version and no double settlement. The routing and commercial system are not open source.
 
-## The problem
+I care about the cost per accepted result rather than only cost per attempt. A low-cost model that repeatedly fails can be more expensive than a reliable model. A versioned, independent grader plus an auditable execution record is the measurement boundary that permits that analysis. The benchmark repository provides the task fixtures, not a universal claim that it measures all software engineering.
 
-If two coding agents both claim they solved a task, how do we choose? A model ranking by itself omits tools, prompts, retries, execution environment and verification. A cheap attempt that repeatedly fails may be expensive per usable result.
+## Sources and related work
 
-## What I built
-
-OutcomeRouter is a side project built around agreeing on the output and its acceptance checks before work starts. Open Harness Bench compares agent setups using shared tasks and checks. The idea is to treat the whole harness as the system under test and separate the grader from the worker.
-
-## Method
-
-Hold the task, starting state and acceptance checks fixed. Record pass rate, failure modes, total attempt costs, retries and operator effort where measured. Track the cost of a passing result, not just token spend or a successful anecdote. Keep a failed run as a regression case and test changes against cases not used for development.
-
-## What I am exploring
-
-Which parts of the workflow should be model-driven or deterministic? How should results, reviews and approvals be attributed? What should trigger escalation? These are ongoing design questions; the benchmark repository is the evidence for the implementation and its actual coverage.
-
-## Evidence & references
-
-- [Open Harness Bench](https://github.com/OutcomeRouter/open/tree/main/benchmarks/open-harness-bench)
-- [OutcomeRouter repository](https://github.com/OutcomeRouter/open)
-- [Evaluation principles](/principles/)
+- [OutcomeRouter/open](https://github.com/OutcomeRouter/open)
+- [Engineering deep dive](../engineering/agent-evals.md)

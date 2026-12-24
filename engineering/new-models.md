@@ -4,48 +4,32 @@
 
 **My role:** Principal AI Engineer; deployment, benchmark and published analysis
 
-Published Ergo and Muse Spark Open day-zero serving comparison, December 2026.
+## Deployment boundary
 
-## System boundary and architecture
+| Model | Engine | Checkpoint | GPUs | Benchmark sessions |
+|---|---|---|---:|---:|
+| Muse Spark Open (816B, 42B active) | SGLang | NVFP4 | 4 B300 | 38 |
+| Ergo (1.1T, 55B active) | vLLM nightly | MXFP4 | 8 B300 | 41 |
 
-Conceptual flow:
+Modelplane build between v0.6 and v0.7; EKS Spot nodes, BYO cluster because native Spot provisioning was unavailable. ModelService brought both behind the gateway for functional demos. Automated load ran in-cluster directly against each engine for comparable AgentX methodology.
 
-1. Existing EKS / Spot B300 nodes
-2. Modelplane placement
-3. SGLang four GPUs / vLLM eight GPUs
-4. Shared gateway
-5. AgentX trace benchmark
+## Measurements and comparability
 
-## Design choices and trade-offs
+| Run | Total tokens/s/GPU | Output tokens/s/GPU | P90 interactivity | P90 TTFT |
+|---|---:|---:|---:|---:|
+| InferenceX Muse simulated | 47,916 | 325 | 108 | 5.4s |
+| Our Muse simulated | 49,097 | 331 | 109 | 5.4s |
+| Our Muse real | 44,806 | 305 | 80 | 7.9s |
+| Our Ergo real | 30,838 | 206 | 72 | 0.5s |
 
-- Use bring-your-own cluster support instead of waiting for first-class Spot provisioning. Verify device plugin and DRA driver ownership before enabling the serving stack.
-- Use engine-appropriate quantization, tensor/expert parallelism, speculative decoding and cache settings as documented. Preserve exact versions rather than claiming untuned equivalence.
-- Publish practical setup gaps: weight download and root disk behavior, provider constraints, and manually managed prerequisites. Do not hide operational work because a demo serves successfully.
+One run per row. Muse simulated acceptance length 4.05 versus ~3.4 actual; simulation can keep incorrect draft tokens and is for performance comparison only. ~97% cached prompt tokens for Muse explains why total tokens are so much greater than generated tokens. Demo throughput (2K-token synthetic input) cannot be interchanged with long-context AgentX.
 
-## Measurement and delivery evidence
+## Bugs and fixes
 
-| Dimension | Setup / scope | Observation |
-|---|---|---|
-| Muse | 4 B300s; SGLang | Published comparison within a few percent of InferenceX on matching settings |
-| Ergo | 8 B300s; vLLM | Deployed the day after model release |
-| Benchmark distinction | Short-prompt ticker vs. AgentX | Long cached context changes per-GPU output rates; compare matching settings only |
+BYO setup required removing the old GPU device plugin in favor of DRA. Weight staging consumed 1.5 TB root disks; enabling parallel Hugging Face transfer improved the observed download rate. Resizing Muse from an eight-GPU to four-GPU replica exposed a stale ResourceClaimTemplate ([#710](https://github.com/modelplaneai/modelplane/issues/710)); v0.8 fixes the rollout. Full recipes, benchmark client and raw exports are linked in the original article. It is a useful reproduction, not a randomized engine competition between equivalent models.
 
-## Verification and reproduction plan
+## Sources and related work
 
-Checks to reproduce or extend the work, not represented as completed unless documented.
-
-- Compare exact engine/model revisions, GPU configuration, context and completion distribution, concurrency, benchmark settings and measurement denominator. Retain raw exports.
-- Monitor first-token time, p90 interactivity and throughput separately. Record total vs output tokens and distinguish measured numbers from chart-extracted comparison points.
-- Verify interruption/restart behavior on Spot workloads and measure time and cost to rehydrate weights. Reproduce using the public recipe and benchmark client.
-
-## Limitations and failure modes
-
-Results are conditional on specific engines, hardware, workloads and tests. The matched Muse comparison does not establish universal performance for Ergo or other models; the short-prompt ticker is not the long-context benchmark.
-
-## Next experiment or documentation task
-
-Automate preflight checks for bring-your-own infrastructure, cache-friendly weight staging, multi-run benchmarking and Spot recovery validation.
-
-## Evidence and references
-
-- [Published methodology and benchmark results](https://modelplane.ai/blog/muse-and-ergo-on-spot-b300)
+- [Muse and Ergo experiment, including manifests and raw exports](https://modelplane.ai/blog/muse-and-ergo-on-spot-b300)
+- [Modelplane v0.8 release](https://modelplane.ai/blog/modelplane-v0-8)
+- [Case study](../case-studies/new-models.md)

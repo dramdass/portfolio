@@ -4,27 +4,18 @@
 
 **My role:** Principal AI Engineer; serving evaluation and publication
 
-From real coding-agent usage to a repeatable serving benchmark and a capacity decision.
+**The decision:** could ten engineering pilot users become a team of fifteen without worsening the responsiveness of their coding agents?
 
-**20 sessions** — passed on the four-node replay.
+This was an inference capacity exercise, not a model accuracy leaderboard. Our engineers used GLM-5.3 through Claude Code, OpenCode and pi. The existing configuration was vLLM spanning two eight-GPU nodes, with 512K context. Actual usage averaged around 4,800 requests on a typical day; conversation histories were tens of thousands of tokens.
 
-## The problem
+I designed and wrote up a comparison that used public AgentX traces as a proxy for our sparse real traffic, not a replay of private production logs. Each candidate had an off-peak GPU window and had to meet a predefined service bar. The 128K context recipe superficially improved latency by refusing long prompts. Separating prefill/decode over TCP proved impractical. SGLang was the most useful engine change; HiCache produced no measurable additional benefit because the cache was not full.
 
-An internal coding-agent pilot served GLM-5.3. A second team wanted to join, but count of engineers is a poor predictor of load: agents make concurrent tool calls and subagents can create long bursts. We needed a capacity target instead of a generic tokens-per-second score.
+Two SGLang copies on four nodes (32 RTX PRO 6000 GPUs) passed through twenty simultaneous replay sessions. That supported trying the configuration for fifteen engineers at roughly the current GPU cost per session-hour. It does **not** establish that twenty people were onboarded or that production capacity maxed out at twenty.
 
-## What I built
+[Full experiment and raw decision criteria below](../engineering/serving-capacity.md).
 
-We captured representative traffic and replayed it across serving configurations. The study compared latency, interactivity, errors, refusals and abandoned requests, rather than throughput alone. We wrote pass/fail criteria before deciding which change to adopt.
+## Sources and related work
 
-## Result
-
-The pilot served roughly 4,800 requests on an ordinary day and 6,100 on its busiest day. In a separate replay, two SGLang replicas on four nodes (32 GPUs) met the targets through 20 concurrent sessions, at roughly the existing pilot's cost per session-hour. None of the tested two-node configurations clearly met the target of 15 sessions.
-
-## Limits and decision
-
-Those were controlled replays, one run per configuration with one traffic mix, not a live production canary or proof of unlimited capacity. They gave the team a concrete next configuration to test. Cost per session-hour and cost per token answer different questions; both matter when agents make variable-length requests.
-
-## Evidence & references
-
-- [Published capacity study](https://www.upbound.io/blog/drinking-our-own-champagne-part-5-what-does-it-take-to-grow-a-self-hosted-coding-model-from-pilot-to-team)
-- [Modelplane](https://modelplane.ai/)
+- [Project Champagne Part 5: original experiment](https://www.upbound.io/blog/drinking-our-own-champagne-part-5-what-does-it-take-to-grow-a-self-hosted-coding-model-from-pilot-to-team)
+- [Modelplane API design, July 2026](https://modelplane.ai/blog/how-we-designed-modelplane)
+- [Engineering deep dive](../engineering/serving-capacity.md)

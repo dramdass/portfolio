@@ -4,26 +4,15 @@
 
 **My role:** Independent research exploration
 
-Exploring bounded memory, active probing and the distinction between learning a world and making a good decision in it.
+**Research in progress.**
 
-**Research** — ongoing, not a published result.
+My independent work studies what an agent needs to remember when it can take actions to recover information. In a partially observed interactive environment, a compressed representation may predict observations while discarding distinctions that are decisive for planning.
 
-## Research question
+I am investigating bounded memory, probing and the difference between identifying a hidden state and making a good decision. The test is the quality of actions under a fixed interaction/time budget rather than the visual fidelity of a world reconstruction.
 
-An agent cannot retain every detail of every interaction. Which distinctions in a partially observed environment matter for future decisions? When is it reasonable to forget information and reacquire it with a probe, and when is the recovery cost too high?
+The work is unpublished. I am not making claims about novelty, trained model performance, accepted results or benchmark ranking. This is a research direction, not a completed engineering case study.
 
-## Approach
+## Sources and related work
 
-I have been exploring memory compression under constrained actions and wall-clock budgets, using interactive puzzle and grid environments and examining where visual observations do or do not resolve ambiguity. The important comparison is not just predictive reconstruction or wiring identification: it is decision quality under realistic budgets.
-
-## What needs to be demonstrated
-
-A useful test has to separate the proposed representation from scaffolding, planning, and privileged information. Compare strong recurrent and recency baselines, test new compositions, report failures under live constraints, and distinguish improved identification from improved task success. A negative or inconclusive result is useful if it changes the next experiment.
-
-## Status
-
-This is ongoing research, not an accepted publication or a claimed performance improvement. I am keeping the experimental details and manuscript private while the work is being evaluated.
-
-## Evidence & references
-
-Private working research; no public paper included.
+- [Career history](../hiring/Dennis-Ramdass-Resume.md)
+- [Engineering deep dive](../engineering/world-models.md)

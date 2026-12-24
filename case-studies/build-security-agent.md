@@ -4,27 +4,18 @@
 
 **My role:** Principal AI Engineer; authored evaluation and findings
 
-Measured whether self-hosted open models could handle a real build-security workflow, then isolated model, harness, serving and grader failure modes.
+**The decision:** can a self-hosted open model safely replace the hosted model in a Go dependency remediation agent?
 
-**4 steps** — local artifact-producing steps independently graded.
+A scanner report supplies an objectively checkable situation. One agent proposed a dependency bump from 0.46 to 0.54, even though the report required 0.56. A believable plan could therefore pass a format check and produce a PR without fixing the vulnerability.
 
-## The problem
+I built and authored an evaluation using Inspect and deterministic checks over the artifacts produced by the agent's local skills. It exposed three separate classes of errors: models selecting wrong versions; the surrounding harness or inference path interrupting otherwise valid work; and validators that accepted invalid results. Fixing the experimental apparatus was part of the work.
 
-A build agent can produce a perfectly formatted dependency-update plan that still leaves the vulnerability unresolved. A plausible response and a passing formatting check are not enough.
+Across 13 local scan/plan/fix cases, three trials per model, MiMo-V2.6-Flash and Sonnet 4.5 passed 11 cases on every repeat; Qwen3.8-27B did so for nine. Qwen's slow reasoning triggered timeouts, and raising layered idle limits made a previously failing replay succeed. The benchmark was too small to rank these models confidently, and remote GitHub/registry steps were deliberately excluded.
 
-## Design
+The result is a concrete way to choose model, harness and serving changes separately, instead of interpreting every failed run as a model defect.
 
-The agent used a chain of skills with files between stages. We graded the four local steps deterministically against expected artifacts and the scanner’s results. The two stages that affect remote systems were excluded from this evaluation. Compare the same tasks across model/serving configurations and keep grading separate from the worker.
+## Sources and related work
 
-## What we discovered
-
-A low score did not always mean a bad model. We found failures caused by the harness, timeout and infrastructure behavior, and flawed checks. An early check counted mentions of a file as actual writes; inspecting artifacts exposed that defect. Fix the evaluator before drawing model-quality conclusions.
-
-## What the study supports
-
-Small runs suggested one open model performed comparably to Claude on locally gradable tasks while another missed tasks primarily due to timeouts. The study did not establish full production reliability or equivalence across all stages. This is a lesson about evaluation integrity as much as model choice.
-
-## Evidence & references
-
-- [Author's Upbound article](https://www.upbound.io/blog/drinking-our-own-champagne-part-3-use-case-1-the-build-security-agent)
-- [Project Champagne overview](https://github.com/dramdass/portfolio/blob/main/case-studies/project-champagne.md)
+- [Project Champagne Part 3: original evaluation](https://www.upbound.io/blog/drinking-our-own-champagne-part-3-use-case-1-the-build-security-agent)
+- [Inspect evaluation framework](https://inspect.aisi.org.uk/)
+- [Engineering deep dive](../engineering/build-security-agent.md)

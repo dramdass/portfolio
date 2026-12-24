@@ -4,49 +4,22 @@
 
 **My role:** Co-author with Dimitrios Sikeridis and Pranay Pareek
 
-Co-authored publication: PickLLM, context-aware RL-assisted language model routing; AAAI 2025 SEAS workshop.
+## Router formulation
 
-## System boundary and architecture
+Let a model selection be an action. The experiment computes a weighted reward from response quality, cost and latency. A selection algorithm updates action probabilities or values based on observations and can concentrate on one model across a session. That is a model-selection approach, not additional foundation-model training.
 
-Conceptual flow:
+The paper studies a gradient-ascent learning automaton and stateless epsilon-greedy Q-learning. Across session trials it varies the reward weights to stress different operational preferences. A separate evaluation scores responses, and HC3 topic-specific sessions compare outcomes with fixed alternative models, including Llama2-70B and Mixtral.
 
-1. Input task/context
-2. Routing policy
-3. Candidate language model
-4. Observe quality, latency, cost
-5. Update routing model
+## Results and limitations
 
-## Design choices and trade-offs
+- Cost-oriented trial: approximately 60% reduction relative to the maximum-cost scenario, conditional on the studied pool and reward weights.
+- Latency-oriented trial: 52% reduction compared with random selection in the best case studied.
+- Quality scores were competitive in the tested topic datasets but used judges rather than an objective verifier for every task. Cost and latency vary significantly by model/version/pricing.
 
-- Treat model selection as a sequential decision rather than assuming the same model dominates all tasks. Use exploration to collect comparative evidence and exploitation when confidence is sufficient.
-- Define reward in terms meaningful for a downstream application: accuracy/quality, latency, price. Normalize units and make trade-offs explicit; never treat price alone as quality.
-- Preserve attribution to all co-authors. The paper is the source for the exact experimental design and empirical results.
+The experiments learn per-session preferences; a stateless learner cannot represent detailed conversation context or changing workloads directly. The paper leaves contextual/model-based routing as future work. See sections 3–4 for the exact reward normalization, update rules, setup and results, rather than treating these aggregate gains as guarantees.
 
-## Measurement and delivery evidence
+## Sources and related work
 
-| Dimension | Setup / scope | Observation |
-|---|---|---|
-| Approach A | Learning automaton | Policy selects an LLM using gradient-ascent-based learning |
-| Approach B | Stateless Q-learning | Explores and selects candidates using learned values |
-| Objective | Quality, latency, cost | Multi-objective selection rather than universal best model |
-
-## Verification and reproduction plan
-
-Checks to reproduce or extend the work, not represented as completed unless documented.
-
-- Read the published methodology and reproduce stated configurations and metrics before extending the work. Use the exact task distributions and reward definition.
-- Test on unseen task distributions, compare simple static and oracle baselines, monitor regret against alternatives, and measure adaptation after workload shifts.
-- Analyze sensitivity to reward weighting, exploration policy and delayed/noisy quality observations. Include cost of routing decisions themselves.
-
-## Limitations and failure modes
-
-Research on the conditions in the paper; not a production performance guarantee and not solely my work. Avoid claims outside the paper's evaluation scope.
-
-## Next experiment or documentation task
-
-Extend the routing objective to whole-agent task completion and cost-per-pass, with independent graders and online distribution-shift tests.
-
-## Evidence and references
-
-- [PickLLM paper](https://arxiv.org/abs/2412.12170)
-- [AAAI SEAS accepted papers](https://seasworkshop.github.io/aaai25/accepted_papers.html)
+- [PickLLM paper, full text](https://arxiv.org/html/2412.12170v1)
+- [AAAI SEAS 2025 accepted papers](https://seasworkshop.github.io/aaai25/accepted_papers.html)
+- [Case study](../case-studies/pickllm.md)
