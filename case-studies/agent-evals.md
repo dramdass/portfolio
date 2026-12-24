@@ -34,3 +34,5 @@ See [Open Harness Bench](open-harness-bench.md) for controlled harness-layer exp
 
 - [OutcomeRouter/open](https://github.com/OutcomeRouter/open)
 - [Engineering notes](../engineering/agent-evals.md)
+
+[Recorded AI collaboration evidence](https://dramdass.com/chat-analytics/#project-outcomerouter) (aggregate associations, not individual private traces or proof of outcomes).
