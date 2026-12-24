@@ -9,6 +9,7 @@ Principal AI Engineer at Upbound and Modelplane maintainer. I build and evaluate
 - **Inference systems:** [Modelplane control plane](case-studies/modelplane.md) and [implementation evidence](engineering/modelplane.md), including [GPU rollout lifecycle](https://github.com/modelplaneai/modelplane/pull/717), [readiness and generation](https://github.com/modelplaneai/modelplane/pull/570), and [capacity at service targets](case-studies/serving-capacity.md).
 - **Agent and evaluation infrastructure:** [build-security agent evaluation](case-studies/build-security-agent.md), [ATIF-evals](case-studies/atif-evals.md), and [OutcomeRouter acceptance checks](case-studies/agent-evals.md). See the reproducible [selection ablation](https://github.com/OutcomeRouter/open/tree/main/benchmarks/open-harness-bench).
 - **Production search and agents:** [Tako](case-studies/tako.md) (real-time search, semantic graph retrieval, warehouse-backed analysis and an always-on agent).
+- **Formal verification:** [Modelplane checkpoint recovery and OutcomeRouter contract protocols](case-studies/formal-verification.md), including bounded TLC model checks and guard-removal counterexamples.
 - **Engineering leadership:** [VMware](case-studies/vmware-leadership.md) (platform engineering, technical programs and AI Labs leadership).
 
 ## Case studies
@@ -20,6 +21,7 @@ Principal AI Engineer at Upbound and Modelplane maintainer. I build and evaluate
 | [Modelplane](case-studies/modelplane.md) | [API, reconciliation, routing, code and design PRs](engineering/modelplane.md) |
 | [Project Champagne](case-studies/project-champagne.md) | [Experimental boundaries](engineering/project-champagne.md) |
 | [Capacity study](case-studies/serving-capacity.md) | [Workload and decision table](engineering/serving-capacity.md) |
+| [Formal verification](case-studies/formal-verification.md) | [Checkpoint lifecycle](engineering/gpu-cold-start.md#modelplane-integration-design-and-formal-verification) · [Settlement contracts](engineering/agent-evals.md) |
 | [GPU checkpoint restore](case-studies/gpu-cold-start.md) | [Experiments and formal lifecycle proposal](engineering/gpu-cold-start.md) |
 | [Deploying Muse and Ergo](case-studies/new-models.md) | [Manifest and comparative benchmarks](engineering/new-models.md) |
 | [Speech inference](case-studies/speech-pipeline.md) | [Routing, validation and throughput](engineering/speech-pipeline.md) |

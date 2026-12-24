@@ -30,6 +30,8 @@ My [Modelplane snapshot design #747](https://github.com/modelplaneai/modelplane/
 
 *Measured cold readiness and three separate checkpoint restore runs.*
 
+See [formal verification across systems](formal-verification.md).
+
 ## Sources
 
 - [NVIDIA workshop results and PRs](https://modelplane.ai/blog/run-ai-workshop)
