@@ -1,10 +1,10 @@
-# A control plane for inference fleets — Engineering document
+# A control plane for inference fleets (engineering notes)
 
 **Context:** Upbound · Mar 2026–present · API design published Jul 14; v0.8 Dec 22, 2026
 
-**My role:** Core maintainer; API design, serving experiments and release writing
+**My role:** Core maintainer, API design, serving experiments and release writing
 
-[Architecture diagram and case study](../case-studies/modelplane.md) · [Editable diagram](../diagrams/modelplane.dot)
+[Case study and diagram](../case-studies/modelplane.md) · [Diagram source](../diagrams/modelplane.dot)
 
 ## Control plane and data plane
 
@@ -22,7 +22,7 @@ Scheduling and DRA allocate resources at workload clusters; July 2026 documentat
 
 ## Pressure from real deploys
 
-The v0.8 release exposed the operational side of the API: model workloads can stage weights using init containers, mount NVMe by a volume claim on `modelplane-local`, customize port and health probes, and observe staged provisioning status. A GPU-request change previously left a stale resource-claim template; the rollout now uses a new template ([#710](https://github.com/modelplaneai/modelplane/issues/710)). The endpoint picker upgrade removed a speech API parsing limitation. The future session-affinity work is documented separately from shipped features.
+The v0.8 release exposed the operational side of the API: model workloads can stage weights using init containers, mount NVMe by a volume claim on `modelplane-local`, customize port and health probes, and observe staged provisioning status. A GPU-request change previously left a stale resource-claim template. The rollout now uses a new template ([#710](https://github.com/modelplaneai/modelplane/issues/710)). The endpoint picker upgrade removed a speech API parsing limitation. The future session-affinity work is documented separately from shipped features.
 
 ## Merged code and design evidence
 
@@ -51,7 +51,7 @@ The distinction between service and current-spec convergence is explicit:
 
 [Session affinity #722](https://github.com/modelplaneai/modelplane/pull/722) derives an affinity key at the gateway and hashes to a replica (Maglev) and then pod/rank (rendezvous hashing), with availability/queue filtering. The proposed default changes single-tier fleet routing away from least-request; multi-tier routing retains least-request due to retry semantics. This creates a cache-versus-load trade-off, and the design names needed upstream changes. These are designs, not a measured cache or cost improvement after implementation.
 
-## Sources and related work
+## Sources
 
 - [Modelplane API design, July 2026](https://modelplane.ai/blog/how-we-designed-modelplane)
 - [Modelplane v0.8 release](https://modelplane.ai/blog/modelplane-v0-8)

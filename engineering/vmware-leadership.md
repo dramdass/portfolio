@@ -1,10 +1,10 @@
-# From research prototypes to engineering programs — Engineering document
+# From research prototypes to engineering programs (engineering notes)
 
 **Context:** VMware · May 2018–Jul 2024; AI Labs director Mar 2022–Jul 2024
 
 **My role:** Director of Engineering, Americas; Acting Senior Director in 2023
 
-[Architecture diagram and case study](../case-studies/vmware-leadership.md) · [Editable diagram](../diagrams/vmware-leadership.dot)
+[Case study and diagram](../case-studies/vmware-leadership.md) · [Diagram source](../diagrams/vmware-leadership.dot)
 
 ## Engineering chronology
 
@@ -39,9 +39,9 @@ Scope increased from an individual contributor building platform internals to te
 - [VM Operator implementation](https://github.com/vmware-tanzu/vm-operator) illustrates controllers that reconcile VM resources against vSphere-backed infrastructure. These public repositories document team output. My CV documents technical leadership and GPU enablement dates.
 - Trinidad's eBPF observation and team federated learning are separate layers; Chen's public results concern aligned features and local model training, whereas my role was the telemetry sensor and technical program leadership.
 
-These identify artifacts an interviewer can inspect, rather than claim a particular commit's authorship or unpublished metrics.
+These identify artifacts an interviewer can inspect, rather than claim a commit's authorship or unpublished metrics.
 
-## Sources and related work
+## Sources
 
 - [Career history](../hiring/Dennis-Ramdass-Resume.md)
 - [Project Trinidad federated-learning experiments, Yujing Chen](https://blogs.vmware.com/opensource/2022/08/31/federated-learning-with-openfl-for-microservices-applications-2/)

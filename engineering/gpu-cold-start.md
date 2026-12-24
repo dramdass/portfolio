@@ -1,10 +1,10 @@
-# Reducing inference cold-start time — Engineering document
+# Reducing inference cold-start time (engineering notes)
 
 **Context:** Upbound · NVIDIA Run:ai workshop · Dec 16, 2026
 
 **My role:** Modelplane maintainer; worked with Nic Cope and upstream contributors
 
-[Architecture diagram and case study](../case-studies/gpu-cold-start.md) · [Editable diagram](../diagrams/gpu-cold-start.dot)
+[Case study and diagram](../case-studies/gpu-cold-start.md) · [Diagram source](../diagrams/gpu-cold-start.dot)
 
 ## Experiment
 
@@ -39,7 +39,7 @@ Each restore saved ~89s in the test. Capture overhead is separate; storage, tran
 
 The PR describes a TLA+ lifecycle model checked with TLC over 2.6 million states. Its stated properties include compatible restores only, no looping on a failed key and eventual service restored or cold. These are bounded design-level guarantees, not proof of all failures in a running system. The three restores with unmodified vLLM each answered an API request. Actual integration rollout and representative fleet tests are not asserted.
 
-## Sources and related work
+## Sources
 
 - [NVIDIA workshop results and PRs](https://modelplane.ai/blog/run-ai-workshop)
 - [Case study](../case-studies/gpu-cold-start.md)

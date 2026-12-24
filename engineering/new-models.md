@@ -1,10 +1,10 @@
-# Day-zero serving and comparative benchmarks — Engineering document
+# Day-zero serving and comparative benchmarks (engineering notes)
 
 **Context:** Upbound · Modelplane · Dec 2–4, 2026
 
-**My role:** Principal AI Engineer; deployment, benchmark and published analysis
+**My role:** Principal AI Engineer, deployment, benchmark and published analysis
 
-[Architecture diagram and case study](../case-studies/new-models.md) · [Editable diagram](../diagrams/new-models.dot)
+[Case study and diagram](../case-studies/new-models.md) · [Diagram source](../diagrams/new-models.dot)
 
 ## Deployment boundary
 
@@ -36,7 +36,7 @@ BYO setup required removing the old GPU device plugin in favor of DRA. Weight st
 
 The immutable four-vs-eight-GPU resize issue was addressed in [#717](https://github.com/modelplaneai/modelplane/pull/717), with a new hash-keyed claim template and rollout tests. It is separate from the benchmark numbers above.
 
-## Sources and related work
+## Sources
 
 - [Muse and Ergo experiment, including manifests and raw exports](https://modelplane.ai/blog/muse-and-ergo-on-spot-b300)
 - [Modelplane v0.8 release](https://modelplane.ai/blog/modelplane-v0-8)

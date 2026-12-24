@@ -2,7 +2,7 @@
 
 **Context:** Upbound · Modelplane · Dec 2–4, 2026
 
-**My role:** Principal AI Engineer; deployment, benchmark and published analysis
+**My role:** Principal AI Engineer, deployment, benchmark and published analysis
 
 The practical test of an engine-neutral control plane came when Amazon released Ergo and Meta's Muse Spark Open was already available. We served Ergo the following day and ran both models on existing EKS Spot B300 nodes.
 
@@ -18,15 +18,14 @@ Muse used four B300 GPUs with SGLang and DFlash; Ergo used eight with a digest-p
 
 The common gateway demo tested serving, streaming and tool calls. The separate benchmark bypassed the gateway for comparability and used long-conversation AgentX replay. By measuring actual decoded outputs separately from simulated speculative acceptance, I avoided treating a performance reproduction as a task-quality result. The published [recipe and raw exports](https://modelplane.ai/blog/muse-and-ergo-on-spot-b300) let readers inspect what ran; the [engineering note](../engineering/new-models.md) lists the configurations and observations.
 
-## Architecture and evidence
+## Architecture
 
 ![Day-zero inference | comparable measurement paths](../diagrams/new-models.svg)
 
 *The dashboard and benchmark use distinct data paths. Simulated accepted-draft throughput must not be conflated with actual generated-token throughput.* [Diagram source](../diagrams/new-models.dot).
 
-
-## Sources and related work
+## Sources
 
 - [Muse and Ergo experiment, including manifests and raw exports](https://modelplane.ai/blog/muse-and-ergo-on-spot-b300)
 - [Modelplane v0.8 release](https://modelplane.ai/blog/modelplane-v0-8)
-- [Engineering deep dive](../engineering/new-models.md)
+- [Engineering notes](../engineering/new-models.md)

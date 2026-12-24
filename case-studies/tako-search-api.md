@@ -1,8 +1,8 @@
 # Sub-second real-time natural-language search API
 
-**Context:** Tako · Jul 2024–Jan 2026 (employment; stage dates not specified)
+**Context:** Tako · Jul 2024–Jan 2026 (employment)
 
-**My role:** Founding engineer; search API development and launch
+**My role:** Founding engineer, search API development and launch
 
 **A result at 1.1 seconds was not a slightly worse result. It could be no result at all.** The external integration's proxy had a one-second hard cutoff. Tako needed a natural-language API returning grounded structured data quickly enough to be used within that limit.
 
@@ -18,16 +18,15 @@ The budget starts at the customer's proxy, not when an LLM call is dispatched. N
 
 The API returns structured information other applications can render. Evaluating just speed would accept responses with invalid entity, time range, metric or provenance. A suitable verification set would pair known queries with expected grounded evidence and record completed, late and invalid results. This is the measurement approach implied by the contract, not a recovered historical trace. The exact model call graph, cache hit rates and stage timings are not disclosed, so no invented optimization breakdown is included.
 
-## Architecture and evidence
+## Architecture
 
 ![Real-time search | request path under a hard deadline](../diagrams/tako-search-api.svg)
 
 *The direction represents a simplified logical path, not verified internal call order. Sub-second p90 and the uptime SLA are separate historical metrics.* [Diagram source](../diagrams/tako-search-api.dot).
 
-
-## Sources and related work
+## Sources
 
 - [Public Tako Search API](https://docs.tako.com/api-reference/search-v3)
 - [Product and structured data contract](https://tako.com/search/)
 - [Product scale](tako.md)
-- [Engineering deep dive](../engineering/tako-search-api.md)
+- [Engineering notes](../engineering/tako-search-api.md)

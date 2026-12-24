@@ -1,14 +1,14 @@
-# Speech inference to a structured workflow — Engineering document
+# Speech inference to a structured workflow (engineering notes)
 
 **Context:** Upbound · Modelplane · Dec 10, 2026 (publication)
 
-**My role:** Principal AI Engineer; deployment, validation and demo write-up
+**My role:** Principal AI Engineer, deployment, validation and demo write-up
 
-[Architecture diagram and case study](../case-studies/speech-pipeline.md) · [Editable diagram](../diagrams/speech-pipeline.dot)
+[Case study and diagram](../case-studies/speech-pipeline.md) · [Diagram source](../diagrams/speech-pipeline.dot)
 
 ## Routing and parity
 
-Cohere's 2B vLLM checkpoint is ~4GB; the L40S has 48GB. The deployment uses the publisher's compatible image and the OpenAI transcription interface. Client → gateway → per-model picker → vLLM ASR, then transcript → same gateway → MiMo extraction.
+Cohere's 2B vLLM checkpoint is ~4GB. The L40S has 48GB. The deployment uses the publisher's compatible image and the OpenAI transcription interface. Client → gateway → per-model picker → vLLM ASR, then transcript → same gateway → MiMo extraction.
 
 The default picker lacked multipart parsing; override v1.1.0 worked. Two failures on 84 concurrent gateway requests were multipart parsing errors; direct engine testing did not exhibit those errors. [Modelplane issue #692](https://github.com/modelplaneai/modelplane/issues/692) and [PR #728](https://github.com/modelplaneai/modelplane/pull/728) document the route.
 
@@ -35,7 +35,7 @@ The recorded TTS call played utterance by utterance; lines came back in 0.5–1.
 
 Together, these address integration boundaries and regression tests, not transcription accuracy itself.
 
-## Sources and related work
+## Sources
 
 - [Transcribe 2 deployment and benchmark](https://modelplane.ai/blog/cohere-transcribe-2-day-zero)
 - [Modelplane v0.8 release](https://modelplane.ai/blog/modelplane-v0-8)

@@ -16,7 +16,7 @@ My technical contribution and the wider team's work are different things. Trinid
 
 ## Platform lifecycle engineering preceded the director role
 
-Project Pacific placed declarative Kubernetes controllers between desired cluster objects and underlying vSphere infrastructure. VM Service extended this approach to virtual machines, and the open [VM Operator API](https://github.com/vmware-tanzu/vm-operator-api) illustrates declarative resource configuration and observed status. Storage, networking and compute dependencies must converge through controller reconciliation. I was a technical lead on the cluster lifecycle and later VM Operator/GPU enablement work; these assignments predate AI Labs. The [public VM Operator repository](https://github.com/vmware-tanzu/vm-operator) is evidence of the team project, not a claim I alone authored it.
+Project Pacific placed declarative Kubernetes controllers between desired cluster objects and underlying vSphere infrastructure. VM Service extended this approach to virtual machines, and the open [VM Operator API](https://github.com/vmware-tanzu/vm-operator-api) illustrates declarative resource configuration and observed status. Storage, networking and compute dependencies must converge through controller reconciliation. I was a technical lead on the cluster lifecycle and later VM Operator/GPU enablement work. These assignments predate AI Labs. The [public VM Operator repository](https://github.com/vmware-tanzu/vm-operator) is evidence of the team project, not a claim I alone authored it.
 
 ## Research-to-product delivery
 
@@ -24,18 +24,17 @@ For Trinidad I built the eBPF telemetry sensor and led the project. Yujing Chen'
 
 As director I combined investment decisions and technical delivery with hiring, budgeting and organization leadership. Keswick/edge, AI infrastructure and generative applications had different product-transfer and technical constraints. The [engineering note](../engineering/vmware-leadership.md) records the exact periods and team artifacts, rather than folding earlier hands-on platform engineering into the later management tenure.
 
-## Architecture and evidence
+## Architecture
 
 ![VMware | progression from platform to portfolio](../diagrams/vmware-leadership.svg)
 
 *A career and program map, not a software topology. Dates distinguish platform assignments from organization leadership and the overlapping acting role.* [Diagram source](../diagrams/vmware-leadership.dot).
 
-
-## Sources and related work
+## Sources
 
 - [Career history](../hiring/Dennis-Ramdass-Resume.md)
 - [Project Trinidad federated-learning experiments, Yujing Chen](https://blogs.vmware.com/opensource/2022/08/31/federated-learning-with-openfl-for-microservices-applications-2/)
 - [Anomalous API calls patent application](https://patents.google.com/patent/US20230409714A1/en)
 - [Anomaly detection for microservices application](https://patents.google.com/patent/US20230409412A1/en)
 - [Model adaptation program](model-adaptation.md)
-- [Engineering deep dive](../engineering/vmware-leadership.md)
+- [Engineering notes](../engineering/vmware-leadership.md)

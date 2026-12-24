@@ -1,10 +1,10 @@
-# A startup pivot to cloud threat defense — Engineering document
+# A startup pivot to cloud threat defense (engineering notes)
 
 **Context:** Bracket Computing · May 2014–May 2018
 
 **My role:** Staff Software Engineer; technical lead and forward-deployed engineer
 
-[Architecture diagram and case study](../case-studies/secure-cloud.md) · [Editable diagram](../diagrams/secure-cloud.dot)
+[Case study and diagram](../case-studies/secure-cloud.md) · [Diagram source](../diagrams/secure-cloud.dot)
 
 ## Architectural evidence
 
@@ -16,7 +16,7 @@ My historical role involved initiating and leading the Server Guard POC, cloud m
 
 Moving enforcement outside applications trades deployment friction and tampering concerns for a harder platform integration problem: collecting meaningful security observations at the right layer while managing workload compatibility and operational effects. Demonstrating detection without application instrumentation was central to the proof of concept. No deployment-specific performance or security test results are released here.
 
-## Sources and related work
+## Sources
 
 - [Threat defense patent](https://patents.google.com/patent/US9892256B1/en)
 - [Tag-based network policy patent](https://patents.google.com/patent/US10652281B1/en)

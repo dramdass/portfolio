@@ -1,10 +1,10 @@
-# A business analyst agent that writes code against data — Engineering document
+# A business analyst agent that writes code against data (engineering notes)
 
-**Context:** Tako · Jul 2024–Jan 2026 (employment; stage dates not specified)
+**Context:** Tako · Jul 2024–Jan 2026 (employment)
 
-**My role:** Founding engineer; business analyst agent development
+**My role:** Founding engineer, business analyst agent development
 
-[Architecture diagram and case study](../case-studies/tako-business-analyst.md) · [Editable diagram](../diagrams/tako-business-analyst.dot)
+[Case study and diagram](../case-studies/tako-business-analyst.md) · [Diagram source](../diagrams/tako-business-analyst.dot)
 
 ## Data-to-result boundary
 
@@ -16,9 +16,9 @@ The diagram illustrates the established functional relationships, not proprietar
 
 Suppose a business wants month-over-month revenue growth by region, comparing comparable periods and showing the driver of change. One acceptable computation would retrieve aligned region/month rows; exclude incomplete periods; aggregate revenue in the same currency; calculate relative growth with zero-baseline handling; and return both the table and its chart. The visual discrepancy from incomplete or duplicated rows is a deterministic error regardless of whether a model writes polished prose.
 
-A useful benchmark would persist source rows, generated code, result and testable expected responses. That is proposed evaluation methodology, not a claim that a particular benchmark had that form in the historical product. The historical résumé establishes JIT code-based analysis and reproducible outputs, and records <5s p90 response latency on the analyst/visualization agent. It does not give the timing distribution, workload mix or task-success rate. This preserves the boundary between the real capability and how I would verify it today.
+A proposed benchmark would preserve source rows, code, results and expected responses. The historical résumé records JIT code-based analysis, reproducible outputs and <5s p90 response latency for the analyst/visualization agent. The workload mix and task-success rate are unpublished.
 
-## Sources and related work
+## Sources
 
 - [Tako Connect analytics product](https://tako.com/tako-connect/)
 - [Current public Tako Agent API](https://developer.tako.com/agent/)

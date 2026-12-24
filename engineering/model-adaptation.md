@@ -1,10 +1,10 @@
-# Fine-tuning, retrieval and model adaptation — Engineering document
+# Fine-tuning, retrieval and model adaptation (engineering notes)
 
 **Context:** VMware AI Labs · Mar 2022–Jul 2024 (director tenure)
 
 **My role:** Director of Engineering; technical oversight and architecture
 
-[Architecture diagram and case study](../case-studies/model-adaptation.md) · [Editable diagram](../diagrams/model-adaptation.dot)
+[Case study and diagram](../case-studies/model-adaptation.md) · [Diagram source](../diagrams/model-adaptation.dot)
 
 ## Program scope
 
@@ -18,7 +18,7 @@ A model adaptation dossier would be incomplete without base model and version; t
 
 I separate program outcomes (what the team worked on and my leadership) from scientific outcomes (measured lift or reproducibility of model adaptation). I won't claim PEFT, specific hyperparameters or a successful numerical comparison unless I can point to the actual experiment.
 
-## Sources and related work
+## Sources
 
 - [Career history](../hiring/Dennis-Ramdass-Resume.md)
 - [Related leadership case](vmware-leadership.md)

@@ -1,14 +1,14 @@
-# Tako: from fast search to proactive AI intelligence — Engineering document
+# Tako: real-time search and data agents (engineering notes)
 
 **Context:** Tako · Jul 2024–Jan 2026
 
-**My role:** Founding engineer; search, applied AI, evaluation and product delivery
+**My role:** Founding engineer, search, applied AI, evaluation and product delivery
 
-[Architecture diagram and case study](../case-studies/tako.md) · [Editable diagram](../diagrams/tako.dot)
+[Case study and diagram](../case-studies/tako.md) · [Diagram source](../diagrams/tako.dot)
 
 ## Four layers, four evaluation boundaries
 
-This is a product evolution, not a deployment topology. A particular request need not traverse all four systems.
+The systems were built in succession.
 
 | Capability | Concrete work | Evidence boundary |
 |---|---|---|
@@ -21,11 +21,11 @@ The product served more than 10 million queries through two integrations during 
 
 ## Why separate them?
 
-A customer-facing deadline prevents a synchronous path from doing arbitrary long reasoning. Entity/metric ambiguity is a retrieval problem before it is a generation problem. Novel analytical questions need actual computation and data lineage. Proactive agents add a decision about whether to spend computation and interrupt a user. Combining those distinct contracts into one generic LLM benchmark would obscure what each one is for.
+The search API has a fixed deadline. Retrieval must resolve entities and metrics before generation. Analysis requires computation and data lineage. The proactive agent must decide when to spend resources and interrupt users.
 
-Current Tako product documents illustrate the public-facing structured-data and graph interfaces; they are not evidence that a particular version of the current implementation is identical to my historical work. The following linked deep dives identify what I built versus what would need additional cleared artifacts for a more precise historical reconstruction.
+The linked public documentation describes current interfaces. The individual case studies distinguish historical work from proposed evaluation methods.
 
-## Sources and related work
+## Sources
 
 - [Public Tako Search API](https://docs.tako.com/api-reference/search-v3)
 - [Public Tako Data Graph documentation](https://docs.tako.com/documentation/integrating-tako/data-graph/overview)

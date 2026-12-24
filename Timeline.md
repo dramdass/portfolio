@@ -1,6 +1,6 @@
 # Career and project chronology
 
-Employment dates are from my historical résumés; article dates identify publication, not necessarily first implementation or release. Projects within a role may overlap. Individual dates for the four Tako capabilities have not been specified.
+Employment dates come from historical résumés. Article dates are publication dates. Individual dates for Tako capabilities are unpublished.
 
 | Period | Role and work |
 |---|---|
@@ -21,6 +21,7 @@ Employment dates are from my historical résumés; article dates identify public
 | Jun 1, 2026 (public commit) | [BioBrain](case-studies/biobrain.md), independent public research prototype |
 | Nov 25, 2026 (public commit) | [Model-release review](case-studies/model-release-review.md), independent draft RFCs |
 | Dec 10, 2026 (public commit) | [ATIF-evals v0.1.1](case-studies/atif-evals.md), independent open-source tooling |
+| Dec 24, 2026 | [ATIF Analytics](https://github.com/dramdass/atif-analytics), local-first collaboration measurements and [live website](https://dramdass.com/chat-analytics/) |
 
 ## 2026 publications
 

@@ -14,16 +14,15 @@ The work is a draft for comment, not a deployed compliance process, certificatio
 
 The proposed release review is bound to a version, baseline and criteria agreed before testing. The Model Card should link evidence, identify reviewer roles and record changes made because of review. The RFC pairs affected users with eval leads, operators with downstream deployers, users with maintainers, and affected participants with a facilitator outside the model team.
 
-In the draft process, missing required review, insufficient evidence or unresolved objections hold a release; a narrower scope can be approved with reasons. The record is updated after rollout, material changes and retirement. The [RFC](https://github.com/dramdass/model-release-review/blob/main/rfcs/0002-model-card-release-review.md) proposes a pilot in one publisher's card while documentation maintainers consider the change. This is an open proposal, not adoption by Hugging Face, a functioning committee, or a real model's evaluation result.
+In the draft process, missing required review, insufficient evidence or unresolved objections hold a release. A narrower scope can be approved with reasons. The record is updated after rollout, material changes and retirement. The [RFC](https://github.com/dramdass/model-release-review/blob/main/rfcs/0002-model-card-release-review.md) proposes a pilot in one publisher's card while documentation maintainers consider the change. This is an open proposal, not adoption by Hugging Face, a functioning committee, or a real model's evaluation result.
 
-## Architecture and evidence
+## Architecture
 
 ![Release review | claims, evidence and affected people](../diagrams/model-release-review.svg)
 
 *Proposed review framework. No actual model performance, certification or deployment is claimed.* [Diagram source](../diagrams/model-release-review.dot).
 
-
-## Sources and related work
+## Sources
 
 - [Public RFCs](https://github.com/dramdass/model-release-review)
 - [Model-card release review](https://github.com/dramdass/model-release-review/blob/main/rfcs/0002-model-card-release-review.md)
