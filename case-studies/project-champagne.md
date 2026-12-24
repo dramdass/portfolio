@@ -15,6 +15,13 @@ My authored parts were the build-security evaluation and the serving-capacity st
 
 The broader seven-week project was team work. Parts 1, 2 and 6 were Sumbry's; Part 4 was Dalorion Johnson's. All six parts are in [Selected Writing](../Writing.md).
 
+## Architecture and evidence
+
+![Project Champagne | engineering feedback loop](../diagrams/project-champagne.svg)
+
+*The two studies measure different properties of the same serving stack. Passing either one alone is insufficient to qualify a configuration.* [Diagram source](../diagrams/project-champagne.dot).
+
+
 ## Sources and related work
 
 - [Project Champagne Part 3: original evaluation](https://www.upbound.io/blog/drinking-our-own-champagne-part-3-use-case-1-the-build-security-agent)

@@ -15,8 +15,12 @@ Employment dates are from my historical résumés; article dates identify public
 | Mar 2022–Jul 2024 | VMware AI Labs Director; Trinidad, Keswick, enterprise GenAI, RAG, fine-tuned coding models; acting Senior Director May–Sep 2023 |
 | Jul 2024–Jan 2026 | Tako founding engineer. Ordered capabilities: real-time search API → semantic search agent → JIT warehouse analyst → proactive agent |
 | Dec 12 2024 / 2025 | PickLLM preprint / AAAI SEAS workshop. Publication dates overlap the Tako period, but the paper is VMware/Broadcom-affiliated research, not a Tako project. |
+| Dec 4, 2025 (public commit) | [AgentFleet](case-studies/agentfleet.md), independent open-source prototype during the Tako employment period |
 | Mar 2026–present | Upbound Principal AI Engineer and Modelplane maintainer |
-| 2026, independent work | OutcomeRouter/Open Harness Bench and world-model research; parallel independent projects, not Upbound products |
+| 2026, independent work | [OutcomeRouter/Open Harness Bench](case-studies/agent-evals.md) and [world-model research](case-studies/world-models.md), independent of employer projects |
+| Jun 1, 2026 (public commit) | [BioBrain](case-studies/biobrain.md), independent public research prototype |
+| Nov 25, 2026 (public commit) | [Model-release review](case-studies/model-release-review.md), independent draft RFCs |
+| Dec 10, 2026 (public commit) | [ATIF-evals v0.1.1](case-studies/atif-evals.md), independent open-source tooling |
 
 ## 2026 publications
 

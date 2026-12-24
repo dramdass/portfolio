@@ -1,0 +1,24 @@
+digraph architecture {
+graph [bgcolor="#ffffff", pad="0.24", rankdir=TB, nodesep="0.35", ranksep="0.48", splines=polyline, fontname="DejaVu Sans", labelloc=t, label="Day-zero inference | comparable measurement paths\nPublished experiment · December 2026", fontsize=18, fontcolor="#14243b"];
+node [shape=box, style="rounded,filled", color="#91a6bf", fillcolor="#eef4fb", fontcolor="#152d4e", fontname="DejaVu Sans", fontsize=13, margin="0.20,0.13", penwidth=1.3];
+edge [color="#587087", fontcolor="#43566a", fontname="DejaVu Sans", fontsize=10, arrowsize=0.72, penwidth=1.35];
+n0 [label="BYO EKS\nSpot B300 pool · DRA", fillcolor="#e0eeff", color="#427ac3"];
+n1 [label="Modelplane control plane\ndeploy · place · expose"];
+n2 [label="Muse Spark Open\nSGLang · 4 GPUs"];
+n3 [label="Amazon Ergo\nvLLM · 8 GPUs"];
+n4 [label="Shared endpoint demo\ngateway path"];
+n5 [label="AgentX in-cluster replay\ndirect engine path"];
+n6 [label="Simulated Muse decoding\n49,097 total tok/s/GPU"];
+n7 [label="Real Muse decoding\n44,806 total tok/s/GPU\n305 output tok/s/GPU", fillcolor="#e6f2ee", color="#57a18a"];
+n0 -> n1;
+n1 -> n2;
+n1 -> n3;
+n2 -> n4;
+n3 -> n4;
+n5 -> n2 [label="load"];
+n5 -> n3 [label="load"];
+n2 -> n6 [label="simulation"];
+n2 -> n7 [label="actual decoding"];
+{rank=same; n2; n3;}
+{rank=same; n6; n7;}
+}

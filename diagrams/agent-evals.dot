@@ -1,0 +1,21 @@
+digraph architecture {
+graph [bgcolor="#ffffff", pad="0.24", rankdir=TB, nodesep="0.35", ranksep="0.48", splines=polyline, fontname="DejaVu Sans", labelloc=t, label="OutcomeRouter | independent acceptance boundary\nPublic implementation and formal model · 2026", fontsize=18, fontcolor="#14243b"];
+node [shape=box, style="rounded,filled", color="#91a6bf", fillcolor="#eef4fb", fontcolor="#152d4e", fontname="DejaVu Sans", fontsize=13, margin="0.20,0.13", penwidth=1.3];
+edge [color="#587087", fontcolor="#43566a", fontname="DejaVu Sans", fontsize=10, arrowsize=0.72, penwidth=1.35];
+n0 [label="Task + acceptance contract\nversioned criteria", fillcolor="#e0eeff", color="#427ac3", fillcolor="#fff4dd", color="#c2913f"];
+n1 [label="Worker / agent harness\nexecute against task"];
+n2 [label="Independent checks\nevaluate observed result", fillcolor="#fff4dd", color="#c2913f"];
+n3 [label="Settlement model\napproval binds contract version", fillcolor="#fff4dd", color="#c2913f"];
+n4 [label="Passing outcome\neligible for payment once"];
+n5 [label="Failed result\nno settlement"];
+n6 [label="Evaluation report\npass rate + total cost per pass", fillcolor="#e6f2ee", color="#57a18a"];
+n0 -> n1;
+n0 -> n2 [label="fixed checks"];
+n1 -> n2 [label="artifacts"];
+n2 -> n3 [label="check result"];
+n3 -> n4 [label="approved and pass"];
+n3 -> n5 [label="fail"];
+n4 -> n6;
+n5 -> n6 [label="include failed spend"];
+{rank=same; n4; n5;}
+}

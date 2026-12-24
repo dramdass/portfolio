@@ -14,6 +14,13 @@ Three programs illustrate the changing scope:
 
 My technical contribution and the wider team's work are different things. Trinidad's federated-learning research was led by the team's ML specialists; its public write-up credits Yujing Chen. The leadership challenge was creating an organization that could investigate specialized technologies, make investment and transfer decisions and work with receiving teams.
 
+## Architecture and evidence
+
+![VMware | progression from platform to portfolio](../diagrams/vmware-leadership.svg)
+
+*A career and program map, not a software topology. Dates distinguish platform assignments from organization leadership and the overlapping acting role.* [Diagram source](../diagrams/vmware-leadership.dot).
+
+
 ## Sources and related work
 
 - [Career history](../hiring/Dennis-Ramdass-Resume.md)

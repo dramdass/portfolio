@@ -12,7 +12,16 @@ I am investigating bounded memory, probing and the difference between identifyin
 
 The work is unpublished. I am not making claims about novelty, trained model performance, accepted results or benchmark ranking. This is a research direction, not a completed engineering case study.
 
+## Architecture and evidence
+
+![World-model research | information versus action](../diagrams/world-models.svg)
+
+*This is a research question and evaluation framework, not a released algorithm, benchmark result or trained system.* [Diagram source](../diagrams/world-models.dot).
+
+
 ## Sources and related work
+
+- [BioBrain: separate public prototype](biobrain.md)
 
 - [Career history](../hiring/Dennis-Ramdass-Resume.md)
 - [Engineering deep dive](../engineering/world-models.md)

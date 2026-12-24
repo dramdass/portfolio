@@ -10,6 +10,13 @@ The distinction is important. Correct analysis is necessary but not sufficient f
 
 I built the agent after the warehouse analyst. The exact runtime, event sources and alert-quality metrics are not public. The engineering note explains the additional evaluation boundary that makes the system different from on-demand analysis.
 
+## Architecture and evidence
+
+![Proactive intelligence | act or remain quiet](../diagrams/tako-proactive-agent.svg)
+
+*Only always-on proactive analysis is confirmed. Triggers, state, filtering and notification policies are illustrative engineering decisions, not asserted Tako internals.* [Diagram source](../diagrams/tako-proactive-agent.dot).
+
+
 ## Sources and related work
 
 - [Analyst agent](tako-business-analyst.md)

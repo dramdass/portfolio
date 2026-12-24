@@ -10,6 +10,13 @@ The hard product decision was which behavior to adapt, and which knowledge shoul
 
 The historical fine-tuning work is accurately represented here as a program I led. I have not provided a cleared model checkpoint, dataset, training recipe, adaptation method or quantitative model-lift evidence. Until those exist this is a leadership and technical direction case, not an experimental training report.
 
+## Architecture and evidence
+
+![Model adaptation | behavior and knowledge](../diagrams/model-adaptation.svg)
+
+*The VMware program included RAG and fine-tuned coding models. The illustrated evaluation and combination are a framework, not a claim about the training pipeline, model sizes or historical metrics.* [Diagram source](../diagrams/model-adaptation.dot).
+
+
 ## Sources and related work
 
 - [Career history](../hiring/Dennis-Ramdass-Resume.md)

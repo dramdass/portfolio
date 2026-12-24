@@ -4,18 +4,14 @@
 
 **My role:** Core maintainer; API design, serving experiments and release writing
 
+## Architecture diagram
+
+![Modelplane | fleet and workload API](../diagrams/modelplane.svg)
+
+*The API separates platform fleet configuration from application workloads. Request routing and declarative reconciliation are separate planes.* [Diagram source](../diagrams/modelplane.dot).
+
 ## Control plane and data plane
 
-```mermaid
-flowchart LR
-  A[Platform: InferenceCluster / InferenceClass] --> C[Crossplane-based control cluster]
-  B[Developer: ModelDeployment / ModelService] --> C
-  C --> D[ModelReplica / ModelEndpoint]
-  E[Client] --> F[Control-plane Gateway API gateway]
-  F --> G[Workload-cluster gateway]
-  G --> H[Engine pods]
-  D --> G
-```
 
 The control cluster has no accelerators. Desired resource composition and placement are distinct from the request data path. Both gateways can rewrite the route so the external model name stays stable when engine names change. Devices are selected using counts and CEL predicates, independent of the provisioning provider.
 

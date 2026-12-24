@@ -4,6 +4,12 @@
 
 **My role:** Co-author with Dimitrios Sikeridis and Pranay Pareek
 
+## Architecture diagram
+
+![PickLLM | learning a selection policy](../diagrams/pickllm.svg)
+
+*The policy learns from measured outcomes under weighted quality, latency and cost. Reported savings depend on the comparison baseline.* [Diagram source](../diagrams/pickllm.dot).
+
 ## Router formulation
 
 Let a model selection be an action. The experiment computes a weighted reward from response quality, cost and latency. A selection algorithm updates action probabilities or values based on observations and can concentrate on one model across a session. That is a model-selection approach, not additional foundation-model training.

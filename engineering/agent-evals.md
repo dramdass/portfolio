@@ -4,6 +4,12 @@
 
 **My role:** Founder, independent side project; evaluation design
 
+## Architecture diagram
+
+![OutcomeRouter | independent acceptance boundary](../diagrams/agent-evals.svg)
+
+*Open Harness Bench supplies 539 validated tasks; the formal model checks settlement invariants. The diagram is not a claim that private commercial routing is public or production deployed.* [Diagram source](../diagrams/agent-evals.dot).
+
 ## Open components
 
 | Artifact | What it establishes |

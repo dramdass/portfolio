@@ -4,6 +4,12 @@
 
 **My role:** Principal AI Engineer; deployment, benchmark and published analysis
 
+## Architecture diagram
+
+![Day-zero inference | comparable measurement paths](../diagrams/new-models.svg)
+
+*The dashboard and benchmark use distinct data paths. Simulated accepted-draft throughput must not be conflated with actual generated-token throughput.* [Diagram source](../diagrams/new-models.dot).
+
 ## Deployment boundary
 
 | Model | Engine | Checkpoint | GPUs | Benchmark sessions |

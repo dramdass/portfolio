@@ -1,0 +1,19 @@
+digraph architecture {
+graph [bgcolor="#ffffff", pad="0.24", rankdir=TB, nodesep="0.35", ranksep="0.48", splines=polyline, fontname="DejaVu Sans", labelloc=t, label="Release review | claims, evidence and affected people\nDraft RFC · November 2026 · conceptual", fontsize=18, fontcolor="#14243b"];
+node [shape=box, style="rounded,filled", color="#91a6bf", fillcolor="#eef4fb", fontcolor="#152d4e", fontname="DejaVu Sans", fontsize=13, margin="0.20,0.13", penwidth=1.3];
+edge [color="#587087", fontcolor="#43566a", fontname="DejaVu Sans", fontsize=10, arrowsize=0.72, penwidth=1.35];
+n0 [label="Proposed model release\nobjective + claims", fillcolor="#e0eeff", color="#427ac3"];
+n1 [label="Evidence\nmeasures · limitations · failures"];
+n2 [label="Affected participants\ncosts · risks · opportunities"];
+n3 [label="Review principles\nfairness · resilience\nempowerment · collaboration"];
+n4 [label="Decision record\nrationale · disagreements · trade-offs"];
+n5 [label="Revisit\nnew evidence or changed outcomes", fillcolor="#e6f2ee", color="#57a18a"];
+n0 -> n1;
+n0 -> n2;
+n1 -> n3;
+n2 -> n3;
+n3 -> n4;
+n4 -> n5;
+n5 -> n3 [label="re-evaluate"];
+{rank=same; n1; n2;}
+}

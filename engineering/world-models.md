@@ -4,6 +4,12 @@
 
 **My role:** Independent research exploration
 
+## Architecture diagram
+
+![World-model research | information versus action](../diagrams/world-models.svg)
+
+*This is a research question and evaluation framework, not a released algorithm, benchmark result or trained system.* [Diagram source](../diagrams/world-models.dot).
+
 ## Research note: information and action budgets
 
 An agent sees only a portion of its environment. Sometimes it can discard an observation because a low-cost probe can recover the missing information; sometimes the probe consumes a scarce move or changes the state irreversibly.

@@ -14,6 +14,13 @@ Across 13 local scan/plan/fix cases, three trials per model, MiMo-V2.6-Flash and
 
 The result is a concrete way to choose model, harness and serving changes separately, instead of interpreting every failed run as a model defect.
 
+## Architecture and evidence
+
+![Build-security evaluation | independent acceptance](../diagrams/build-security-agent.svg)
+
+*The grader tests outcomes, not persuasive plans. Mutation controls test whether the grader itself detects a wrong artifact.* [Diagram source](../diagrams/build-security-agent.dot).
+
+
 ## Sources and related work
 
 - [Project Champagne Part 3: original evaluation](https://www.upbound.io/blog/drinking-our-own-champagne-part-3-use-case-1-the-build-security-agent)

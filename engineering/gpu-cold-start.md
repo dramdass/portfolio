@@ -4,6 +4,12 @@
 
 **My role:** Modelplane maintainer; worked with Nic Cope and upstream contributors
 
+## Architecture diagram
+
+![Inference readiness | checkpoint and restore](../diagrams/gpu-cold-start.svg)
+
+*The measured cold-start components sum to 110 seconds; snapshot creation is a separate one-time cost. The three restored readiness measurements are individual runs.* [Diagram source](../diagrams/gpu-cold-start.dot).
+
 ## Experiment
 
 Qwen3-8B, vLLM 0.35, one L4, EKS, EFS for weights/checkpoint; filesystem cache cleared between runs. Measured elapsed pod creation to Ready, including container setup, API process and engine startup. vLLM sleep-mode checkpoint/resume routes let Snapshot preserve the initialized GPU workload.
@@ -28,6 +34,12 @@ In a distinct vLLM 0.31 loader experiment, Model Streamer and default both reach
 ## Decision
 
 Each restore saved ~89s in the test. Capture overhead is separate; storage, transfer bandwidth, compatible-node availability and expected replacement frequency determine the economics. Treat one cold measurement as directional until repeated on representative workloads. The key and normal-start fallback are orchestration design requirements, not established production results.
+
+## Measured results
+
+![Measured cold readiness and three separate checkpoint restore runs.](../diagrams/cold-start-results.svg)
+
+*Measured cold readiness and three separate checkpoint restore runs.*
 
 ## Sources and related work
 

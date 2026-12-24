@@ -1,0 +1,19 @@
+digraph architecture {
+graph [bgcolor="#ffffff", pad="0.24", rankdir=TB, nodesep="0.35", ranksep="0.48", splines=polyline, fontname="DejaVu Sans", labelloc=t, label="VMware | progression from platform to portfolio\nCareer chronology · 2018–2024", fontsize=18, fontcolor="#14243b"];
+node [shape=box, style="rounded,filled", color="#91a6bf", fillcolor="#eef4fb", fontcolor="#152d4e", fontname="DejaVu Sans", fontsize=13, margin="0.20,0.13", penwidth=1.3];
+edge [color="#587087", fontcolor="#43566a", fontname="DejaVu Sans", fontsize=10, arrowsize=0.72, penwidth=1.35];
+n0 [label="May–Dec 2018\nAppDefense", fillcolor="#e0eeff", color="#427ac3"];
+n1 [label="Jan 2019–Jun 2020\nProject Pacific"];
+n2 [label="Jun 2020–Feb 2021\nVM Service"];
+n3 [label="Feb 2021 onward\nThunder · VM Operator · GPU"];
+n4 [label="Mar 2022–Jul 2024\nDirector, AI Labs Americas\n15 → 25 engineers"];
+n5 [label="Program tracks\nTrinidad · AI/ML infrastructure\nGenAI applications"];
+n6 [label="May–Sep 2023\nActing Senior Director", fillcolor="#e6f2ee", color="#57a18a"];
+n0 -> n1;
+n1 -> n2;
+n2 -> n3;
+n3 -> n4;
+n4 -> n5 [label="technical portfolio"];
+n4 -> n6 [label="concurrent scope"];
+{rank=same; n5; n6;}
+}

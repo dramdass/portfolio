@@ -12,6 +12,13 @@ The conceptual change was from selecting a preexisting result to creating an ins
 
 I have not disclosed warehouse credentials, customer datasets, execution policy internals or historical task-success statistics. My earlier résumé reports <5 seconds p90 on the analyst and visualization agent; the complete measurement conditions are not disclosed. Public product documentation describes current structured analytics capabilities, while this write-up covers the historical work.
 
+## Architecture and evidence
+
+![Analyst agent | just-in-time analysis](../diagrams/tako-business-analyst.svg)
+
+*The confirmed components are a semantic data layer, generated code, warehouse data and sandbox execution. Exact tools and safeguards are not released.* [Diagram source](../diagrams/tako-business-analyst.dot).
+
+
 ## Sources and related work
 
 - [Tako Connect analytics product](https://tako.com/tako-connect/)

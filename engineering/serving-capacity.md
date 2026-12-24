@@ -4,6 +4,12 @@
 
 **My role:** Principal AI Engineer; serving evaluation and publication
 
+## Architecture diagram
+
+![Serving capacity | replay and acceptance](../diagrams/serving-capacity.svg)
+
+*A replay client drives the application-shaped load; telemetry determines the acceptance boundary. Twenty sessions was the last tested stress step, not a maximum-capacity claim.* [Diagram source](../diagrams/serving-capacity.dot).
+
 ## Workload and acceptance contract
 
 Two weeks of pilot observation informed the workload profile. The baseline was 16 RTX PRO 6000 GPUs, one multi-node vLLM deployment, prefix caching and multi-token prediction. Median prompt length was 59K tokens; p90 was 125K. For repeated load, the test used public AgentX coding traces, with long- and short-prompt cohorts and a mix approximating pilot traffic. AgentX is closed loop: a slower configuration gets fewer requests.
@@ -39,6 +45,12 @@ The nominal capacity cost uses $28.80/hour for 16 GPUs and $57.60/hour for 32. T
 ## Limits
 
 One sweep per recipe; synthetic trace tokens alter draft acceptance. The upper ceiling was not measured. The proposed rollout was a live canary with correctness tests running concurrently under load. This distinction matters because the study found tool-call errors that latency metrics did not expose.
+
+## Measured results
+
+![Observed passing session counts and GPU cost per passing session-hour across the tested serving recipes.](../diagrams/capacity-results.svg)
+
+*Observed passing session counts and GPU cost per passing session-hour across the tested serving recipes.*
 
 ## Sources and related work
 

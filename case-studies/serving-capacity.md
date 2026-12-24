@@ -14,6 +14,19 @@ Two SGLang copies on four nodes (32 RTX PRO 6000 GPUs) passed through twenty sim
 
 [Full experiment and raw decision criteria below](../engineering/serving-capacity.md).
 
+## Architecture and evidence
+
+![Serving capacity | replay and acceptance](../diagrams/serving-capacity.svg)
+
+*A replay client drives the application-shaped load; telemetry determines the acceptance boundary. Twenty sessions was the last tested stress step, not a maximum-capacity claim.* [Diagram source](../diagrams/serving-capacity.dot).
+
+
+## Measured results
+
+![Observed passing session counts and GPU cost per passing session-hour across the tested serving recipes.](../diagrams/capacity-results.svg)
+
+*Observed passing session counts and GPU cost per passing session-hour across the tested serving recipes.*
+
 ## Sources and related work
 
 - [Project Champagne Part 5: original experiment](https://www.upbound.io/blog/drinking-our-own-champagne-part-5-what-does-it-take-to-grow-a-self-hosted-coding-model-from-pilot-to-team)

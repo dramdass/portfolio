@@ -4,6 +4,12 @@
 
 **My role:** Master's researcher; later senior software engineer
 
+## Architecture diagram
+
+![Bayesian diagnosis | combine expertise and evidence](../diagrams/bayesian-diagnosis.svg)
+
+*Logical reconstruction of the thesis method; no historical diagnostic engine accuracy or deployment claim.* [Diagram source](../diagrams/bayesian-diagnosis.dot).
+
 ## Archived technical problem
 
 Problems in complex storage systems may have multiple possible causes and little training data for each. The thesis examines deriving Bayesian-network parameters from expert domain knowledge in a way that controls the human elicitation burden. A Bayesian network represents dependencies and conditional probabilities, allowing inference about diagnoses under uncertain evidence.

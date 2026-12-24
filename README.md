@@ -4,6 +4,8 @@ I'm a Principal AI Engineer at Upbound and an independent AI consultant. I build
 
 [Website](https://dramdass.com) · [Résumé (PDF)](hiring/Dennis-Ramdass-Resume.pdf) · [Résumé (Markdown)](hiring/Dennis-Ramdass-Resume.md) · [Selected writing](Writing.md) · [Career & project timeline](Timeline.md)
 
+[Architecture diagram gallery](diagrams/README.md) · 24 evidence-scoped diagrams, with editable sources.
+
 ## Start here
 
 These are the strongest documented examples of my work. Each pairs a concise case with a deeper engineering note and links to original sources.
@@ -31,6 +33,13 @@ These are the strongest documented examples of my work. Each pairs a concise cas
 - [Semantic search with graph and classifiers](case-studies/tako-search-agent.md) · [Engineering](engineering/tako-search-agent.md)
 - [Warehouse-backed business analyst agent](case-studies/tako-business-analyst.md) · [Engineering](engineering/tako-business-analyst.md)
 - [Always-on proactive agent](case-studies/tako-proactive-agent.md) · [Scope note](engineering/tako-proactive-agent.md)
+
+## Open-source agent research and evaluation tooling
+
+- [ATIF-evals: traces to calibrated benchmarks](case-studies/atif-evals.md) · [Engineering](engineering/atif-evals.md)
+- [AgentFleet: parallel engineering tournaments](case-studies/agentfleet.md) · [Engineering](engineering/agentfleet.md)
+- [BioBrain: symbolic active inference](case-studies/biobrain.md) · [Engineering](engineering/biobrain.md)
+- [Model-release review RFC](case-studies/model-release-review.md) · [Engineering](engineering/model-release-review.md)
 
 ## Independent research and prior engineering
 

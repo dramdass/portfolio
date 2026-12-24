@@ -4,6 +4,12 @@
 
 **My role:** Principal AI Engineer; authored evaluation and findings
 
+## Architecture diagram
+
+![Build-security evaluation | independent acceptance](../diagrams/build-security-agent.svg)
+
+*The grader tests outcomes, not persuasive plans. Mutation controls test whether the grader itself detects a wrong artifact.* [Diagram source](../diagrams/build-security-agent.dot).
+
 ## Evaluation contract
 
 Rather than score an answer with another LLM, Inspect starts the real skill container against pinned Go modules and a fixed Grype database. Intermediate files flow between skills; the grader computes the required dependency versions from the scan report, inspects actual modified files, re-scans after a fix, checks source state and verifies no unintended Git commits. Four local stages are gradable; remote publishing was excluded.

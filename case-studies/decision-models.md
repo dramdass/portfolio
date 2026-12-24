@@ -18,6 +18,19 @@ The five-check policy removed most false positives (55 down to 3). By contrast, 
 
 The cost comparison uses saturated local GPU throughput against API list pricing, not a fully loaded TCO. A large open model, MiMo, was similarly priced on the task. The interesting result isn't that small models always win; it's that task structure and the policy rule determine whether decomposition pays off.
 
+## Architecture and evidence
+
+![Decision model | separate signal from policy](../diagrams/decision-models.svg)
+
+*This documents the spam architecture; the toxicity experiment exposed why a broad OR policy can reduce accuracy. Classification policy is inspectable and replaceable.* [Diagram source](../diagrams/decision-models.dot).
+
+
+## Measured results
+
+![Balanced spam benchmark accuracy and estimated fully queued decision cost; cost is workload dependent.](../diagrams/decision-results.svg)
+
+*Balanced spam benchmark accuracy and estimated fully queued decision cost; cost is workload dependent.*
+
 ## Sources and related work
 
 - [Decision-model experiment](https://modelplane.ai/blog/decision-models-on-modelplane)

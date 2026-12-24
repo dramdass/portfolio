@@ -12,6 +12,13 @@ On 28 FLEURS clips, the error rate across seven runs was 11.46–11.73%, compare
 
 A scripted 63-second call made the failure concrete: the transcript confounded a letter and digit in a policy number and altered a surname. A valid-looking JSON claim could still be wrong. This was clean synthetic audio, not a real insurance claims evaluation or production automation result.
 
+## Architecture and evidence
+
+![Speech inference | multipart routing and extraction](../diagrams/speech-pipeline.svg)
+
+*The two-model workflow is a demonstration rather than a production claims system. The parity and direct-throughput tests use different measurement boundaries.* [Diagram source](../diagrams/speech-pipeline.dot).
+
+
 ## Sources and related work
 
 - [Transcribe 2 deployment and benchmark](https://modelplane.ai/blog/cohere-transcribe-2-day-zero)
