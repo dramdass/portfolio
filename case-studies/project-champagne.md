@@ -35,3 +35,5 @@ The studies qualified a candidate serving recipe for a canary. See the linked ca
 - [Project Champagne Part 5: original experiment](https://www.upbound.io/blog/drinking-our-own-champagne-part-5-what-does-it-take-to-grow-a-self-hosted-coding-model-from-pilot-to-team)
 - [Complete series](../Writing.md)
 - [Engineering notes](../engineering/project-champagne.md)
+
+[Recorded AI collaboration evidence](https://dramdass.com/chat-analytics/#project-project-champagne) (aggregate associations, not individual private traces or proof of outcomes).
