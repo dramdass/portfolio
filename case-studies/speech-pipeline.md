@@ -12,6 +12,12 @@ On 28 FLEURS clips, the error rate across seven runs was 11.46–11.73%, compare
 
 A scripted 63-second call made the failure concrete: the transcript confounded a letter and digit in a policy number and altered a surname. A valid-looking JSON claim could still be wrong. This was clean synthetic audio, not a real insurance claims evaluation or production automation result.
 
+## Changing the request contract
+
+Chat requests used JSON; transcription used multipart uploads. The old endpoint picker rejected them before the speech model saw them. [#728](https://github.com/modelplaneai/modelplane/pull/728) updated the picker and rendered configuration and added multipart path tests. [#733](https://github.com/modelplaneai/modelplane/pull/733) aligned RBAC, documentation and the example's upload limit with the picker's 32 MiB maximum. [#736](https://github.com/modelplaneai/modelplane/pull/736) replaced an obsolete scrape fixture with data from the new picker so metric changes would not silently escape CI.
+
+The experiment has three different evidence boundaries: multilingual transcription against a reference, direct GPU concurrency without the gateway, and an end-to-end structured claims demonstration. Even when a transcript is correct and extraction produces valid fields, identifiers can be wrong. The demo identified exactly that limitation. A production decision would require independently verifying records and measuring noisy, long audio and failed multipart requests. Read the [parity and throughput evidence](../engineering/speech-pipeline.md).
+
 ## Architecture and evidence
 
 ![Speech inference | multipart routing and extraction](../diagrams/speech-pipeline.svg)

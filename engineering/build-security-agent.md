@@ -4,11 +4,7 @@
 
 **My role:** Principal AI Engineer; authored evaluation and findings
 
-## Architecture diagram
-
-![Build-security evaluation | independent acceptance](../diagrams/build-security-agent.svg)
-
-*The grader tests outcomes, not persuasive plans. Mutation controls test whether the grader itself detects a wrong artifact.* [Diagram source](../diagrams/build-security-agent.dot).
+[Architecture diagram and case study](../case-studies/build-security-agent.md) · [Editable diagram](../diagrams/build-security-agent.dot)
 
 ## Evaluation contract
 

@@ -4,11 +4,7 @@
 
 **My role:** Author and research engineer
 
-## Architecture diagram
-
-![BioBrain | commit-and-monitor agent](../diagrams/biobrain.svg)
-
-*Logical dependencies of the eight components. The composer coordinates interactions; arrows denote information or decision flow, not direct inter-component calls.* [Diagram source](../diagrams/biobrain.dot).
+[Architecture diagram and case study](../case-studies/biobrain.md) · [Editable diagram](../diagrams/biobrain.dot)
 
 ## Public v0.2 architecture
 

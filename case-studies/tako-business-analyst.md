@@ -12,6 +12,12 @@ The conceptual change was from selecting a preexisting result to creating an ins
 
 I have not disclosed warehouse credentials, customer datasets, execution policy internals or historical task-success statistics. My earlier résumé reports <5 seconds p90 on the analyst and visualization agent; the complete measurement conditions are not disclosed. Public product documentation describes current structured analytics capabilities, while this write-up covers the historical work.
 
+## Make computation part of the answer
+
+The data layer supplies the meaning of warehouse measures and the agent generates and executes code in a sandbox. A calculation is inspectable as an artifact; it is not a quantity improvised as language. The code may run without producing the right answer if the underlying inputs are incorrectly aligned. For a hypothetical month-over-month comparison, incomplete months, duplicate rows, incompatible currencies and zero baselines all affect the result.
+
+A useful test would preserve the source rows, code, computed table and chart so execution, arithmetic and grounding can be checked independently. This is illustrative methodology. The historical résumé reports below five seconds p90 for the analyst/visualization agent, not accuracy, cost, or exact warehouse and sandbox implementation. It also establishes JIT code analysis with reproducible artifacts. No private execution trace or vendor-specific implementation is asserted.
+
 ## Architecture and evidence
 
 ![Analyst agent | just-in-time analysis](../diagrams/tako-business-analyst.svg)

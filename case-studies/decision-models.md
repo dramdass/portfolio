@@ -18,6 +18,12 @@ The five-check policy removed most false positives (55 down to 3). By contrast, 
 
 The cost comparison uses saturated local GPU throughput against API list pricing, not a fully loaded TCO. A large open model, MiMo, was similarly priced on the task. The interesting result isn't that small models always win; it's that task structure and the policy rule determine whether decomposition pays off.
 
+## Separate classification from policy
+
+A one-token decision model returns scores for Yes and No. Normalize the Yes score against their sum and threshold it; an application combines the signals in policy code. A fixed set of parallel predicates makes failures inspectable: in spam, explicit promotional indicators gated by nonpersonal content reduced false positives. In toxicity, broad categories combined with OR did the opposite. One hostility predicate accounted for 123 clean-only false positives. Removing it after inspecting the dataset is a hypothesis for a new held-out split, not an independently validated improvement.
+
+A deployment would tune error costs and thresholds against its real base rate, rather than extrapolate precision from a balanced dataset. Repeated temperature-zero outputs can still change with numerical/batch behavior, as the repeated runs showed. The cost comparison includes every predicate, uses saturated GPU throughput, and does not make idle GPU capacity free. This is a method for evaluating narrow decision calls; not evidence that a small model replaces every expensive judgment.
+
 ## Architecture and evidence
 
 ![Decision model | separate signal from policy](../diagrams/decision-models.svg)

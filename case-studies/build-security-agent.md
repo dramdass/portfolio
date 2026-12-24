@@ -14,6 +14,16 @@ Across 13 local scan/plan/fix cases, three trials per model, MiMo-V2.6-Flash and
 
 The result is a concrete way to choose model, harness and serving changes separately, instead of interpreting every failed run as a model defect.
 
+## Verify the resulting dependency state
+
+A plan giving an apparently plausible version can be inconsistent with the scanner's fixed-version requirement. The evaluation ran the real local skills, retained the scan, plan and fix artifacts, compared versions with scanner evidence, and rescanned the modified tree. Positive controls came from accepted human fixes; deliberately altered outputs tested whether the verifier rejected insufficient versions or missing dependencies. The scanner database was pinned after a previously clean Go version acquired new advisories. Otherwise two runs with identical code would face different ground truth.
+
+## Triage the measurement apparatus before blaming the model
+
+A trace ended at precisely the proxy's 60-second idle limit rather than recording a wrong choice. ModelService timeout alone did not control every load balancer. Qwen completed 4/11 gateway replay requests at the old limit and 5/5 after the change. These unequal replay samples demonstrate a resolved blocker, not a new 100% model-quality estimate. Infrastructure-aborted results were rerun rather than attributed to the worker.
+
+Unattended remediation needs repeat reliability. Check intermediate state, source changes and the final scan separately; a model that occasionally passes is not interchangeable with one that always handles the particular fixture. The benchmark stopped at local stages, so publish/registry side effects still need independent end-to-end validation. [Trial counts and grader controls](../engineering/build-security-agent.md) document the tested contract.
+
 ## Architecture and evidence
 
 ![Build-security evaluation | independent acceptance](../diagrams/build-security-agent.svg)

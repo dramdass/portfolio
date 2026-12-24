@@ -4,11 +4,7 @@
 
 **My role:** Director of Engineering, Americas; Acting Senior Director in 2023
 
-## Architecture diagram
-
-![VMware | progression from platform to portfolio](../diagrams/vmware-leadership.svg)
-
-*A career and program map, not a software topology. Dates distinguish platform assignments from organization leadership and the overlapping acting role.* [Diagram source](../diagrams/vmware-leadership.dot).
+[Architecture diagram and case study](../case-studies/vmware-leadership.md) · [Editable diagram](../diagrams/vmware-leadership.dot)
 
 ## Engineering chronology
 
@@ -36,6 +32,14 @@ My technical work was the eBPF telemetry/sensor and engineering leadership; Chen
 ## What the leadership record establishes
 
 Scope increased from an individual contributor building platform internals to technical lead and then director responsible for investment, multidisciplinary execution, people and cross-organizational coordination. No private headcount breakdowns, personnel records, budget totals, transfer adoption numbers or fabricated program-level lift are included.
+
+## Public platform interfaces
+
+- [VM Operator API](https://github.com/vmware-tanzu/vm-operator-api) defines declarative resources for VMs and related classes and images: separate intent and observed status.
+- [VM Operator implementation](https://github.com/vmware-tanzu/vm-operator) illustrates controllers that reconcile VM resources against vSphere-backed infrastructure. These public repositories document team output. My CV documents technical leadership and GPU enablement dates.
+- Trinidad's eBPF observation and team federated learning are separate layers; Chen's public results concern aligned features and local model training, whereas my role was the telemetry sensor and technical program leadership.
+
+These identify artifacts an interviewer can inspect, rather than claim a particular commit's authorship or unpublished metrics.
 
 ## Sources and related work
 

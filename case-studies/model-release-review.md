@@ -10,6 +10,12 @@ The first proposes four principles: fairness, resilience, empowerment, and colla
 
 The work is a draft for comment, not a deployed compliance process, certification scheme, or evaluation of a real model. A synthetic model-card example illustrates the review approach rather than reporting real model results.
 
+## Record what was reviewed and decided
+
+The proposed release review is bound to a version, baseline and criteria agreed before testing. The Model Card should link evidence, identify reviewer roles and record changes made because of review. The RFC pairs affected users with eval leads, operators with downstream deployers, users with maintainers, and affected participants with a facilitator outside the model team.
+
+In the draft process, missing required review, insufficient evidence or unresolved objections hold a release; a narrower scope can be approved with reasons. The record is updated after rollout, material changes and retirement. The [RFC](https://github.com/dramdass/model-release-review/blob/main/rfcs/0002-model-card-release-review.md) proposes a pilot in one publisher's card while documentation maintainers consider the change. This is an open proposal, not adoption by Hugging Face, a functioning committee, or a real model's evaluation result.
+
 ## Architecture and evidence
 
 ![Release review | claims, evidence and affected people](../diagrams/model-release-review.svg)

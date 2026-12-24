@@ -12,6 +12,12 @@ I also worked on upstream changes to parallel S3 downloads and a snapshot compat
 
 The outcome was a useful distinction between loading model files and restoring initialized execution state, with a design direction for Modelplane. The numbers are workshop observations, not a fleet-wide latency claim.
 
+## The bottleneck is initialized state
+
+Measure pod creation to Ready, not just object download. Weight loading occupied only 16 of the measured 110 seconds; a faster loader does not remove kernel compilation, graph capture or API initialization. Restoring initialized state can. Capture is a separate cost (163 seconds and about 20 GB) and a restore must be compatible with the node's hardware and software. A nominal optimization can otherwise become a failed rollout.
+
+My [Modelplane snapshot design #747](https://github.com/modelplaneai/modelplane/pull/747) proposes a cluster-selected checkpoint method with three engine-supplied requests: prepare, check prepared and resume. It was tested on one L4 on EKS with unmodified vLLM 0.35 and Snapshot v0.3.2; the three recovered pods answered API requests. One checkpoint is proposed per deployment/node key, with a failed key reverting to cold starts rather than looping. The PR contains a bounded TLA+ model, checked over 2.6 million states, of compatibility, failure-loop prevention and eventual service in the model. This was an open design PR on Dec 24, not a released Modelplane capability or a proof of the running service. [Measured experiment and upstream changes](../engineering/gpu-cold-start.md).
+
 ## Architecture and evidence
 
 ![Inference readiness | checkpoint and restore](../diagrams/gpu-cold-start.svg)

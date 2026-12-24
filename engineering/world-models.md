@@ -4,11 +4,7 @@
 
 **My role:** Independent research exploration
 
-## Architecture diagram
-
-![World-model research | information versus action](../diagrams/world-models.svg)
-
-*This is a research question and evaluation framework, not a released algorithm, benchmark result or trained system.* [Diagram source](../diagrams/world-models.dot).
+[Architecture diagram and case study](../case-studies/world-models.md) · [Editable diagram](../diagrams/world-models.dot)
 
 ## Research note: information and action budgets
 

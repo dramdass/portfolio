@@ -4,11 +4,7 @@
 
 **My role:** Author
 
-## Architecture diagram
-
-![Release review | claims, evidence and affected people](../diagrams/model-release-review.svg)
-
-*Proposed review framework. No actual model performance, certification or deployment is claimed.* [Diagram source](../diagrams/model-release-review.dot).
+[Architecture diagram and case study](../case-studies/model-release-review.md) · [Editable diagram](../diagrams/model-release-review.dot)
 
 ## Proposed review boundary
 

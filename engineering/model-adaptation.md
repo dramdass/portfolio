@@ -4,11 +4,7 @@
 
 **My role:** Director of Engineering; technical oversight and architecture
 
-## Architecture diagram
-
-![Model adaptation | behavior and knowledge](../diagrams/model-adaptation.svg)
-
-*The VMware program included RAG and fine-tuned coding models. The illustrated evaluation and combination are a framework, not a claim about the training pipeline, model sizes or historical metrics.* [Diagram source](../diagrams/model-adaptation.dot).
+[Architecture diagram and case study](../case-studies/model-adaptation.md) · [Editable diagram](../diagrams/model-adaptation.dot)
 
 ## Program scope
 

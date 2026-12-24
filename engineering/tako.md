@@ -4,14 +4,9 @@
 
 **My role:** Founding engineer; search, applied AI, evaluation and product delivery
 
-## Architecture diagram
-
-![Tako | four successive product capabilities](../diagrams/tako.svg)
-
-*The four stages are a product evolution, not a claim that each replaced or called the previous implementation. Customer identities and internal wiring are omitted.* [Diagram source](../diagrams/tako.dot).
+[Architecture diagram and case study](../case-studies/tako.md) · [Editable diagram](../diagrams/tako.dot)
 
 ## Four layers, four evaluation boundaries
-
 
 This is a product evolution, not a deployment topology. A particular request need not traverse all four systems.
 

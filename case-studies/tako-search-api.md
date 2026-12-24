@@ -12,6 +12,12 @@ Consider a simple query about a data time series. A customer needs the actual se
 
 The API was part of the broader Tako product that served 10M+ queries through two customers. Other latency percentiles, optimization configuration and customer logs are not public.
 
+## The customer deadline defines the critical path
+
+The budget starts at the customer's proxy, not when an LLM call is dispatched. Network and queueing delay, LLM processing, data lookup and response creation all consume the one-second budget. A response after the proxy cutoff does not count as useful even if the API records success. Historical sub-second p90 is therefore distinct from a guarantee for every request.
+
+The API returns structured information other applications can render. Evaluating just speed would accept responses with invalid entity, time range, metric or provenance. A suitable verification set would pair known queries with expected grounded evidence and record completed, late and invalid results. This is the measurement approach implied by the contract, not a recovered historical trace. The exact model call graph, cache hit rates and stage timings are not disclosed, so no invented optimization breakdown is included.
+
 ## Architecture and evidence
 
 ![Real-time search | request path under a hard deadline](../diagrams/tako-search-api.svg)

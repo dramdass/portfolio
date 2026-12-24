@@ -10,6 +10,12 @@ The product idea was to use a platform layer between a guest and hypervisor, whe
 
 The patent establishes an invention and inventorship, not a detection rate or customer outcome. The broader product pivot and acquisition were team accomplishments, and I haven't disclosed customer deployments, internal threat datasets or quantitative performance figures.
 
+## Layer choice was the product decision
+
+The public patent describes an intermediary guest-management layer between the operating system and hypervisor. Moving observations outside applications changes the deployment model: individual application teams do not have to instrument every program for the platform to observe relevant activity. The trade-off is a more demanding compatibility and operational problem at the guest/platform boundary.
+
+I built the Server Guard proof of concept and worked on the cloud management control plane and customer-facing engineering. The POC demonstrated detection without modifying applications. Product delivery also needed infrastructure lifecycle and compatibility work; a patent describes an invention and co-inventors, not a validation report for a deployed environment. No production detection rates or employer-specific traces are asserted.
+
 ## Architecture and evidence
 
 ![Bracket Computing | guest and hypervisor boundary](../diagrams/secure-cloud.svg)

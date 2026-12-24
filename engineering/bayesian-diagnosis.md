@@ -4,11 +4,7 @@
 
 **My role:** Master's researcher; later senior software engineer
 
-## Architecture diagram
-
-![Bayesian diagnosis | combine expertise and evidence](../diagrams/bayesian-diagnosis.svg)
-
-*Logical reconstruction of the thesis method; no historical diagnostic engine accuracy or deployment claim.* [Diagram source](../diagrams/bayesian-diagnosis.dot).
+[Architecture diagram and case study](../case-studies/bayesian-diagnosis.md) · [Editable diagram](../diagrams/bayesian-diagnosis.dot)
 
 ## Archived technical problem
 

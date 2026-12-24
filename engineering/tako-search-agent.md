@@ -4,11 +4,7 @@
 
 **My role:** Founding engineer; semantic search and agent development
 
-## Architecture diagram
-
-![Semantic search | classification and graph retrieval](../diagrams/tako-search-agent.svg)
-
-*Classifier models and OpenSearch are confirmed components; exact ranking algorithms and the detailed request path are not disclosed.* [Diagram source](../diagrams/tako-search-agent.dot).
+[Architecture diagram and case study](../case-studies/tako-search-agent.md) · [Editable diagram](../diagrams/tako-search-agent.dot)
 
 ## Retrieval problem
 

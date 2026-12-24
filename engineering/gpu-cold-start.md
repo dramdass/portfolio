@@ -4,11 +4,7 @@
 
 **My role:** Modelplane maintainer; worked with Nic Cope and upstream contributors
 
-## Architecture diagram
-
-![Inference readiness | checkpoint and restore](../diagrams/gpu-cold-start.svg)
-
-*The measured cold-start components sum to 110 seconds; snapshot creation is a separate one-time cost. The three restored readiness measurements are individual runs.* [Diagram source](../diagrams/gpu-cold-start.dot).
+[Architecture diagram and case study](../case-studies/gpu-cold-start.md) · [Editable diagram](../diagrams/gpu-cold-start.dot)
 
 ## Experiment
 
@@ -35,11 +31,13 @@ In a distinct vLLM 0.31 loader experiment, Model Streamer and default both reach
 
 Each restore saved ~89s in the test. Capture overhead is separate; storage, transfer bandwidth, compatible-node availability and expected replacement frequency determine the economics. Treat one cold measurement as directional until repeated on representative workloads. The key and normal-start fallback are orchestration design requirements, not established production results.
 
-## Measured results
+[Measured results figure](../diagrams/cold-start-results.svg). Measured cold readiness and three separate checkpoint restore runs..
 
-![Measured cold readiness and three separate checkpoint restore runs.](../diagrams/cold-start-results.svg)
+## Modelplane integration design and formal verification
 
-*Measured cold readiness and three separate checkpoint restore runs.*
+[PR #747](https://github.com/modelplaneai/modelplane/pull/747) is the proposed integration, open on Dec 24, 2026. It places checkpoint method on InferenceCluster while the engine declares its prepare/prepared/resume requests. This lets a model deployment remain engine-oriented while cluster software determines supported methods. A capture is keyed to the deployment and compatible node environment. A restore failure marks that key failed and falls back to normal startup; it is not recaptured indefinitely.
+
+The PR describes a TLA+ lifecycle model checked with TLC over 2.6 million states. Its stated properties include compatible restores only, no looping on a failed key and eventual service restored or cold. These are bounded design-level guarantees, not proof of all failures in a running system. The three restores with unmodified vLLM each answered an API request. Actual integration rollout and representative fleet tests are not asserted.
 
 ## Sources and related work
 
