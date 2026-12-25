@@ -4,21 +4,36 @@ Principal AI Engineer at Upbound and Modelplane maintainer. I build and evaluate
 
 [Website](https://dramdass.com) · [Résumé (Markdown)](hiring/Dennis-Ramdass-Resume.md) · [Résumé (PDF)](hiring/Dennis-Ramdass-Resume.pdf) · [Writing](Writing.md) · [Career timeline](Timeline.md)
 
+<a name="start-here"></a>
 ## Selected engineering work
 
-| Problem | My contribution and strongest evidence |
-|---|---|
-| Inference fleet lifecycle | [Modelplane](case-studies/modelplane.md): maintained the control-plane API and fixed GPU rollout and readiness failures ([merged claim-template fix](https://github.com/modelplaneai/modelplane/pull/717), [readiness fix](https://github.com/modelplaneai/modelplane/pull/570)). |
-| Cold-start latency | [GPU checkpoint restore](case-studies/gpu-cold-start.md): measured 110s cold readiness versus 21/21/22s restored on one L4, then proposed a compatibility-aware lifecycle with bounded TLA+ checks. |
-| Capacity and cost | [Serving capacity](case-studies/serving-capacity.md): held application-shaped workload and service criteria fixed; a 32-GPU configuration sustained twenty replay sessions at roughly the baseline cost per passing session-hour. |
-| Reliable agents | [Build-security evaluation](case-studies/build-security-agent.md): designed deterministic artifact checks and isolated harness/serving faults from model errors. [Open Harness Bench](case-studies/open-harness-bench.md): paired experiments found a context–action-filter interaction and a negative result for reviewer handoff. |
-| System correctness | [Formal verification](case-studies/formal-verification.md): bounded TLA+ checks for compatibility-aware recovery and revision-bound settlement, with guard-removal counterexamples. |
-| Production AI products | [Tako](case-studies/tako.md): built the real-time search API, semantic retrieval, JIT warehouse analysis and proactive agent. Search had a sub-second p90 and 99.9% uptime SLA; the product served 10M+ queries at peak. |
-| Evaluation and observability | [ATIF-evals](case-studies/atif-evals.md) and [ATIF Analytics + Visuals](case-studies/atif-analytics.md): released normalized trace, calibration and aggregate visualization tooling with a live privacy-bounded deployment. |
-| Engineering leadership | [VMware](case-studies/vmware-leadership.md): one of the first core developers of VMware Kubernetes (Project Pacific); later grew AI Labs from 15 to 25 engineers. |
+### Modelplane · inference fleet control plane
 
-[Technical evidence index](Evidence.md) maps these claims to source artifacts, experiment boundaries and verification instructions. [Full project chronology](Timeline.md) separates independent research from employer work and publication dates.
+Changing GPU allocation on a serving model exposed an immutable resource-claim template: new pods could remain Pending while the desired specification changed. As a core maintainer, I fixed the claim identity using a specification hash and distinguished ready replicas serving traffic from readiness of the current generation. The merged changes support rollout and correct readiness reporting without treating old pods as proof of convergence. I also designed and measured inference serving configurations.
 
+[Case study](case-studies/modelplane.md) · [Engineering decisions and merged code](engineering/modelplane.md) · [Claim-template fix](https://github.com/modelplaneai/modelplane/pull/717) · [Readiness fix](https://github.com/modelplaneai/modelplane/pull/570)
+
+### Tako · real-time search and data agents
+
+A customer's one-second proxy cutoff meant a late response could be indistinguishable from failure. As founding engineer, I optimized the LLM request path for sub-second p90 search with a 99.9% uptime SLA. I then built a semantic search agent using an OpenSearch knowledge graph and classifiers, a warehouse-backed analyst that generated and executed code, and an always-on proactive agent. The product served 10M+ queries at peak across two integrations; the original traces and aggregation interval are not public.
+
+[Case study](case-studies/tako.md) · [Engineering breakdown](engineering/tako.md) · [Public search API](https://docs.tako.com/api-reference/search-v3)
+
+### Open Harness Bench · evaluating the system, not just the model
+
+Changing the model, instructions, tools and reviewers together makes performance differences hard to explain. I built paired experiments on fixed cases with independent acceptance checks. In a public experimental branch, resetting history or filtering actions alone each yielded 0/32 passes for Qwen3-4B; together they yielded 32/32. A separate model-upgrade experiment recovered from 6/18 to 18/18 with a state-aware repair. A reviewer handoff experiment also produced a negative result. These are bounded synthetic experiments rather than deployed service performance.
+
+[Case study](case-studies/open-harness-bench.md) · [Engineering note and reproducible commands](engineering/open-harness-bench.md) · [Pinned public experimental branch](https://github.com/OutcomeRouter/open/tree/b1554fa24dac5964b68f812680cdeff428e57ba2/benchmarks/open-harness-bench)
+
+## Further evidence
+
+- **Inference:** [GPU restore](case-studies/gpu-cold-start.md), 110s cold readiness vs 21/21/22s restored on one L4; [capacity](case-studies/serving-capacity.md), twenty simultaneous replay sessions at roughly baseline GPU cost per passing session-hour.
+- **Evaluation and verification:** [Build-security agent](case-studies/build-security-agent.md), artifact-based grading and infrastructure fault attribution; [formal verification](case-studies/formal-verification.md), bounded TLA+ checks and guard-removal counterexamples; [ATIF tools](case-studies/atif-analytics.md), released trace and aggregate analytics stack.
+- **Systems and leadership:** one of the first core developers of [VMware Kubernetes](case-studies/vmware-leadership.md), later grew AI Labs from 15 to 25 engineers; built [Project Trinidad's eBPF telemetry sensor](case-studies/project-trinidad.md).
+
+The [technical evidence index](Evidence.md) explains what each source establishes and what it does not. The [chronology](Timeline.md) separates employer work, independent research and publication dates.
+
+<a name="case-studies"></a>
 ## Full case-study archive
 
 ### Inference, serving and model selection
