@@ -35,7 +35,7 @@ test('sensor coverage is not equivalent to anomaly detection',()=>{
  assert.equal(metric(final('trinidad',{capture:'internal',pattern:'unusual'}),'Point check'),'All calls plausible')
 })
 test('published measurements are discrete and preserve source qualifiers',()=>{
- assert.equal(metric(final('serving-capacity',{recipe:'baseline'}),'GPU cost / passing session-hour'),'≈ $2.88')
+ assert.equal(metric(final('serving-capacity',{recipe:'baseline'}),'GPU cost / passing session-hour'),'$2.88')
  assert.equal(metric(final('serving-capacity',{recipe:'candidate'}),'Passing sessions'),'≥ 20 tested')
  assert.equal(metric(final('checkpoint',{run:'cold'}),'Readiness'),'110 s')
  assert.equal(metric(final('checkpoint',{run:'restore3'}),'Readiness'),'22 s')
@@ -115,4 +115,26 @@ test('domain diagrams use actual replay state, shared scales and accessible valu
  assert.match(slo,/p95 ≤200 ms/);assert.match(slo,/Errors ≤1%/);assert.match(slo,/350 ms/);assert.match(slo,/410 ms/);assert.match(slo,/vertical markers|Vertical markers/)
  const hidden=replays.renderFrame(final('inference-sre',{result:'missing'}))
  assert.doesNotMatch(hidden,/replay-slo-grid/)
+})
+
+
+test('first-visit explanations define the project and the decision',()=>{
+ const html=replays.render('<div>synthetic replay</div>')
+ for(const context of ['one eight-GPU copy with two four-GPU copies','cannot change these allocation requests (claims) in place','customer applications that stopped waiting after one second','semantic graph, linking companies, measures and dates','wrote code to answer questions against a data warehouse','event already reported','records activity within Linux workloads','does adding GPUs help enough','checkpoint saves running state','multiples of both FizzBuzz','time for 95% of requests','Agent Trajectory Interchange Format','separate test of whether the generated code works'])assert.ok(html.includes(context),context)
+})
+
+
+test('capacity chart distinguishes three public serving recipes and the 15-session target',()=>{
+ const a=final('serving-capacity',{recipe:'baseline'}),b=final('serving-capacity',{recipe:'vllm2'}),c=final('serving-capacity',{recipe:'candidate'})
+ assert.equal(a.outcome,'Below target');assert.equal(b.outcome,'Too close to call');assert.equal(c.outcome,'Target passed')
+ assert.equal(metric(b,'GPU cost / passing session-hour'),'$4.03');assert.equal(metric(c,'GPU cost / passing session-hour'),'≤ $2.88')
+ const html=replays.renderFrame(c);for(const text of ['13.7–15','≥ 20 tested','target 15','$0.63','$0.62','$0.78','$28.80','$57.60'])assert.ok(html.includes(text),text)
+})
+
+
+test('newcomer pathway connects a real eval to a trajectory, example and own logs',()=>{
+ const local=replays.render('<div>fixture</div>'),noFixture=replays.render(),analytics=replays.newcomer(true)
+ assert.match(local,/What is an eval\?/);assert.match(local,/What is a trajectory\?/);assert.match(local,/not a score/);assert.match(local,/href="#atif-replay"/);assert.match(local,/href="#verified-outcomes"/)
+ assert.match(noFixture,/https:\/\/dramdass\.com\/engineering-replays\/#atif-replay/)
+ assert.match(analytics,/href="\/engineering-replays\/#verified-outcomes"/);assert.match(analytics,/href="#run-your-own"/)
 })
