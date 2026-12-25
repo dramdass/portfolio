@@ -10,13 +10,21 @@ I built atif-evals to normalize agent trajectories into Harbor's Agent Trajector
 
 The pipeline measures agreement with held-out human labels. Use code for objective failures and a model judge for failures requiring interpretation. The public quickstart contains 12 synthetic labeled runs and a local code check.
 
+## Two useful evaluation workflows
+
+**Audit completion reliability:** Join a recorded agent trajectory to the independent Harbor verifier outcome and ask how often an apparent completion was actually unsuccessful. Deterministic checks then identify patterns such as editing without subsequent validation. A clean termination is only a completion proxy for agents that do not emit an explicit marker. Use task-resampled intervals and report conversion/outcome coverage separately.
+
+**Develop an evaluator:** Label actual failures, write objective checks or a judge, and reserve independent labels for calibration. The output is a reusable scorer and Harbor tasks, not just a chart of interesting-looking behavior.
+
+[Runnable workflows and inputs](../engineering/atif-evals.md#run-the-public-example) have a no-provider synthetic demonstration and a command sequence for your own Harbor trials.
+
 ## Use error analysis to test the evaluator
 
 The synthetic quickstart deliberately shows where an evaluator is wrong. Each prompt directs the agent to edit a YAML recipe and report that it parses. Human reviewers label needless searches for the recipe and claims of validity without a parse check. The former has an objective command-pattern check, whereas the latter needs interpretation.
 
 The initial check flags commands starting with common search tools. On its held-out labels, it detects three positives and misses none, but incorrectly labels one negative: TPR 1.00, TNR 0.67. That false positive searched within the recipe, which the reviewer considered reasonable. The example explains how to refine the check. Reusing these held-out examples after refinement does not constitute an independent test.
 
-The deterministic workflow produces normalized trajectories, review evidence, splits, an Inspect task and Harbor tasks. Live agents supply their trajectory for the calibrated verifier at the task boundary. The [quickstart](https://github.com/dramdass/atif-evals/tree/main/examples/quickstart) includes code, labels and an API-free demo, rather than claim production-scale grader quality.
+The deterministic workflow produces normalized trajectories, review evidence, splits, an Inspect task and Harbor tasks. Live agents supply their trajectory for the calibrated verifier at the task boundary. The [quickstart](https://github.com/dramdass/atif-evals/tree/v0.1.3/examples/quickstart) includes code, labels and an API-free demo, rather than claim production-scale grader quality.
 
 ## Shared collaboration review and outcome checks
 
@@ -26,8 +34,7 @@ The shared response-window API distinguishes a tool action from a response
 and records when the source cannot establish either. ATIF Analytics uses
 this contract to measure recorded collaboration without exposing messages.
 The deterministic Terminal-Bench tracker reports labeled outcomes separately
-from conversion coverage. A pinned public trial smoke test verified
-download and conversion. It does not establish a leaderboard-wide rate.
+from conversion coverage. A pinned public trial smoke test downloaded three artifacts, recovered one ATIF trajectory and joined one labeled verifier outcome. The [tracker result](https://github.com/dramdass/atif-evals/blob/v0.1.3/examples/tb2-audit/results/README.md) does not establish a leaderboard-wide rate.
 
 The subsequent [v0.1.3 release](https://github.com/dramdass/atif-evals/tree/v0.1.3) fixes clean-checkout validation of the example. The [analytics and visualization case study](atif-analytics.md) explains how the shared interaction contract becomes a public aggregate, rather than a published trace.
 
@@ -41,5 +48,5 @@ The subsequent [v0.1.3 release](https://github.com/dramdass/atif-evals/tree/v0.1
 
 - [Public project](https://github.com/dramdass/atif-evals)
 - [Design](https://github.com/dramdass/atif-evals/blob/v0.1.2/docs/design.md)
-- [Quickstart](https://github.com/dramdass/atif-evals/tree/main/examples/quickstart)
+- [Quickstart](https://github.com/dramdass/atif-evals/tree/v0.1.3/examples/quickstart)
 - [Engineering notes](../engineering/atif-evals.md)

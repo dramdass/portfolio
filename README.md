@@ -7,7 +7,7 @@ Principal AI Engineer at Upbound and Modelplane maintainer. I build and evaluate
 <a name="start-here"></a>
 ## Selected engineering work
 
-Production product engineering and historical engineering leadership.
+Product engineering and historical engineering leadership.
 
 ### Modelplane · inference fleet control plane
 
@@ -36,11 +36,13 @@ I was one of the first core developers of VMware’s Kubernetes platform (Projec
 
 ## Released independent tools
 
-- [ATIF-evals](case-studies/atif-evals.md), [ATIF Analytics and Visuals](case-studies/atif-analytics.md): released trace normalization, calibration and aggregate rendering tools. The [live atlas](https://dramdass.com/chat-analytics/) is an instance of the tooling, not a measure of individual causal contribution.
+**ATIF: use agent traces to improve evaluation, not just count messages.** [ATIF-evals](case-studies/atif-evals.md) audits whether an agent's claim of completion agrees with a recorded verifier outcome, and calibrates failure checks against labels. [ATIF Analytics and Visuals](case-studies/atif-analytics.md) helps identify which recorded interventions and actions deserve review without publishing raw sessions.
+
+[Run the API-free labeled example](engineering/atif-evals.md#run-the-public-example) · [Audit your Harbor job](engineering/atif-evals.md#audit-a-real-harbor-job) · [Review your own logs locally](engineering/atif-analytics.md#apply-the-tools-to-your-own-work) · [Live atlas](https://dramdass.com/chat-analytics/)
 
 ## Experimental and exploratory work
 
-- [Open Harness Bench](case-studies/open-harness-bench.md): experimental paired benchmark on fixed synthetic cases. Retained results, including a context/action-filter interaction and a negative reviewer-handoff result, are reported with their limits. It is not a production service or a completed benchmark framework.
+- [Open Harness Bench](case-studies/open-harness-bench.md): experimental paired benchmark and replay harness. The latest public fixture qualification passed 515/539 task IDs and quarantined 24 incompatible references without editing their checks. Synthetic paired results remain separate from that fixture audit. It is not a production service or a private capability benchmark. [Reproduce the qualification](engineering/open-harness-bench.md#second-hardening-pass-qualify-canonical-references).
 - [Formal verification](case-studies/formal-verification.md) and [OutcomeRouter](case-studies/agent-evals.md): bounded models, counterexamples and independent acceptance experiments; implementation and deployment guarantees are separate.
 - [World models](case-studies/world-models.md), [BioBrain](case-studies/biobrain.md), [AgentFleet](case-studies/agentfleet.md), [authorization-aware retrieval](case-studies/rbac-retrieval.md) and [model-release review](case-studies/model-release-review.md): research directions, prototypes or draft designs.
 

@@ -28,6 +28,7 @@ Employment dates come from historical résumés. Article dates are publication d
 | Dec 24, 2026 | [ATIF-evals v0.1.2–v0.1.3](https://github.com/dramdass/atif-evals/tree/v0.1.3), shared collaboration window, blind classifier review and tracker |
 | Dec 24, 2026 | [ATIF Analytics v0.3.1](https://github.com/dramdass/atif-analytics/tree/v0.3.1), local-first collaboration measurements and opt-in public project aggregation and [live website](https://dramdass.com/chat-analytics/) |
 | Dec 24, 2026 | [ATIF Visuals v0.1.2](https://github.com/dramdass/atif-visuals/tree/v0.1.2), reusable charts, conversation flows and aggregate validation |
+| Dec 25, 2026 | [ATIF Analytics v0.3.2](https://github.com/dramdass/atif-analytics/tree/v0.3.2) and [ATIF Visuals v0.1.3](https://github.com/dramdass/atif-visuals/tree/v0.1.3), distinct-session partition policy and cross-repo regression tests |
 
 ## 2026 publications
 
