@@ -19,6 +19,7 @@ These figures distinguish published systems, historical architecture sketches, a
 | [Analyst agent – just-in-time analysis](tako-business-analyst.svg) | Historical architecture sketch · exact execution stack undisclosed | [Engineering](../engineering/tako-business-analyst.md) | [DOT](tako-business-analyst.dot) |
 | [Proactive intelligence – act or remain quiet](tako-proactive-agent.svg) | Illustrative design · not a historical implementation diagram | [Engineering](../engineering/tako-proactive-agent.md) | [DOT](tako-proactive-agent.dot) |
 | [VMware – progression from platform to portfolio](vmware-leadership.svg) | Career chronology · 2018–2024 | [Engineering](../engineering/vmware-leadership.md) | [DOT](vmware-leadership.dot) |
+| [Project Trinidad – telemetry and learning](project-trinidad.svg) | Public patent and research synthesis · 2022–23 | [Engineering](../engineering/project-trinidad.md) | [SVG source](project-trinidad.svg) |
 | [Model adaptation – behavior and knowledge](model-adaptation.svg) | Conceptual architecture · VMware program scope | [Engineering](../engineering/model-adaptation.md) | [DOT](model-adaptation.dot) |
 | [Bracket Computing – guest and hypervisor boundary](secure-cloud.svg) | Conceptual topology from public patent · 2014–2018 | [Engineering](../engineering/secure-cloud.md) | [DOT](secure-cloud.dot) |
 | [Bayesian diagnosis – combine expertise and evidence](bayesian-diagnosis.svg) | Thesis methodology · MIT 2009 | [Engineering](../engineering/bayesian-diagnosis.md) | [DOT](bayesian-diagnosis.dot) |

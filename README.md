@@ -15,7 +15,7 @@ Principal AI Engineer at Upbound and Modelplane maintainer. I build and evaluate
 | System correctness | [Formal verification](case-studies/formal-verification.md): bounded TLA+ checks for compatibility-aware recovery and revision-bound settlement, with guard-removal counterexamples. |
 | Production AI products | [Tako](case-studies/tako.md): built the real-time search API, semantic retrieval, JIT warehouse analysis and proactive agent. Search had a sub-second p90 and 99.9% uptime SLA; the product served 10M+ queries at peak. |
 | Evaluation and observability | [ATIF-evals](case-studies/atif-evals.md) and [ATIF Analytics + Visuals](case-studies/atif-analytics.md): released normalized trace, calibration and aggregate visualization tooling with a live privacy-bounded deployment. |
-| Engineering leadership | [VMware](case-studies/vmware-leadership.md): led platform delivery and later grew AI Labs from 15 to 25 engineers. |
+| Engineering leadership | [VMware](case-studies/vmware-leadership.md): one of the first core developers of VMware Kubernetes (Project Pacific); later grew AI Labs from 15 to 25 engineers. |
 
 [Technical evidence index](Evidence.md) maps these claims to source artifacts, experiment boundaries and verification instructions. [Full project chronology](Timeline.md) separates independent research from employer work and publication dates.
 
@@ -57,6 +57,7 @@ Principal AI Engineer at Upbound and Modelplane maintainer. I build and evaluate
 | Work | Engineering detail |
 |---|---|
 | [VMware engineering leadership](case-studies/vmware-leadership.md) | [Program chronology and public work](engineering/vmware-leadership.md) |
+| [Project Trinidad (eBPF and anomaly detection)](case-studies/project-trinidad.md) | [Telemetry and ML system boundaries](engineering/project-trinidad.md) |
 | [Model adaptation and RAG](case-studies/model-adaptation.md) | [VMware program scope](engineering/model-adaptation.md) |
 | [BioBrain](case-studies/biobrain.md) | [Symbolic active inference architecture](engineering/biobrain.md) |
 | [World-model research](case-studies/world-models.md) | [Research question and limits](engineering/world-models.md) |

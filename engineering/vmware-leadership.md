@@ -9,7 +9,7 @@
 ## Engineering chronology
 
 - **May–Dec 2018, AppDefense:** multi-tenant security control plane; automated AWS multi-region infrastructure using Terraform, zero-downtime releases, operational monitoring and remediation using Go and AWS managed services. Deployed independent regions in Sydney and Tokyo.
-- **Jan 2019–Jun 2020, Project Pacific:** subteam technical lead for native vSphere Kubernetes cluster lifecycle. Implemented Go controllers, APIs and tools based on Kubernetes Cluster API; the supervisor cluster provided declarative management of workload clusters. Public Pacific announcement was August 2019, vSphere with Tanzu followed in 2020.
+- **Jan 2019–Jun 2020, Project Pacific:** one of the first core developers and subteam technical lead for native vSphere Kubernetes cluster lifecycle. Implemented Go controllers, APIs and tools based on Kubernetes Cluster API; the supervisor cluster provided declarative management of workload clusters. Public Pacific announcement was August 2019, vSphere with Tanzu followed in 2020.
 - **Jun 2020–Feb 2021, VM service:** declarative Kubernetes-managed virtual machine infrastructure.
 - **Feb 2021 onward, Project Thunder:** led work on open-sourcing VM Operator and enabling NVIDIA GPUs for Tanzu Kubernetes Grid Service. VMware published GPU support in 2021. This is earlier infrastructure/systems work, not the AI Labs director period.
 - **Mar 2022–Jul 2024, Director AI Labs:** Trinidad technical delivery and technology transfer; Keswick/Edge Cloud Orchestrator, with public 2023 announcement; generative AI RAG and fine-tuned code assistants. Acting Senior Director May–Sep 2023.
@@ -19,15 +19,15 @@
 | Program | My work | What can be inspected |
 |---|---|---|
 | Kubernetes / Tanzu (2019–22) | Core developer, delivery lead; managed 20-developer scrum team | Pacific, VM Service, GPU support |
-| Project Trinidad | Built eBPF telemetry sensor; led program | Published team FML experiment; anomaly-detection patent records |
+| [Project Trinidad](project-trinidad.md) | Built eBPF telemetry sensor; led program | Published team FML experiment; anomaly-detection patent records |
 | Project Keswick (director period; 2023 announcement) | Technical delivery, product transfer and partner program | VMware Edge Cloud Orchestrator public announcement |
 | AI Labs (Mar 2022–Jul 2024) | Director; grew team from 15 to 25, acting Sr Director May–Sep 2023 | Applied AI program scope, hiring/strategy/budget responsibility |
 
-## Trinidad: one real technical decision
+## Trinidad: telemetry and learning boundaries
 
 The project targeted API traffic visibility and anomaly detection across microservices. Team member Yujing Chen's public article describes an evolution from per-application centralized models to OpenFL horizontal federated learning, with matching feature spaces and local datasets. The team tested point anomalies on Online Boutique and sequence anomalies on HotROD demonstration applications. Chen developed feature-processing blocks and explored privacy protection and aggregation.
 
-My technical work was the eBPF telemetry/sensor and engineering leadership; Chen's modeling work is attributed to her. The article describes preliminary results, not production detection or measured privacy guarantees. Related published patent applications describe anomalous API call techniques, microservice anomaly detection and protecting anomaly detection systems.
+My technical work was the eBPF telemetry/sensor and engineering leadership; Chen's modeling work is attributed to her. The article describes preliminary results, not production detection or measured privacy guarantees. Related published patent applications describe anomalous API call techniques and microservice anomaly detection. See [Project Trinidad engineering note](project-trinidad.md) for a distinct source-grounded treatment.
 
 ## What the leadership record establishes
 
