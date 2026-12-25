@@ -46,7 +46,7 @@ I was one of the first core developers of VMware’s Kubernetes platform (Projec
 - [Formal verification](case-studies/formal-verification.md) and [OutcomeRouter](case-studies/agent-evals.md): bounded models, counterexamples and independent acceptance experiments; implementation and deployment guarantees are separate.
 - [World models](case-studies/world-models.md), [BioBrain](case-studies/biobrain.md), [AgentFleet](case-studies/agentfleet.md), [authorization-aware retrieval](case-studies/rbac-retrieval.md) and [model-release review](case-studies/model-release-review.md): research directions, prototypes or draft designs.
 
-[Run nine local engineering replays](demos/engineering-replays/README.md) to explore project decisions and discrete published measurements. Each card separates toy behavior from historical evidence. [Live versions](https://dramdass.com/engineering-replays/).
+[Run ten local engineering replays](demos/engineering-replays/README.md) to explore project decisions and discrete published measurements. Each card separates toy behavior from historical evidence. [Live versions](https://dramdass.com/engineering-replays/).
 
 The [technical evidence index](Evidence.md) explains what each source establishes and what it does not. The [chronology](Timeline.md) separates employer work, independent research and publication dates.
 
