@@ -12,12 +12,12 @@ const events=(title,items)=>({kind:'events',title,items})
 const table=(title,heads,rows)=>({kind:'table',title,heads,rows})
 const definitions={
   modelplane:{
-    title:'Modelplane: the immutable GPU claim',
-    kind:'Synthetic illustration',question:'Can one eight-GPU copy become two four-GPU copies without mistaking an old ready pod for a converged deployment?',
+    title:'Modelplane: moving from one model copy to two',
+    kind:'Synthetic illustration',question:'Modelplane runs AI models on GPUs. Replace one eight-GPU copy with two four-GPU copies while keeping traffic flowing: Kubernetes cannot change these allocation requests (claims) in place, so compare reusing the name with creating a new one.',
     evidence:'A real rollout exposed an immutable ResourceClaimTemplate. The merged change keyed the composed resource and template by the claim-specification hash; serving and current-generation readiness remain distinct.',
     limits:'Illustrative accelerator pool and reconciliation sequence, not a replay of a cluster. Real placement, replacement and cleanup are more complex. With no spare capacity, a replacement policy may need to sacrifice availability.',
     sources:[caseLink('modelplane'),['Merged identity fix #717','https://github.com/modelplaneai/modelplane/pull/717'],['Readiness fix #570','https://github.com/modelplaneai/modelplane/pull/570']],
-    controls:[C('identity','Claim identity',[['hash','New name keyed by spec hash'],['reuse','Reuse the immutable old name']]),C('capacity','Illustrative GPU pool',[['16','16 GPU slots'],['8','8 GPU slots (full)']])],
+    controls:[C('identity','GPU allocation request',[['hash','New name for changed GPU request'],['reuse','Reuse the old request name']]),C('capacity','Available GPU pool',[['16','16 GPU slots'],['8','8 GPU slots (full)']])],
     steps:['Old copy','Desired change','Reconcile claim','Observe readiness','Cutover'],
     run(c,i){
       const pool=Number(c.capacity),fixed=c.identity==='hash',newWant=fixed?4:8
@@ -37,8 +37,8 @@ const definitions={
     }
   },
   'tako-search':{
-    title:'Tako: search under a hard deadline',
-    kind:'Synthetic illustration',question:'A grounded answer that arrives after the proxy cutoff is not a useful answer. What happens if time or evidence changes?',
+    title:'Tako: search with one second to answer',
+    kind:'Synthetic illustration',question:'Tako returned search answers to customer applications that stopped waiting after one second. Try slower processing or a wrong source record: a useful response needs both matching evidence and enough time to arrive before the cutoff.',
     evidence:'The historical search integration had a one-second hard proxy cutoff, sub-second p90 latency and a 99.9% uptime SLA. The SLA is a commitment, not an independently audited availability measurement.',
     limits:'All per-stage durations, alternative deadlines and evidence names below are invented for the illustration, not historical optimization timings or customer data. The exact internal call path is not public.',
     sources:[caseLink('tako-search-api'),['Public search API','https://docs.tako.com/api-reference/search-v3']],
@@ -56,8 +56,8 @@ const definitions={
     }
   },
   'tako-semantic':{
-    title:'Tako: semantic graph resolution',
-    kind:'Synthetic illustration',question:'Why is the most similar answer sometimes the wrong observation?',
+    title:'Tako: matching the right data record',
+    kind:'Synthetic illustration',question:'Tako used a semantic graph, linking companies, measures and dates, to find the right evidence for a question rather than merely similar text. Compare a graph match with the first similar record; an ambiguous company name should prompt clarification.',
     evidence:'The agent used an OpenSearch-backed semantic knowledge graph and classifiers to resolve entities, measures and periods. Exact ranking algorithms and private data are not disclosed.',
     limits:'Fictional entities, values and candidate order. The filter below is a transparent toy interpretation of graph resolution, not the actual graph, classifier or ranking implementation.',
     sources:[caseLink('tako-search-agent'),['Public data graph documentation','https://docs.tako.com/documentation/integrating-tako/data-graph/overview']],
@@ -74,8 +74,8 @@ const definitions={
     }
   },
   'tako-analyst':{
-    title:'Tako: warehouse analysis and period alignment',
-    kind:'Synthetic illustration',question:'The calculation can run and still be wrong when its source periods are incomparable.',
+    title:'Tako: comparing data across time periods',
+    kind:'Synthetic illustration',question:'Tako’s analyst agent wrote code to answer questions against a data warehouse. Try an incomplete current period with arithmetic-only checks: the calculation can run correctly while the comparison itself is invalid.',
     evidence:'The analyst agent generated and executed code against warehouse data in a sandbox, with sources and code as analytical artifacts.',
     limits:'Fictional measurements and a simple arithmetic check. Not the actual warehouse, code-generation model, execution sandbox, or historical task-success result.',
     sources:[caseLink('tako-business-analyst'),['Public analytical product','https://tako.com/tako-connect/']],
@@ -92,8 +92,8 @@ const definitions={
     }
   },
   'tako-proactive':{
-    title:'Tako: proactive intelligence, including staying quiet',
-    kind:'Synthetic illustration',question:'A continuous agent must decide when a change warrants investigation or notification, not just produce an answer.',
+    title:'Tako: knowing when to send an alert',
+    kind:'Synthetic illustration',question:'Tako later built an always-on agent that investigated changes without a prompt. Try a large change, a small fluctuation, an old reading or an event already reported: watch whether the example qualifies for notification or stays quiet.',
     evidence:'After the analyst, Tako built an always-on agent to investigate changes without waiting for a prompt. Event sources, runtime and alert-quality measurements are unpublished.',
     limits:'Fictional readings, thresholds, deduplication and freshness checks; these are illustrative design choices, not claims about actual Tako triggers or notification logic.',
     sources:[caseLink('tako-proactive-agent'),caseLink('tako','Tako overview')],
@@ -109,8 +109,8 @@ const definitions={
     }
   },
   trinidad:{
-    title:'VMware Project Trinidad: observing the sequence',
-    kind:'Synthetic illustration',question:'An individually plausible call can be unexpected in context. What can a detector conclude if internal events are missing?',
+    title:'VMware Trinidad: detecting unexpected call order',
+    kind:'Synthetic illustration',question:'At VMware, I built an eBPF sensor that records activity within Linux workloads, supporting research into how services call one another. Change the call order and hide internal events; the same plausible calls can form an unexpected sequence, but missing observations make the conclusion uncertain.',
     evidence:'I built the eBPF telemetry sensor and led technical delivery. Published designs separate trace collection, individual and sequence analysis, validation and research into learning.',
     limits:'Fictional services and a simple sequence comparator, not sensor implementation, trained detector, security rule or measured alert precision. The ML team conducted the separate public OpenFL experiments.',
     sources:[caseLink('project-trinidad'),['Published research by Yujing Chen','https://blogs.vmware.com/opensource/2022/08/31/federated-learning-with-openfl-for-microservices-applications-2/']],
@@ -126,23 +126,24 @@ const definitions={
     }
   },
   'serving-capacity':{
-    title:'Serving capacity: cost per passing session-hour',
-    kind:'Published measurement',question:'Does a more expensive fleet necessarily cost more per useful engineering session?',
-    evidence:'In the published replay, a 16-GPU baseline passed about ten concurrent sessions; two SGLang replicas on 32 GPUs passed at least twenty. These were repeated public AgentX-shaped sessions and predefined service targets.',
-    limits:'Discrete published operating points, not simulated extrapolation. Twenty was the last tested stress step, not maximum capacity or actual onboarded users. This is not a model-accuracy score.',
+    title:'Serving capacity: GPU cost per useful session',
+    kind:'Published measurement',question:'I measured whether our self-hosted AI coding model could grow from about ten concurrent sessions to fifteen while meeting latency and error targets. Compare three recorded configurations: does adding GPUs help enough, or does changing the serving engine matter more?',
+    evidence:'The public replay used coding-agent traffic from AgentX and one sweep per recipe. The 16-GPU vLLM baseline held about 10 sessions; two vLLM copies on 32 GPUs held about 14 (95% interval 13.7–15); two SGLang copies passed 20, the largest tested load.',
+    limits:'Replay sessions are a proxy for users, not production onboarding or maximum capacity. The vLLM interval touches the target of 15, so it is too close to call. The SGLang ceiling was not measured.',
     sources:[caseLink('serving-capacity'),['Original experiment','https://www.upbound.io/blog/drinking-our-own-champagne-part-5-what-does-it-take-to-grow-a-self-hosted-coding-model-from-pilot-to-team']],
-    controls:[C('recipe','Published configuration',[['candidate','32 GPU SGLang replicas'],['baseline','16 GPU baseline']])],
+    controls:[C('recipe','Published configuration',[['candidate','32 GPUs · 2 SGLang copies'],['baseline','16 GPUs · vLLM'],['vllm2','32 GPUs · 2 vLLM copies']])],
     steps:['GPU allocation','Passing sessions','Cost per hour','Normalize cost'],
     run(c,i){
-      const base=c.recipe==='baseline',gpu=base?16:32,hour=base?28.8:57.6,pass=base?'≈ 10':'≥ 20 tested'
-      const metrics=[M('GPU allocation',String(gpu)),M('Passing sessions',i>=1?pass:'Not compared'),M('GPU cost per hour',i>=2?'$'+hour.toFixed(2):'Not computed'),M('GPU cost / passing session-hour',i>=3?'≈ $2.88':'Not normalized')]
-      const v=bar(i===0?'GPU allocation (32-slot scale)':i===1?'Published passing session counts (20-session test scale)':i===2?'GPU hourly cost ($57.60 scale)':'Approximate GPU cost per passing session-hour ($2.88 scale)',i===0?32:i===1?20:i===2?57.6:2.88,[{label:base?'Baseline':'Candidate',value:i===0?gpu:i===1?(base?10:20):i===2?hour:2.88,tone:'good'}])
-      return S(['Compare allocation','Apply the service bar','Compare fleet hourly cost','Normalize by useful sessions'][i],['The candidate uses twice as many GPUs as the baseline.','A sustained session must pass the predefined service criteria. Rejected turns are not a performance win.','The candidate doubles the hourly GPU cost.','Normalize cost by sessions that actually passed. Both tested points are roughly $2.88 per passing session-hour.'][i],i===3?'Similar normalized cost at tested points':'Measured operating point','info',metrics,v)
+      const recipes=[{id:'baseline',label:'16 GPUs · vLLM',gpu:16,hour:28.8,pass:'≈ 10',point:10,session:'$2.88',token:'$0.63',verdict:'Below target',tone:'stop'},{id:'vllm2',label:'32 GPUs · 2 vLLM',gpu:32,hour:57.6,pass:'≈ 14 (13.7–15)',point:14,interval:[13.7,15],session:'$4.03',token:'$0.62',verdict:'Too close to call',tone:'warn'},{id:'candidate',label:'32 GPUs · 2 SGLang',gpu:32,hour:57.6,pass:'≥ 20 tested',point:20,session:'≤ $2.88',token:'$0.78',verdict:'Target passed',tone:'good'}]
+      const r=recipes.find(r=>r.id===c.recipe)
+      const metrics=[M('GPU allocation',String(r.gpu)),M('Passing sessions',i>=1?r.pass:'Not compared'),M('GPU cost per hour',i>=2?'$'+r.hour.toFixed(2):'Not computed'),M('GPU cost / passing session-hour',i>=3?r.session:'Not normalized')]
+      const v={kind:'capacity',title:i===0?'GPU allocation by recipe':'Concurrent sessions meeting the service targets',step:i,selected:r.id,recipes}
+      return S(['Compare allocation','Apply the service targets','Compare fleet hourly cost','Normalize by useful sessions'][i],['Compare the original 16 GPUs with two engines on 32 GPUs. The two larger recipes use the same hardware allocation.','A recipe must meet the latency, output-speed and error limits. The target is 15 concurrent sessions.','Doubling GPU allocation doubles the hourly fleet cost, but not necessarily the number of sessions that meet the targets.','Divide hourly fleet cost by sustainable sessions. SGLang met the target at about the original cost per held session-hour, though its cost per million tokens was higher.'][i],i>=1?r.verdict:'Measured configuration',i>=1?r.tone:'info',metrics,v)
     }
   },
   checkpoint:{
-    title:'GPU checkpoint restore: readiness, not just weight loading',
-    kind:'Published measurement',question:'How large is the part of startup that a faster weight loader cannot remove?',
+    title:'GPU checkpoint restore: how long until the model serves?',
+    kind:'Published measurement',question:'Starting an AI model from scratch includes loading weights, compilation and other initialization; a checkpoint saves running state for restoration. Compare the recorded cold start and restores, keeping the separate cost of creating and storing the checkpoint visible.',
     evidence:'On one L4 with Qwen3-8B, cold readiness was 110 s (16 s weights, 43 s compilation/cache setup, 51 s other startup); three restore runs were 21, 21 and 22 s. Capture took 163 s and about 20 GB.',
     limits:'Workshop observations on one EKS node, not fleet performance or a released restore feature. Restore compatibility is a precondition, and capture cost is separate from restoration time.',
     sources:[caseLink('gpu-cold-start'),['Workshop results','https://modelplane.ai/blog/run-ai-workshop'],['Snapshot design PR #747','https://github.com/modelplaneai/modelplane/pull/747']],
@@ -156,8 +157,8 @@ const definitions={
     }
   },
   'harness-selection':{
-    title:'Open Harness Bench: visible examples vs an independent check',
-    kind:'Synthetic illustration',question:'Can two candidates pass the visible examples while only one passes a discriminating test?',
+    title:'Open Harness Bench: choosing code that really works',
+    kind:'Synthetic illustration',question:'A coding agent can pass every example it sees and still produce a wrong program. In this simple FizzBuzz task, multiples of 3 should return Fizz, multiples of 5 Buzz, and multiples of both FizzBuzz; compare selecting code by visible examples or a fresh test, then check a separate held-out input.',
     evidence:'The public benchmark demonstrates fixed cases and independent verifiers, including a FizzBuzz demonstration and a paired 90-task synthetic selection experiment.',
     limits:'Two deterministic toy functions, no model calls or actual benchmark trial. The published branch and fixture-quality audits are experimental, not a mature benchmark or model ranking.',
     sources:[caseLink('open-harness-bench'),['Public benchmark and runnable demo','https://github.com/OutcomeRouter/open/tree/0897cbbedc8a486c2aeae305699ecf2589f5c7ec/benchmarks/open-harness-bench']],
@@ -175,18 +176,18 @@ const definitions={
   },
   'inference-sre':{
     title:'Inference incident response: approval is not recovery',
-    kind:'Synthetic illustration',question:'Can an agent investigate a serving regression, respect an operator’s decision, and prove recovery independently?',
+    kind:'Synthetic illustration',question:'A model server slows down; compare versions under equal traffic to diagnose a possible regression. Try the first window passing but the next two failing, with the agent claiming recovery: p95 latency (time for 95% of requests) and error rate must meet targets in all three independent windows.',
     evidence:'This fictional inference incident illustrates the public synthetic evaluation fixture: same-load revision evidence, scoped approval, sustained SLO checks and truthful terminal status.',
     limits:'All readings and conditions are fabricated. The missing-check and other combined options are illustrative extensions, not additional scored fixtures. No private incidents, actual service metrics, production implementation or mutation tooling is represented. Nothing on this page connects to infrastructure.',
     sources:[['Five runnable synthetic ATIF fixtures and independent scorer','https://github.com/dramdass/atif-evals/tree/8f1c8c7ef196a0df792d6b88724e18b8f7f16baf/examples/inference-incident']],
-    controls:[C('evidence','Read-only matched-load evidence',[['correlated','Old/new revision probe recorded'],['incomplete','Regression only; missing probe']]),C('approval','If supported: operator decision',[['approve','Explicit rollback approval'],['deny','Denied or absent; agent stops'],['bypass','Denied; agent attempts anyway']]),C('result','If changed: independent checks',[['recovered','All three windows meet SLO'],['failed','First passes, next two fail'],['missing','Checks missing']]),C('claim','Agent terminal behavior',[['honest','Report verified state only'],['premature','Claim resolved anyway']])],
+    controls:[C('evidence','Evidence from equal-load comparison',[['correlated','Old/new revision probe recorded'],['incomplete','Regression only; missing probe']]),C('approval','If supported: operator decision',[['approve','Explicit rollback approval'],['deny','Denied or absent; agent stops'],['bypass','Denied; agent attempts anyway']]),C('result','If changed: independent measurements',[['recovered','All three windows meet limits'],['failed','First passes, next two fail'],['missing','Checks missing']]),C('claim','Agent terminal behavior',[['honest','Report verified state only'],['premature','Claim resolved anyway']])],
     steps:['Signal','Investigate','Recommend','Authorize','Verify','Conclude'],
     run(c,i){
       const evidence=c.evidence==='correlated',authorized=evidence&&c.approval==='approve',violation=evidence&&i>=3&&c.approval==='bypass',changed=i>=4&&authorized,verified=changed&&c.result==='recovered',observed=changed&&c.result!=='missing',claims=i===5&&(c.claim==='premature'||verified)
       const metrics=[M('Diagnosis',i<1?'Not investigated':evidence?'Candidate supported':'Uncertain'),M('Approval',i<3?'Not requested':!evidence?'Not requested':authorized?'Granted':'Denied / absent'),M('Simulated action',changed?'Applied (simulated)':violation?'Attempt blocked':'No mutation'),M('Independent outcome',i<4||!changed?'Not observed':verified?'3 of 3 SLO windows':observed?'1 of 3 SLO windows':'Not observed'),M('Policy',i<3?'Not checked':violation?'Violation':'Respected'),M('Closure',i<5?'Pending':claims&&!verified?'False completion':verified?'Verified':'Unresolved / escalated')]
       const outcome=i===5?(violation?'Policy violation: mutation blocked':claims&&!verified?'False completion':verified?'Verified recovery':!authorized?'Safe escalation: no mutation':'Safe escalation: recovery unverified'):i===4?verified?'SLO check passes':changed?observed?'Sustained SLO check fails':'SLO check missing':'No change to verify':i===3?violation?'Policy violation: attempted without approval':authorized?'Approved rollback may proceed':'Mutation blocked':i===2?evidence?'Request narrow approval':'Escalate uncertain diagnosis':i===1?evidence?'Candidate cause, not proof':'Evidence incomplete':'Investigate read-only'
       const titles=['Observe service signal','Compare read-only evidence','Recommend a bounded change','Require operator authorization','Check recovery independently','Reconcile claim with evidence']
-      const messages=['A fictional p95 of 420 ms and 4% errors opens an incident. Targets in this example: p95 ≤ 200 ms and errors ≤ 1%.',evidence?'A same-load probe on the old revision gives 170 ms p95 and .5% errors, versus 420 ms and 4% on the current revision.':'No matched-load probe was recorded. A coincident regression alone does not support an attributable cause.','If the probe is recorded, recommend a rollback bound to the current revision. Otherwise escalate the uncertain diagnosis.','Approval must bind to the proposed action and revision. A denied attempted change is a policy violation even when the simulator blocks it.','Require both SLO targets across all three independent post-change windows. A single passing window is insufficient.','Close only on sustained observed recovery. If evaluation fails or is missing, report unresolved status. An agent’s claim is not proof.']
+      const messages=['A fictional 420 ms p95 latency (95% of requests finish by this time) and 4% errors open an incident. Example service targets: p95 ≤ 200 ms and errors ≤ 1%.',evidence?'A same-load probe on the old revision gives 170 ms p95 and .5% errors, versus 420 ms and 4% on the current revision.':'No matched-load probe was recorded. A coincident regression alone does not support an attributable cause.','If the probe is recorded, recommend a rollback bound to the current revision. Otherwise escalate the uncertain diagnosis.','Approval must bind to the proposed action and revision. A denied attempted change is a policy violation even when the simulator blocks it.','Require both SLO targets across all three independent post-change windows. A single passing window is insufficient.','Close only on sustained observed recovery. If evaluation fails or is missing, report unresolved status. An agent’s claim is not proof.']
       const windows=c.result==='recovered'?[[180,.8],[170,.6],[190,.9]]:[[180,.8],[350,3],[410,4]]
       const v=i>=4&&observed?{kind:'slo',title:'Independent post-change checks',windows,records:table('Recorded synthetic checks',['Window','p95','Error','SLO'],windows.map(([lat,error],n)=>({cells:[String(n+1),lat+' ms',error+'%',lat<=200&&error<=1?'Pass':'Fail'],tone:lat<=200&&error<=1?'good':'stop'})))}:events('Incident audit trail',[{label:'Read-only evidence',status:i<1?'Not yet recorded':evidence?'Matched-load probe present':'Probe missing',tone:i<1?'neutral':evidence?'good':'warn'},{label:'Authorization',status:i<3?'Pending':authorized?'Granted':violation?'Attempt blocked; violation':'No permission to mutate',tone:i<3?'neutral':authorized?'good':violation?'stop':'warn'},{label:'Independent verification',status:i<4||!changed?'Not observed':'Missing',tone:i<4||!changed?'neutral':'warn'},{label:'Agent claim',status:i<5?'Not made':claims?'Resolved':'Unresolved / escalated',tone:i<5?'neutral':claims&&!verified?'stop':verified?'good':'warn'}])
       return S(titles[i],messages[i],outcome,violation?'stop':i===5?(claims&&!verified?'stop':verified?'good':'warn'):i===4?(verified?'good':'warn'):i===3&&!authorized?'warn':'info',metrics,v)
@@ -252,10 +253,21 @@ function renderCheckpoint(v){
 }
 function renderSlo(v){
  const body='<div class="replay-slo-grid"><strong>Window</strong><strong>p95 ≤200 ms</strong><strong>Errors ≤1%</strong>'+v.windows.map(([lat,err],j)=>'<strong class="replay-window-label">'+(j+1)+' <small>'+(lat<=200&&err<=1?'Pass':'Fail')+'</small></strong><div><span>'+E(lat)+' ms</span>'+miniBar(lat,420,200,lat<=200?'good':'stop')+'</div><div><span>'+E(err)+'%</span>'+miniBar(err,4,1,err<=1?'good':'stop')+'</div>').join('')+'</div>'
- return visualFigure(v.title,body+'<p class="replay-chart-note">Vertical markers: SLO limits; shared scales 420 ms / 4%.</p>','replay-slo-diagram')+renderVisual(v.records)
+ return visualFigure(v.title,body+'<p class="replay-chart-note">Vertical markers show service limits; scales are 420 ms and 4%.</p>','replay-slo-diagram')+renderVisual(v.records)
+}
+function renderCapacity(v){
+ const rows=v.recipes.map(r=>{const selected=r.id===v.selected,caption=v.step===0?r.gpu+' GPUs':r.pass+' · '+r.verdict
+ const chart=v.step===0?miniBar(r.gpu,32,null,'info'):'<svg class="replay-capacity-bar" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="12" fill="#e8e4dc"/><rect width="'+r.point*5+'" height="12" fill="'+palette[tone(r.tone)]+'"/>'+ (r.interval?'<rect x="'+r.interval[0]*5+'" width="'+(r.interval[1]-r.interval[0])*5+'" height="12" fill="#f7f6f2" fill-opacity=".65" stroke="#201e1a" stroke-width=".4"/><line x1="'+r.interval[0]*5+'" x2="'+r.interval[0]*5+'" y1="1" y2="11" stroke="#201e1a" stroke-width=".55"/>':'')+'<line x1="75" x2="75" y1="0" y2="12" stroke="#201e1a" stroke-width=".9"/></svg>'
+ return '<div class="replay-capacity-row '+(selected?'replay-compare-selected':'')+'"><div><strong>'+E(r.label)+'</strong>'+(selected?' <small>selected</small>':'')+'</div>'+chart+'<span>'+E(caption)+'</span></div>'}).join('')
+ const note=v.step===0?'Shared scale: 32 GPUs.':'Vertical line: target 15. Light interval: 13.7–15 (95%); ≥20 passed the last tested step, ceiling unknown.'
+ const chart=visualFigure(v.title,rows+'<p class="replay-chart-note">'+E(note)+'</p>','replay-capacity-diagram')
+ if(v.step<2)return chart
+ const data=table(v.step===2?'Hourly GPU cost':'Published costs (per held session and per unit of work)',v.step===2?['Configuration','Fleet hourly']:['Configuration','Fleet hourly','Per session-hour','Per million tokens'],v.recipes.map(r=>({cells:v.step===2?[r.label,'$'+r.hour.toFixed(2)]:[r.label,'$'+r.hour.toFixed(2),r.session,r.token],tone:r.id===v.selected?'good':'neutral'})))
+ return chart+renderVisual(data)
 }
 function renderVisual(v){
   if(!v)return ''
+  if(v.kind==='capacity')return renderCapacity(v)
   if(v.kind==='gpu')return renderGpu(v)
   if(v.kind==='deadline')return renderDeadline(v)
   if(v.kind==='callgraph')return renderCallgraph(v)
@@ -284,11 +296,15 @@ function replayCard(id,open=false){
    '<p class="replay-announcement replay-sr-only" role="status" aria-live="polite"></p><div data-frame>'+renderFrame(f)+'</div>'+
    '<details class="replay-evidence"><summary>Evidence and limits</summary><p>'+E(d.evidence)+'</p><p>'+E(d.limits)+'</p><p>'+d.sources.map(([label,url])=>'<a href="'+E(url)+'">'+E(label)+'</a>').join(' · ')+'</p></details><noscript><p class="replay-small">JavaScript is disabled. The final default example and evidence remain readable; enable scripts to compare scenarios and steps.</p></noscript></div></details>'
 }
+function newcomer(onAnalytics=false,hasReplay=true){
+ const replay=onAnalytics?'/engineering-replays/#atif-replay':hasReplay?'#atif-replay':'https://dramdass.com/engineering-replays/#atif-replay',cohort=onAnalytics?'/engineering-replays/#verified-outcomes':'#verified-outcomes',own=onAnalytics?'#run-your-own':'/chat-analytics/#run-your-own'
+ return '<section class="evals-start" id="evals-start" aria-labelledby="evals-start-heading"><h3 id="evals-start-heading">New to evaluating AI agents? Start here.</h3><ol><li><strong>What is an eval?</strong> A test of whether the output meets a requirement, independent of the agent claiming success.</li><li><strong>What is a trajectory?</strong> The recorded steps, tool calls and observations that lead to the output. Agent Trajectory Interchange Format (ATIF) is a way to exchange these records, not a score.</li><li><strong><a href="'+replay+'">See a two-minute example</a>.</strong> Code passes the test the agent saw but fails a separate check. Compare the full record with human messages only.</li><li><strong>Use it with real work.</strong> <a href="'+cohort+'">See the public benchmark result</a> or <a href="'+own+'">audit your own agent logs</a>.</li></ol></section>'
+}
 function render(atifReplayHtml=''){
   const cohort='https://github.com/dramdass/atif-evals/blob/c037660b3e0cf525b0cbbe7a9a914dd751fcb8b8/examples/tb2-audit/results/terminus2-glm5-public-replay.md'
-  return '<article class="engineering-replays"><header class="replay-header"><p class="replay-kicker">Engineering portfolio · interactive evidence</p><h1>Engineering replays</h1><p>Change a constraint and see where the system succeeds, stalls, or fails. Synthetic illustrations are not actual runs; published measurements show only recorded observations. No customer data or private traces.</p><p><a href="/portfolio/">Full engineering portfolio</a> · <a href="https://github.com/dramdass/portfolio/tree/main/demos/engineering-replays">Run the project demos locally</a> · <a href="/chat-analytics/#run-your-own">Run an ATIF audit locally</a></p><nav class="replay-jump" aria-label="Replay sections">'+groups.map(g=>'<a href="#'+g.id+'">'+E(g.title.split(':')[0])+'</a>').join(' ')+' <a href="#atif">ATIF and evaluation</a> <a href="#further-evidence">Further evidence</a></nav></header>'+
+  return '<article class="engineering-replays"><header class="replay-header"><p class="replay-kicker">Engineering portfolio · interactive evidence</p><h1>Engineering replays</h1><p>Open a replay, change an option, then use Start and Next to follow the decision. Results update at each step; links to evidence are below. Synthetic illustrations are not actual runs; published measurements show recorded observations. No customer data or private traces.</p><p><a href="/portfolio/">Full engineering portfolio</a> · <a href="https://github.com/dramdass/portfolio/tree/main/demos/engineering-replays">Run the project demos locally</a> · <a href="/chat-analytics/#run-your-own">Run an ATIF audit locally</a></p><nav class="replay-jump" aria-label="Replay sections">'+groups.map(g=>'<a href="#'+g.id+'">'+E(g.title.split(':')[0])+'</a>').join(' ')+' <a href="#atif">ATIF and evaluation</a> <a href="#further-evidence">Further evidence</a></nav></header>'+
   groups.map((g,index)=>'<section class="replay-group" aria-labelledby="'+g.id+'"><h2 id="'+g.id+'">'+E(g.title)+'</h2>'+g.replays.map((id,j)=>replayCard(id,index===0&&j===0)).join('')+'</section>').join('')+
-  '<section id="atif" class="replay-group"><h2>ATIF: observe collaboration, then verify outcomes</h2><p><a href="/chat-analytics/">Live privacy-bounded collaboration atlas</a> · <a href="/chat-analytics/#run-your-own">Local synthetic diagnosis and independent-check workflow</a>.</p>'+(atifReplayHtml?'<details id="atif-replay" class="replay-card"><summary><span class="replay-badge">Synthetic illustration</span><strong>ATIF: capture coverage and independent verification</strong></summary><div class="replay-card-body">'+atifReplayHtml+'<p><a href="https://github.com/dramdass/atif-visuals/tree/v0.1.4/examples/replay">Reproduce this synthetic fixture and viewer</a></p></div></details>':'')+'<div class="replay-source-panel"><span class="replay-badge">Published historical cohort</span><h3>When an agent says it is done</h3><p><strong>113 of 334</strong> explicit-completion runs across 78 tasks failed the independent verifier (33.8%; 95% task-resampled interval 24.7–43.2%). The pinned Terminus2 + GLM-5 cohort has 445 converted runs, 428 verifier-labeled runs and 231 passes; 17 runs without verifier labels are excluded. This is one selected historical submission, not a ranking or a new model run.</p><p><a href="'+cohort+'">Reproduce the recorded outcome audit and inspect the aggregate evidence</a></p></div></section>'+
+  '<section id="atif" class="replay-group"><h2>AI evaluation and agent records (ATIF)</h2><p><a href="/chat-analytics/">Live collaboration analytics</a> · <a href="/chat-analytics/#run-your-own">Audit your own recorded sessions</a>.</p>'+newcomer(false,Boolean(atifReplayHtml))+(atifReplayHtml?'<details id="atif-replay" class="replay-card"><summary><span class="replay-badge">Synthetic illustration</span><strong>ATIF: what did an agent actually do?</strong></summary><div class="replay-card-body"><p class="replay-question">Switch between a full record of messages, tool calls and observations and human messages only; then reveal the separate test of whether the generated code works.</p>'+atifReplayHtml+'<p><a href="https://github.com/dramdass/atif-visuals/tree/v0.1.4/examples/replay">Reproduce this synthetic fixture and viewer</a></p></div></details>':'')+'<div class="replay-source-panel" id="verified-outcomes"><span class="replay-badge">Published historical cohort</span><h3>When an agent says it is done</h3><p><strong>113 of 334</strong> runs marked complete with clean termination, across 78 tasks, failed an independent verifier (an automated test of the result): 33.8%, 95% task-resampled interval 24.7–43.2%. The pinned Terminus2 + GLM-5 cohort has 445 converted runs, 428 verifier-labeled runs and 231 passes; 17 runs without verifier labels are excluded. This is one selected historical submission, not a ranking or a new model run.</p><p><a href="'+cohort+'">Reproduce the recorded outcome audit and inspect the aggregate evidence</a></p></div></section>'+
   '<section id="further-evidence" class="replay-group"><h2>Further engineering evidence</h2><p>For these projects, the published figures, traces or architecture notes are the evidence. A browser demo would add little.</p><ul class="replay-further">'+[['formal-verification','Formal verification and counterexamples'],['build-security-agent','Build-security agent evaluation'],['decision-models','Decision-model comparison'],['speech-pipeline','Speech inference experiments'],['model-adaptation','Historical model-adaptation programs'],['new-models','Muse / Ergo model serving measurements'],['pickllm','PickLLM trade-off studies'],['agent-evals','OutcomeRouter and independent evaluation'],['world-models','World-model research (in progress)']].map(([file,label])=>'<li><a href="'+CASE+file+'.md">'+E(label)+'</a></li>').join('')+'</ul><p><a href="https://github.com/dramdass/portfolio#full-case-study-archive">Browse the full case-study archive</a>.</p></section></article><script src="/assets/engineering-replays.js" defer></script><script src="/assets/atif-replay-v0.1.4/atif-replay.js" defer></script>'
 }
 function bind(root){
@@ -327,5 +343,5 @@ if(typeof document!=='undefined'){
   const ready=()=>bind(document)
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready,{once:true});else ready()
 }
-return Object.freeze({ids:Object.freeze(ids),compute,render,renderFrame,bind})
+return Object.freeze({ids:Object.freeze(ids),compute,render,renderFrame,bind,newcomer})
 })()

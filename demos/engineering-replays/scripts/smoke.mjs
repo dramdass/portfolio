@@ -43,6 +43,8 @@ try{
  }
  await navigate('#modelplane')
  assert.equal(await evaluate("document.querySelector('#modelplane').open"),true)
+ assert.equal(await evaluate("document.querySelector('#evals-start a').href"),'https://dramdass.com/engineering-replays/#atif-replay')
+
  await evaluate("let card=document.querySelector('#modelplane');card.querySelector('[data-action=start]').click();card.querySelector('[data-action=next]').focus()")
  await call('Input.dispatchKeyEvent',{type:'keyDown',key:'Enter',code:'Enter',windowsVirtualKeyCode:13,nativeVirtualKeyCode:13,text:'\r',unmodifiedText:'\r'})
  await call('Input.dispatchKeyEvent',{type:'keyUp',key:'Enter',code:'Enter',windowsVirtualKeyCode:13})
@@ -61,6 +63,12 @@ try{
  await evaluate("(()=>{let e=document.querySelector('#inference-sre [data-control=claim]');e.value='premature';e.dispatchEvent(new Event('change',{bubbles:true}))})()")
  assert.match(await evaluate("document.querySelector('#inference-sre [data-frame]').textContent"),/False completion/)
  assert.ok(await evaluate("document.querySelector('#inference-sre [role=status]').textContent.includes('False completion')"))
+ await evaluate("location.hash='serving-capacity'")
+ await pause(70)
+ assert.equal(await evaluate("document.querySelector('#serving-capacity').open"),true)
+ await evaluate("(()=>{const el=document.querySelector('#serving-capacity [data-control=recipe]');el.value='vllm2';el.dispatchEvent(new Event('change',{bubbles:true}))})()")
+ assert.match(await evaluate("document.querySelector('#serving-capacity [data-frame]').textContent"),/Too close to call/)
+
  console.log('Inference incident direct anchor, approval denial and false terminal claim verified')
  await call('Emulation.setScriptExecutionDisabled',{value:true})
  await navigate()
