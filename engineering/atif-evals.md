@@ -80,8 +80,7 @@ The breakdown separates apparent completion from verifier outcome, then
 counts recorded behavior among the failed completions. A run with missing
 verifier evidence is not a failure or pass. Use this as a triage signal to
 select examples for error analysis, not as a causal ranking of tool behavior.
-The [public tracker instructions and smoke result](https://github.com/dramdass/atif-evals/tree/v0.1.3/examples/tb2-audit)
-explain the coverage and clean-termination proxy. Partial histories are not
+The [actual public Terminus2 / GLM-5 result](https://github.com/dramdass/atif-evals/blob/c037660b3e0cf525b0cbbe7a9a914dd751fcb8b8/examples/tb2-audit/results/terminus2-glm5-public-replay.md) provides the aggregate-only evidence, pinned source and dataset revisions, exact denominators, 95% task-bootstrap interval and bounded reproduction command. It is a replay of historical public trials, not a new model run. The published experiment uses explicit completion and no clean-stop proxy. Partial histories are not
 eligible for outcome evaluation.
 
 ## Sources

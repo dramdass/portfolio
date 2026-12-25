@@ -38,7 +38,7 @@ I was one of the first core developers of VMware’s Kubernetes platform (Projec
 
 **ATIF: use agent traces to improve evaluation, not just count messages.** [ATIF-evals](case-studies/atif-evals.md) audits whether an agent's claim of completion agrees with a recorded verifier outcome, and calibrates failure checks against labels. [ATIF Analytics and Visuals](case-studies/atif-analytics.md) helps identify which recorded interventions and actions deserve review without publishing raw sessions.
 
-[Run the API-free labeled example](engineering/atif-evals.md#run-the-public-example) · [Audit your Harbor job](engineering/atif-evals.md#audit-a-real-harbor-job) · [Review your own logs locally](engineering/atif-analytics.md#apply-the-tools-to-your-own-work) · [Live atlas](https://dramdass.com/chat-analytics/)
+[Measured public completion audit](https://github.com/dramdass/atif-evals/blob/c037660b3e0cf525b0cbbe7a9a914dd751fcb8b8/examples/tb2-audit/results/terminus2-glm5-public-replay.md) · [Run the API-free labeled example](engineering/atif-evals.md#run-the-public-example) · [Audit your Harbor job](engineering/atif-evals.md#audit-a-real-harbor-job) · [Review your own logs locally](engineering/atif-analytics.md#apply-the-tools-to-your-own-work) · [Live atlas](https://dramdass.com/chat-analytics/)
 
 ## Experimental and exploratory work
 

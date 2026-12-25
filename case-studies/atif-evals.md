@@ -34,9 +34,9 @@ The shared response-window API distinguishes a tool action from a response
 and records when the source cannot establish either. ATIF Analytics uses
 this contract to measure recorded collaboration without exposing messages.
 The deterministic Terminal-Bench tracker reports labeled outcomes separately
-from conversion coverage. A pinned public trial smoke test downloaded three artifacts, recovered one ATIF trajectory and joined one labeled verifier outcome. The [tracker result](https://github.com/dramdass/atif-evals/blob/v0.1.3/examples/tb2-audit/results/README.md) does not establish a leaderboard-wide rate.
+from conversion coverage. The [pinned public Terminus2 / GLM-5 replay](https://github.com/dramdass/atif-evals/blob/c037660b3e0cf525b0cbbe7a9a914dd751fcb8b8/examples/tb2-audit/results/terminus2-glm5-public-replay.md) converted all 445 discovered trials; 428 had verifier outcomes, and 17 unlabeled trials were excluded. Of 334 explicit completion runs, 113 failed their verifier (33.8%, 95% task-bootstrap interval 24.7% to 43.2%). Among those 113, 14 had only read-only, cleanup or absent commands after the last observed edit according to the lexical check. This is one public submission, not a leaderboard-wide rate or causal explanation.
 
-The subsequent [v0.1.3 release](https://github.com/dramdass/atif-evals/tree/v0.1.3) fixes clean-checkout validation of the example. The [analytics and visualization case study](atif-analytics.md) explains how the shared interaction contract becomes a public aggregate, rather than a published trace.
+The subsequent [v0.1.3 release](https://github.com/dramdass/atif-evals/tree/v0.1.3) fixes clean-checkout validation of the example. [v0.1.4](https://github.com/dramdass/atif-evals/tree/v0.1.4) adds fail-closed duplicate identity handling and rejects unsafe Claude session IDs. The [analytics and visualization case study](atif-analytics.md) explains how the shared interaction contract becomes a public aggregate, rather than a published trace.
 
 ## Architecture
 
