@@ -1,0 +1,61 @@
+import assert from 'node:assert/strict'
+import { createServer } from 'node:http'
+import { spawn } from 'node:child_process'
+import { mkdtemp, readFile, rm } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+const root=new URL('../',import.meta.url)
+const chromeBin=process.env.CHROME_BIN||'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+const temp=await mkdtemp(join(tmpdir(),'portfolio-replay-smoke-'))
+const assets={'/':'index.html','/index.html':'index.html','/static/assets/engineering-replays.js':'static/assets/engineering-replays.js','/static/assets/engineering-replays.css':'static/assets/engineering-replays.css'}
+const server=createServer(async(req,res)=>{
+ const path=new URL(req.url,'http://localhost').pathname;const file=assets[path]
+ if(!file){res.writeHead(404);res.end();return}
+ try{const data=await readFile(new URL(file,root));res.writeHead(200,{'Content-Type':file.endsWith('.js')?'text/javascript':file.endsWith('.css')?'text/css':'text/html; charset=utf-8'});res.end(data)}catch(e){res.writeHead(500);res.end(String(e))}
+})
+await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))
+const origin='http://127.0.0.1:'+server.address().port
+const chrome=spawn(chromeBin,['--headless=new','--disable-gpu','--no-first-run','--disable-background-networking','--disable-extensions','--disable-sync','--no-default-browser-check','--disable-component-update','--remote-debugging-port=0','--user-data-dir='+join(temp,'profile'),'about:blank'],{stdio:['ignore','ignore','pipe']})
+let log='',ws,seq=0
+chrome.stderr.on('data',chunk=>log+=chunk)
+const pause=ms=>new Promise(r=>setTimeout(r,ms))
+try{
+ let port
+ for(let i=0;i<100&&!port;i++){try{port=(await readFile(join(temp,'profile','DevToolsActivePort'),'utf8')).split('\n')[0]}catch{}if(!port)await pause(100)}
+ assert.ok(port,'Browser startup failed '+log.slice(-600))
+ const pages=await(await fetch('http://127.0.0.1:'+port+'/json/list')).json()
+ const page=pages.find(p=>p.type==='page');assert.ok(page)
+ ws=new WebSocket(page.webSocketDebuggerUrl)
+ await new Promise((r,j)=>{ws.addEventListener('open',r,{once:true});ws.addEventListener('error',j,{once:true})})
+ const pending=new Map()
+ ws.addEventListener('message',e=>{const m=JSON.parse(e.data);if(!m.id)return;const callbacks=pending.get(m.id);if(!callbacks)return;pending.delete(m.id);if(m.error)callbacks.reject(Error(JSON.stringify(m.error)));else callbacks.resolve(m.result)})
+ const call=(method,params={})=>new Promise((resolve,reject)=>{const id=++seq;pending.set(id,{resolve,reject});ws.send(JSON.stringify({id,method,params}))})
+ async function evaluate(expression){const r=await call('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true});if(r.exceptionDetails)throw Error(JSON.stringify(r.exceptionDetails));return r.result.value}
+ async function navigate(fragment=''){await call('Page.navigate',{url:origin+'/'+fragment});for(let i=0;i<100;i++){try{if(await evaluate('document.readyState==="complete" && location.href===' + JSON.stringify(origin+'/'+fragment)))return}catch{}await pause(75)}throw Error('Page not ready')}
+ await call('Page.enable')
+ for(const width of [320,390,768,1440]){
+   await call('Emulation.setDeviceMetricsOverride',{width,height:800,deviceScaleFactor:1,mobile:false})
+   await navigate()
+   await evaluate("document.querySelectorAll('details').forEach(d=>d.open=true)")
+   const layout=await evaluate("({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,h1:document.querySelectorAll('h1').length,cards:document.querySelectorAll('details[data-replay]').length,unbound:document.querySelectorAll('details[data-replay]:not([data-replay-bound=true])').length})")
+   assert.equal(layout.width,width);assert.ok(layout.scroll<=width,JSON.stringify(layout));assert.equal(layout.h1,1);assert.ok(layout.cards>=9);assert.equal(layout.unbound,0)
+   console.log('Viewport',width,'no page overflow; cards',layout.cards)
+ }
+ await navigate('#modelplane')
+ assert.equal(await evaluate("document.querySelector('#modelplane').open"),true)
+ await evaluate("let card=document.querySelector('#modelplane');card.querySelector('[data-action=start]').click();card.querySelector('[data-action=next]').focus()")
+ await call('Input.dispatchKeyEvent',{type:'keyDown',key:'Enter',code:'Enter',windowsVirtualKeyCode:13,nativeVirtualKeyCode:13,text:'\r',unmodifiedText:'\r'})
+ await call('Input.dispatchKeyEvent',{type:'keyUp',key:'Enter',code:'Enter',windowsVirtualKeyCode:13})
+ assert.equal(await evaluate("document.querySelector('#modelplane [data-step]').value"),'1')
+ assert.ok(await evaluate("document.querySelector('#modelplane [role=status]').textContent.includes('Step 2')"))
+ await evaluate("let c=document.querySelector('#modelplane [data-control=identity]');c.value='reuse';c.dispatchEvent(new Event('change',{bubbles:true}));let s=document.querySelector('#modelplane [data-step]');s.value=s.max;s.dispatchEvent(new Event('input',{bubbles:true}))")
+ assert.match(await evaluate("document.querySelector('#modelplane [data-frame]').textContent"),/Immutable claim mismatch/)
+ console.log('Keyboard progression, announcement, control and slider verified')
+ await navigate('#tako-analyst')
+ assert.equal(await evaluate("document.querySelector('#tako-analyst').open"),true)
+ await call('Emulation.setScriptExecutionDisabled',{value:true})
+ await navigate()
+ const fallback=await evaluate("({controls:document.querySelector('#modelplane [data-control]').disabled,frame:document.querySelector('#modelplane [data-frame]').textContent,links:document.querySelector('#modelplane .replay-evidence').textContent})")
+ assert.equal(fallback.controls,true);assert.match(fallback.frame,/New shape converged/);assert.match(fallback.links,/Evidence and limits/)
+ console.log('Static default and evidence survive without scripts')
+}finally{ws?.close();chrome.kill('SIGTERM');server.close();await pause(400);await rm(temp,{recursive:true,force:true})}
