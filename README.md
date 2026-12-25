@@ -43,7 +43,7 @@ I was one of the first core developers of VMware’s Kubernetes platform (Projec
 ## Experimental and exploratory work
 
 - [Open Harness Bench](case-studies/open-harness-bench.md): experimental paired benchmark and replay harness. The latest public fixture qualification passed 515/539 task IDs and quarantined 24 incompatible references without editing their checks. Synthetic paired results remain separate from that fixture audit. It is not a production service or a private capability benchmark. [Reproduce the qualification](engineering/open-harness-bench.md#second-hardening-pass-qualify-canonical-references).
-- [FPL Bench](https://github.com/dramdass/fpl-bench/tree/v0.1.1): independent synthetic one-gameweek decision environment and verifier with a predeadline observation contract; no live game data, trained policy, real-team advice or performance claims.
+- [FPL Bench](https://github.com/dramdass/fpl-bench/tree/v0.1.1) and [FPL Gym](https://github.com/dramdass/fpl-gym/tree/v0.1.0): experimental synthetic one-gameweek decision benchmark, independent verifier and contextual interaction protocol; no live game data, trained policy, real-team advice or performance claims.
 - [Formal verification](case-studies/formal-verification.md) and [OutcomeRouter](case-studies/agent-evals.md): bounded models, counterexamples and independent acceptance experiments; implementation and deployment guarantees are separate.
 - [World models](case-studies/world-models.md), [BioBrain](case-studies/biobrain.md), [AgentFleet](case-studies/agentfleet.md), [authorization-aware retrieval](case-studies/rbac-retrieval.md) and [model-release review](case-studies/model-release-review.md): research directions, prototypes or draft designs.
 
