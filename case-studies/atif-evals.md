@@ -29,6 +29,8 @@ The deterministic Terminal-Bench tracker reports labeled outcomes separately
 from conversion coverage. A pinned public trial smoke test verified
 download and conversion. It does not establish a leaderboard-wide rate.
 
+The subsequent [v0.1.3 release](https://github.com/dramdass/atif-evals/tree/v0.1.3) fixes clean-checkout validation of the example. The [analytics and visualization case study](atif-analytics.md) explains how the shared interaction contract becomes a public aggregate, rather than a published trace.
+
 ## Architecture
 
 ![ATIF-evals | trace to calibrated benchmark](../diagrams/atif-evals.svg)

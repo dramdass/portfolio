@@ -31,7 +31,11 @@ In a distinct vLLM 0.31 loader experiment, Model Streamer and default both reach
 
 Each restore saved ~89s in the test. Capture overhead is separate; storage, transfer bandwidth, compatible-node availability and expected replacement frequency determine the economics. Treat one cold measurement as directional until repeated on representative workloads. The key and normal-start fallback are orchestration design requirements, not established production results.
 
-[Measured results figure](../diagrams/cold-start-results.svg). Measured cold readiness and three separate checkpoint restore runs..
+[Measured results figure](../diagrams/cold-start-results.svg). Measured cold readiness and three separate checkpoint restore runs.
+
+### A deployment decision, not a universal speedup
+
+For the measured workload, mean restored readiness was 21.3s. The observed difference from the single cold measurement was 88.7s, or approximately 5.2× faster readiness. If a capture is entirely incremental and costs 163s of the same critical-path resource, it would take at least two successful compatible restores (2 × 88.7s > 163s) to recover that time. This is an illustrative arithmetic threshold, not measured fleet economics: capture may run off the critical path; storage cost, transfer, failures, compatibility and repeated cold observations are not included.
 
 ## Modelplane integration design and formal verification
 
