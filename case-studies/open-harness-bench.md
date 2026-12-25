@@ -9,11 +9,15 @@ explain why the result changed. I built Open Harness Bench to compare those
 choices against fixed cases and verifiers.
 
 The [public benchmark](https://github.com/OutcomeRouter/open/tree/0897cbbedc8a486c2aeae305699ecf2589f5c7ec/benchmarks/open-harness-bench)
-includes 539 coding tasks audited separately from the FizzBuzz demonstration,
+includes 539 coding-task IDs audited separately from the FizzBuzz demonstration,
 an Inspect runner, and a paired selection experiment. A
 [public experimental branch](https://github.com/OutcomeRouter/open/tree/b1554fa24dac5964b68f812680cdeff428e57ba2/benchmarks/open-harness-bench)
 extends the experiments to stateful agents, model upgrades, handoffs, and
 worker availability. The branch is not a released OutcomeRouter service.
+
+A separate [December 2026 reproducibility-hardening branch](https://github.com/OutcomeRouter/open/tree/16c0cd7f68508dd3df9c24fed8c9893934ad2d3c/benchmarks/open-harness-bench) adds frozen corpus grouping, fixture-integrity checks and group-weighted comparisons. Its 539 task IDs comprise 529 exact-specification groups; five duplicate groups account for ten redundant aliases. The public regression split is 311 development, 115 validation and 113 test IDs. All 228 regression tests passed from a clean tracked archive. The new verification was CPU-only on synthetic fixtures and saved actions; it did not collect model results or use GPUs. The branch is experimental, not main or a private holdout, and the runner is for trusted local workers only.
+
+[Manifest, audit and reproduction details](../engineering/open-harness-bench.md#december-2026-reproducibility-hardening-experimental)
 
 ## A test that changes the selection
 
