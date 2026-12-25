@@ -16,10 +16,10 @@
 | Reporting | Count passes and failures; record per-task changes, actual spend, and unscored errors separately |
 
 The public runner uses Inspect. It passes a prompt file to the worker in a
-local sandbox and captures the outcome. The
-scorer is separate from the worker. The local sandbox runs with the user's
-permissions. Don't run untrusted tasks in it. Withheld
-checks stay out of the prompt but remain readable in the public checkout.
+local working directory and captures the outcome. The
+scorer is logically separate from the worker, but there is no security sandbox:
+trusted local workers retain user permissions. Do not run untrusted workers or
+code. Withheld checks stay out of the prompt but remain readable in the public checkout.
 
 [Runner](https://github.com/OutcomeRouter/open/blob/0897cbbedc8a486c2aeae305699ecf2589f5c7ec/benchmarks/open-harness-bench/orbench_eval.py) ·
 [Task types](https://github.com/OutcomeRouter/open/blob/0897cbbedc8a486c2aeae305699ecf2589f5c7ec/benchmarks/open-harness-bench/orbench/core.py) ·
@@ -35,6 +35,35 @@ an additional task.
 
 [Audit report](https://github.com/OutcomeRouter/open/blob/0897cbbedc8a486c2aeae305699ecf2589f5c7ec/benchmarks/open-harness-bench/results/corpus-audit.json) ·
 [Selection experiment](https://github.com/OutcomeRouter/open/blob/0897cbbedc8a486c2aeae305699ecf2589f5c7ec/benchmarks/open-harness-bench/results/selection-ablation.json)
+
+## December 2026 reproducibility hardening (experimental)
+
+The [pinned follow-up branch at 16c0cd7](https://github.com/OutcomeRouter/open/tree/16c0cd7f68508dd3df9c24fed8c9893934ad2d3c/benchmarks/open-harness-bench) improves the evaluation apparatus rather than model performance. It has not been merged to main.
+
+| Boundary | Verified evidence |
+|---|---|
+| Corpus identity | 539 task IDs, 529 exact-specification groups, five duplicate groups with ten redundant aliases. Group digest is based on normalized task text and Python starter AST; different examples are not independent. This is not semantic-family deduplication or contamination removal. |
+| Frozen public regression split | 311 development, 115 validation, 113 test task IDs. Each group stays in one split. Public tasks and checks are available to workers; test is not a private holdout. |
+| Audit | 539 IDs checked; 90 synthetic tasks reference-checked and 449 imported tasks starting-file-only. The latter are not reference-solution verified by this audit. |
+| Comparison | Paired reports require matching task sets, epochs, fixture digests and regression manifests; incomplete split coverage is rejected. Group-weighted estimate averages per-task pass rates within each exact group, then across groups. Group-level paired bootstrap avoids weighting duplicate task aliases as independent observations; no interval for a single group. |
+| Fixture checks | Source fixture digest checked around execution/scoring; symlinks refused. These detect accidental drift, not adversarial tampering. |
+| Regression evidence | Clean tracked archive: 228 tests passed (224 previously verified plus four new). Actual mock Inspect smoke exercised four paired attempts across two distinct IDs, one group; this validates the runner and comparison boundary, not model capability. Saved prefix and upgrade CPU replays remained unchanged. |
+
+Reproduce the manifest check and grouped mock smoke from the pinned branch, inside
+`benchmarks/open-harness-bench`:
+
+```sh
+uv run --python 3.13 python tools/corpus_manifest.py --check results/corpus-manifest.json
+uv run --python 3.13 --with-requirements requirements.txt bash tools/smoke_grouped.sh
+```
+
+The manifest is tied to Python 3.13 AST normalization. No model or GPU runs were
+performed for this hardening. Trusted local workers retain user permissions and
+can read public oracles; the runner has no security isolation. A capability
+benchmark would need fresh evaluator-private cases, semantic-family grouping,
+frozen baselines, isolated workers and verifiers, and new paired inference trials.
+
+[Public corpus manifest](https://github.com/OutcomeRouter/open/blob/16c0cd7f68508dd3df9c24fed8c9893934ad2d3c/benchmarks/open-harness-bench/results/corpus-manifest.json) · [Corpus audit](https://github.com/OutcomeRouter/open/blob/16c0cd7f68508dd3df9c24fed8c9893934ad2d3c/benchmarks/open-harness-bench/results/corpus-audit.json) · [Grouped comparison implementation](https://github.com/OutcomeRouter/open/blob/16c0cd7f68508dd3df9c24fed8c9893934ad2d3c/benchmarks/open-harness-bench/tools/compare.py) · [Mock Inspect smoke](https://github.com/OutcomeRouter/open/blob/16c0cd7f68508dd3df9c24fed8c9893934ad2d3c/benchmarks/open-harness-bench/tools/smoke_grouped.sh)
 
 ## Experiments in the public research branch
 
@@ -117,8 +146,7 @@ python experiments/exchange_rl/live_swarm_routing.py \
 ```
 
 On 24 December 2026, all 224 regression tests and the six commands passed in an
-isolated archive of this commit. The full corpus audit found 539 valid tasks
-and zero failures. The five JSON comparisons matched byte for byte. The
+isolated archive of this commit. The corpus audit checked 539 task IDs and reported zero failures: 90 synthetic references and 449 imported starting files only. The five JSON comparisons matched byte for byte. The
 routing comparator accepted all 150 recorded outcomes across the tested
 availability states. It tests simulated unavailability before dispatch, not
 faults in a running fleet.
