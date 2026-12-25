@@ -37,8 +37,8 @@ try{
    await call('Emulation.setDeviceMetricsOverride',{width,height:800,deviceScaleFactor:1,mobile:false})
    await navigate()
    await evaluate("document.querySelectorAll('details').forEach(d=>d.open=true)")
-   const layout=await evaluate("({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,h1:document.querySelectorAll('h1').length,cards:document.querySelectorAll('details[data-replay]').length,unbound:document.querySelectorAll('details[data-replay]:not([data-replay-bound=true])').length})")
-   assert.equal(layout.width,width);assert.ok(layout.scroll<=width,JSON.stringify(layout));assert.equal(layout.h1,1);assert.equal(layout.cards,10);assert.equal(layout.unbound,0)
+   const layout=await evaluate("({outerWidth:window.innerWidth,width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,h1:document.querySelectorAll('h1').length,cards:document.querySelectorAll('details[data-replay]').length,unbound:document.querySelectorAll('details[data-replay]:not([data-replay-bound=true])').length})")
+   assert.equal(layout.outerWidth,width);assert.ok(layout.width<=width && layout.width>0,JSON.stringify(layout));assert.ok(layout.scroll<=layout.width,JSON.stringify(layout));assert.equal(layout.h1,1);assert.equal(layout.cards,10);assert.equal(layout.unbound,0)
    console.log('Viewport',width,'no page overflow; cards',layout.cards)
  }
  await navigate('#modelplane')
