@@ -9,11 +9,13 @@ Employment dates come from historical résumés. Article dates are publication d
 | Jun 2008–Apr 2014 | NetApp engineer; storage performance Bayesian-diagnosis research, 2009 MIT thesis, VM migration and cloud storage |
 | May 2014–May 2018 | Bracket Computing staff engineer; cloud management control plane and Server Guard POC/product |
 | May–Dec 2018 | VMware AppDefense multi-region control plane |
-| Jan 2019–Jun 2020 | VMware Project Pacific and Tanzu Kubernetes Grid Service; cluster lifecycle/controllers |
+| Jan 2019–Jun 2020 | One of the first core developers of VMware Kubernetes / Project Pacific and Tanzu Kubernetes Grid Service; cluster lifecycle/controllers |
 | Jun 2020–Feb 2021 | VMware VM Service, declarative Kubernetes-managed VMs |
 | Feb 2021 onward (prior to director role) | VMware VM Operator/Project Thunder GPU support |
-| Mar 2022–Jul 2024 | VMware AI Labs Director; Trinidad, Keswick, enterprise GenAI, RAG, fine-tuned coding models; acting Senior Director May–Sep 2023 |
+| Mar 2022–Jul 2024 | VMware AI Labs Director; [Project Trinidad/eBPF telemetry](case-studies/project-trinidad.md), Keswick, enterprise GenAI, RAG, fine-tuned coding models; acting Senior Director May–Sep 2023 |
+| Jun 17, 2022 | Project Trinidad anomaly-detection patent applications filed (co-inventor). |
 | Dec 12, 2023 (public commit) | [Authorization-aware retrieval](case-studies/rbac-retrieval.md), personal public prototype |
+| Dec 21, 2023 | Project Trinidad patent applications published. |
 | Jul 2024–Jan 2026 | Tako founding engineer. Ordered capabilities: real-time search API → semantic search agent → JIT warehouse analyst → proactive agent |
 | Dec 12 2024 / 2025 | PickLLM preprint / AAAI SEAS workshop. Publication dates overlap the Tako period, but the paper is VMware/Broadcom-affiliated research, not a Tako project. |
 | Dec 4, 2025 (public commit) | [AgentFleet](case-studies/agentfleet.md), independent open-source prototype during the Tako employment period |
