@@ -26,6 +26,7 @@ These figures distinguish published systems, historical architecture sketches, a
 | [Open Harness Bench – fixed-case comparison](open-harness-bench.svg) | Public benchmark and experimental branch · November 2026 | [Engineering](../engineering/open-harness-bench.md) | [SVG source](open-harness-bench.svg) |
 | [World-model research – information versus action](world-models.svg) | Research question · 2026 · illustrative, unpublished | [Engineering](../engineering/world-models.md) | [DOT](world-models.dot) |
 | [ATIF-evals – trace to calibrated benchmark](atif-evals.svg) | Public implementation · December 2026 | [Engineering](../engineering/atif-evals.md) | [DOT](atif-evals.dot) |
+| [ATIF Analytics and Visuals – local-to-public data boundary](../engineering/atif-analytics.md#data-and-authority-boundaries) | Released pipeline · December 2026 | [Engineering](../engineering/atif-analytics.md) | Mermaid in engineering note |
 | [AgentFleet – parallel implementation tournament](agentfleet.svg) | Public prototype · December 2025 | [Engineering](../engineering/agentfleet.md) | [DOT](agentfleet.dot) |
 | [BioBrain – commit-and-monitor agent](biobrain.svg) | Public v0.2 architecture · June 2026 | [Engineering](../engineering/biobrain.md) | [DOT](biobrain.dot) |
 | [Release review – claims, evidence and affected people](model-release-review.svg) | Draft RFC · November 2026 · conceptual | [Engineering](../engineering/model-release-review.md) | [DOT](model-release-review.dot) |
