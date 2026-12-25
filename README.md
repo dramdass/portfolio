@@ -7,6 +7,8 @@ Principal AI Engineer at Upbound and Modelplane maintainer. I build and evaluate
 <a name="start-here"></a>
 ## Selected engineering work
 
+Production product engineering and historical engineering leadership.
+
 ### Modelplane · inference fleet control plane
 
 Changing GPU allocation on a serving model exposed an immutable resource-claim template: new pods could remain Pending while the desired specification changed. As a core maintainer, I fixed the claim identity using a specification hash and distinguished ready replicas serving traffic from readiness of the current generation. The merged changes support rollout and correct readiness reporting without treating old pods as proof of convergence. I also designed and measured inference serving configurations.
@@ -19,66 +21,79 @@ A customer's one-second proxy cutoff meant a late response could be indistinguis
 
 [Case study](case-studies/tako.md) · [Engineering breakdown](engineering/tako.md) · [Public search API](https://docs.tako.com/api-reference/search-v3)
 
-### Open Harness Bench · evaluating the system, not just the model
+### VMware · Kubernetes platform and engineering leadership
 
-Changing the model, instructions, tools and reviewers together makes performance differences hard to explain. I built paired experiments on fixed cases with independent acceptance checks. In a public experimental branch, resetting history or filtering actions alone each yielded 0/32 passes for Qwen3-4B; together they yielded 32/32. A separate model-upgrade experiment recovered from 6/18 to 18/18 with a state-aware repair. A reviewer handoff experiment also produced a negative result. These are bounded synthetic experiments rather than deployed service performance.
+I was one of the first core developers of VMware’s Kubernetes platform (Project Pacific), building Go controllers and APIs around native vSphere Kubernetes lifecycle. I then led VM Service and GPU enablement work. At xLabs I built the eBPF sensor for Project Trinidad, an incubation project for microservice telemetry and anomaly detection. As Director of Engineering at AI Labs, I grew the team from 15 to 25 engineers and led research-to-product programs. The early platform engineering and later management responsibilities were distinct.
 
-[Case study](case-studies/open-harness-bench.md) · [Engineering note and reproducible commands](engineering/open-harness-bench.md) · [Pinned public experimental branch](https://github.com/OutcomeRouter/open/tree/b1554fa24dac5964b68f812680cdeff428e57ba2/benchmarks/open-harness-bench)
+[Career and engineering case study](case-studies/vmware-leadership.md) · [Program chronology](engineering/vmware-leadership.md) · [Project Trinidad](case-studies/project-trinidad.md) · [Public Project Pacific announcement](https://blogs.vmware.com/tanzu/project-pacific-kubernetes-to-the-core/)
 
-## Further evidence
+## Published measurements and research
 
-- **Inference:** [GPU restore](case-studies/gpu-cold-start.md), 110s cold readiness vs 21/21/22s restored on one L4; [capacity](case-studies/serving-capacity.md), twenty simultaneous replay sessions at roughly baseline GPU cost per passing session-hour.
-- **Evaluation and verification:** [Build-security agent](case-studies/build-security-agent.md), artifact-based grading and infrastructure fault attribution; [formal verification](case-studies/formal-verification.md), bounded TLA+ checks and guard-removal counterexamples; [ATIF tools](case-studies/atif-analytics.md), released trace and aggregate analytics stack.
-- **Systems and leadership:** one of the first core developers of [VMware Kubernetes](case-studies/vmware-leadership.md), later grew AI Labs from 15 to 25 engineers; built [Project Trinidad's eBPF telemetry sensor](case-studies/project-trinidad.md).
+- [GPU checkpoint restore](case-studies/gpu-cold-start.md): one L4 experiment, 110s cold readiness vs 21/21/22s restored; integration is a proposal, not a deployed fleet feature.
+- [Serving capacity](case-studies/serving-capacity.md): 20 simultaneous replay sessions at roughly baseline GPU cost per passing session-hour; not live onboarding.
+- [Build-security agent evaluation](case-studies/build-security-agent.md): deterministic local artifact checks and attribution of infrastructure failures; remote side effects were not tested.
+- [New-model deployment](case-studies/new-models.md), [speech inference](case-studies/speech-pipeline.md), [decision models](case-studies/decision-models.md) and [PickLLM](case-studies/pickllm.md): published experiments and research, distinct from sustained production operation.
+
+## Released independent tools
+
+- [ATIF-evals](case-studies/atif-evals.md), [ATIF Analytics and Visuals](case-studies/atif-analytics.md): released trace normalization, calibration and aggregate rendering tools. The [live atlas](https://dramdass.com/chat-analytics/) is an instance of the tooling, not a measure of individual causal contribution.
+
+## Experimental and exploratory work
+
+- [Open Harness Bench](case-studies/open-harness-bench.md): experimental paired benchmark on fixed synthetic cases. Retained results, including a context/action-filter interaction and a negative reviewer-handoff result, are reported with their limits. It is not a production service or a completed benchmark framework.
+- [Formal verification](case-studies/formal-verification.md) and [OutcomeRouter](case-studies/agent-evals.md): bounded models, counterexamples and independent acceptance experiments; implementation and deployment guarantees are separate.
+- [World models](case-studies/world-models.md), [BioBrain](case-studies/biobrain.md), [AgentFleet](case-studies/agentfleet.md), [authorization-aware retrieval](case-studies/rbac-retrieval.md) and [model-release review](case-studies/model-release-review.md): research directions, prototypes or draft designs.
 
 The [technical evidence index](Evidence.md) explains what each source establishes and what it does not. The [chronology](Timeline.md) separates employer work, independent research and publication dates.
 
 <a name="case-studies"></a>
 ## Full case-study archive
 
+Browse by technical subject. Each entry identifies its evidence scope; experimental work and historical product engineering are not equivalent.
+
 ### Inference, serving and model selection
 
-| Work | Engineering detail |
-|---|---|
-| [Modelplane](case-studies/modelplane.md) | [API, reconciliation, routing, code and design PRs](engineering/modelplane.md) |
-| [Self-hosted inference](case-studies/self-hosted-inference.md) | [Experimental boundaries](engineering/self-hosted-inference.md) |
-| [Capacity study](case-studies/serving-capacity.md) | [Workload and decision table](engineering/serving-capacity.md) |
-| [Formal verification](case-studies/formal-verification.md) | [Checkpoint lifecycle](engineering/gpu-cold-start.md#modelplane-integration-design-and-formal-verification) · [Settlement contracts](engineering/agent-evals.md) |
-| [GPU checkpoint restore](case-studies/gpu-cold-start.md) | [Experiments and formal lifecycle proposal](engineering/gpu-cold-start.md) |
-| [Deploying Muse and Ergo](case-studies/new-models.md) | [Manifest and comparative benchmarks](engineering/new-models.md) |
-| [Speech inference](case-studies/speech-pipeline.md) | [Routing, validation and throughput](engineering/speech-pipeline.md) |
-| [Decision models](case-studies/decision-models.md) | [Classification, error analysis and economics](engineering/decision-models.md) |
-| [PickLLM](case-studies/pickllm.md) | [Model routing research methodology](engineering/pickllm.md) |
+| Work | Evidence scope | Engineering detail |
+|---|---|---|
+| [Modelplane](case-studies/modelplane.md) | Released control plane; designs distinguished | [API, reconciliation, routing, code and design PRs](engineering/modelplane.md) |
+| [Self-hosted inference](case-studies/self-hosted-inference.md) | Published program synthesis | [Experimental boundaries](engineering/self-hosted-inference.md) |
+| [Capacity study](case-studies/serving-capacity.md) | Published replay experiment | [Workload and decision table](engineering/serving-capacity.md) |
+| [Formal verification](case-studies/formal-verification.md) | Bounded models | [Checkpoint lifecycle](engineering/gpu-cold-start.md#modelplane-integration-design-and-formal-verification) · [Settlement contracts](engineering/agent-evals.md) |
+| [GPU checkpoint restore](case-studies/gpu-cold-start.md) | Measured experiment; proposed integration | [Experiments and formal lifecycle proposal](engineering/gpu-cold-start.md) |
+| [Deploying Muse and Ergo](case-studies/new-models.md) | Published benchmark | [Manifest and comparative benchmarks](engineering/new-models.md) |
+| [Speech inference](case-studies/speech-pipeline.md) | Published deployment and demo | [Routing, validation and throughput](engineering/speech-pipeline.md) |
+| [Decision models](case-studies/decision-models.md) | Published experiment | [Classification, error analysis and economics](engineering/decision-models.md) |
+| [PickLLM](case-studies/pickllm.md) | Published research | [Model routing research methodology](engineering/pickllm.md) |
 
 ### Agents, evaluation and data
 
-| Work | Engineering detail |
-|---|---|
-| [Build-security agent](case-studies/build-security-agent.md) | [Artifact checks and failure attribution](engineering/build-security-agent.md) |
-| [Tako](case-studies/tako.md) | [Product and measurement boundaries](engineering/tako.md) |
-| [Natural-language search API](case-studies/tako-search-api.md) | [Deadline and response contract](engineering/tako-search-api.md) |
-| [Semantic search agent](case-studies/tako-search-agent.md) | [Graph and evaluation boundaries](engineering/tako-search-agent.md) |
-| [Business analyst agent](case-studies/tako-business-analyst.md) | [Warehouse computation](engineering/tako-business-analyst.md) |
-| [Proactive intelligence](case-studies/tako-proactive-agent.md) | [Historical scope and constraints](engineering/tako-proactive-agent.md) |
-| [OutcomeRouter](case-studies/agent-evals.md) | [Independent acceptance, cost per pass and settlement](engineering/agent-evals.md) |
-| [Open Harness Bench](case-studies/open-harness-bench.md) | [Paired harness-layer experiments and replay commands](engineering/open-harness-bench.md) |
-| [ATIF-evals](case-studies/atif-evals.md) | [Trace conversion and calibration](engineering/atif-evals.md) |
-| [ATIF Analytics and Visuals](case-studies/atif-analytics.md) | [Aggregation and visualization contracts](engineering/atif-analytics.md) · [Live collaboration atlas](https://dramdass.com/chat-analytics/) |
-| [Authorization-aware retrieval (2023)](case-studies/rbac-retrieval.md) | [Metadata-filtered Chroma prototype](https://github.com/dramdass/langchain-rbac-ask-the-doc) |
-| [AgentFleet](case-studies/agentfleet.md) | [Competing implementations and decision trails](engineering/agentfleet.md) |
+| Work | Evidence scope | Engineering detail |
+|---|---|---|
+| [Build-security agent](case-studies/build-security-agent.md) | Published local evaluation | [Artifact checks and failure attribution](engineering/build-security-agent.md) |
+| [Tako](case-studies/tako.md) | Historical product engineering | [Product and measurement boundaries](engineering/tako.md) |
+| [Natural-language search API](case-studies/tako-search-api.md) | Historical production API | [Deadline and response contract](engineering/tako-search-api.md) |
+| [Semantic search agent](case-studies/tako-search-agent.md) | Historical product engineering | [Graph and evaluation boundaries](engineering/tako-search-agent.md) |
+| [Business analyst agent](case-studies/tako-business-analyst.md) | Historical product engineering | [Warehouse computation](engineering/tako-business-analyst.md) |
+| [Proactive intelligence](case-studies/tako-proactive-agent.md) | Historical product engineering | [Historical scope and constraints](engineering/tako-proactive-agent.md) |
+| [OutcomeRouter](case-studies/agent-evals.md) | Independent experiments | [Independent acceptance, cost per pass and settlement](engineering/agent-evals.md) |
+| [Open Harness Bench](case-studies/open-harness-bench.md) | Experimental benchmark | [Paired harness-layer experiments and replay commands](engineering/open-harness-bench.md) |
+| [ATIF-evals](case-studies/atif-evals.md) | Released independent tools | [Trace conversion and calibration](engineering/atif-evals.md) |
+| [ATIF Analytics and Visuals](case-studies/atif-analytics.md) | Released independent tools | [Aggregation and visualization contracts](engineering/atif-analytics.md) · [Live collaboration atlas](https://dramdass.com/chat-analytics/) |
+| [Authorization-aware retrieval (2023)](case-studies/rbac-retrieval.md) | Prototype | [Metadata-filtered Chroma prototype](https://github.com/dramdass/langchain-rbac-ask-the-doc) |
+| [AgentFleet](case-studies/agentfleet.md) | Prototype | [Competing implementations and decision trails](engineering/agentfleet.md) |
 
 ### Independent research and prior engineering
 
-| Work | Engineering detail |
-|---|---|
-| [VMware engineering leadership](case-studies/vmware-leadership.md) | [Program chronology and public work](engineering/vmware-leadership.md) |
-| [Project Trinidad (eBPF and anomaly detection)](case-studies/project-trinidad.md) | [Telemetry and ML system boundaries](engineering/project-trinidad.md) |
-| [Model adaptation and RAG](case-studies/model-adaptation.md) | [VMware program scope](engineering/model-adaptation.md) |
-| [BioBrain](case-studies/biobrain.md) | [Symbolic active inference architecture](engineering/biobrain.md) |
-| [World-model research](case-studies/world-models.md) | [Research question and limits](engineering/world-models.md) |
-| [Model-release review](case-studies/model-release-review.md) | [Draft RFC](engineering/model-release-review.md) |
-| [Bracket Computing](case-studies/secure-cloud.md) | [Cloud threat-defense architecture](engineering/secure-cloud.md) |
-| [MIT and NetApp](case-studies/bayesian-diagnosis.md) | [Bayesian diagnosis and storage infrastructure](engineering/bayesian-diagnosis.md) |
+| Work | Evidence scope | Engineering detail |
+|---|---|---|
+| [VMware engineering leadership](case-studies/vmware-leadership.md) | Historical platform and leadership | [Program chronology and public work](engineering/vmware-leadership.md) |
+| [Project Trinidad (eBPF and anomaly detection)](case-studies/project-trinidad.md) | Incubation and published research | [Telemetry and ML system boundaries](engineering/project-trinidad.md) |
+| [Model adaptation and RAG](case-studies/model-adaptation.md) | Historical program (research and prototypes) | [VMware program scope](engineering/model-adaptation.md) |
+| [BioBrain](case-studies/biobrain.md) | Research prototype | [Symbolic active inference architecture](engineering/biobrain.md) |
+| [World-model research](case-studies/world-models.md) | Exploratory research | [Research question and limits](engineering/world-models.md) |
+| [Model-release review](case-studies/model-release-review.md) | Draft RFC | [Draft RFC](engineering/model-release-review.md) |
+| [Bracket Computing](case-studies/secure-cloud.md) | Historical product engineering | [Cloud threat-defense architecture](engineering/secure-cloud.md) |
+| [MIT and NetApp](case-studies/bayesian-diagnosis.md) | Historical engineering and thesis research | [Bayesian diagnosis and storage infrastructure](engineering/bayesian-diagnosis.md) |
 
 [Diagram gallery](diagrams/README.md) · [Publications and talks](Writing.md) · [Cover letter (Markdown)](hiring/Dennis-Ramdass-Cover-Letter.md) · [Cover letter (PDF)](hiring/Dennis-Ramdass-Cover-Letter.pdf)
 
