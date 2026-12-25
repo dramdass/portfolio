@@ -42,11 +42,51 @@ The repository's 12-run labeled quickstart is synthetic, so it demonstrates the 
 
 ## Reproduction artifacts
 
-The API-free quickstart converts 12 synthetic Claude traces into development and test splits. It builds Inspect tasks and scores the objective check, then produces Harbor tasks. Its recorded TPR/TNR for the unnecessary-search check are 1.00/0.67. The false positive identifies an improvement to the check, not model failure. The optional GRADER setting enables provider calls for the subjective judge. Harbor's live verifier reads the trajectory from /logs/agent/trajectory.json. The examples are local/synthetic and not a privacy or production performance claim. [Quickstart inputs, annotations and check](https://github.com/dramdass/atif-evals/tree/main/examples/quickstart).
+The API-free quickstart converts 12 synthetic Claude traces into development and test splits. It builds Inspect tasks and scores the objective check, then produces Harbor tasks. Its recorded TPR/TNR for the unnecessary-search check are 1.00/0.67. The false positive identifies an improvement to the check, not model failure. The optional GRADER setting enables provider calls for the subjective judge. Harbor's live verifier reads the trajectory from /logs/agent/trajectory.json. The examples are local/synthetic and not a privacy or production performance claim. [Quickstart inputs, annotations and check](https://github.com/dramdass/atif-evals/tree/v0.1.3/examples/quickstart).
+
+## Run the public example
+
+Requirements: Git, uv and Python as selected by the pinned project. This path
+uses synthetic logs and the local deterministic check, so no provider key or
+model call is needed.
+
+```sh
+git clone --branch v0.1.3 https://github.com/dramdass/atif-evals
+cd atif-evals
+env -u GRADER uv run examples/quickstart/run.sh
+```
+
+The output directory is `examples/quickstart/work/`: normalized trajectories,
+generated evaluation, Inspect logs and 12 Harbor tasks. On December 25, 2026,
+the actual local run of this release reproduced TP 3, FN 0, TN 2 and FP 1
+(TPR 1.00, TNR 0.67) and generated all 12 tasks. Inspect the false positive,
+rather than treating an apparently high pass rate as validation. Recalibrate a
+revised check on fresh labels.
+
+## Audit a real Harbor job
+
+Use a job you own with ATIF v1 snapshots and known verifier outcomes. From
+the cloned repository, substitute a local job directory and the generated
+Inspect log path:
+
+```sh
+uv run atif-evals convert /path/to/harbor/job --from harbor-job --out atif
+uv run inspect eval examples/tb2-audit/task.py -T trajectories=atif --model mockllm/model --log-dir logs
+uv run atif-evals breakdown logs/<log>.eval --given declared-done
+uv run atif-evals breakdown logs/<log>.eval --given declared-done --outcome failed
+```
+
+The breakdown separates apparent completion from verifier outcome, then
+counts recorded behavior among the failed completions. A run with missing
+verifier evidence is not a failure or pass. Use this as a triage signal to
+select examples for error analysis, not as a causal ranking of tool behavior.
+The [public tracker instructions and smoke result](https://github.com/dramdass/atif-evals/tree/v0.1.3/examples/tb2-audit)
+explain the coverage and clean-termination proxy. Partial histories are not
+eligible for outcome evaluation.
 
 ## Sources
 
 - [Public design](https://github.com/dramdass/atif-evals/blob/v0.1.2/docs/design.md)
-- [Harness recipes](https://github.com/dramdass/atif-evals/tree/main/harnesses)
+- [Harness recipes](https://github.com/dramdass/atif-evals/tree/v0.1.3/harnesses)
 - [Eval skills method](https://github.com/ai-evals-course/evals-skills)
 - [Case study](../case-studies/atif-evals.md)
