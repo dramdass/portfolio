@@ -27,10 +27,11 @@ code. Withheld checks stay out of the prompt but remain readable in the public c
 
 ### Corpus
 
-The committed audit covers 164 HumanEval, 200 MBPP, 85 ClassEval, and 90
+The original committed audit covers 164 HumanEval, 200 MBPP, 85 ClassEval, and 90
 synthetic tasks, for 539. The audit regenerates and checks the 90 synthetic references. It checks
-imported tasks for failing starting files only, since the checkout lacks
-their reference solutions. The FizzBuzz demo is
+imported tasks for failing starting files only, since that checkout lacks
+their reference solutions. See the later reference-qualification pass below for
+current evidence. The FizzBuzz demo is
 an additional task.
 
 [Audit report](https://github.com/OutcomeRouter/open/blob/0897cbbedc8a486c2aeae305699ecf2589f5c7ec/benchmarks/open-harness-bench/results/corpus-audit.json) ·
@@ -44,7 +45,7 @@ The [pinned follow-up branch at 16c0cd7](https://github.com/OutcomeRouter/open/t
 |---|---|
 | Corpus identity | 539 task IDs, 529 exact-specification groups, five duplicate groups with ten redundant aliases. Group digest is based on normalized task text and Python starter AST; different examples are not independent. This is not semantic-family deduplication or contamination removal. |
 | Frozen public regression split | 311 development, 115 validation, 113 test task IDs. Each group stays in one split. Public tasks and checks are available to workers; test is not a private holdout. |
-| Audit | 539 IDs checked; 90 synthetic tasks reference-checked and 449 imported tasks starting-file-only. The latter are not reference-solution verified by this audit. |
+| First-pass audit | 539 IDs checked; 90 synthetic tasks reference-checked and 449 imported tasks starting-file-only at that revision. The later qualification pass below extends this evidence. |
 | Comparison | Paired reports require matching task sets, epochs, fixture digests and regression manifests; incomplete split coverage is rejected. Group-weighted estimate averages per-task pass rates within each exact group, then across groups. Group-level paired bootstrap avoids weighting duplicate task aliases as independent observations; no interval for a single group. |
 | Fixture checks | Source fixture digest checked around execution/scoring; symlinks refused. These detect accidental drift, not adversarial tampering. |
 | Regression evidence | Clean tracked archive: 228 tests passed (224 previously verified plus four new). Actual mock Inspect smoke exercised four paired attempts across two distinct IDs, one group; this validates the runner and comparison boundary, not model capability. Saved prefix and upgrade CPU replays remained unchanged. |
@@ -64,6 +65,34 @@ benchmark would need fresh evaluator-private cases, semantic-family grouping,
 frozen baselines, isolated workers and verifiers, and new paired inference trials.
 
 [Public corpus manifest](https://github.com/OutcomeRouter/open/blob/16c0cd7f68508dd3df9c24fed8c9893934ad2d3c/benchmarks/open-harness-bench/results/corpus-manifest.json) · [Corpus audit](https://github.com/OutcomeRouter/open/blob/16c0cd7f68508dd3df9c24fed8c9893934ad2d3c/benchmarks/open-harness-bench/results/corpus-audit.json) · [Grouped comparison implementation](https://github.com/OutcomeRouter/open/blob/16c0cd7f68508dd3df9c24fed8c9893934ad2d3c/benchmarks/open-harness-bench/tools/compare.py) · [Mock Inspect smoke](https://github.com/OutcomeRouter/open/blob/16c0cd7f68508dd3df9c24fed8c9893934ad2d3c/benchmarks/open-harness-bench/tools/smoke_grouped.sh)
+
+### Second hardening pass: qualify canonical references
+
+The [experimental follow-up at 7efc213](https://github.com/OutcomeRouter/open/tree/7efc21338c77453f89f85b850a8158dfc8aa1bcc/benchmarks/open-harness-bench) executes each visible and withheld check independently against the starter and the original canonical reference from pinned cached public dataset snapshots (or regenerated reference for synthetic tasks). It qualifies 515/539 task IDs without modifying benchmark fixtures or oracles.
+
+| Collection | Reference-qualified | Total |
+|---|---:|---:|
+| HumanEval | 164 | 164 |
+| MBPP | 176 | 200 |
+| ClassEval | 85 | 85 |
+| Synthetic | 90 | 90 |
+| **Total** | **515** | **539** |
+
+All 24 unqualified IDs belong to MBPP and remain quarantined: 11 TypeError, 10 AssertionError, 2 NameError, 1 IndexError on canonical references. These identify reference/check incompatibilities, not agent failures. The [pinned qualification report](https://github.com/OutcomeRouter/open/blob/7efc21338c77453f89f85b850a8158dfc8aa1bcc/benchmarks/open-harness-bench/results/reference-qualification.json) preserves task-level outcomes, fixture/reference digests and public dataset provenance without publishing raw reference solutions or checker output.
+
+| Frozen public split | Qualified IDs / original IDs | Qualified exact groups |
+|---|---:|---:|
+| Development | 297 / 311 | 289 |
+| Validation | 113 / 115 | 111 |
+| Test | 105 / 113 | 105 |
+
+The qualified-reference gate is opt-in and both experiment arms must use the
+same manifest, qualification report and complete selected split. Do not
+silently change the denominator. The clean tracked archive passed all 230
+regression tests (224 original and six new), and actual grouped and qualified
+mock Inspect smoke tests passed.
+
+The [reproduction instructions](https://github.com/OutcomeRouter/open/blob/7efc21338c77453f89f85b850a8158dfc8aa1bcc/benchmarks/open-harness-bench/README.md#canonical-reference-qualification-experimental) specify the required cached Arrow inputs and expected qualification failure status (24 quarantined references). They also document the opt-in [local evaluator reference-bundle interface](https://github.com/OutcomeRouter/open/blob/7efc21338c77453f89f85b850a8158dfc8aa1bcc/benchmarks/open-harness-bench/tools/qualify_corpus.py): an evaluator-owned external bundle and restrictive-permission aggregate report, exercised by synthetic tests only. This is not yet an actual private holdout, model-training decontamination or security sandbox. It does not make untrusted execution safe. No new model trials or GPU spend; the work remains experimental and unmerged to main.
 
 ## Experiments in the public research branch
 
