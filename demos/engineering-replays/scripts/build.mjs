@@ -4,6 +4,7 @@ const source=readFileSync(new URL('../static/assets/engineering-replays.js',impo
 const model=runInNewContext(source+';EngineeringReplays')
 const markup=model.render().replaceAll('href="/portfolio/"','href="https://dramdass.com/portfolio/"')
  .replaceAll('href="/chat-analytics/','href="https://dramdass.com/chat-analytics/')
+ .replaceAll('href="/fpl-eval/','href="https://dramdass.com/fpl-eval/')
  .replace('<script src="/assets/engineering-replays.js" defer></script>','<script src="./static/assets/engineering-replays.js" defer></script>')
  .replace(/<script src="\/assets\/atif-replay-v[^"]+\/atif-replay\.js" defer><\/script>/,'')
 const link='<p>View the <a href="https://dramdass.com/engineering-replays/">live engineering replays</a> or run the <a href="https://github.com/dramdass/atif-visuals/tree/v0.1.9/examples/replay">standalone ATIF replay</a>. The ATIF demo is maintained separately.</p>'

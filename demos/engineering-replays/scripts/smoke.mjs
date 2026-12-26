@@ -103,7 +103,7 @@ try{
  await call('Emulation.setScriptExecutionDisabled',{value:true})
  await navigate()
  const fallback=await evaluate("({controls:document.querySelector('#modelplane [data-control]').disabled,frame:document.querySelector('#modelplane [data-frame]').textContent,links:document.querySelector('#modelplane .replay-evidence').textContent})")
- assert.equal(fallback.controls,true);assert.match(fallback.frame,/New shape converged/);assert.match(fallback.links,/Evidence and limits/)
+ assert.equal(fallback.controls,true);assert.match(fallback.frame,/New layout converged/);assert.match(fallback.links,/Evidence and limits/)
  console.log('Static default and evidence survive without scripts')
  assert.deepEqual(serverErrors,[],'Unexpected non-200 HTTP responses served')
  assert.deepEqual(httpErrors,[],'Unexpected browser network/HTTP errors')

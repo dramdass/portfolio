@@ -8,7 +8,7 @@ const final=(id,config={})=>replays.compute(id,config,999)
 const metric=(frame,name)=>frame.metrics.find(m=>m.label===name)?.value
 
 test('claim identity and capacity distinguish serving from desired readiness',()=>{
- assert.equal(final('modelplane',{identity:'hash',capacity:'16'}).outcome,'New shape converged')
+ assert.equal(final('modelplane',{identity:'hash',capacity:'16'}).outcome,'New layout converged')
  assert.equal(metric(final('modelplane',{identity:'hash',capacity:'16'}),'Serving copies'),'2 × 4')
  assert.equal(final('modelplane',{identity:'reuse',capacity:'16'}).outcome,'Immutable claim mismatch')
  assert.equal(metric(final('modelplane',{identity:'reuse',capacity:'16'}),'Current generation'),'Not ready')
@@ -39,10 +39,10 @@ test('published measurements are discrete and preserve source qualifiers',()=>{
  assert.equal(metric(final('serving-capacity',{recipe:'candidate'}),'Passing sessions'),'≥ 20 tested')
  assert.equal(metric(final('checkpoint',{run:'cold'}),'Readiness'),'110 s')
  assert.equal(metric(final('checkpoint',{run:'restore3'}),'Readiness'),'22 s')
- assert.equal(metric(final('checkpoint',{run:'restore3'}),'Capture cost'),'163 s; ~20 GB')
+ assert.equal(metric(final('checkpoint',{run:'restore3'}),'Capture cost'),'163 s, ~20 GB')
 })
 test('independent check separates two candidates that pass visible examples',()=>{
- assert.equal(final('harness-selection',{check:'visible'}).outcome,'Visible examples pass; final check fails')
+ assert.equal(final('harness-selection',{check:'visible'}).outcome,'Visible examples pass, final check fails')
  assert.equal(final('harness-selection',{check:'fresh'}).outcome,'Independent check passes')
 })
 test('models are deterministic, bounded and all public sections render',()=>{
@@ -59,7 +59,7 @@ test('models are deterministic, bounded and all public sections render',()=>{
  for(const id of ids)assert.match(html,new RegExp('id="'+id+'"'))
  assert.match(html,/Synthetic illustration/)
  assert.match(html,/Published measurement/)
- assert.match(html,/not actual runs/)
+ assert.match(html,/model design trade-offs/)
  assert.doesNotMatch(html,/\/Users\//)
  assert.match(html,/aria-label="Replay step/)
 })
@@ -104,9 +104,9 @@ test('domain diagrams use actual replay state, shared scales and accessible valu
  const sequence=final('trinidad',{capture:'edge',pattern:'unusual'})
  const graph=replays.renderFrame(sequence)
  assert.match(graph,/stroke-dasharray="7 5"/)
- assert.match(graph,/1\. Gateway → A; 2 unobserved events/)
+ assert.match(graph,/1\. Gateway → A, 2 unobserved events/)
  assert.doesNotMatch(graph,/2\. A → C/)
- assert.match(replays.renderFrame(final('trinidad',{capture:'internal',pattern:'unusual'})),/2\. A → C; 3\. A → B/)
+ assert.match(replays.renderFrame(final('trinidad',{capture:'internal',pattern:'unusual'})),/2\. A → C, 3\. A → B/)
  assert.match(replays.renderFrame(final('tako-semantic',{query:'ambiguous',resolver:'graph'})),/Two regions match · clarify/)
  assert.match(replays.renderFrame(final('tako-semantic',{query:'explicit',resolver:'similar'})),/South Atlas ≠ target/)
  const ck=replays.renderFrame(final('checkpoint',{run:'restore3'}))
@@ -120,7 +120,7 @@ test('domain diagrams use actual replay state, shared scales and accessible valu
 
 test('first-visit explanations define the project and the decision',()=>{
  const html=replays.render('<div>synthetic replay</div>')
- for(const context of ['one eight-GPU copy with two four-GPU copies','cannot change these allocation requests (claims) in place','customer applications that stopped waiting after one second','semantic graph, linking companies, measures and dates','wrote code to answer questions against a data warehouse','event already reported','records activity within Linux workloads','does adding GPUs help enough','checkpoint saves running state','multiples of both FizzBuzz','time for 95% of requests','Agent Trajectory Interchange Format','separate test of whether the generated code works'])assert.ok(html.includes(context),context)
+ for(const context of ['one eight-GPU copy with two four-GPU copies','cannot change these allocation requests (claims) in place','customer applications that stopped waiting after one second','semantic graph, linking companies, measures and dates','wrote code to query a data warehouse','event already reported','records activity within Linux workloads','does adding GPUs help enough','checkpoint saves running state','multiples of both','95% of requests finish within this time','Agent Trajectory Interchange Format','separate test of whether the generated code works'])assert.ok(html.includes(context),context)
 })
 
 
@@ -128,13 +128,13 @@ test('capacity chart distinguishes three public serving recipes and the 15-sessi
  const a=final('serving-capacity',{recipe:'baseline'}),b=final('serving-capacity',{recipe:'vllm2'}),c=final('serving-capacity',{recipe:'candidate'})
  assert.equal(a.outcome,'Below target');assert.equal(b.outcome,'Too close to call');assert.equal(c.outcome,'Target passed')
  assert.equal(metric(b,'GPU cost / passing session-hour'),'$4.03');assert.equal(metric(c,'GPU cost / passing session-hour'),'≤ $2.88')
- const html=replays.renderFrame(c);for(const text of ['13.7–15','≥ 20 tested','target 15','$0.63','$0.62','$0.78','$28.80','$57.60'])assert.ok(html.includes(text),text)
+ const html=replays.renderFrame(c);for(const text of ['13.7 to 15','≥ 20 tested','target 15','$0.63','$0.62','$0.78','$28.80','$57.60'])assert.ok(html.includes(text),text)
 })
 
 
 test('newcomer pathway connects a real eval to a trajectory, example and own logs',()=>{
  const local=replays.render('<div>fixture</div>'),noFixture=replays.render(),analytics=replays.newcomer(true)
- assert.match(local,/What is an eval\?/);assert.match(local,/What is a trajectory\?/);assert.match(local,/not a score/);assert.match(local,/href="#atif-replay"/);assert.match(local,/href="#verified-outcomes"/)
+ assert.match(local,/What is an eval\?/);assert.match(local,/What is a trajectory\?/);assert.match(local,/standard format for exchanging these records/);assert.match(local,/href="#atif-replay"/);assert.match(local,/href="#verified-outcomes"/)
  assert.match(noFixture,/https:\/\/dramdass\.com\/engineering-replays\/#atif-replay/)
  assert.match(analytics,/href="\/engineering-replays\/#verified-outcomes"/);assert.match(analytics,/href="#run-your-own"/)
 })
