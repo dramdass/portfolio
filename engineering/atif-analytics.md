@@ -30,7 +30,7 @@ The public snapshots contain counts, dates and fixed class labels, not source te
 
 ## Apply the tools to your own work
 
-1. Establish a set of local sources you have permission to process. Start without publication, using the [example configuration](https://github.com/dramdass/atif-analytics/blob/v0.3.2/examples/config.example.json). A direct ATIF directory needs no additional dependency; named harness adapters use ATIF-evals v0.1.3.
+1. Establish a set of local sources you have permission to process. Start without publication, using the [example configuration](https://github.com/dramdass/atif-analytics/blob/v0.3.7/examples/config.example.json). A direct ATIF directory needs no additional dependency; named harness adapters use ATIF-evals v0.1.10.
 2. Review capture coverage and topic or intervention counts. Ask a concrete question: for example, do captured implementation windows contain verification-like tool activity? Where should you sample sessions to inspect failures?
 3. Generate a private, session-grouped review bundle with a representative cohort and a separate diagnostic cohort. Label blind, then inspect test-split coverage and accuracy. If the taxonomy or checks change, use independent labels for a new estimate.
 4. Publish nothing by default. If releasing a public chart, review the complete aggregate and use only permitted named-project IDs. A consumer validates the semantic, flow and projects-v2 digest pairing before showing nested counts.
@@ -38,11 +38,11 @@ The public snapshots contain counts, dates and fixed class labels, not source te
 The following is the documented command sequence. Clone the respective
 release repositories first and keep the config and review corpus outside Git.
 The refresh and review commands run from the analytics checkout; the two
-classify commands run from the [ATIF-evals checkout](https://github.com/dramdass/atif-evals/tree/v0.1.3).
+classify commands run from the [ATIF-evals checkout](https://github.com/dramdass/atif-evals/tree/v0.1.10).
 
 ```sh
 # From the analytics checkout; uses an existing local config.
-uv run --no-project --isolated --python 3.12 --with 'atif-evals @ git+https://github.com/dramdass/atif-evals@v0.1.3' \
+uv run --no-project --isolated --python 3.12 --with 'atif-evals @ git+https://github.com/dramdass/atif-evals@v0.1.10' \
   python -m atif_analytics refresh --config ~/.config/atif-analytics/config.json
 python -m atif_analytics review-bundle --config ~/.config/atif-analytics/config.json \
   --out ~/.local/state/atif-analytics/topic-review --representative 40 --diagnostic 20
@@ -60,18 +60,18 @@ private conversations for the portfolio.
 Use the pinned release tags. No user history, API credentials or external model calls are required for these regression suites.
 
 ```sh
-git clone --branch v0.3.2 https://github.com/dramdass/atif-analytics
+git clone --branch v0.3.7 https://github.com/dramdass/atif-analytics
 cd atif-analytics
 python -m unittest discover -s tests -v
 cd ..
-git clone --branch v0.1.3 https://github.com/dramdass/atif-visuals
+git clone --branch v0.1.6 https://github.com/dramdass/atif-visuals
 cd atif-visuals
 npm test
 npm run demo
 ```
 
-For the cross-repository tests, use the pinned ATIF-evals environment and set `ATIF_VISUALS_JS` to the path of the released Visuals JavaScript file on a PATH containing Node. On December 25, 2026, that complete analytics suite (40 tests) and the Visuals runner (12 tests) passed with no skips. The source tests use synthetic data only. The two cross-repository tests check normalized human boundaries and aggregate digest/policy validation, including a deliberately invalid privacy policy marker. Independent accuracy estimates require new human labels, grouped by session, not agreement with the existing rules or a favorable-looking chart.
+For the cross-repository tests, use the pinned ATIF-evals environment and set `ATIF_VISUALS_JS` to the path of the released Visuals JavaScript file on a PATH containing Node. On December 25, 2026, the v0.3.2 analytics suite (40 tests) and the v0.1.3 Visuals runner (12 tests) passed with no skips; subsequent releases (`v0.3.7`, `v0.1.6`, and `atif-evals v0.1.10`) extend the same contract. The source tests use synthetic data only. The two cross-repository tests check normalized human boundaries and aggregate digest/policy validation, including a deliberately invalid privacy policy marker. Independent accuracy estimates require new human labels, grouped by session, not agreement with the existing rules or a favorable-looking chart.
 
-- [Analytics release and semantic/privacy contract](https://github.com/dramdass/atif-analytics/tree/v0.3.2)
-- [Visuals release and rendering API](https://github.com/dramdass/atif-visuals/tree/v0.1.3)
-- [ATIF-evals release](https://github.com/dramdass/atif-evals/tree/v0.1.3)
+- [Analytics release and semantic/privacy contract](https://github.com/dramdass/atif-analytics/tree/v0.3.7)
+- [Visuals release and rendering API](https://github.com/dramdass/atif-visuals/tree/v0.1.6)
+- [ATIF-evals release](https://github.com/dramdass/atif-evals/tree/v0.1.10)

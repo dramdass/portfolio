@@ -22,14 +22,16 @@ Employment dates come from historical résumés. Article dates are publication d
 | Mar 2026–present | Upbound Principal AI Engineer and Modelplane maintainer |
 | 2026, independent work | [OutcomeRouter](case-studies/agent-evals.md) and [world-model research](case-studies/world-models.md), independent of employer projects |
 | Jun 1, 2026 (public commit) | [BioBrain](case-studies/biobrain.md), independent public research prototype |
-| Nov 23–28, 2026 (public commits) | [Open Harness Bench](case-studies/open-harness-bench.md), independent paired experiments; additional harness-layer research on a public experimental branch |
+| Nov 23–28, 2026 (public commits) | [Open Harness Bench](case-studies/open-harness-bench.md), independent paired experiments; additional harness-layer research later integrated into `main` |
 | Nov 25, 2026 (public commit) | [Model-release review](case-studies/model-release-review.md), independent draft RFCs |
 | Dec 10, 2026 (public commit) | [ATIF-evals v0.1.1](case-studies/atif-evals.md), independent open-source tooling |
 | Dec 24, 2026 | [ATIF-evals v0.1.2–v0.1.3](https://github.com/dramdass/atif-evals/tree/v0.1.3), shared collaboration window, blind classifier review and tracker |
 | Dec 24, 2026 | [ATIF Analytics v0.3.1](https://github.com/dramdass/atif-analytics/tree/v0.3.1), local-first collaboration measurements and opt-in public project aggregation and [live website](https://dramdass.com/chat-analytics/) |
 | Dec 24, 2026 | [ATIF Visuals v0.1.2](https://github.com/dramdass/atif-visuals/tree/v0.1.2), reusable charts, conversation flows and aggregate validation |
 | Dec 25, 2026 | [ATIF Analytics v0.3.2](https://github.com/dramdass/atif-analytics/tree/v0.3.2) and [ATIF Visuals v0.1.3](https://github.com/dramdass/atif-visuals/tree/v0.1.3), distinct-session partition policy and cross-repo regression tests |
-| Dec 26, 2026 | [Open Harness Bench main integration](https://github.com/OutcomeRouter/open/tree/03c5660925c16f38ccdbae14bb12ab11a04dc500/benchmarks/open-harness-bench): public experimental branch fast-forwarded after CPU-only regression and receipt checks; not production maturity. |
+| Dec 26, 2026 | [ATIF-evals v0.1.10](https://github.com/dramdass/atif-evals/tree/v0.1.10), [ATIF Analytics v0.3.7](https://github.com/dramdass/atif-analytics/tree/v0.3.7), and [ATIF Visuals v0.1.6](https://github.com/dramdass/atif-visuals/tree/v0.1.6), fail-closed decision-receipt joins, aggregate/scan hardening, and standalone replay |
+| Dec 26, 2026 | [FPL Bench v0.1.3](https://github.com/dramdass/fpl-bench/tree/v0.1.3) and [FPL Gym v0.1.2](https://github.com/dramdass/fpl-gym/tree/v0.1.2), synthetic decision benchmark, contextual interaction protocol, historical metadata audit, and proxy promotion gate |
+| Dec 26, 2026 | [Open Harness Bench main integration](https://github.com/OutcomeRouter/open/tree/7cca999767ce5584819de31f196745173852eb3c/benchmarks/open-harness-bench): public experimental branch fast-forwarded and hardened on `main` after CPU-only regression and receipt checks; not production maturity. |
 
 ## 2026 publications
 

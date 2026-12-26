@@ -22,7 +22,7 @@ The datasets were UCI SMS spam and Civil Comments. Each used 300 positive and 30
 
 The benchmark prices GPU capacity ($1.861/hour) divided by measured fully queued decision throughput, against billed input/output API tokens for alternatives. It includes all five OTel calls, not just the selected output. At low arrival rates, idle capacity can erase the advantage. A balanced spam set also inflates apparent real-world precision: a deployment with low prevalence must recalculate it at that base rate. See the original article for confidence intervals and the full result table.
 
-[Measured results figure](../diagrams/decision-results.svg). Balanced spam benchmark accuracy and estimated fully queued decision cost; cost is workload dependent..
+[Measured results figure](../diagrams/decision-results.svg). Balanced spam benchmark accuracy and estimated fully queued decision cost; cost is workload dependent.
 
 ## Sources
 

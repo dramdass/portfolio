@@ -9,7 +9,7 @@ n3 [label="Yes/no token scores\nP(Yes) / [P(Yes) + P(No)]"];
 n4 [label="Explicit policy code\ncombine predicate decisions", fillcolor="#fff4dd", color="#c2913f"];
 n5 [label="Predicted label\nspam or not spam"];
 n6 [label="Held evaluation set\nbalanced 600 items per task"];
-n7 [label="Reference labels\naccuracy + FP/FN + cost", fillcolor="#fff4dd", color="#c2913f", fillcolor="#e6f2ee", color="#57a18a"];
+n7 [label="Reference labels\naccuracy + FP/FN + cost", fillcolor="#e6f2ee", color="#57a18a"];
 n0 -> n1;
 n1 -> n2;
 n2 -> n3;
