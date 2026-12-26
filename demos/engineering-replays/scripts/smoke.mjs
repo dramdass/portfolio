@@ -18,13 +18,13 @@ const server=createServer(async(req,res)=>{
 })
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))
 const origin='http://127.0.0.1:'+server.address().port
-const chrome=spawn(chromeBin,['--headless=new','--disable-gpu','--no-first-run','--disable-background-networking','--disable-extensions','--disable-sync','--no-default-browser-check','--disable-component-update','--remote-debugging-port=0','--user-data-dir='+join(temp,'profile'),'about:blank'],{stdio:['ignore','ignore','pipe']})
+const chrome=spawn(chromeBin,['--headless=new','--disable-gpu','--disable-dev-shm-usage','--no-first-run','--disable-background-networking','--disable-extensions','--disable-sync','--no-default-browser-check','--disable-component-update','--remote-debugging-port=0','--user-data-dir='+join(temp,'profile'),'about:blank'],{stdio:['ignore','ignore','pipe']})
 let log='',ws,seq=0
 chrome.stderr.on('data',chunk=>log+=chunk)
 const pause=ms=>new Promise(r=>setTimeout(r,ms))
 try{
  let port
- for(let i=0;i<100&&!port;i++){try{port=(await readFile(join(temp,'profile','DevToolsActivePort'),'utf8')).split('\n')[0]}catch{}if(!port)await pause(100)}
+ for(let i=0;i<300&&!port;i++){try{port=(await readFile(join(temp,'profile','DevToolsActivePort'),'utf8')).split('\n')[0]}catch{}if(!port)await pause(100)}
  assert.ok(port,'Browser startup failed '+log.slice(-600))
  const pages=await(await fetch('http://127.0.0.1:'+port+'/json/list')).json()
  const page=pages.find(p=>p.type==='page');assert.ok(page)
