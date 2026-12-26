@@ -30,7 +30,7 @@ The controls, step slider, and independent outcome/evidence panel work offline. 
 | [Independent check](https://dramdass.com/engineering-replays/#harness-selection) | Synthetic selection demonstration; separate historical experiment evidence, not deployed service performance. | [Case study](../../case-studies/open-harness-bench.md) · [Engineering](../../engineering/open-harness-bench.md) |
 | [Inference incident response](https://dramdass.com/engineering-replays/#inference-sre) | Fictional serving incident, evidence, scoped authorization and sustained independent checks; no actual incidents or infrastructure access. | [Public, synthetic ATIF scorer and fixtures](https://github.com/dramdass/atif-evals/tree/v0.1.12/examples/inference-incident) |
 
-[ATIF's synthetic replay](https://github.com/dramdass/atif-visuals/tree/v0.1.8/examples/replay) is maintained in ATIF Visuals, not duplicated here. The [live embedded version](https://dramdass.com/engineering-replays/#atif-replay) shows differences in capture coverage and an independent-verifier outcome. The separate [recorded Terminal-Bench cohort](https://github.com/dramdass/atif-evals/blob/c037660b3e0cf525b0cbbe7a9a914dd751fcb8b8/examples/tb2-audit/results/terminus2-glm5-public-replay.md) reports actual verifier-linked outcomes, not a toy. The new inference incident card illustrates the policy and outcome boundary in the public synthetic fixture. In the separate scorer, the five labeled fixtures exercise verified recovery, safe escalation, false completion and unauthorized mutation. The card's toy choices do not execute the scorer, contact any service, or reproduce any employer's architecture.
+[ATIF's synthetic replay](https://github.com/dramdass/atif-visuals/tree/v0.1.9/examples/replay) is maintained in ATIF Visuals, not duplicated here. The [live embedded version](https://dramdass.com/engineering-replays/#atif-replay) shows differences in capture coverage and an independent-verifier outcome. The separate [recorded Terminal-Bench cohort](https://github.com/dramdass/atif-evals/blob/c037660b3e0cf525b0cbbe7a9a914dd751fcb8b8/examples/tb2-audit/results/terminus2-glm5-public-replay.md) reports actual verifier-linked outcomes, not a toy. The new inference incident card illustrates the policy and outcome boundary in the public synthetic fixture. In the separate scorer, the five labeled fixtures exercise verified recovery, safe escalation, false completion and unauthorized mutation. The card's toy choices do not execute the scorer, contact any service, or reproduce any employer's architecture.
 
 ## Build and verify
 
@@ -52,6 +52,6 @@ The extracted source and test hashes (SHA-256) match the site's QA-approved asse
 
 | File | SHA-256 |
 |---|---|
-| [engineering-replays.js](static/assets/engineering-replays.js) | `ff98068a94c0fe226578512e19e0a7135e3a133d37a0265300b8e71b39749b81` |
+| [engineering-replays.js](static/assets/engineering-replays.js) | `2748d4ea485973f66e9fdb9e2a16336ec937c29846e30c7cf0c8abbb920f0b5b` |
 | [engineering-replays.css](static/assets/engineering-replays.css) | `6febd981402a5bbabf4eb1fa720a6258b5af0cf730e81d2c578ae7d1e5e86624` |
 | [test-replays.mjs](scripts/test-replays.mjs) | `7ba6880a6308c3793a132a74fa9d57a60b6c3d83b6b70fa02380ddeefd804b0e` |
