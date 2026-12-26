@@ -10,7 +10,7 @@
 
 | Artifact | What it establishes |
 |---|---|
-| [Open Harness Bench](https://github.com/OutcomeRouter/open/tree/main/benchmarks/open-harness-bench) | 539 task IDs (515 reference-qualified in the later experimental audit), check format and Inspect eval |
+| [Open Harness Bench](https://github.com/OutcomeRouter/open/tree/main/benchmarks/open-harness-bench) | 539 task IDs (515 reference-qualified in the integrated reference-qualification audit), check format and Inspect eval |
 | [Formal model](https://github.com/OutcomeRouter/open/tree/main/formal) | TLC-checked settlement properties |
 | [Interface](https://github.com/OutcomeRouter/open/tree/main/interface) | Agent and contract interface examples |
 | Routing, pricing, accounts | Not publicly implemented in this repo |

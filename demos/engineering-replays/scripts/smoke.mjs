@@ -8,10 +8,13 @@ const root=new URL('../',import.meta.url)
 const chromeBin=process.env.CHROME_BIN||'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 const temp=await mkdtemp(join(tmpdir(),'portfolio-replay-smoke-'))
 const assets={'/':'index.html','/index.html':'index.html','/static/assets/engineering-replays.js':'static/assets/engineering-replays.js','/static/assets/engineering-replays.css':'static/assets/engineering-replays.css'}
+const serverErrors=[],httpErrors=[],pageErrors=[],consoleErrors=[]
 const server=createServer(async(req,res)=>{
- const path=new URL(req.url,'http://localhost').pathname;const file=assets[path]
- if(!file){res.writeHead(404);res.end();return}
- try{const data=await readFile(new URL(file,root));res.writeHead(200,{'Content-Type':file.endsWith('.js')?'text/javascript':file.endsWith('.css')?'text/css':'text/html; charset=utf-8'});res.end(data)}catch(e){res.writeHead(500);res.end(String(e))}
+ const path=new URL(req.url,'http://localhost').pathname
+ if(path==='/favicon.ico'){res.writeHead(200,{'Content-Type':'image/x-icon'});res.end();return}
+ const file=assets[path]
+ if(!file){serverErrors.push(`HTTP 404 ${path}`);res.writeHead(404);res.end();return}
+ try{const data=await readFile(new URL(file,root));res.writeHead(200,{'Content-Type':file.endsWith('.js')?'text/javascript':file.endsWith('.css')?'text/css':'text/html; charset=utf-8'});res.end(data)}catch(e){serverErrors.push(`HTTP 500 ${path}: ${e}`);res.writeHead(500);res.end(String(e))}
 })
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))
 const origin='http://127.0.0.1:'+server.address().port
@@ -28,11 +31,38 @@ try{
  ws=new WebSocket(page.webSocketDebuggerUrl)
  await new Promise((r,j)=>{ws.addEventListener('open',r,{once:true});ws.addEventListener('error',j,{once:true})})
  const pending=new Map()
- ws.addEventListener('message',e=>{const m=JSON.parse(e.data);if(!m.id)return;const callbacks=pending.get(m.id);if(!callbacks)return;pending.delete(m.id);if(m.error)callbacks.reject(Error(JSON.stringify(m.error)));else callbacks.resolve(m.result)})
+ ws.addEventListener('message',e=>{
+   const m=JSON.parse(e.data)
+   if(m.id){
+     const callbacks=pending.get(m.id)
+     if(!callbacks)return
+     pending.delete(m.id)
+     if(m.error)callbacks.reject(Error(JSON.stringify(m.error)))
+     else callbacks.resolve(m.result)
+     return
+   }
+   if(m.method==='Runtime.exceptionThrown'){
+     pageErrors.push(JSON.stringify(m.params?.exceptionDetails||m.params))
+   }else if(m.method==='Runtime.consoleAPICalled'&&m.params?.type==='error'){
+     consoleErrors.push(JSON.stringify(m.params.args||m.params))
+   }else if(m.method==='Log.entryAdded'&&m.params?.entry?.level==='error'){
+     consoleErrors.push(JSON.stringify(m.params.entry))
+   }else if(m.method==='Network.responseReceived'){
+     const r=m.params?.response
+     if(r&&typeof r.url==='string'&&r.url.startsWith(origin)&&r.status!==200){
+       httpErrors.push(`HTTP ${r.status} ${r.url}`)
+     }
+   }else if(m.method==='Network.loadingFailed'&&!m.params?.canceled){
+     httpErrors.push(`Network.loadingFailed ${JSON.stringify(m.params)}`)
+   }
+ })
  const call=(method,params={})=>new Promise((resolve,reject)=>{const id=++seq;pending.set(id,{resolve,reject});ws.send(JSON.stringify({id,method,params}))})
  async function evaluate(expression){const r=await call('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true});if(r.exceptionDetails)throw Error(JSON.stringify(r.exceptionDetails));return r.result.value}
  async function navigate(fragment=''){await call('Page.navigate',{url:origin+'/'+fragment});for(let i=0;i<100;i++){try{if(await evaluate('document.readyState==="complete" && location.href===' + JSON.stringify(origin+'/'+fragment)))return}catch{}await pause(75)}throw Error('Page not ready')}
  await call('Page.enable')
+ await call('Runtime.enable')
+ await call('Log.enable')
+ await call('Network.enable')
  for(const width of [320,390,768,1440]){
    await call('Emulation.setDeviceMetricsOverride',{width,height:800,deviceScaleFactor:1,mobile:false})
    await navigate()
@@ -75,4 +105,8 @@ try{
  const fallback=await evaluate("({controls:document.querySelector('#modelplane [data-control]').disabled,frame:document.querySelector('#modelplane [data-frame]').textContent,links:document.querySelector('#modelplane .replay-evidence').textContent})")
  assert.equal(fallback.controls,true);assert.match(fallback.frame,/New shape converged/);assert.match(fallback.links,/Evidence and limits/)
  console.log('Static default and evidence survive without scripts')
+ assert.deepEqual(serverErrors,[],'Unexpected non-200 HTTP responses served')
+ assert.deepEqual(httpErrors,[],'Unexpected browser network/HTTP errors')
+ assert.deepEqual(pageErrors,[],'Unexpected uncaught page errors')
+ assert.deepEqual(consoleErrors,[],'Unexpected browser console errors')
 }finally{ws?.close();chrome.kill('SIGTERM');server.close();await pause(400);await rm(temp,{recursive:true,force:true})}

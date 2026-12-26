@@ -22,7 +22,7 @@ For example, consider "revenue per employee for two software companies last fisc
 | Agent attempts | One attempt succeeds but another fails | pass@k, paired task comparisons |
 | Answer grounding | Wrong quantity, units or provenance | Compare values and source with reference |
 
-At Tako I worked on nDCG, pass@k and side-by-side comparisons. My 2026 résumé reports head-query nDCG >0.8. This is a historical metric with no disclosed cutoff or judged corpus. Candidate recall and grounding checks above explain how to localize failures. They are not additional claimed historical eval scores.
+At Tako I worked on nDCG, pass@k and side-by-side comparisons. An earlier résumé reports head-query nDCG >0.8. This is a historical metric with no disclosed cutoff or judged corpus. Candidate recall and grounding checks above explain how to localize failures. They are not additional claimed historical eval scores.
 
 Current public Data Graph documentation shows resolved IDs can be pinned into a search, making the difference between entity resolution and ranked retrieval tangible. It does not establish which feature existed in every earlier release. A public benchmark table needs the labeled query set, cutoffs and baseline versions. That material is not available for this portfolio.
 

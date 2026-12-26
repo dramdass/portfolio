@@ -39,7 +39,7 @@ an additional task.
 
 ## December 2026 reproducibility hardening (experimental)
 
-The [pinned follow-up branch at 16c0cd7](https://github.com/OutcomeRouter/open/tree/16c0cd7f68508dd3df9c24fed8c9893934ad2d3c/benchmarks/open-harness-bench) improves the evaluation apparatus rather than model performance. It has not been merged to main.
+The [pinned follow-up commit at 16c0cd7](https://github.com/OutcomeRouter/open/tree/16c0cd7f68508dd3df9c24fed8c9893934ad2d3c/benchmarks/open-harness-bench) improves the evaluation apparatus rather than model performance. That work was later integrated into `main` and hardened at [7cca999](https://github.com/OutcomeRouter/open/tree/7cca999767ce5584819de31f196745173852eb3c/benchmarks/open-harness-bench) on December 26, 2026.
 
 | Boundary | Verified evidence |
 |---|---|
@@ -94,11 +94,13 @@ mock Inspect smoke tests passed.
 
 The [reproduction instructions](https://github.com/OutcomeRouter/open/blob/7efc21338c77453f89f85b850a8158dfc8aa1bcc/benchmarks/open-harness-bench/README.md#canonical-reference-qualification-experimental) specify the required cached Arrow inputs and expected qualification failure status (24 quarantined references). They also document the opt-in [local evaluator reference-bundle interface](https://github.com/OutcomeRouter/open/blob/7efc21338c77453f89f85b850a8158dfc8aa1bcc/benchmarks/open-harness-bench/tools/qualify_corpus.py): an evaluator-owned external bundle and restrictive-permission aggregate report, exercised by synthetic tests only. This is not yet an actual private holdout, model-training decontamination or security sandbox. It does not make untrusted execution safe. No new model trials or GPU spend; the work remains experimental; the December 26 main integration preserves those study boundaries.
 
-## Experiments in the public research branch
+## Experiments integrated from the public research branch
 
-The experiments use commit
+The experiments were recorded at commit
 [`b1554fa`](https://github.com/OutcomeRouter/open/commit/b1554fa24dac5964b68f812680cdeff428e57ba2)
-on a public experimental branch. They extend the benchmark, not the paid
+on a public experimental branch and integrated into `main` at
+[`7cca999`](https://github.com/OutcomeRouter/open/tree/7cca999767ce5584819de31f196745173852eb3c/benchmarks/open-harness-bench)
+on December 26, 2026. They extend the benchmark, not the paid
 service.
 
 ### Resolve layers before running
@@ -145,13 +147,13 @@ differences with replacement, treating multiple seeds as one task.
 
 ## Receipt consistency hardening
 
-The experimental work, integrated into main at [03c5660](https://github.com/OutcomeRouter/open/tree/03c5660925c16f38ccdbae14bb12ab11a04dc500/benchmarks/open-harness-bench) records the ordered check plan and matches each receipt to the Inspect score. A real two-epoch mock log exposed the previous defect: changing a successful score's metadata to a contradictory failure was accepted. The new comparison rejects that contradiction and a passing claim missing its final withheld check; it also rejects fabricated failure or timeout claims. The original two passes still compare correctly.
+The experimental work, integrated into `main` and hardened at [7cca999](https://github.com/OutcomeRouter/open/tree/7cca999767ce5584819de31f196745173852eb3c/benchmarks/open-harness-bench) records the ordered check plan and matches each receipt to the Inspect score. A real two-epoch mock log exposed the previous defect: changing a successful score's metadata to a contradictory failure was accepted. The new comparison rejects that contradiction and a passing claim missing its final withheld check; it also rejects fabricated failure or timeout claims. The original two passes still compare correctly.
 
-The [hash-locked CPU environments](https://github.com/OutcomeRouter/open/blob/03c5660925c16f38ccdbae14bb12ab11a04dc500/benchmarks/open-harness-bench/locks/README.md) pin transitive dependencies and Python versions. The current runner passed 235 tests and grouped/qualified mock Inspect smoke checks. Earlier logs lacking a check plan need a fresh run. Recorded model results and reference qualification artifacts are unchanged. This is structural consistency, not authenticated execution or a security sandbox; no new model/GPU runs. The December 26 fast-forward integrated the same tested commit into main; no production or leaderboard claim follows.
+The [hash-locked CPU environments](https://github.com/OutcomeRouter/open/blob/7cca999767ce5584819de31f196745173852eb3c/benchmarks/open-harness-bench/locks/README.md) pin transitive dependencies and Python versions. The current runner passed 254 tests and grouped/qualified mock Inspect smoke checks. Earlier logs lacking a check plan need a fresh run. Recorded model results are unchanged and reference qualification was verified against the hardened runner. This is structural consistency, not authenticated execution or a security sandbox; no new model/GPU runs. The December 26 fast-forward and hardening pass integrated the tested code into main; no production or leaderboard claim follows.
 
 ## Reproduce recorded results
 
-Run from an isolated checkout of the experimental commit in
+Run from an isolated checkout of `main` (at `7cca999` or the pinned research commit) in
 `benchmarks/open-harness-bench`, with Python and PyYAML installed.
 The commands replay recorded actions without model requests.
 

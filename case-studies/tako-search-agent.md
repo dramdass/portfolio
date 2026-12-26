@@ -8,7 +8,7 @@ An entity name may refer to multiple organizations. Sources can define the same 
 
 I built Tako's semantic search agent using an OpenSearch-backed knowledge graph plus classifier models. This gave the agent structured relationships and a way to interpret recurring queries instead of relying exclusively on unconstrained LLM knowledge. The product returned structured answers and visualizations backed by data.
 
-We evaluated retrieval with ranking metrics such as nDCG, pass@k for multiple attempts, and side-by-side judgments. The 2026 résumé records head-query nDCG above 0.8. The exact cutoff, labeled corpus and comparison conditions are not disclosed. Ranking relevance and multi-attempt answer success are different measures.
+We evaluated retrieval with ranking metrics such as nDCG, pass@k for multiple attempts, and side-by-side judgments. An earlier résumé records head-query nDCG above 0.8. The exact cutoff, labeled corpus and comparison conditions are not disclosed. Ranking relevance and multi-attempt answer success are different measures.
 
 The public graph interface now provides a useful demonstration of the distinction between resolving nodes and obtaining the data they cover. I don't claim the current graph endpoints or graph statistics are the exact version I built.
 

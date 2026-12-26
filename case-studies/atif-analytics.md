@@ -6,7 +6,7 @@
 
 AI collaboration logs capture the interaction between a person and an agent, but they do not share one schema and may omit actions entirely. I built a local-first analytics pipeline and a reusable visualization layer so that I could study what I work on, how I steer agents, and the sequence of observed work without uploading my conversations.
 
-The [live atlas](https://dramdass.com/chat-analytics/) consumes versioned aggregate snapshots and uses [ATIF Visuals v0.1.5](https://github.com/dramdass/atif-visuals/tree/v0.1.5). The public tools are separately released: [ATIF Analytics v0.3.6](https://github.com/dramdass/atif-analytics/tree/v0.3.6) and [ATIF-evals v0.1.9](https://github.com/dramdass/atif-evals/tree/v0.1.9). The historical reproduction instructions below retain their original pins; the public release version is not evidence that the live collector has migrated.
+The [live atlas](https://dramdass.com/chat-analytics/) consumes versioned aggregate snapshots and uses [ATIF Visuals v0.1.5](https://github.com/dramdass/atif-visuals/tree/v0.1.5). The public tools are separately released: [ATIF Analytics v0.3.7](https://github.com/dramdass/atif-analytics/tree/v0.3.7), [ATIF Visuals v0.1.6](https://github.com/dramdass/atif-visuals/tree/v0.1.6), and [ATIF-evals v0.1.10](https://github.com/dramdass/atif-evals/tree/v0.1.10). The historical reproduction instructions below retain their original pins; the public release version is not evidence that the live collector has migrated.
 
 ## The unit of measurement
 

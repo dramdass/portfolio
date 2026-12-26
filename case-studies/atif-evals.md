@@ -38,7 +38,7 @@ from conversion coverage. The [pinned public Terminus2 / GLM-5 replay](https://g
 
 The subsequent [v0.1.3 release](https://github.com/dramdass/atif-evals/tree/v0.1.3) fixes clean-checkout validation of the example. [v0.1.4](https://github.com/dramdass/atif-evals/tree/v0.1.4) adds fail-closed duplicate identity handling and rejects unsafe Claude session IDs. The [analytics and visualization case study](atif-analytics.md) explains how the shared interaction contract becomes a public aggregate, rather than a published trace.
 
-The [v0.1.9 decision-receipt example](https://github.com/dramdass/atif-evals/tree/v0.1.9/examples/decision-receipts) separates a partial candidate's success claim from the verifier's outcome. Both synthetic candidates claim success; one receipt passes and one fails. Neither candidate is eligible for full-trajectory scoring. The join rejects missing, duplicate or mismatched receipts and requires an independently obtained receipt-file digest. Hashes check integrity, not verifier trust.
+The [v0.1.10 decision-receipt example](https://github.com/dramdass/atif-evals/tree/v0.1.10/examples/decision-receipts) separates a partial candidate's success claim from the verifier's outcome. Both synthetic candidates claim success; one receipt passes and one fails. Neither candidate is eligible for full-trajectory scoring. The join rejects missing, duplicate or mismatched receipts and requires an independently obtained receipt-file digest. Hashes check integrity, not verifier trust.
 
 ## Architecture
 

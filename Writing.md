@@ -40,7 +40,7 @@
 
 ## Speaking
 
-- [Inference Day agenda and panel details](https://modelplane.ai/inference-day#agenda) — November 5, 2026. Panels: Serving Inference at Scale and Running Inference in Production. [Recordings](https://youtube.com/playlist?list=PLHLXcy9xgAWQ).
+- [Inference Day agenda and panel details](https://modelplane.ai/inference-day#agenda) — November 5, 2026. Panels: Serving Inference at Scale and Running Inference in Production. [Recordings on Modelplane YouTube](https://www.youtube.com/@ModelplaneAI).
 
 - [CNCF Cloud Native Live: Modelplane demo with Nic Cope](https://www.youtube.com/live/lvBpRW-4os8) — October 28, 2026.
 

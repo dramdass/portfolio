@@ -42,7 +42,7 @@ The nominal capacity cost uses $28.80/hour for 16 GPUs and $57.60/hour for 32. T
 
 One sweep per recipe; synthetic trace tokens alter draft acceptance. The upper ceiling was not measured. The proposed rollout was a live canary with correctness tests running concurrently under load. This distinction matters because the study found tool-call errors that latency metrics did not expose.
 
-[Measured results figure](../diagrams/capacity-results.svg). Observed passing session counts and GPU cost per passing session-hour across the tested serving recipes..
+[Measured results figure](../diagrams/capacity-results.svg). Observed passing session counts and GPU cost per passing session-hour across the tested serving recipes.
 
 ## Production-observability follow through
 

@@ -6,7 +6,7 @@
 
 OutcomeRouter settles tasks against agreed checks. Open Harness Bench compares different agent setups on the same tasks using the same checks.
 
-The public repository lists 539 task IDs (515 reference-qualified in the later experimental audit), checks, and an Inspect evaluation. The project also publishes a TLA+ settlement model, checking invariants such as payment only after acceptance, approval binding to the correct contract version and no double settlement. The routing and commercial system are not open source.
+The public repository lists 539 task IDs (515 reference-qualified in the integrated reference-qualification audit), checks, and an Inspect evaluation. The project also publishes a TLA+ settlement model, checking invariants such as payment only after acceptance, approval binding to the correct contract version and no double settlement. The routing and commercial system are not open source.
 
 Compare the full spend per accepted result, including failed attempts. Versioned independent checks and execution records make this comparison possible.
 
@@ -24,7 +24,7 @@ The [bounded settlement model](https://github.com/OutcomeRouter/open/tree/main/f
 
 ![OutcomeRouter | independent acceptance boundary](../diagrams/agent-evals.svg)
 
-*Open Harness Bench supplies 539 task IDs (515 reference-qualified in the later experimental audit); the formal model checks settlement invariants. The diagram is not a claim that private commercial routing is public or production deployed.* [Diagram source](../diagrams/agent-evals.dot).
+*Open Harness Bench supplies 539 task IDs (515 reference-qualified in the integrated reference-qualification audit); the formal model checks settlement invariants. The diagram is not a claim that private commercial routing is public or production deployed.* [Diagram source](../diagrams/agent-evals.dot).
 
 See [Open Harness Bench](open-harness-bench.md) for controlled harness-layer experiments and [formal verification across systems](formal-verification.md).
 

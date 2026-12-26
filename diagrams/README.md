@@ -24,7 +24,7 @@ These figures distinguish published systems, historical architecture sketches, a
 | [Bracket Computing – guest and hypervisor boundary](secure-cloud.svg) | Conceptual topology from public patent · 2014–2018 | [Engineering](../engineering/secure-cloud.md) | [DOT](secure-cloud.dot) |
 | [Bayesian diagnosis – combine expertise and evidence](bayesian-diagnosis.svg) | Thesis methodology · MIT 2009 | [Engineering](../engineering/bayesian-diagnosis.md) | [DOT](bayesian-diagnosis.dot) |
 | [OutcomeRouter – independent acceptance boundary](agent-evals.svg) | Public implementation and formal model · 2026 | [Engineering](../engineering/agent-evals.md) | [DOT](agent-evals.dot) |
-| [Open Harness Bench – fixed-case comparison](open-harness-bench.svg) | Public benchmark and experimental branch · November 2026 | [Engineering](../engineering/open-harness-bench.md) | [SVG source](open-harness-bench.svg) |
+| [Open Harness Bench – fixed-case comparison](open-harness-bench.svg) | Public benchmark (integrated into main Dec 2026) · November 2026 | [Engineering](../engineering/open-harness-bench.md) | [SVG source](open-harness-bench.svg) |
 | [World-model research – information versus action](world-models.svg) | Research question · 2026 · illustrative, unpublished | [Engineering](../engineering/world-models.md) | [DOT](world-models.dot) |
 | [ATIF-evals – trace to calibrated benchmark](atif-evals.svg) | Public implementation · December 2026 | [Engineering](../engineering/atif-evals.md) | [DOT](atif-evals.dot) |
 | [ATIF Analytics and Visuals – local-to-public data boundary](../engineering/atif-analytics.md#data-and-authority-boundaries) | Released pipeline · December 2026 | [Engineering](../engineering/atif-analytics.md) | Mermaid in engineering note |

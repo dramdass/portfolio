@@ -8,7 +8,7 @@ n2 [label="Part 3 · correctness\nreal skill runs + pinned scanner"];
 n3 [label="Part 5 · capacity\nclosed-loop replay + telemetry"];
 n4 [label="Deterministic checks\nscan → plan → fix → rescan"];
 n5 [label="Service targets\nTTFT · interactivity · errors · cost"];
-n6 [label="Release decision\ncanary with explicit acceptance", fillcolor="#fff4dd", color="#c2913f", fillcolor="#e6f2ee", color="#57a18a"];
+n6 [label="Release decision\ncanary with explicit acceptance", fillcolor="#e6f2ee", color="#57a18a"];
 n0 -> n1;
 n1 -> n2;
 n1 -> n3;
