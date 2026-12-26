@@ -1,14 +1,14 @@
 # Search agent over a semantic knowledge graph
 
-**Context:** Tako · Jul 2024–Jan 2026 (employment)
+**Context:** Tako · Jul 2024-Jan 2026 (employment)
 
-**My role:** Founding engineer, semantic search and agent development
+**My role:** founding engineer, semantic search and agent development
 
 An entity name may refer to multiple organizations. Sources can define the same metric differently. A semantically similar result may lack the requested observation.
 
 I built Tako's semantic search agent using an OpenSearch-backed knowledge graph plus classifier models. This gave the agent structured relationships and a way to interpret recurring queries instead of relying exclusively on unconstrained LLM knowledge. The product returned structured answers and visualizations backed by data.
 
-We evaluated retrieval with ranking metrics such as nDCG, pass@k for multiple attempts, and side-by-side judgments. An earlier résumé records head-query nDCG above 0.8. The exact cutoff, labeled corpus and comparison conditions are not disclosed. Ranking relevance and multi-attempt answer success are different measures.
+We evaluated retrieval and model choices using nDCG, pass@k across multiple attempts, and side-by-side judgments. Those benchmarks informed the selection of Cerebras. The labeled query corpus, cutoffs, and historical scores are not disclosed. Ranking relevance and multi-attempt answer success are different measures.
 
 The public graph interface now provides a useful demonstration of the distinction between resolving nodes and obtaining the data they cover. I don't claim the current graph endpoints or graph statistics are the exact version I built.
 
@@ -22,7 +22,7 @@ For a question about revenue per employee across two years, check company identi
 
 ![Semantic search | classification and graph retrieval](../diagrams/tako-search-agent.svg)
 
-*Classifier models and OpenSearch are confirmed components; exact ranking algorithms and the detailed request path are not disclosed.* [Diagram source](../diagrams/tako-search-agent.dot).
+*Classifier models and OpenSearch were part of the stack. Exact ranking algorithms and the detailed request path remain undisclosed.* [Diagram source](../diagrams/tako-search-agent.dot).
 
 ## Sources
 
