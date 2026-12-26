@@ -25,7 +25,7 @@ The reproducible pieces are deterministic: parsing, validation, dataset splits, 
 
 ## Shared collaboration window
 
-The [interaction API](https://github.com/dramdass/atif-evals/blob/v0.1.10/src/atif_evals/interaction.py)
+The [interaction API](https://github.com/dramdass/atif-evals/blob/v0.1.11/src/atif_evals/interaction.py)
 returns one window per selected human input, with an exclusive action label
 and capture coverage. A user-only history or message projection cannot show
 tool activity. Blind review uses session-grouped splits with separate
@@ -42,9 +42,9 @@ The repository's 12-run labeled quickstart is synthetic, so it demonstrates the 
 
 ## Reproduction artifacts
 
-The API-free quickstart converts 12 synthetic Claude traces into development and test splits. It builds Inspect tasks and scores the objective check, then produces Harbor tasks. Its recorded TPR/TNR for the unnecessary-search check are 1.00/0.67. The false positive identifies an improvement to the check, not model failure. The optional GRADER setting enables provider calls for the subjective judge. Harbor's live verifier reads the trajectory from /logs/agent/trajectory.json. The examples are local/synthetic and not a privacy or production performance claim. [Quickstart inputs, annotations and check](https://github.com/dramdass/atif-evals/tree/v0.1.10/examples/quickstart).
+The API-free quickstart converts 12 synthetic Claude traces into development and test splits. It builds Inspect tasks and scores the objective check, then produces Harbor tasks. Its recorded TPR/TNR for the unnecessary-search check are 1.00/0.67. The false positive identifies an improvement to the check, not model failure. The optional GRADER setting enables provider calls for the subjective judge. Harbor's live verifier reads the trajectory from /logs/agent/trajectory.json. The examples are local/synthetic and not a privacy or production performance claim. [Quickstart inputs, annotations and check](https://github.com/dramdass/atif-evals/tree/v0.1.11/examples/quickstart).
 
-The [v0.1.10 decision-receipt example](https://github.com/dramdass/atif-evals/tree/v0.1.10/examples/decision-receipts) extends the local audit path with fail-closed receipt joins (`expected-report.json`: 2 matched receipts, 1 pass, 1 fail, zero full trajectories) and an independently supplied receipt-file digest check.
+The [v0.1.11 decision-receipt example](https://github.com/dramdass/atif-evals/tree/v0.1.11/examples/decision-receipts) extends the local audit path with fail-closed receipt joins (`expected-report.json`: 2 matched receipts, 1 pass, 1 fail, zero full trajectories) and an independently supplied receipt-file digest check.
 
 ## Run the public example
 
@@ -53,7 +53,7 @@ uses synthetic logs and the local deterministic check, so no provider key or
 model call is needed.
 
 ```sh
-git clone --branch v0.1.10 https://github.com/dramdass/atif-evals
+git clone --branch v0.1.11 https://github.com/dramdass/atif-evals
 cd atif-evals
 env -u GRADER uv run examples/quickstart/run.sh
 ```
@@ -87,9 +87,9 @@ eligible for outcome evaluation.
 
 ## Sources
 
-- [Public design](https://github.com/dramdass/atif-evals/blob/v0.1.10/docs/design.md)
-- [Harness recipes](https://github.com/dramdass/atif-evals/tree/v0.1.10/harnesses)
-- [Inference-incident synthetic fixtures](https://github.com/dramdass/atif-evals/tree/v0.1.10/examples/inference-incident)
-- [Decision-receipt synthetic fixtures](https://github.com/dramdass/atif-evals/tree/v0.1.10/examples/decision-receipts)
+- [Public design](https://github.com/dramdass/atif-evals/blob/v0.1.11/docs/design.md)
+- [Harness recipes](https://github.com/dramdass/atif-evals/tree/v0.1.11/harnesses)
+- [Inference-incident synthetic fixtures](https://github.com/dramdass/atif-evals/tree/v0.1.11/examples/inference-incident)
+- [Decision-receipt synthetic fixtures](https://github.com/dramdass/atif-evals/tree/v0.1.11/examples/decision-receipts)
 - [Eval skills method](https://github.com/ai-evals-course/evals-skills)
 - [Case study](../case-studies/atif-evals.md)
