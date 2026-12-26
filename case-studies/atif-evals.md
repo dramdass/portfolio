@@ -24,7 +24,7 @@ The synthetic quickstart deliberately shows where an evaluator is wrong. Each pr
 
 The initial check flags commands starting with common search tools. On its held-out labels, it detects three positives and misses none, but incorrectly labels one negative: TPR 1.00, TNR 0.67. That false positive searched within the recipe, which the reviewer considered reasonable. The example explains how to refine the check. Reusing these held-out examples after refinement does not constitute an independent test.
 
-The deterministic workflow produces normalized trajectories, review evidence, splits, an Inspect task and Harbor tasks. Live agents supply their trajectory for the calibrated verifier at the task boundary. The [quickstart](https://github.com/dramdass/atif-evals/tree/v0.1.3/examples/quickstart) includes code, labels and an API-free demo, rather than claim production-scale grader quality.
+The deterministic workflow produces normalized trajectories, review evidence, splits, an Inspect task and Harbor tasks. Live agents supply their trajectory for the calibrated verifier at the task boundary. The [quickstart](https://github.com/dramdass/atif-evals/tree/v0.1.11/examples/quickstart) includes code, labels and an API-free demo, rather than claim production-scale grader quality.
 
 ## Shared collaboration review and outcome checks
 
@@ -49,6 +49,6 @@ The [v0.1.11 decision-receipt example](https://github.com/dramdass/atif-evals/tr
 ## Sources
 
 - [Public project](https://github.com/dramdass/atif-evals)
-- [Design](https://github.com/dramdass/atif-evals/blob/v0.1.2/docs/design.md)
-- [Quickstart](https://github.com/dramdass/atif-evals/tree/v0.1.3/examples/quickstart)
+- [Design](https://github.com/dramdass/atif-evals/blob/v0.1.11/docs/design.md)
+- [Quickstart](https://github.com/dramdass/atif-evals/tree/v0.1.11/examples/quickstart)
 - [Engineering notes](../engineering/atif-evals.md)
