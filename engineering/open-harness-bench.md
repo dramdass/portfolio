@@ -143,6 +143,12 @@ differences with replacement, treating multiple seeds as one task.
 [Ledger replay](https://github.com/OutcomeRouter/open/blob/b1554fa24dac5964b68f812680cdeff428e57ba2/benchmarks/open-harness-bench/results/workflow-handoff-ledger.json) ·
 [Comparison code](https://github.com/OutcomeRouter/open/blob/b1554fa24dac5964b68f812680cdeff428e57ba2/benchmarks/open-harness-bench/tools/compare.py)
 
+## Receipt consistency hardening
+
+The public experimental branch at [03c5660](https://github.com/OutcomeRouter/open/tree/03c5660925c16f38ccdbae14bb12ab11a04dc500/benchmarks/open-harness-bench) records the ordered check plan and matches each receipt to the Inspect score. A real two-epoch mock log exposed the previous defect: changing a successful score's metadata to a contradictory failure was accepted. The new comparison rejects that contradiction and a passing claim missing its final withheld check; it also rejects fabricated failure or timeout claims. The original two passes still compare correctly.
+
+The [hash-locked CPU environments](https://github.com/OutcomeRouter/open/blob/03c5660925c16f38ccdbae14bb12ab11a04dc500/benchmarks/open-harness-bench/locks/README.md) pin transitive dependencies and Python versions. The current runner passed 235 tests and grouped/qualified mock Inspect smoke checks. Earlier logs lacking a check plan need a fresh run. Recorded model results and reference qualification artifacts are unchanged. This is structural consistency, not authenticated execution or a security sandbox; no new model/GPU runs and no main promotion.
+
 ## Reproduce recorded results
 
 Run from an isolated checkout of the experimental commit in
