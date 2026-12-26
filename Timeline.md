@@ -29,6 +29,7 @@ Employment dates come from historical résumés. Article dates are publication d
 | Dec 24, 2026 | [ATIF Analytics v0.3.1](https://github.com/dramdass/atif-analytics/tree/v0.3.1), local-first collaboration measurements and opt-in public project aggregation and [live website](https://dramdass.com/chat-analytics/) |
 | Dec 24, 2026 | [ATIF Visuals v0.1.2](https://github.com/dramdass/atif-visuals/tree/v0.1.2), reusable charts, conversation flows and aggregate validation |
 | Dec 25, 2026 | [ATIF Analytics v0.3.2](https://github.com/dramdass/atif-analytics/tree/v0.3.2) and [ATIF Visuals v0.1.3](https://github.com/dramdass/atif-visuals/tree/v0.1.3), distinct-session partition policy and cross-repo regression tests |
+| Dec 26, 2026 | [Open Harness Bench main integration](https://github.com/OutcomeRouter/open/tree/03c5660925c16f38ccdbae14bb12ab11a04dc500/benchmarks/open-harness-bench): public experimental branch fast-forwarded after CPU-only regression and receipt checks; not production maturity. |
 
 ## 2026 publications
 
