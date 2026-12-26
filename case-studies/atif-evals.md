@@ -24,7 +24,7 @@ The synthetic quickstart deliberately shows where an evaluator is wrong. Each pr
 
 The initial check flags commands starting with common search tools. On its held-out labels, it detects three positives and misses none, but incorrectly labels one negative: TPR 1.00, TNR 0.67. That false positive searched within the recipe, which the reviewer considered reasonable. The example explains how to refine the check. Reusing these held-out examples after refinement does not constitute an independent test.
 
-The deterministic workflow produces normalized trajectories, review evidence, splits, an Inspect task and Harbor tasks. Live agents supply their trajectory for the calibrated verifier at the task boundary. The [quickstart](https://github.com/dramdass/atif-evals/tree/v0.1.11/examples/quickstart) includes code, labels and an API-free demo, rather than claim production-scale grader quality.
+The deterministic workflow produces normalized trajectories, review evidence, splits, an Inspect task and Harbor tasks. Live agents supply their trajectory for the calibrated verifier at the task boundary. The [quickstart](https://github.com/dramdass/atif-evals/tree/v0.1.12/examples/quickstart) includes code, labels and an API-free demo, rather than claim production-scale grader quality.
 
 ## Shared collaboration review and outcome checks
 
@@ -38,7 +38,7 @@ from conversion coverage. The [pinned public Terminus2 / GLM-5 replay](https://g
 
 The subsequent [v0.1.3 release](https://github.com/dramdass/atif-evals/tree/v0.1.3) fixes clean-checkout validation of the example. [v0.1.4](https://github.com/dramdass/atif-evals/tree/v0.1.4) adds fail-closed duplicate identity handling and rejects unsafe Claude session IDs. The [analytics and visualization case study](atif-analytics.md) explains how the shared interaction contract becomes a public aggregate, rather than a published trace.
 
-The [v0.1.11 decision-receipt example](https://github.com/dramdass/atif-evals/tree/v0.1.11/examples/decision-receipts) separates a partial candidate's success claim from the verifier's outcome. Both synthetic candidates claim success; one receipt passes and one fails. Neither candidate is eligible for full-trajectory scoring. The join rejects missing, duplicate or mismatched receipts and requires an independently obtained receipt-file digest. Hashes check integrity, not verifier trust.
+The [v0.1.12 decision-receipt example](https://github.com/dramdass/atif-evals/tree/v0.1.12/examples/decision-receipts) separates a partial candidate's success claim from the verifier's outcome. Both synthetic candidates claim success; one receipt passes and one fails. Neither candidate is eligible for full-trajectory scoring. The join rejects missing, duplicate or mismatched receipts and requires an independently obtained receipt-file digest. Hashes check integrity, not verifier trust.
 
 ## Architecture
 
@@ -49,6 +49,6 @@ The [v0.1.11 decision-receipt example](https://github.com/dramdass/atif-evals/tr
 ## Sources
 
 - [Public project](https://github.com/dramdass/atif-evals)
-- [Design](https://github.com/dramdass/atif-evals/blob/v0.1.11/docs/design.md)
-- [Quickstart](https://github.com/dramdass/atif-evals/tree/v0.1.11/examples/quickstart)
+- [Design](https://github.com/dramdass/atif-evals/blob/v0.1.12/docs/design.md)
+- [Quickstart](https://github.com/dramdass/atif-evals/tree/v0.1.12/examples/quickstart)
 - [Engineering notes](../engineering/atif-evals.md)

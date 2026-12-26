@@ -39,7 +39,7 @@ an additional task.
 
 ## December 2026 reproducibility hardening (experimental)
 
-The [pinned follow-up commit at 16c0cd7](https://github.com/OutcomeRouter/open/tree/16c0cd7f68508dd3df9c24fed8c9893934ad2d3c/benchmarks/open-harness-bench) improves the evaluation apparatus rather than model performance. That work was later integrated into `main` and hardened at [d35f378](https://github.com/OutcomeRouter/open/tree/d35f3784a9debe60a327e75627e35940bbb7a4be/benchmarks/open-harness-bench) on December 26, 2026.
+The [pinned follow-up commit at 16c0cd7](https://github.com/OutcomeRouter/open/tree/16c0cd7f68508dd3df9c24fed8c9893934ad2d3c/benchmarks/open-harness-bench) improves the evaluation apparatus rather than model performance. That work was later integrated into `main` and hardened at [3cdc3de](https://github.com/OutcomeRouter/open/tree/3cdc3debf3b967a3f779fc28da90b1bcaed6d476/benchmarks/open-harness-bench) on December 26, 2026.
 
 | Boundary | Verified evidence |
 |---|---|
@@ -99,7 +99,7 @@ The [reproduction instructions](https://github.com/OutcomeRouter/open/blob/7efc2
 The experiments were recorded at commit
 [`b1554fa`](https://github.com/OutcomeRouter/open/commit/b1554fa24dac5964b68f812680cdeff428e57ba2)
 on a public experimental branch and integrated into `main` at
-[`d35f378`](https://github.com/OutcomeRouter/open/tree/d35f3784a9debe60a327e75627e35940bbb7a4be/benchmarks/open-harness-bench)
+[`3cdc3de`](https://github.com/OutcomeRouter/open/tree/3cdc3debf3b967a3f779fc28da90b1bcaed6d476/benchmarks/open-harness-bench)
 on December 26, 2026. They extend the benchmark, not the paid
 service.
 
@@ -147,13 +147,13 @@ differences with replacement, treating multiple seeds as one task.
 
 ## Receipt consistency hardening
 
-The experimental work, integrated into `main` and hardened at [d35f378](https://github.com/OutcomeRouter/open/tree/d35f3784a9debe60a327e75627e35940bbb7a4be/benchmarks/open-harness-bench) records the ordered check plan and matches each receipt to the Inspect score. A real two-epoch mock log exposed the previous defect: changing a successful score's metadata to a contradictory failure was accepted. The new comparison rejects that contradiction and a passing claim missing its final withheld check; it also rejects fabricated failure or timeout claims. The original two passes still compare correctly.
+The experimental work, integrated into `main` and hardened at [3cdc3de](https://github.com/OutcomeRouter/open/tree/3cdc3debf3b967a3f779fc28da90b1bcaed6d476/benchmarks/open-harness-bench) records the ordered check plan and matches each receipt to the Inspect score. A real two-epoch mock log exposed the previous defect: changing a successful score's metadata to a contradictory failure was accepted. The new comparison rejects that contradiction and a passing claim missing its final withheld check; it also rejects fabricated failure or timeout claims. The original two passes still compare correctly.
 
-The [hash-locked CPU environments](https://github.com/OutcomeRouter/open/blob/d35f3784a9debe60a327e75627e35940bbb7a4be/benchmarks/open-harness-bench/locks/README.md) pin transitive dependencies and Python versions. The current runner passed 273 tests and grouped/qualified mock Inspect smoke checks. Earlier logs lacking a check plan need a fresh run. Recorded model results are unchanged and reference qualification was verified against the hardened runner. This is structural consistency, not authenticated execution or a security sandbox; no new model/GPU runs. The December 26 fast-forward and hardening pass integrated the tested code into main; no production or leaderboard claim follows.
+The [hash-locked CPU environments](https://github.com/OutcomeRouter/open/blob/3cdc3debf3b967a3f779fc28da90b1bcaed6d476/benchmarks/open-harness-bench/locks/README.md) pin transitive dependencies and Python versions. The current runner passed 284 tests and grouped/qualified mock Inspect smoke checks. Earlier logs lacking a check plan need a fresh run. Recorded model results are unchanged and reference qualification was verified against the hardened runner. This is structural consistency, not authenticated execution or a security sandbox; no new model/GPU runs. The December 26 fast-forward and hardening pass integrated the tested code into main; no production or leaderboard claim follows.
 
 ## Reproduce recorded results
 
-Run from an isolated checkout of `main` (at `d35f378` or the pinned research commit) in
+Run from an isolated checkout of `main` (at `3cdc3de` or the pinned research commit) in
 `benchmarks/open-harness-bench`, with Python and PyYAML installed.
 The commands replay recorded actions without model requests.
 
