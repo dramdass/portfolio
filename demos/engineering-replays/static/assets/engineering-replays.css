@@ -32,39 +32,53 @@
 .replay-group > h2 { font-size: 1.2rem; margin: 0 0 .8rem; scroll-margin-top: 1rem; }
 
 .replay-card {
-  border: 1px solid var(--line, #d6d0c4);
-  border-radius: var(--radius, 4px);
-  background: var(--card, #fbfaf7);
+  border: 1px solid var(--line, #d8d2c6);
+  border-left: 3px solid var(--line-strong, #bdb5a4);
+  border-radius: var(--radius, 5px);
+  background: var(--card, #fdfcf9);
   margin: .75rem 0;
   max-width: 100%;
   min-width: 0;
   scroll-margin-top: 1rem;
-  transition: border-color 120ms ease;
+  box-shadow: var(--shadow-sm, none);
+  transition: border-color 120ms ease, box-shadow 150ms ease;
 }
-.replay-card:hover { border-color: var(--line-strong, #bcb4a3); }
-.replay-card[open] { border-color: var(--line-strong, #bcb4a3); }
+.replay-card-measured { border-left-color: var(--teal, #2d5551); }
+.replay-card:hover { border-color: var(--line-strong, #bdb5a4); }
+.replay-card[open] { border-color: var(--line-strong, #bdb5a4); border-left-color: var(--accent, #a6441c); box-shadow: var(--shadow-md, none); }
+.replay-card-measured[open] { border-left-color: var(--teal, #2d5551); }
 .replay-card > summary {
   cursor: pointer;
   padding: .85rem 1.05rem;
   line-height: 1.4;
-  border-radius: var(--radius, 4px);
+  border-radius: var(--radius, 5px);
   transition: background-color 120ms ease;
 }
 .replay-card > summary:hover { background: var(--surface, #efece4); }
-.replay-card > summary strong { display: block; margin-top: .18rem; font-size: 1.02rem; }
+.replay-card > summary strong { display: block; margin-top: .22rem; font-size: 1.02rem; }
 .replay-card[open] > summary {
   background: var(--surface, #efece4);
-  border-bottom: 1px solid var(--line, #d6d0c4);
+  border-bottom: 1px solid var(--line, #d8d2c6);
   border-bottom-left-radius: 0;
   border-bottom-right-radius: 0;
 }
 .replay-badge {
   display: inline-block;
-  font-size: .71rem;
+  font-size: .68rem;
   font-weight: 700;
-  letter-spacing: .055em;
+  letter-spacing: .06em;
   text-transform: uppercase;
   color: var(--quiet, #565047);
+  background: var(--surface, #efece4);
+  padding: .12rem .42rem;
+  border-radius: 3px;
+}
+.replay-badge-measured {
+  color: var(--teal, #2d5551);
+  background: var(--teal-soft, #e3ede9);
+}
+.replay-card[open] .replay-badge:not(.replay-badge-measured) {
+  background: var(--card, #fdfcf9);
 }
 .replay-card-body { padding: 1.1rem; min-width: 0; max-width: 100%; }
 .replay-question { margin-top: 0; font-size: .96rem; line-height: 1.58; }
