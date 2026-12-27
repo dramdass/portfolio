@@ -200,6 +200,34 @@
       ]
     },
     {
+      "id": "formal-plan",
+      "category": "benchmark",
+      "featured_on_home": true,
+      "kicker": "Open source · Agent planning",
+      "title": "formal-plan: verified Plan Mode for AI agents",
+      "stat": "4/4 vs 2/4 faults · ATIF-v1.8",
+      "overview": "Open-source skill, CLI, MCP server, and A2A oracle that checks draft agent plans with finite-state search, TLA+ (TLC), and Lean 4 before edits.",
+      "builder": "Agent skill, CLI, MCP stdio server, and A2A verification oracle for Claude Code, Codex, and Antigravity. Confirms 3 to 4 plain-English safety rules, checks draft plans with a zero-dependency Python state certifier plus optional TLA+ / TLC concurrency checks and a bare-core Lean 4 kernel auditor (25 red-team tests), and audits live runs through external ATIF-v1.8 verifier receipts (Claude Sonnet 4/4 vs 2/4 hidden faults; Haiku 1/4 vs 1/4 negative control).",
+      "deep": "Tier 1 BFS · Tier 2A TLA+ · Tier 2B Lean 4 · JSON IR + notary · self_verify · 99 CI tests · 79663f5",
+      "links": [
+        {
+          "label": "Case study",
+          "href": "https://github.com/dramdass/portfolio/blob/main/case-studies/formal-plan.md",
+          "external": true
+        },
+        {
+          "label": "Engineering notes",
+          "href": "https://github.com/dramdass/portfolio/blob/main/engineering/formal-plan.md",
+          "external": true
+        },
+        {
+          "label": "GitHub repo",
+          "href": "https://github.com/dramdass/formal-plan",
+          "external": true
+        }
+      ]
+    },
+    {
       "id": "build-security-speech",
       "category": "benchmark",
       "featured_on_home": false,
@@ -318,7 +346,7 @@
     },
     {
       "title": "Formal & harness methods",
-      "body": "TLA+ models check checkpoint compatibility, recovery, and settlement invariants over bounded state spaces with guard-removal counterexamples. Paired agent evaluations run in read-only, non-root Docker sandboxes with fail-closed receipt verification."
+      "body": "TLA+ models check checkpoint compatibility, recovery, and settlement invariants over bounded state spaces. formal-plan pairs fail-closed BFS, optional TLA+ / TLC concurrency checks, and a bare-core Lean 4 kernel auditor (25 red-team tests) with SHA-256 ATIF-v1.8 fault receipts. Paired agent evaluations run in read-only, non-root Docker sandboxes."
     }
   ]
 }

@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Source: diagrams/formal-plan.dot -->
+<svg width="600pt" height="634pt" viewBox="0 0 600 634" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#587087"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="600" height="634" fill="#ffffff"/>
+
+  <text text-anchor="middle" x="300" y="34" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#14243b">formal-plan | verified Plan Mode gate and ATIF audit</text>
+  <text text-anchor="middle" x="300" y="56" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#14243b">Public implementation · December 2026</text>
+
+  <!-- n0: input -->
+  <g id="node-n0">
+    <rect x="140" y="78" width="340" height="48" rx="7" ry="7" fill="#e0eeff" stroke="#427ac3" stroke-width="1.3"/>
+    <text text-anchor="middle" x="310" y="99" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#152d4e">User task + repository state</text>
+    <text text-anchor="middle" x="310" y="116" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#152d4e">ground-first read before planning</text>
+  </g>
+
+  <!-- n0 -> n1 -->
+  <line x1="310" y1="126" x2="310" y2="162" stroke="#587087" stroke-width="1.35" marker-end="url(#arrow)"/>
+
+  <!-- n1: contract -->
+  <g id="node-n1">
+    <rect x="140" y="164" width="340" height="48" rx="7" ry="7" fill="#eef4fb" stroke="#91a6bf" stroke-width="1.3"/>
+    <text text-anchor="middle" x="310" y="185" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#152d4e">Plain-English requirement contract</text>
+    <text text-anchor="middle" x="310" y="202" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#152d4e">3–4 rules confirmed before code edits</text>
+  </g>
+
+  <!-- n1 -> n2 and n1 -> n3 -->
+  <line x1="255" y1="212" x2="188" y2="258" stroke="#587087" stroke-width="1.35" marker-end="url(#arrow)"/>
+  <text text-anchor="end" x="208" y="241" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#43566a">finite transitions</text>
+
+  <line x1="365" y1="212" x2="432" y2="258" stroke="#587087" stroke-width="1.35" marker-end="url(#arrow)"/>
+  <text text-anchor="start" x="412" y="241" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#43566a">unbounded invariants</text>
+
+  <!-- n2: Tier 1 -->
+  <g id="node-n2">
+    <rect x="44" y="260" width="246" height="52" rx="7" ry="7" fill="#fff4dd" stroke="#c2913f" stroke-width="1.3"/>
+    <text text-anchor="middle" x="167" y="282" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#152d4e">Tier 1 finite-state certifier</text>
+    <text text-anchor="middle" x="167" y="299" font-family="DejaVu Sans, sans-serif" font-size="11.5" fill="#152d4e">BFS hazards, traps, fail-closed bounds</text>
+  </g>
+
+  <!-- n3: Tier 2 -->
+  <g id="node-n3">
+    <rect x="330" y="260" width="246" height="52" rx="7" ry="7" fill="#fff4dd" stroke="#c2913f" stroke-width="1.3"/>
+    <text text-anchor="middle" x="453" y="282" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#152d4e">Tier 2 Lean 4 kernel auditor</text>
+    <text text-anchor="middle" x="453" y="299" font-family="DejaVu Sans, sans-serif" font-size="11.5" fill="#152d4e">bare-core proof, zero axioms or sorry</text>
+  </g>
+
+  <!-- feedback n2 -> n1 -->
+  <polyline points="44,286 18,286 18,188 138,188" fill="none" stroke="#587087" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+  <text text-anchor="middle" x="78" y="180" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#43566a">bug trace → revise</text>
+
+  <!-- n2 -> n4 and n3 -> n4 -->
+  <line x1="188" y1="312" x2="255" y2="358" stroke="#587087" stroke-width="1.35" marker-end="url(#arrow)"/>
+  <text text-anchor="end" x="208" y="341" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#43566a">0 hazards / traps</text>
+
+  <line x1="432" y1="312" x2="365" y2="358" stroke="#587087" stroke-width="1.35" marker-end="url(#arrow)"/>
+  <text text-anchor="start" x="412" y="341" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#43566a">kernel-audited</text>
+
+  <!-- n4: Approval gate -->
+  <g id="node-n4">
+    <rect x="125" y="360" width="370" height="52" rx="7" ry="7" fill="#fff4dd" stroke="#c2913f" stroke-width="1.3"/>
+    <text text-anchor="middle" x="310" y="382" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#152d4e">Approval card + Plan Mode gate</text>
+    <text text-anchor="middle" x="310" y="399" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#152d4e">counterexamples fixed · runtime limits listed</text>
+  </g>
+
+  <!-- n4 -> n5 -->
+  <line x1="310" y1="412" x2="310" y2="456" stroke="#587087" stroke-width="1.35" marker-end="url(#arrow)"/>
+  <text text-anchor="start" x="319" y="438" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#43566a">approved plan</text>
+
+  <!-- n5: Agent implementation -->
+  <g id="node-n5">
+    <rect x="125" y="458" width="370" height="52" rx="7" ry="7" fill="#eef4fb" stroke="#91a6bf" stroke-width="1.3"/>
+    <text text-anchor="middle" x="310" y="480" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#152d4e">Agent implementation + local tests</text>
+    <text text-anchor="middle" x="310" y="497" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#152d4e">code remains outside the plan proof boundary</text>
+  </g>
+
+  <!-- n5 -> n6 -->
+  <line x1="310" y1="510" x2="310" y2="554" stroke="#587087" stroke-width="1.35" marker-end="url(#arrow)"/>
+  <text text-anchor="start" x="319" y="536" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#43566a">recorded trace + external faults</text>
+
+  <!-- n6: ATIF output -->
+  <g id="node-n6">
+    <rect x="115" y="556" width="390" height="52" rx="7" ry="7" fill="#e6f2ee" stroke="#57a18a" stroke-width="1.3"/>
+    <text text-anchor="middle" x="310" y="578" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#152d4e">ATIF-v1.8 trajectory + verifier receipts</text>
+    <text text-anchor="middle" x="310" y="595" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#152d4e">canonical SHA-256 join outside trajectory</text>
+  </g>
+</svg>

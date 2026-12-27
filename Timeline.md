@@ -32,6 +32,7 @@ Employment dates come from historical résumés. Article dates are publication d
 | Dec 26, 2026 | [ATIF-evals v0.1.12](https://github.com/dramdass/atif-evals/tree/v0.1.12), [ATIF Analytics v0.4.0](https://github.com/dramdass/atif-analytics/tree/v0.4.0), and [ATIF Visuals v0.1.9](https://github.com/dramdass/atif-visuals/tree/v0.1.9), fail-closed decision-receipt joins, aggregate/scan hardening, and standalone replay |
 | Dec 26, 2026 | [FPL Bench v0.1.6](https://github.com/dramdass/fpl-bench/tree/v0.1.6) and [FPL Gym v0.1.5](https://github.com/dramdass/fpl-gym/tree/v0.1.5), synthetic decision benchmark, contextual interaction protocol, historical metadata audit, and proxy promotion gate |
 | Dec 26, 2026 | [Open Harness Bench main integration](https://github.com/OutcomeRouter/open/tree/3af74e1fe44359b8704d9b939f7120b425d4e346/benchmarks/open-harness-bench): public experimental branch fast-forwarded and hardened on `main` after CPU-only regression and receipt checks; not production maturity. |
+| Dec 27, 2026 | [formal-plan](case-studies/formal-plan.md) ([`79663f5`](https://github.com/dramdass/formal-plan/tree/79663f5ef3acedc4b426ab48bfa99ab3e8518cda)): independent skill, CLI, MCP, and A2A oracle for verified Plan Mode with Tier 1 finite-state checks, Tier 2A TLA+ / TLC, Tier 2B bare-core Lean 4 kernel auditing, closed-enum JSON IR transpilation, hash-locked phase cutover, `self_verify/` checks, and ATIF-v1.8 verifier receipts. |
 
 ## 2026 publications
 

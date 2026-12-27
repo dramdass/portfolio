@@ -40,6 +40,10 @@ I was one of the first core developers of VMware’s Kubernetes platform (Projec
 
 [Measured public completion audit](https://github.com/dramdass/atif-evals/blob/c037660b3e0cf525b0cbbe7a9a914dd751fcb8b8/examples/tb2-audit/results/terminus2-glm5-public-replay.md) · [Run the API-free labeled example](engineering/atif-evals.md#run-the-public-example) · [Audit your Harbor job](engineering/atif-evals.md#audit-a-real-harbor-job) · [Review your own logs locally](engineering/atif-analytics.md#apply-the-tools-to-your-own-work) · [Live atlas](https://dramdass.com/labs/chat-analytics/)
 
+**formal-plan: stress-test an AI agent's plan before it edits files.** [formal-plan](case-studies/formal-plan.md) adds a plain-English requirement gate to Plan Mode backed by a zero-dependency finite-state counterexample checker, an optional TLA+ / TLC concurrency gatekeeper, and a bare-core Lean 4 kernel auditor (25 red-team tests). Saved isolated Claude Code runs export ATIF-v1.8 trajectories joined with external fault receipts (`4/4` vs `2/4` hidden faults on Sonnet; `1/4` vs `1/4` negative control on Haiku showing model-to-code limits).
+
+[Case study](case-studies/formal-plan.md) · [Engineering notes and reproduction](engineering/formal-plan.md#reproduce-locally) · [Public repository](https://github.com/dramdass/formal-plan)
+
 ## Experimental and exploratory work
 
 - [Open Harness Bench](case-studies/open-harness-bench.md): experimental paired benchmark and replay harness. The latest public fixture qualification passed 515/539 task IDs and quarantined 24 incompatible references without editing their checks. Synthetic paired results remain separate from that fixture audit. It is not a production service or a private capability benchmark. [Reproduce the qualification](engineering/open-harness-bench.md#second-hardening-pass-qualify-canonical-references) · [Fails closed on inconsistent checker receipts](engineering/open-harness-bench.md#receipt-consistency-hardening).
@@ -84,6 +88,7 @@ Browse by technical subject. Each entry identifies its evidence scope; experimen
 | [Open Harness Bench](case-studies/open-harness-bench.md) | Experimental benchmark | [Paired harness-layer experiments and replay commands](engineering/open-harness-bench.md) |
 | [ATIF-evals](case-studies/atif-evals.md) | Released independent tools | [Trace conversion and calibration](engineering/atif-evals.md) |
 | [ATIF Analytics and Visuals](case-studies/atif-analytics.md) | Released independent tools | [Aggregation and visualization contracts](engineering/atif-analytics.md) · [Live collaboration atlas](https://dramdass.com/labs/chat-analytics/) |
+| [formal-plan](case-studies/formal-plan.md) | Released independent tools | [Plan Mode verification, Lean 4 auditor and ATIF receipts](engineering/formal-plan.md) |
 | [Authorization-aware retrieval (2023)](case-studies/rbac-retrieval.md) | Prototype | [Metadata-filtered Chroma prototype](https://github.com/dramdass/langchain-rbac-ask-the-doc) |
 | [AgentFleet](case-studies/agentfleet.md) | Prototype | [Competing implementations and decision trails](engineering/agentfleet.md) |
 
