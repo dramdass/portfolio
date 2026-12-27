@@ -191,7 +191,7 @@ try {
 
   await navigate('#modelplane')
   assert.equal(await evaluate("document.querySelector('#modelplane').open"), true)
-  assert.equal(await evaluate("document.querySelector('#evals-start a').href"), 'https://dramdass.com/engineering-replays/#atif-replay')
+  assert.equal(await evaluate("document.querySelector('#evals-start a').href"), 'https://dramdass.com/labs/engineering-replays/#atif-replay')
 
   await evaluate("let card=document.querySelector('#modelplane');card.querySelector('[data-action=start]').click();card.querySelector('[data-action=next]').focus()")
   await call('Input.dispatchKeyEvent', {type: 'keyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, nativeVirtualKeyCode: 13, text: '\r', unmodifiedText: '\r'})

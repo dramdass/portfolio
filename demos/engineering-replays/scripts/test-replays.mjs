@@ -135,6 +135,6 @@ test('capacity chart distinguishes three public serving recipes and the 15-sessi
 test('newcomer pathway connects a real eval to a trajectory, example and own logs',()=>{
  const local=replays.render('<div>fixture</div>'),noFixture=replays.render(),analytics=replays.newcomer(true)
  assert.match(local,/What is an eval\?/);assert.match(local,/What is a trajectory\?/);assert.match(local,/standard format for exchanging these records/);assert.match(local,/href="#atif-replay"/);assert.match(local,/href="#verified-outcomes"/)
- assert.match(noFixture,/https:\/\/dramdass\.com\/engineering-replays\/#atif-replay/)
- assert.match(analytics,/href="\/engineering-replays\/#verified-outcomes"/);assert.match(analytics,/href="#run-your-own"/)
+ assert.match(noFixture,/https:\/\/dramdass\.com\/labs\/engineering-replays\/#atif-replay/)
+ assert.match(analytics,/href="\/labs\/engineering-replays\/#verified-outcomes"/);assert.match(analytics,/href="#run-your-own"/)
 })

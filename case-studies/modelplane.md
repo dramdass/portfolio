@@ -37,4 +37,4 @@ The [engineering notes](../engineering/modelplane.md) link the code, validation 
 - [Source code](https://github.com/modelplaneai/modelplane)
 - [Engineering notes](../engineering/modelplane.md)
 
-[Recorded AI collaboration evidence](https://dramdass.com/chat-analytics/#project-modelplane) (aggregate associations, not individual private traces or proof of outcomes).
+[Recorded AI collaboration evidence](https://dramdass.com/labs/chat-analytics/#project-modelplane) (aggregate associations, not individual private traces or proof of outcomes).

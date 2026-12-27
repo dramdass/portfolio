@@ -38,7 +38,7 @@ I was one of the first core developers of VMware’s Kubernetes platform (Projec
 
 **ATIF: use agent traces to improve evaluation, not just count messages.** [ATIF-evals](case-studies/atif-evals.md) audits whether an agent's claim of completion agrees with a recorded verifier outcome, and calibrates failure checks against labels. [ATIF Analytics and Visuals](case-studies/atif-analytics.md) helps identify which recorded interventions and actions deserve review without publishing raw sessions.
 
-[Measured public completion audit](https://github.com/dramdass/atif-evals/blob/c037660b3e0cf525b0cbbe7a9a914dd751fcb8b8/examples/tb2-audit/results/terminus2-glm5-public-replay.md) · [Run the API-free labeled example](engineering/atif-evals.md#run-the-public-example) · [Audit your Harbor job](engineering/atif-evals.md#audit-a-real-harbor-job) · [Review your own logs locally](engineering/atif-analytics.md#apply-the-tools-to-your-own-work) · [Live atlas](https://dramdass.com/chat-analytics/)
+[Measured public completion audit](https://github.com/dramdass/atif-evals/blob/c037660b3e0cf525b0cbbe7a9a914dd751fcb8b8/examples/tb2-audit/results/terminus2-glm5-public-replay.md) · [Run the API-free labeled example](engineering/atif-evals.md#run-the-public-example) · [Audit your Harbor job](engineering/atif-evals.md#audit-a-real-harbor-job) · [Review your own logs locally](engineering/atif-analytics.md#apply-the-tools-to-your-own-work) · [Live atlas](https://dramdass.com/labs/chat-analytics/)
 
 ## Experimental and exploratory work
 
@@ -47,7 +47,7 @@ I was one of the first core developers of VMware’s Kubernetes platform (Projec
 - [Formal verification](case-studies/formal-verification.md) and [OutcomeRouter](case-studies/agent-evals.md): bounded models, counterexamples and independent acceptance experiments; implementation and deployment guarantees are separate.
 - [World models](case-studies/world-models.md), [BioBrain](case-studies/biobrain.md), [AgentFleet](case-studies/agentfleet.md), [authorization-aware retrieval](case-studies/rbac-retrieval.md) and [model-release review](case-studies/model-release-review.md): research directions, prototypes or draft designs.
 
-[Run ten local engineering replays](demos/engineering-replays/README.md) to explore project decisions and discrete published measurements. Each card separates toy behavior from historical evidence. [Live versions](https://dramdass.com/engineering-replays/).
+[Run ten local engineering replays](demos/engineering-replays/README.md) to explore project decisions and discrete published measurements. Each card separates toy behavior from historical evidence. [Live versions](https://dramdass.com/labs/engineering-replays/).
 
 The [technical evidence index](Evidence.md) explains what each source establishes and what it does not. The [chronology](Timeline.md) separates employer work, independent research and publication dates.
 
@@ -83,7 +83,7 @@ Browse by technical subject. Each entry identifies its evidence scope; experimen
 | [OutcomeRouter](case-studies/agent-evals.md) | Independent experiments | [Independent acceptance, cost per pass and settlement](engineering/agent-evals.md) |
 | [Open Harness Bench](case-studies/open-harness-bench.md) | Experimental benchmark | [Paired harness-layer experiments and replay commands](engineering/open-harness-bench.md) |
 | [ATIF-evals](case-studies/atif-evals.md) | Released independent tools | [Trace conversion and calibration](engineering/atif-evals.md) |
-| [ATIF Analytics and Visuals](case-studies/atif-analytics.md) | Released independent tools | [Aggregation and visualization contracts](engineering/atif-analytics.md) · [Live collaboration atlas](https://dramdass.com/chat-analytics/) |
+| [ATIF Analytics and Visuals](case-studies/atif-analytics.md) | Released independent tools | [Aggregation and visualization contracts](engineering/atif-analytics.md) · [Live collaboration atlas](https://dramdass.com/labs/chat-analytics/) |
 | [Authorization-aware retrieval (2023)](case-studies/rbac-retrieval.md) | Prototype | [Metadata-filtered Chroma prototype](https://github.com/dramdass/langchain-rbac-ask-the-doc) |
 | [AgentFleet](case-studies/agentfleet.md) | Prototype | [Competing implementations and decision trails](engineering/agentfleet.md) |
 

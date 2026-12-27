@@ -1,6 +1,6 @@
 # ATIF Analytics and Visuals (engineering notes)
 
-[Case study](../case-studies/atif-analytics.md) · [Live atlas](https://dramdass.com/chat-analytics/)
+[Case study](../case-studies/atif-analytics.md) · [Live atlas](https://dramdass.com/labs/chat-analytics/)
 
 ## Data and authority boundaries
 

@@ -6,15 +6,15 @@
       "id": "modelplane",
       "category": "production",
       "featured_on_home": true,
-      "kicker": "Current · Upbound",
+      "kicker": "Upbound · Current",
       "portfolio_kicker": "Upbound · Current",
-      "title": "Modelplane · control plane for inference fleets",
+      "title": "Modelplane: control plane for inference fleets",
       "portfolio_title": "Modelplane: control plane for inference fleets",
       "stat": "CNCF Sandbox · v0.8",
       "overview": "Core maintainer and API co-designer of Modelplane, an open-source Kubernetes control plane for GPU inference fleets (CNCF Sandbox, v0.8).",
-      "builder": "Core maintainer and co-designer of Modelplane’s open-source Kubernetes API separating GPU pool operations from model deployment across serving engines, accepted into CNCF Sandbox through v0.8. Built node-local NVMe storage, B300 engine passthrough, high-availability endpoint routing, DRA GPU telemetry, and safe multi-copy GPU rollouts, alongside serving-capacity and 21 s checkpoint-restore benchmarks.",
+      "builder": "Core maintainer and co-designer of Modelplane’s open-source Kubernetes API separating GPU pool operations from model deployment across serving engines, accepted into CNCF Sandbox through v0.8. Built node-local NVMe storage, B300 engine passthrough, high-availability endpoint routing, DRA GPU telemetry, and safe multi-copy GPU rollouts, alongside serving-capacity and 21\u00a0s checkpoint-restore benchmarks.",
       "portfolio_builder": "Core maintainer and co-designer of Modelplane’s Kubernetes API separating platform GPU pools from model deployments, accepted into CNCF Sandbox through v0.8. Built node-local NVMe storage, engine volume and probe passthrough for B300 deployments, high-availability endpoint pickers, DRA GPU telemetry, spec-hashed claim rollouts, and generation-scoped readiness, plus merged designs for rank routing, session affinity, and checkpoint restore.",
-      "deep": "CNCF Sandbox v0.8 · PRs #570, #572, #573, #575, #613, #691, #717, #719 · 21 to 22 s checkpoint RFC #747 (2.6M-state TLA+) · rank-routing & session-affinity RFCs (#721, #722)",
+      "deep": "CNCF Sandbox v0.8 · PRs #570, #572, #573, #575, #613, #691, #717, #719 · 21 to 22\u00a0s checkpoint RFC #747 (2.6M-state TLA+) · rank-routing & session-affinity RFCs (#721, #722)",
       "links": [
         {
           "label": "Case study",
@@ -46,15 +46,15 @@
       "id": "tako",
       "category": "production",
       "featured_on_home": true,
-      "kicker": "Founding engineer · Tako",
+      "kicker": "Tako · Founding engineer",
       "portfolio_kicker": "Tako · Founding engineer",
-      "title": "Real-time search & data agents",
+      "title": "Real-time search and data agents",
       "portfolio_title": "Production search and data agents",
-      "stat": "10M+ queries · <1 s p90",
+      "stat": "10M+ queries · <1\u00a0s p90",
       "overview": "Built Tako’s sub-second search API and data agents, serving 10M+ queries at peak.",
       "builder": "Built a real-time search API aiming for under-one-second responses for 90% of queries under a 99.9% contractual uptime target, serving 10M+ queries at peak across two integrations, followed by semantic retrieval, a warehouse analyst, and an alerting agent.",
       "portfolio_builder": "As founding engineer I built four systems in sequence. I started with a real-time search API and semantic retrieval over an OpenSearch knowledge graph, then built a code-generating warehouse-analysis agent and an always-on alerting agent. The search API targeted sub-second p90 latency under a 99.9% uptime SLA and served 10M+ queries at peak across two customer integrations.",
-      "deep": "1,000 ms hard proxy cutoff · OpenSearch semantic graph · Cerebras inference selection",
+      "deep": "1,000\u00a0ms hard proxy cutoff · OpenSearch semantic graph · Cerebras inference selection",
       "links": [
         {
           "label": "Case study",
@@ -77,9 +77,9 @@
       "id": "vmware",
       "category": "production",
       "featured_on_home": true,
-      "kicker": "Director of Engineering · VMware",
+      "kicker": "VMware · Director of Engineering",
       "portfolio_kicker": "VMware · Director of Engineering",
-      "title": "Kubernetes & AI Labs",
+      "title": "Kubernetes and AI Labs",
       "portfolio_title": "Early Kubernetes and AI Labs leadership",
       "stat": "15 → 25 engineers",
       "overview": "Early core developer of VMware’s Kubernetes platform, built Project Trinidad’s eBPF sensor, and grew AI Labs to 25 engineers.",
@@ -114,7 +114,7 @@
       "category": "home_only",
       "featured_on_home": true,
       "kicker": "Open source · Benchmarks",
-      "title": "Agent evals & serving capacity",
+      "title": "Agent evals and serving capacity",
       "stat": "20 sessions · ≤ $2.88/hr",
       "overview": "Released ATIF-evals and ATIF Analytics and published 32-GPU coding-agent serving capacity tests.",
       "builder": "Two SGLang model-server instances on 32 GPUs met service targets through 20 concurrent coding-agent sessions at or below the $2.88 baseline. Released ATIF-evals and ATIF Analytics to audit recorded agent traces and test outputs independently.",
@@ -158,8 +158,8 @@
       "category": "benchmark",
       "featured_on_home": false,
       "title": "GPU checkpoint restore",
-      "stat": "21 to 22 s vs 110 s cold",
-      "builder": "On one L4, Qwen3-8B measured 110 s cold readiness versus 21, 21 and 22 s restore. Capture took 163 s and about 20 GB in these workshop runs.",
+      "stat": "21 to 22\u00a0s vs 110\u00a0s cold",
+      "builder": "On one L4, Qwen3-8B measured 110\u00a0s cold readiness versus 21, 21 and 22\u00a0s restore. Capture took 163\u00a0s and about 20 GB in these workshop runs.",
       "links": [
         {
           "label": "Case study",
@@ -277,6 +277,30 @@
           "external": true
         }
       ]
+    }
+  ],
+  "featured_labs": [
+    {
+      "id": "zone-of-precedented-champions",
+      "href": "/labs/zone-of-precedented-champions/",
+      "tag": "Premier League data study",
+      "tone": "featured",
+      "visual": "zpc",
+      "title": "The Zone of Precedented Champions",
+      "summary": "Post-Boxing Day lead or deficit vs. implied title probability for the last 17 Premier League champions and the 2026/27 Top 4, with a 2.15× magnifying loupe.",
+      "deep": "17 champions (2009 to 2026) · 2026/27 Top 4 · interactive filters and crest tooltips",
+      "footer": "Interactive Lab · Boxing Day odds"
+    },
+    {
+      "id": "atif-cohort",
+      "href": "/labs/engineering-replays/#atif-replay",
+      "tag": "Published cohort",
+      "tone": "measured",
+      "visual": "atif-cohort",
+      "title": "Did the agent really finish?",
+      "summary": "113 of 334 runs marked complete failed an independent test of the result.",
+      "deep": "445 converted · 428 verifier-labeled · 231 passes · commit c037660b",
+      "footer": "ATIF-evals · published cohort"
     }
   ],
   "deep_highlights": [

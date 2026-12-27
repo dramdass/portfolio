@@ -7,6 +7,9 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 VALID_CATEGORIES = {'production', 'home_only', 'benchmark', 'research'}
+VALID_LAB_TONES = {'default', 'featured', 'measured'}
+VALID_LAB_VISUALS = {'zpc', 'atif-cohort', 'modelplane-cutover', 'replays', 'atlas', 'fpl'}
+LAB_HREF_RE = re.compile(r'^/labs/[a-z0-9/_-]*(?:#[a-z0-9_-]+)?$')
 PORTFOLIO_BLOB_PREFIX = 'https://github.com/dramdass/portfolio/blob/main/'
 ALLOWED_EXTERNAL_PREFIXES = (
     'https://github.com/dramdass/',
@@ -103,6 +106,34 @@ def validate_featured_work(data: object, root: Path | None = ROOT) -> list[str]:
 
     if home_count < 1 or home_count > 6:
         errors.append(f'featured_on_home count must be 1..6, got {home_count}')
+
+    if 'featured_labs' in data:
+        labs = data['featured_labs']
+        if not isinstance(labs, list) or not (1 <= len(labs) <= 4):
+            errors.append('featured_labs must be a list of 1..4 entries')
+        else:
+            seen_labs: set[str] = set()
+            for idx, lab in enumerate(labs):
+                if not isinstance(lab, dict):
+                    errors.append(f'featured_labs[{idx}] must be an object')
+                    continue
+                lid = lab.get('id')
+                if not isinstance(lid, str) or not ID_RE.match(lid) or lid in seen_labs:
+                    errors.append(f'featured_labs[{idx}] invalid or duplicate id: {lid!r}')
+                else:
+                    seen_labs.add(lid)
+                lhref = lab.get('href')
+                if not isinstance(lhref, str) or len(lhref) > 200 or not LAB_HREF_RE.match(lhref):
+                    errors.append(f'featured_labs[{idx}] disallowed href: {lhref!r}')
+                if lab.get('tone') not in VALID_LAB_TONES:
+                    errors.append(f'featured_labs[{idx}] invalid tone: {lab.get("tone")!r}')
+                if lab.get('visual') not in VALID_LAB_VISUALS:
+                    errors.append(f'featured_labs[{idx}] invalid visual: {lab.get("visual")!r}')
+                for field, limit in (('tag', 60), ('title', 120), ('summary', 320), ('footer', 80)):
+                    if not _is_nonempty_str(lab.get(field), limit):
+                        errors.append(f'featured_labs[{idx}] invalid {field}')
+                if 'deep' in lab and not _is_nonempty_str(lab['deep'], 240):
+                    errors.append(f'featured_labs[{idx}] invalid deep')
 
     highlights = data.get('deep_highlights')
     if not isinstance(highlights, list) or not (1 <= len(highlights) <= 6):

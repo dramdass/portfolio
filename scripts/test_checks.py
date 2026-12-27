@@ -351,6 +351,12 @@ class HiringPdfAndExternalLinkTests(unittest.TestCase):
         })
         errs_missing = check_featured_work.validate_featured_work(bad_missing, check_featured_work.ROOT)
         self.assertTrue(any('missing portfolio file' in e for e in errs_missing), errs_missing)
+        bad_lab = json.loads(json.dumps(manifest))
+        bad_lab['featured_labs'][0]['href'] = 'https://evil.example/'
+        bad_lab['featured_labs'][0]['visual'] = '<svg>'
+        errs_lab = check_featured_work.validate_featured_work(bad_lab, check_featured_work.ROOT)
+        self.assertTrue(any('disallowed href' in e for e in errs_lab), errs_lab)
+        self.assertTrue(any('invalid visual' in e for e in errs_lab), errs_lab)
 
 
 if __name__ == '__main__':

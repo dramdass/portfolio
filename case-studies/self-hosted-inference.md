@@ -36,4 +36,4 @@ The studies qualified a candidate serving recipe for a canary. See the linked ca
 - [Complete series](../Writing.md)
 - [Engineering notes](../engineering/self-hosted-inference.md)
 
-[Recorded AI collaboration evidence](https://dramdass.com/chat-analytics/#project-self-hosted-inference) (aggregate associations, not individual private traces or proof of outcomes).
+[Recorded AI collaboration evidence](https://dramdass.com/labs/chat-analytics/#project-self-hosted-inference) (aggregate associations, not individual private traces or proof of outcomes).

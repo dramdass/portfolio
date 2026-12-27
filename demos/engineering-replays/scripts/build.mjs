@@ -11,14 +11,14 @@ const rewrite = (target, replacement, label) => {
   assert.notEqual(next, markup, `expected replacement did not match: ${label}`)
   markup = next
 }
-rewrite('href="/chat-analytics/', 'href="https://dramdass.com/chat-analytics/', 'chat-analytics link')
-rewrite('href="/fpl-eval/', 'href="https://dramdass.com/fpl-eval/', 'fpl-eval link')
+rewrite('href="/labs/chat-analytics/', 'href="https://dramdass.com/labs/chat-analytics/', 'chat-analytics link')
+rewrite('href="/labs/fpl-eval/', 'href="https://dramdass.com/labs/fpl-eval/', 'fpl-eval link')
 rewrite('<script src="/assets/engineering-replays.js" defer></script>', '<script src="./static/assets/engineering-replays.js" defer></script>', 'replays script tag')
 const strippedAtif = markup.replace(/<script src="\/assets\/atif-replay-v[^"]+\/atif-replay\.js" defer><\/script>/, '')
 assert.notEqual(strippedAtif, markup, 'expected ATIF replay script tag to strip')
 markup = strippedAtif
 
-const link = '<p>View the <a href="https://dramdass.com/engineering-replays/">live engineering replays</a> or run the <a href="https://github.com/dramdass/atif-visuals/tree/v0.1.9/examples/replay">standalone ATIF replay</a>. The ATIF demo is maintained separately.</p>'
+const link = '<p>View the <a href="https://dramdass.com/labs/engineering-replays/">live engineering replays</a> or run the <a href="https://github.com/dramdass/atif-visuals/tree/v0.1.9/examples/replay">standalone ATIF replay</a>. The ATIF demo is maintained separately.</p>'
 const injected = markup.replace('<div class="replay-workbench"', link + '<div class="replay-workbench"')
 assert.notEqual(injected, markup, 'expected replay-workbench container')
 
