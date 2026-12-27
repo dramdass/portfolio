@@ -1,0 +1,134 @@
+"""Validate featured-work.json (schema, URL allowlist, and local portfolio file parity)."""
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+VALID_CATEGORIES = {'production', 'home_only', 'benchmark', 'research'}
+PORTFOLIO_BLOB_PREFIX = 'https://github.com/dramdass/portfolio/blob/main/'
+ALLOWED_EXTERNAL_PREFIXES = (
+    'https://github.com/dramdass/',
+    'https://github.com/modelplaneai/',
+    'https://github.com/OutcomeRouter/',
+    'https://modelplane.ai/',
+    'https://www.upbound.io/',
+    'https://blogs.vmware.com/',
+    'https://docs.tako.com/',
+)
+SAFE_INTERNAL_RE = re.compile(r'^/[a-z0-9/_-]*?(?:#[a-z0-9_-]+)?$')
+ID_RE = re.compile(r'^[a-z0-9][a-z0-9-]{0,47}$')
+
+
+def _is_nonempty_str(val, max_len: int) -> bool:
+    return isinstance(val, str) and 0 < len(val.strip()) <= max_len
+
+
+def validate_featured_work(data: object, root: Path | None = ROOT) -> list[str]:
+    errors: list[str] = []
+    if not isinstance(data, dict):
+        return ['featured-work.json root must be a JSON object']
+    if data.get('schema') != 'dramdass/featured-work-v1':
+        errors.append(f'unexpected schema: {data.get("schema")!r}')
+    items = data.get('items')
+    if not isinstance(items, list) or not (1 <= len(items) <= 20):
+        errors.append('items must be a list of 1..20 entries')
+        return errors
+
+    tracked: set[str] | None = None
+    if root is not None and (root / '.git').exists():
+        raw = subprocess.check_output(['git', '-C', str(root), 'ls-files', '-z']).decode().strip('\0')
+        tracked = {rel for rel in raw.split('\0') if rel}
+
+    seen_ids: set[str] = set()
+    home_count = 0
+    for idx, item in enumerate(items):
+        if not isinstance(item, dict):
+            errors.append(f'items[{idx}] must be an object')
+            continue
+        item_id = item.get('id')
+        if not isinstance(item_id, str) or not ID_RE.match(item_id):
+            errors.append(f'items[{idx}] invalid id: {item_id!r}')
+        elif item_id in seen_ids:
+            errors.append(f'duplicate item id: {item_id!r}')
+        else:
+            seen_ids.add(item_id)
+
+        cat = item.get('category')
+        if cat not in VALID_CATEGORIES:
+            errors.append(f'{item_id}: invalid category {cat!r}')
+        featured = item.get('featured_on_home')
+        if not isinstance(featured, bool):
+            errors.append(f'{item_id}: featured_on_home must be bool')
+        elif featured:
+            home_count += 1
+            for req in ('kicker', 'overview', 'deep'):
+                if not _is_nonempty_str(item.get(req), 400):
+                    errors.append(f'{item_id}: missing or invalid {req}')
+
+        if not _is_nonempty_str(item.get('title'), 120):
+            errors.append(f'{item_id}: invalid title')
+        if not _is_nonempty_str(item.get('stat'), 80):
+            errors.append(f'{item_id}: invalid stat')
+        if not _is_nonempty_str(item.get('builder'), 600):
+            errors.append(f'{item_id}: invalid builder copy')
+        for opt, limit in (('portfolio_kicker', 80), ('portfolio_title', 120), ('portfolio_builder', 700), ('overview', 300), ('deep', 400)):
+            if opt in item and not _is_nonempty_str(item[opt], limit):
+                errors.append(f'{item_id}: invalid optional {opt}')
+
+        links = item.get('links')
+        if not isinstance(links, list) or not (1 <= len(links) <= 8):
+            errors.append(f'{item_id}: links must be a list of 1..8 entries')
+            continue
+        for l_idx, link in enumerate(links):
+            if not isinstance(link, dict):
+                errors.append(f'{item_id}.links[{l_idx}] must be object')
+                continue
+            if not _is_nonempty_str(link.get('label'), 60):
+                errors.append(f'{item_id}.links[{l_idx}] invalid label')
+            href = link.get('href')
+            if not isinstance(href, str) or not href or len(href) > 250:
+                errors.append(f'{item_id}.links[{l_idx}] invalid href')
+                continue
+            if href.startswith('https://'):
+                if not any(href.startswith(prefix) for prefix in ALLOWED_EXTERNAL_PREFIXES):
+                    errors.append(f'{item_id}.links[{l_idx}] non-allowlisted external URL: {href}')
+                elif href.startswith(PORTFOLIO_BLOB_PREFIX) and tracked is not None:
+                    rel = href[len(PORTFOLIO_BLOB_PREFIX):].split('#', 1)[0]
+                    if rel not in tracked:
+                        errors.append(f'{item_id}.links[{l_idx}] missing portfolio file: {rel}')
+            elif not SAFE_INTERNAL_RE.match(href):
+                errors.append(f'{item_id}.links[{l_idx}] disallowed href: {href}')
+
+    if home_count < 1 or home_count > 6:
+        errors.append(f'featured_on_home count must be 1..6, got {home_count}')
+
+    highlights = data.get('deep_highlights')
+    if not isinstance(highlights, list) or not (1 <= len(highlights) <= 6):
+        errors.append('deep_highlights must be a list of 1..6 entries')
+    else:
+        for idx, entry in enumerate(highlights):
+            if not isinstance(entry, dict) or not _is_nonempty_str(entry.get('title'), 80) or not _is_nonempty_str(entry.get('body'), 500):
+                errors.append(f'deep_highlights[{idx}] invalid entry')
+    return errors
+
+
+def main() -> int:
+    path = ROOT / 'featured-work.json'
+    if not path.is_file():
+        print('ERROR: missing featured-work.json', file=sys.stderr)
+        return 1
+    data = json.loads(path.read_text(encoding='utf-8'))
+    errors = validate_featured_work(data, ROOT)
+    if errors:
+        for err in errors:
+            print(f'ERROR: {err}', file=sys.stderr)
+        return 1
+    home_n = sum(1 for i in data['items'] if i.get('featured_on_home'))
+    print(f'Verified featured-work.json ({len(data["items"])} items, {home_n} featured on home, {len(data["deep_highlights"])} deep highlights)')
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

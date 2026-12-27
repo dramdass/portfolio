@@ -1,0 +1,300 @@
+{
+  "schema": "dramdass/featured-work-v1",
+  "repository": "https://github.com/dramdass/portfolio",
+  "items": [
+    {
+      "id": "modelplane",
+      "category": "production",
+      "featured_on_home": true,
+      "kicker": "Current · Upbound",
+      "portfolio_kicker": "Upbound · Current",
+      "title": "Modelplane · control plane for inference fleets",
+      "portfolio_title": "Modelplane: control plane for inference fleets",
+      "stat": "CNCF Sandbox · v0.8",
+      "overview": "Core maintainer and API co-designer of Modelplane, an open-source Kubernetes control plane for GPU inference fleets (CNCF Sandbox, v0.8).",
+      "builder": "Core maintainer and co-designer of Modelplane’s open-source Kubernetes API separating GPU pool operations from model deployment across serving engines, accepted into CNCF Sandbox through v0.8. Built node-local NVMe storage, B300 engine passthrough, high-availability endpoint routing, DRA GPU telemetry, and safe multi-copy GPU rollouts, alongside serving-capacity and 21 s checkpoint-restore benchmarks.",
+      "portfolio_builder": "Core maintainer and co-designer of Modelplane’s Kubernetes API separating platform GPU pools from model deployments, accepted into CNCF Sandbox through v0.8. Built node-local NVMe storage, engine volume and probe passthrough for B300 deployments, high-availability endpoint pickers, DRA GPU telemetry, spec-hashed claim rollouts, and generation-scoped readiness, plus merged designs for rank routing, session affinity, and checkpoint restore.",
+      "deep": "CNCF Sandbox v0.8 · PRs #570, #572, #573, #575, #613, #691, #717, #719 · 21 to 22 s checkpoint RFC #747 (2.6M-state TLA+) · rank-routing & session-affinity RFCs (#721, #722)",
+      "links": [
+        {
+          "label": "Case study",
+          "href": "https://github.com/dramdass/portfolio/blob/main/case-studies/modelplane.md",
+          "external": true
+        },
+        {
+          "label": "Engineering notes",
+          "href": "https://github.com/dramdass/portfolio/blob/main/engineering/modelplane.md",
+          "external": true
+        },
+        {
+          "label": "API design",
+          "href": "https://modelplane.ai/blog/how-we-designed-modelplane",
+          "external": true
+        },
+        {
+          "label": "v0.8 release",
+          "href": "https://modelplane.ai/blog/modelplane-v0-8",
+          "external": true
+        },
+        {
+          "label": "Interactive replay",
+          "href": "/labs/engineering-replays/#modelplane"
+        }
+      ]
+    },
+    {
+      "id": "tako",
+      "category": "production",
+      "featured_on_home": true,
+      "kicker": "Founding engineer · Tako",
+      "portfolio_kicker": "Tako · Founding engineer",
+      "title": "Real-time search & data agents",
+      "portfolio_title": "Production search and data agents",
+      "stat": "10M+ queries · <1 s p90",
+      "overview": "Built Tako’s sub-second search API and data agents, serving 10M+ queries at peak.",
+      "builder": "Built a real-time search API aiming for under-one-second responses for 90% of queries under a 99.9% contractual uptime target, serving 10M+ queries at peak across two integrations, followed by semantic retrieval, a warehouse analyst, and an alerting agent.",
+      "portfolio_builder": "As founding engineer I built four systems in sequence. I started with a real-time search API and semantic retrieval over an OpenSearch knowledge graph, then built a code-generating warehouse-analysis agent and an always-on alerting agent. The search API targeted sub-second p90 latency under a 99.9% uptime SLA and served 10M+ queries at peak across two customer integrations.",
+      "deep": "1,000 ms hard proxy cutoff · OpenSearch semantic graph · Cerebras inference selection",
+      "links": [
+        {
+          "label": "Case study",
+          "href": "https://github.com/dramdass/portfolio/blob/main/case-studies/tako.md",
+          "external": true
+        },
+        {
+          "label": "Tako replays",
+          "href": "/labs/engineering-replays/#tako-search"
+        },
+        {
+          "label": "Engineering notes",
+          "href": "https://github.com/dramdass/portfolio/blob/main/engineering/tako.md",
+          "external": true,
+          "min_depth": 2
+        }
+      ]
+    },
+    {
+      "id": "vmware",
+      "category": "production",
+      "featured_on_home": true,
+      "kicker": "Director of Engineering · VMware",
+      "portfolio_kicker": "VMware · Director of Engineering",
+      "title": "Kubernetes & AI Labs",
+      "portfolio_title": "Early Kubernetes and AI Labs leadership",
+      "stat": "15 → 25 engineers",
+      "overview": "Early core developer of VMware’s Kubernetes platform, built Project Trinidad’s eBPF sensor, and grew AI Labs to 25 engineers.",
+      "builder": "One of the initial core developers of VMware’s Kubernetes platform. Built Project Trinidad’s eBPF sensor for recording activity inside Linux workloads and grew AI Labs from 15 to 25 engineers as Director.",
+      "portfolio_builder": "I was one of the initial core developers of VMware’s Kubernetes platform, then technical lead on cluster and VM lifecycle work. At VMware xLabs I built the eBPF sensor for Project Trinidad and led technical delivery while the team explored anomaly detection and privacy-preserving federated learning. As Director of Engineering I grew the distributed AI Labs team from 15 to 25 engineers.",
+      "deep": "eBPF Linux telemetry sensor · Kubernetes core lifecycle · coding-assistant & RAG programs",
+      "links": [
+        {
+          "label": "VMware case study",
+          "href": "https://github.com/dramdass/portfolio/blob/main/case-studies/vmware-leadership.md",
+          "external": true
+        },
+        {
+          "label": "Project Trinidad",
+          "href": "https://github.com/dramdass/portfolio/blob/main/case-studies/project-trinidad.md",
+          "external": true
+        },
+        {
+          "label": "Trinidad replay",
+          "href": "/labs/engineering-replays/#trinidad"
+        },
+        {
+          "label": "Chronology",
+          "href": "https://github.com/dramdass/portfolio/blob/main/engineering/vmware-leadership.md",
+          "external": true,
+          "min_depth": 2
+        }
+      ]
+    },
+    {
+      "id": "agent-evals-serving",
+      "category": "home_only",
+      "featured_on_home": true,
+      "kicker": "Open source · Benchmarks",
+      "title": "Agent evals & serving capacity",
+      "stat": "20 sessions · ≤ $2.88/hr",
+      "overview": "Released ATIF-evals and ATIF Analytics and published 32-GPU coding-agent serving capacity tests.",
+      "builder": "Two SGLang model-server instances on 32 GPUs met service targets through 20 concurrent coding-agent sessions at or below the $2.88 baseline. Released ATIF-evals and ATIF Analytics to audit recorded agent traces and test outputs independently.",
+      "deep": "16-GPU vLLM ($2.88) vs 2×vLLM ($4.03) vs 2×SGLang (≤ $2.88) · semantic-v3 joint k-anonymity",
+      "links": [
+        {
+          "label": "Live AI Atlas",
+          "href": "/labs/chat-analytics/"
+        },
+        {
+          "label": "Run on your traces",
+          "href": "/labs/chat-analytics/#run-your-own"
+        },
+        {
+          "label": "Serving replay",
+          "href": "/labs/engineering-replays/#serving-capacity"
+        }
+      ]
+    },
+    {
+      "id": "serving-capacity",
+      "category": "benchmark",
+      "featured_on_home": false,
+      "title": "Serving capacity",
+      "stat": "≥ 20 sessions · ≤ $2.88/hr",
+      "builder": "Two SGLang replicas on 32 GPUs met service targets through 20 concurrent replay sessions, compared with about 10 on the 16-GPU baseline.",
+      "links": [
+        {
+          "label": "Case study",
+          "href": "https://github.com/dramdass/portfolio/blob/main/case-studies/serving-capacity.md",
+          "external": true
+        },
+        {
+          "label": "Compare measured points",
+          "href": "/labs/engineering-replays/#serving-capacity"
+        }
+      ]
+    },
+    {
+      "id": "gpu-cold-start",
+      "category": "benchmark",
+      "featured_on_home": false,
+      "title": "GPU checkpoint restore",
+      "stat": "21 to 22 s vs 110 s cold",
+      "builder": "On one L4, Qwen3-8B measured 110 s cold readiness versus 21, 21 and 22 s restore. Capture took 163 s and about 20 GB in these workshop runs.",
+      "links": [
+        {
+          "label": "Case study",
+          "href": "https://github.com/dramdass/portfolio/blob/main/case-studies/gpu-cold-start.md",
+          "external": true
+        },
+        {
+          "label": "Workshop replay",
+          "href": "/labs/engineering-replays/#checkpoint"
+        }
+      ]
+    },
+    {
+      "id": "atif-suite",
+      "category": "benchmark",
+      "featured_on_home": false,
+      "title": "ATIF-evals and ATIF Analytics",
+      "stat": "113/334 fail check",
+      "builder": "Open-source trajectory verification and privacy-bounded collaboration analytics.",
+      "links": [
+        {
+          "label": "Live Atlas",
+          "href": "/labs/chat-analytics/"
+        },
+        {
+          "label": "Run on your traces",
+          "href": "/labs/chat-analytics/#run-your-own"
+        },
+        {
+          "label": "FPL walkthrough",
+          "href": "/labs/fpl-eval/"
+        },
+        {
+          "label": "Case study",
+          "href": "https://github.com/dramdass/portfolio/blob/main/case-studies/atif-analytics.md",
+          "external": true
+        }
+      ]
+    },
+    {
+      "id": "build-security-speech",
+      "category": "benchmark",
+      "featured_on_home": false,
+      "title": "Build-security, decision models, and speech",
+      "stat": "Isolated verifiers",
+      "builder": "Independently checked generated artifacts separating model, harness, infrastructure, and verifier failures, alongside decision-model and speech inference studies.",
+      "links": [
+        {
+          "label": "Build-security",
+          "href": "https://github.com/dramdass/portfolio/blob/main/case-studies/build-security-agent.md",
+          "external": true
+        },
+        {
+          "label": "Decision models",
+          "href": "https://github.com/dramdass/portfolio/blob/main/case-studies/decision-models.md",
+          "external": true
+        },
+        {
+          "label": "Speech",
+          "href": "https://github.com/dramdass/portfolio/blob/main/case-studies/speech-pipeline.md",
+          "external": true
+        }
+      ]
+    },
+    {
+      "id": "open-harness-bench",
+      "category": "research",
+      "featured_on_home": false,
+      "title": "Open Harness Bench",
+      "stat": "515/539 tasks · 18/18",
+      "builder": "Paired coding-agent harness runs and held-out replays with independent verifiers. Context resets passed 32/32 on Qwen3-4B, an upgraded harness improved a held-out suite from 6/18 to 18/18, and an audit qualified 515 of 539 tasks on main.",
+      "links": [
+        {
+          "label": "Case study",
+          "href": "https://github.com/dramdass/portfolio/blob/main/case-studies/open-harness-bench.md",
+          "external": true
+        },
+        {
+          "label": "Pinned main benchmark",
+          "href": "https://github.com/OutcomeRouter/open/tree/3af74e1fe44359b8704d9b939f7120b425d4e346/benchmarks/open-harness-bench",
+          "external": true
+        },
+        {
+          "label": "Selection replay",
+          "href": "/labs/engineering-replays/#harness-selection"
+        }
+      ]
+    },
+    {
+      "id": "formal-verification",
+      "category": "research",
+      "featured_on_home": false,
+      "title": "Formal verification",
+      "stat": "TLA+ specs",
+      "builder": "TLA+ specifications for checkpoint compatibility, recovery, and settlement, paired with guard-removal counterexamples over bounded state spaces.",
+      "links": [
+        {
+          "label": "Case study",
+          "href": "https://github.com/dramdass/portfolio/blob/main/case-studies/formal-verification.md",
+          "external": true
+        }
+      ]
+    },
+    {
+      "id": "world-models",
+      "category": "research",
+      "featured_on_home": false,
+      "title": "World models and memory",
+      "stat": "In progress",
+      "builder": "Unpublished research exploring grounded memory and state representation.",
+      "links": [
+        {
+          "label": "Research question",
+          "href": "https://github.com/dramdass/portfolio/blob/main/case-studies/world-models.md",
+          "external": true
+        }
+      ]
+    }
+  ],
+  "deep_highlights": [
+    {
+      "title": "Modelplane control plane",
+      "body": "Crossplane-backed control plane API for inference fleets, accepted into CNCF Sandbox. Added B300 engine passthrough and node-local NVMe (#691, #719), HA endpoint pickers (#575), DRA DCGM telemetry (#613), and spec-hashed GPU rollouts (#717, #570)."
+    },
+    {
+      "title": "Serving capacity economics",
+      "body": "AgentX coding-agent replay sweeps compared 16-GPU vLLM (~10 sessions, $2.88/session-hour), 32-GPU 2×vLLM (~14 sessions, 95% CI 13.7 to 15, $4.03), and 32-GPU 2×SGLang (≥ 20 tested, ≤ $2.88)."
+    },
+    {
+      "title": "Agent audit pipeline",
+      "body": "atif-evals v0.1.12 joins candidate ATIF trajectories with independent verifier receipts. atif-analytics v0.4.0 enforces joint k-anonymity (semantic-v3, min count and session support 5) across paired flow and semantic snapshots."
+    },
+    {
+      "title": "Formal & harness methods",
+      "body": "TLA+ models check checkpoint compatibility, recovery, and settlement invariants over bounded state spaces with guard-removal counterexamples. Paired agent evaluations run in read-only, non-root Docker sandboxes with fail-closed receipt verification."
+    }
+  ]
+}

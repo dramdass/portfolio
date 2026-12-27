@@ -8,6 +8,7 @@ import zlib
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import check_external_links
+import check_featured_work
 import check_hiring_pdfs
 import check_links
 import check_privacy
@@ -333,6 +334,23 @@ class HiringPdfAndExternalLinkTests(unittest.TestCase):
         status, detail = check_external_links.check_url('https://127.0.0.1/')
         self.assertEqual(status, 'fail')
         self.assertIn('blocked target', str(detail))
+
+    def test_featured_work_manifest_and_url_allowlist(self):
+        import json
+        manifest = json.loads((check_featured_work.ROOT / 'featured-work.json').read_text(encoding='utf-8'))
+        self.assertEqual(check_featured_work.validate_featured_work(manifest, check_featured_work.ROOT), [])
+        bad = json.loads(json.dumps(manifest))
+        bad['items'][0]['links'].append({'label': 'Bad', 'href': 'javascript:alert(1)'})
+        errs = check_featured_work.validate_featured_work(bad, check_featured_work.ROOT)
+        self.assertTrue(any('disallowed href' in e for e in errs), errs)
+        bad_missing = json.loads(json.dumps(manifest))
+        bad_missing['items'][0]['links'].append({
+            'label': 'Missing',
+            'href': 'https://github.com/dramdass/portfolio/blob/main/case-studies/does-not-exist.md',
+            'external': True,
+        })
+        errs_missing = check_featured_work.validate_featured_work(bad_missing, check_featured_work.ROOT)
+        self.assertTrue(any('missing portfolio file' in e for e in errs_missing), errs_missing)
 
 
 if __name__ == '__main__':
