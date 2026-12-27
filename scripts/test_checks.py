@@ -1,9 +1,12 @@
 """Unit tests for portfolio privacy and link integrity checkers."""
+import os
 from pathlib import Path
+import socket
 import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 import zlib
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -156,6 +159,50 @@ class PrivacyCheckTests(unittest.TestCase):
             subprocess.run(['git', 'add', 'ok.md', 'link.md'], cwd=root, check=True)
             _, hits = check_privacy.scan_repo(root)
             self.assertTrue(any('tracked symlink' in h for h in hits), hits)
+
+    def test_pdf_aggregate_decompression_cap_single_pass_and_file_size_limit(self):
+        # 1. Aggregate decompressed PDF budget catches multi-stream zip bombs even when
+        # each individual stream stays below max_stream_bytes.
+        chunk = zlib.compress(b'A' * 400)
+        parts = [b'%PDF-1.4\n']
+        for obj_num in range(1, 5):
+            parts.append(
+                f'{obj_num} 0 obj\n<< /Filter /FlateDecode /Length {len(chunk)} >>\nstream\n'.encode()
+                + chunk
+                + b'\nendstream\nendobj\n'
+            )
+        parts.append(b'%%EOF\n')
+        multi_stream_pdf = b''.join(parts)
+
+        # Within aggregate budget -> passes and decompresses each stream exactly once.
+        real_decompress = check_privacy._decompress_stream
+        with mock.patch.object(check_privacy, '_decompress_stream', wraps=real_decompress) as spy:
+            ok_hits = check_privacy.scan_pdf_bytes(
+                'multi.pdf',
+                multi_stream_pdf,
+                max_stream_bytes=512,
+                max_total_bytes=2000,
+            )
+        self.assertEqual(ok_hits, [])
+        self.assertEqual(spy.call_count, 4)
+
+        # Exceeding aggregate budget (4 * 400 = 1600 > 1000) fails closed.
+        agg_hits = check_privacy.scan_pdf_bytes(
+            'multi-bomb.pdf',
+            multi_stream_pdf,
+            max_stream_bytes=512,
+            max_total_bytes=1000,
+        )
+        self.assertTrue(any('aggregate decompressed PDF streams' in h for h in agg_hits), agg_hits)
+
+        # 2. scan_repo enforces bounded per-file raw byte limit.
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            subprocess.run(['git', 'init', '-q'], cwd=root, check=True)
+            (root / 'big.md').write_text('x' * 512, encoding='utf-8')
+            subprocess.run(['git', 'add', 'big.md'], cwd=root, check=True)
+            _, size_hits = check_privacy.scan_repo(root, max_file_bytes=256)
+            self.assertTrue(any('exceeds maximum scan size' in h for h in size_hits), size_hits)
 
 
 class LinkCheckTests(unittest.TestCase):
@@ -337,6 +384,104 @@ class HiringPdfAndExternalLinkTests(unittest.TestCase):
         self.assertEqual(status, 'fail')
         self.assertIn('blocked target', str(detail))
 
+    def test_external_url_nat64_credentials_malformed_port_and_pinned_ip(self):
+        # 1. Credentials, percent-encoded/scoped hosts, and malformed/out-of-range ports rejected.
+        for bad_url, expected in (
+            ('https://user:pass@example.com/', 'credentials'),
+            ('https://user@example.com/', 'credentials'),
+            ('https://[fe80::1%25eth0]/', 'percent-encoded'),
+            ('https://exa%6dple.com/', 'percent-encoded'),
+            ('https://example.com:99999/', 'invalid port'),
+            ('https://example.com:0/', 'invalid port'),
+            ('https://example.com:notaport/', 'invalid port'),
+        ):
+            ok, reason = check_external_links.validate_public_https_url(bad_url)
+            self.assertFalse(ok, bad_url)
+            self.assertIn(expected, reason, bad_url)
+
+        # 2. NAT64, IPv4-mapped, 6to4, Teredo, link-local, CGNAT, and private IPs rejected.
+        disallowed_ips = [
+            ('64:ff9b::127.0.0.1', socket.AF_INET6),
+            ('64:ff9b::8.8.8.8', socket.AF_INET6),
+            ('64:ff9b:1::10.0.0.1', socket.AF_INET6),
+            ('::ffff:127.0.0.1', socket.AF_INET6),
+            ('2002:7f00:0001::1', socket.AF_INET6),
+            ('2001:0:4136:e378:8000:63bf:3fff:fdd2', socket.AF_INET6),
+            ('100.64.0.1', socket.AF_INET),
+            ('169.254.169.254', socket.AF_INET),
+            ('10.0.0.1', socket.AF_INET),
+            ('::1', socket.AF_INET6),
+        ]
+        for ip_text, family in disallowed_ips:
+            sockaddr = (ip_text, 443, 0, 0) if family == socket.AF_INET6 else (ip_text, 443)
+            fake_infos = [(family, socket.SOCK_STREAM, 6, '', sockaddr)]
+            with mock.patch.object(check_external_links.socket, 'getaddrinfo', return_value=fake_infos):
+                ok, reason = check_external_links.validate_public_https_url('https://public.example/')
+            self.assertFalse(ok, f'Expected rejection for {ip_text}')
+            self.assertIn('non-public IP', reason, ip_text)
+
+        # 3. Pinned-IP HTTPSConnection connects directly to the validated sockaddr with server_hostname=host
+        # without re-resolving DNS and ignores proxy env vars.
+        pinned_sockaddr = ('93.184.216.34', 443)
+        fake_infos = [(socket.AF_INET, socket.SOCK_STREAM, 6, '', pinned_sockaddr)]
+        connected_to: list[tuple] = []
+        wrapped_sni: list[str] = []
+
+        class _FakeSocket:
+            def settimeout(self, t):
+                pass
+            def connect(self, addr):
+                connected_to.append(addr)
+            def close(self):
+                pass
+
+        class _FakeContext:
+            def wrap_socket(self, sock, server_hostname=None):
+                wrapped_sni.append(server_hostname)
+                return sock
+
+        with (
+            mock.patch.dict(os.environ, {'HTTPS_PROXY': 'http://127.0.0.1:8888', 'https_proxy': 'http://127.0.0.1:8888'}),
+            mock.patch.object(check_external_links.socket, 'getaddrinfo', return_value=fake_infos) as mock_dns,
+            mock.patch.object(check_external_links.socket, 'socket', return_value=_FakeSocket()),
+        ):
+            ok, reason, target = check_external_links.resolve_public_https_target('https://example.com/path')
+            self.assertTrue(ok, reason)
+            self.assertIsNotNone(target)
+            pinned_host, pinned_port, pinned_addrs = target
+            opener = check_external_links._build_pinned_opener(pinned_host, pinned_port, pinned_addrs)
+            # Confirm no proxy handler intercepts HTTPS (even with HTTPS_PROXY set) and HTTP/File handlers are absent.
+            self.assertEqual(
+                [type(h) for h in opener.handle_open['https']],
+                [check_external_links._PinnedHTTPSHandler],
+            )
+            self.assertNotIn('http', opener.handle_open)
+            self.assertNotIn('file', opener.handle_open)
+
+            conn = check_external_links._PinnedHTTPSConnection(
+                'example.com',
+                pinned_host=pinned_host,
+                pinned_port=pinned_port,
+                pinned_addrs=pinned_addrs,
+                context=_FakeContext(),
+            )
+            conn.connect()
+            self.assertEqual(connected_to, [pinned_sockaddr])
+            self.assertEqual(wrapped_sni, ['example.com'])
+            # DNS was resolved only once during target validation, never during connect().
+            self.assertEqual(mock_dns.call_count, 1)
+
+            # Host mismatch on pinned connection fails closed.
+            bad_conn = check_external_links._PinnedHTTPSConnection(
+                'other.example',
+                pinned_host=pinned_host,
+                pinned_port=pinned_port,
+                pinned_addrs=pinned_addrs,
+                context=_FakeContext(),
+            )
+            with self.assertRaises(check_external_links.urllib.error.URLError):
+                bad_conn.connect()
+
     def test_featured_work_manifest_and_url_allowlist(self):
         import json
         manifest = json.loads((check_featured_work.ROOT / 'featured-work.json').read_text(encoding='utf-8'))
@@ -456,6 +601,16 @@ class DiagramCheckTests(unittest.TestCase):
                     '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100" role="img"><title>T</title><rect fill="url(https://evil.example/g)"/></svg>',
                     'disallowed external url()',
                 ),
+                (
+                    'doctype.svg',
+                    '<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100" role="img"><title>T</title></svg>',
+                    'disallowed XML DOCTYPE/ENTITY',
+                ),
+                (
+                    'entity_lower.svg',
+                    '<!doctype svg [<!entity xxe "boom">]><svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100" role="img"><title>T</title></svg>',
+                    'disallowed XML DOCTYPE/ENTITY',
+                ),
             ]
             for name, payload, expected in cases:
                 p = root / name
@@ -467,6 +622,16 @@ class DiagramCheckTests(unittest.TestCase):
             sym.symlink_to(good)
             sym_errs = check_diagrams.validate_svg_file(sym)
             self.assertTrue(any('symlink' in e for e in sym_errs), sym_errs)
+
+            # Oversize SVG rejected prior to XML parsing.
+            oversize_errs = check_diagrams.validate_svg_file(good, max_bytes=32)
+            self.assertTrue(any('byte limit' in e for e in oversize_errs), oversize_errs)
+
+            # Non-regular file (FIFO) rejected without blocking.
+            fifo = root / 'pipe.svg'
+            os.mkfifo(fifo)
+            fifo_errs = check_diagrams.validate_svg_file(fifo)
+            self.assertTrue(any('not a regular file' in e for e in fifo_errs), fifo_errs)
 
     def test_renderer_error_handling_and_repo_parity(self):
         with self.assertRaises(ValueError):

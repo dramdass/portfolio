@@ -1,8 +1,8 @@
 """Check external HTTPS links in tracked Markdown and HTML files with strict SSRF and TLS checks."""
 from concurrent.futures import ThreadPoolExecutor, as_completed
+import http.client
 import ipaddress
 from pathlib import Path
-import re
 import socket
 import ssl
 import subprocess
@@ -19,13 +19,141 @@ HARD_FAIL_CODES = {400, 404, 410}
 SOFT_WARN_CODES = {401, 403, 405, 429, 500, 502, 503, 504, 999}
 MAX_REDIRECTS = 5
 
+_NAT64_WELL_KNOWN = ipaddress.ip_network('64:ff9b::/96')
+_NAT64_LOCAL = ipaddress.ip_network('64:ff9b:1::/48')
+
+
+def _is_disallowed_ip(ip: ipaddress.IPv4Address | ipaddress.IPv6Address) -> bool:
+    if isinstance(ip, ipaddress.IPv6Address):
+        if ip.ipv4_mapped is not None and _is_disallowed_ip(ip.ipv4_mapped):
+            return True
+        if ip.sixtofour is not None and _is_disallowed_ip(ip.sixtofour):
+            return True
+        if ip.teredo is not None:
+            server, client = ip.teredo
+            if _is_disallowed_ip(server) or _is_disallowed_ip(client):
+                return True
+        if ip in _NAT64_WELL_KNOWN or ip in _NAT64_LOCAL:
+            return True
+    return (
+        not ip.is_global
+        or ip.is_private
+        or ip.is_loopback
+        or ip.is_link_local
+        or ip.is_reserved
+        or ip.is_multicast
+        or ip.is_unspecified
+    )
+
 
 class _NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         return None
 
 
-_OPENER = urllib.request.build_opener(_NoRedirect())
+class _PinnedHTTPSConnection(http.client.HTTPSConnection):
+    def __init__(
+        self,
+        host: str,
+        port: int | None = None,
+        *,
+        pinned_host: str,
+        pinned_port: int,
+        pinned_addrs: list[tuple[int, int, int, str, tuple]],
+        timeout: float = socket._GLOBAL_DEFAULT_TIMEOUT,
+        source_address: tuple[str, int] | None = None,
+        context: ssl.SSLContext | None = None,
+    ) -> None:
+        super().__init__(
+            host,
+            port=port,
+            timeout=timeout,
+            source_address=source_address,
+            context=context,
+        )
+        self._pinned_host = pinned_host
+        self._pinned_port = pinned_port
+        self._pinned_addrs = pinned_addrs
+
+    def connect(self) -> None:
+        if self._tunnel_host:
+            raise urllib.error.URLError('HTTPS proxy tunneling is disabled')
+        req_host = self.host
+        if req_host.startswith('[') and req_host.endswith(']'):
+            req_host = req_host[1:-1]
+        if req_host.lower() != self._pinned_host.lower() or self.port != self._pinned_port:
+            raise urllib.error.URLError(
+                f'pinned host mismatch: expected {self._pinned_host}:{self._pinned_port}, got {self.host}:{self.port}'
+            )
+        last_err: OSError | None = None
+        sock: socket.socket | None = None
+        for family, socktype, proto, _, sockaddr in self._pinned_addrs:
+            candidate: socket.socket | None = None
+            try:
+                candidate = socket.socket(family, socktype, proto)
+                if self.timeout is not socket._GLOBAL_DEFAULT_TIMEOUT:
+                    candidate.settimeout(self.timeout)
+                if self.source_address:
+                    candidate.bind(self.source_address)
+                candidate.connect(sockaddr)
+                sock = candidate
+                break
+            except OSError as exc:
+                last_err = exc
+                if candidate is not None:
+                    candidate.close()
+        if sock is None:
+            raise last_err if last_err is not None else OSError('failed to connect to validated address')
+        try:
+            self.sock = self._context.wrap_socket(sock, server_hostname=self._pinned_host)
+        except BaseException:
+            sock.close()
+            raise
+
+
+class _PinnedHTTPSHandler(urllib.request.HTTPSHandler):
+    def __init__(
+        self,
+        pinned_host: str,
+        pinned_port: int,
+        pinned_addrs: list[tuple[int, int, int, str, tuple]],
+        context: ssl.SSLContext,
+    ) -> None:
+        super().__init__(context=context)
+        self._pinned_host = pinned_host
+        self._pinned_port = pinned_port
+        self._pinned_addrs = pinned_addrs
+
+    def https_open(self, req: urllib.request.Request):
+        def _factory(host: str, **kwargs):
+            return _PinnedHTTPSConnection(
+                host,
+                pinned_host=self._pinned_host,
+                pinned_port=self._pinned_port,
+                pinned_addrs=self._pinned_addrs,
+                **kwargs,
+            )
+
+        return self.do_open(_factory, req, context=self._context)
+
+
+def _build_pinned_opener(
+    host: str,
+    port: int,
+    addrs: list[tuple[int, int, int, str, tuple]],
+) -> urllib.request.OpenerDirector:
+    ctx = ssl.create_default_context()
+    opener = urllib.request.OpenerDirector()
+    for handler in (
+        urllib.request.ProxyHandler({}),
+        urllib.request.UnknownHandler(),
+        _PinnedHTTPSHandler(host, port, addrs, context=ctx),
+        urllib.request.HTTPDefaultErrorHandler(),
+        _NoRedirect(),
+        urllib.request.HTTPErrorProcessor(),
+    ):
+        opener.add_handler(handler)
+    return opener
 
 
 def extract_external_urls(text: str, is_markdown: bool = True) -> set[str]:
@@ -64,26 +192,56 @@ def collect_repo_external_urls(root: Path = ROOT) -> dict[str, list[str]]:
     return url_sources
 
 
-def validate_public_https_url(url: str) -> tuple[bool, str]:
+def resolve_public_https_target(
+    url: str,
+) -> tuple[bool, str, tuple[str, int, list[tuple[int, int, int, str, tuple]]] | None]:
     parsed = urlsplit(url)
     if parsed.scheme != 'https':
-        return (False, f'unsafe scheme {parsed.scheme!r}')
+        return (False, f'unsafe scheme {parsed.scheme!r}', None)
+    if parsed.username is not None or parsed.password is not None:
+        return (False, 'credentials in URL not permitted', None)
+    if '%' in parsed.netloc:
+        return (False, 'percent-encoded or scoped host not permitted', None)
     host = parsed.hostname
     if not host:
-        return (False, 'missing hostname')
-    port = parsed.port or 443
+        return (False, 'missing hostname', None)
+    if '%' in host:
+        return (False, 'percent-encoded or scoped host not permitted', None)
+    try:
+        raw_port = parsed.port
+    except ValueError as exc:
+        return (False, f'invalid port: {exc}', None)
+    if raw_port is None:
+        port = 443
+    elif not (1 <= raw_port <= 65535):
+        return (False, f'invalid port: {raw_port}', None)
+    else:
+        port = raw_port
     try:
         infos = socket.getaddrinfo(host, port, type=socket.SOCK_STREAM)
     except OSError as exc:
-        return (False, f'dns-error: {exc}')
+        return (False, f'dns-error: {exc}', None)
     if not infos:
-        return (False, 'dns-error: no addresses')
+        return (False, 'dns-error: no addresses', None)
+    validated: list[tuple[int, int, int, str, tuple]] = []
     for info in infos:
-        ip_text = info[4][0].split('%', 1)[0]
-        ip = ipaddress.ip_address(ip_text)
-        if not ip.is_global:
-            return (False, f'non-public IP {ip_text} for {host}')
-    return (True, '')
+        family, socktype, proto, canonname, sockaddr = info
+        ip_raw = sockaddr[0]
+        if '%' in ip_raw:
+            return (False, f'non-public IP {ip_raw} for {host}', None)
+        try:
+            ip = ipaddress.ip_address(ip_raw)
+        except ValueError:
+            return (False, f'non-public IP {ip_raw} for {host}', None)
+        if _is_disallowed_ip(ip):
+            return (False, f'non-public IP {ip_raw} for {host}', None)
+        validated.append((family, socktype, proto, canonname, sockaddr))
+    return (True, '', (host, port, validated))
+
+
+def validate_public_https_url(url: str) -> tuple[bool, str]:
+    ok, reason, _ = resolve_public_https_target(url)
+    return (ok, reason)
 
 
 def check_url(url: str, timeout: float = 15.0) -> tuple[str, int | str]:
@@ -92,14 +250,16 @@ def check_url(url: str, timeout: float = 15.0) -> tuple[str, int | str]:
         current = url
         retry_with_get = False
         for _ in range(MAX_REDIRECTS + 1):
-            ok, reason = validate_public_https_url(current)
-            if not ok:
+            ok, reason, target = resolve_public_https_target(current)
+            if not ok or target is None:
                 if reason.startswith('dns-error:'):
                     return ('warn', reason)
                 return ('fail', f'blocked target ({reason})')
+            pinned_host, pinned_port, pinned_addrs = target
+            opener = _build_pinned_opener(pinned_host, pinned_port, pinned_addrs)
             req = urllib.request.Request(current, headers=headers, method=method)
             try:
-                with _OPENER.open(req, timeout=timeout) as resp:
+                with opener.open(req, timeout=timeout) as resp:
                     return ('ok', resp.status)
             except urllib.error.HTTPError as exc:
                 code = exc.code

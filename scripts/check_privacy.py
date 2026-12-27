@@ -1,11 +1,16 @@
 """Scan tracked public portfolio files (text and PDF) for private paths, codenames, or secret patterns."""
+import errno
+import os
 from pathlib import Path
 import re
+import stat
 import subprocess
 import zlib
 
 ROOT = Path(__file__).resolve().parents[1]
+MAX_FILE_BYTES = 32 * 1024 * 1024
 MAX_STREAM_BYTES = 16 * 1024 * 1024
+MAX_TOTAL_DECOMPRESSED_BYTES = 64 * 1024 * 1024
 MAX_BFRANGE_SPAN = 65536
 
 TEXT_EXTS = (
@@ -63,7 +68,7 @@ PDF_TJ_ITEM_RE = re.compile(r'<([0-9A-Fa-f\s]+)>|\(((?:\\.|[^\\()])*)\)|([-+]?\d
 
 
 class PdfStreamOversizeError(ValueError):
-    """Raised when a compressed PDF stream exceeds MAX_STREAM_BYTES."""
+    """Raised when compressed PDF streams exceed per-stream or aggregate byte budgets."""
 
 
 def _unescape_pdf_literal(text: str) -> str:
@@ -217,26 +222,60 @@ def _extract_pdf_tj_text(stream_text: str) -> list[str]:
     return extracted
 
 
-def extract_pdf_text(data: bytes, max_stream_bytes: int = MAX_STREAM_BYTES) -> list[tuple[str, str]]:
-    """Extract decoded text chunks from PDF content streams using /ToUnicode CMaps and literals."""
-    objs: dict[int, bytes] = {}
-    for m in PDF_OBJ_RE.finditer(data):
-        objs[int(m.group(1))] = m.group(2)
+def _extract_pdf_streams(
+    data: bytes,
+    max_stream_bytes: int = MAX_STREAM_BYTES,
+    max_total_bytes: int = MAX_TOTAL_DECOMPRESSED_BYTES,
+) -> list[tuple[int, int, bytes]]:
+    """Decompress each PDF stream at most once, enforcing per-stream and aggregate budgets."""
+    streams: list[tuple[int, int, bytes]] = []
+    total_decompressed = 0
+    for match in PDF_STREAM_RE.finditer(data):
+        raw_stream = match.group(1)
+        remaining = max_total_bytes - total_decompressed
+        limit = min(max_stream_bytes, remaining)
+        try:
+            dec = _decompress_stream(raw_stream, max_bytes=limit)
+        except PdfStreamOversizeError as exc:
+            if remaining < max_stream_bytes:
+                raise PdfStreamOversizeError(
+                    f'aggregate decompressed PDF streams exceed {max_total_bytes} bytes'
+                ) from exc
+            raise
+        if dec is not None:
+            total_decompressed += len(dec)
+            if total_decompressed > max_total_bytes:
+                raise PdfStreamOversizeError(
+                    f'aggregate decompressed PDF streams exceed {max_total_bytes} bytes'
+                )
+            payload = dec
+        else:
+            payload = raw_stream
+        streams.append((match.start(1), match.end(1), payload))
+    return streams
 
-    # 1. Decompress all numbered object streams and parse any /ToUnicode CMaps.
+
+def _extract_pdf_text_from_streams(
+    data: bytes,
+    streams: list[tuple[int, int, bytes]],
+) -> list[tuple[str, str]]:
+    """Extract decoded text chunks using pre-decompressed PDF streams and /ToUnicode CMaps."""
+    objs: dict[int, tuple[int, int, bytes]] = {}
+    for m in PDF_OBJ_RE.finditer(data):
+        objs[int(m.group(1))] = (m.start(2), m.end(2), m.group(2))
+
+    # 1. Parse any /ToUnicode CMaps from already-decompressed streams inside numbered objects.
     cmaps_by_obj: dict[int, tuple[dict[tuple[int, int], str], list[int]]] = {}
     merged_cmap: dict[tuple[int, int], str] = {}
     merged_widths: set[int] = set()
-    decompressed_objs: dict[int, bytes] = {}
 
-    for obj_num, body in objs.items():
-        sm = PDF_STREAM_RE.search(body)
-        if not sm:
+    for obj_num, (obj_start, obj_end, _) in objs.items():
+        payload = next(
+            (s_payload for s_start, s_end, s_payload in streams if obj_start <= s_start and s_end <= obj_end),
+            None,
+        )
+        if payload is None:
             continue
-        raw_stream = sm.group(1)
-        dec = _decompress_stream(raw_stream, max_bytes=max_stream_bytes)
-        payload = dec if dec is not None else raw_stream
-        decompressed_objs[obj_num] = payload
         if b'begincmap' in payload and (b'beginbfchar' in payload or b'beginbfrange' in payload):
             mapping, widths = _parse_tounicode_cmap(payload.decode('latin-1', errors='replace'))
             if mapping:
@@ -246,7 +285,7 @@ def extract_pdf_text(data: bytes, max_stream_bytes: int = MAX_STREAM_BYTES) -> l
 
     # 2. Map PDF font objects -> /ToUnicode CMap, then font resource names (/F4) -> CMap.
     font_obj_to_cmap: dict[int, tuple[dict[tuple[int, int], str], list[int]]] = {}
-    for obj_num, body in objs.items():
+    for obj_num, (_, _, body) in objs.items():
         tm = PDF_TOUNICODE_RE.search(body)
         if tm:
             cmap_obj = int(tm.group(1))
@@ -254,7 +293,7 @@ def extract_pdf_text(data: bytes, max_stream_bytes: int = MAX_STREAM_BYTES) -> l
                 font_obj_to_cmap[obj_num] = cmaps_by_obj[cmap_obj]
 
     font_name_to_cmap: dict[str, tuple[dict[tuple[int, int], str], list[int]]] = {}
-    for body in objs.values():
+    for _, _, body in objs.values():
         if b'/Font' not in body:
             continue
         for fname_b, ref_b in PDF_FONT_REF_RE.findall(body):
@@ -264,12 +303,9 @@ def extract_pdf_text(data: bytes, max_stream_bytes: int = MAX_STREAM_BYTES) -> l
 
     fallback_cmap = (merged_cmap, sorted(merged_widths, reverse=True)) if merged_cmap else ({}, [2, 1])
 
-    # 3. Decode content streams (both numbered objects and any unnumbered streams).
+    # 3. Decode content streams (reusing already-decompressed payloads).
     decoded_chunks: list[tuple[str, str]] = []
-    for idx, match in enumerate(PDF_STREAM_RE.finditer(data), 1):
-        raw_stream = match.group(1)
-        dec = _decompress_stream(raw_stream, max_bytes=max_stream_bytes)
-        payload = dec if dec is not None else raw_stream
+    for idx, (_, _, payload) in enumerate(streams, 1):
         stream_text = payload.decode('latin-1', errors='replace')
         if 'begincmap' in stream_text:
             continue
@@ -306,7 +342,26 @@ def extract_pdf_text(data: bytes, max_stream_bytes: int = MAX_STREAM_BYTES) -> l
     return decoded_chunks
 
 
-def scan_pdf_bytes(rel: str, data: bytes, max_stream_bytes: int = MAX_STREAM_BYTES) -> list[str]:
+def extract_pdf_text(
+    data: bytes,
+    max_stream_bytes: int = MAX_STREAM_BYTES,
+    max_total_bytes: int = MAX_TOTAL_DECOMPRESSED_BYTES,
+) -> list[tuple[str, str]]:
+    """Extract decoded text chunks from PDF content streams using /ToUnicode CMaps and literals."""
+    streams = _extract_pdf_streams(
+        data,
+        max_stream_bytes=max_stream_bytes,
+        max_total_bytes=max_total_bytes,
+    )
+    return _extract_pdf_text_from_streams(data, streams)
+
+
+def scan_pdf_bytes(
+    rel: str,
+    data: bytes,
+    max_stream_bytes: int = MAX_STREAM_BYTES,
+    max_total_bytes: int = MAX_TOTAL_DECOMPRESSED_BYTES,
+) -> list[str]:
     hits: list[str] = []
     seen: set[tuple[str, str]] = set()
 
@@ -327,10 +382,12 @@ def scan_pdf_bytes(rel: str, data: bytes, max_stream_bytes: int = MAX_STREAM_BYT
         except ValueError:
             pass
     try:
-        for idx, match in enumerate(PDF_STREAM_RE.finditer(data), 1):
-            raw_stream = match.group(1)
-            decompressed = _decompress_stream(raw_stream, max_bytes=max_stream_bytes)
-            payload = decompressed if decompressed is not None else raw_stream
+        streams = _extract_pdf_streams(
+            data,
+            max_stream_bytes=max_stream_bytes,
+            max_total_bytes=max_total_bytes,
+        )
+        for idx, (_, _, payload) in enumerate(streams, 1):
             stream_text = payload.decode('latin-1', errors='replace')
             _scan_chunk(f'stream#{idx}', stream_text)
             utf8_text = payload.decode('utf-8', errors='replace')
@@ -339,26 +396,57 @@ def scan_pdf_bytes(rel: str, data: bytes, max_stream_bytes: int = MAX_STREAM_BYT
             tj_lines = _extract_pdf_tj_text(stream_text)
             if tj_lines:
                 _scan_chunk(f'stream#{idx}:TJ', '\n'.join(tj_lines))
-        for source, decoded_text in extract_pdf_text(data, max_stream_bytes=max_stream_bytes):
+        for source, decoded_text in _extract_pdf_text_from_streams(data, streams):
             _scan_chunk(source, decoded_text)
     except PdfStreamOversizeError as exc:
         hits.append(f'{rel}: rejected oversize compressed PDF stream ({exc})')
     return hits
 
 
-def scan_repo(root: Path = ROOT) -> tuple[int, list[str]]:
+def _read_bounded_regular_bytes(path: Path, rel: str, max_bytes: int) -> tuple[bytes | None, str | None]:
+    if path.is_symlink():
+        return None, f'{rel}: tracked symlink not permitted'
+    flags = os.O_RDONLY | getattr(os, 'O_NOFOLLOW', 0) | getattr(os, 'O_NONBLOCK', 0)
+    try:
+        fd = os.open(path, flags)
+    except OSError as exc:
+        if exc.errno == errno.ELOOP:
+            return None, f'{rel}: tracked symlink not permitted'
+        if exc.errno == errno.ENOENT:
+            return None, None
+        return None, f'{rel}: failed to open regular file ({exc})'
+    try:
+        st = os.fstat(fd)
+        if stat.S_ISDIR(st.st_mode):
+            return None, None
+        if not stat.S_ISREG(st.st_mode):
+            return None, f'{rel}: non-regular file not permitted'
+        if st.st_size > max_bytes:
+            return None, f'{rel}: file exceeds maximum scan size ({max_bytes} bytes)'
+        with os.fdopen(fd, 'rb') as f:
+            fd = -1
+            data = f.read(max_bytes + 1)
+    finally:
+        if fd != -1:
+            os.close(fd)
+    if len(data) > max_bytes:
+        return None, f'{rel}: file exceeds maximum scan size ({max_bytes} bytes)'
+    return data, None
+
+
+def scan_repo(root: Path = ROOT, max_file_bytes: int = MAX_FILE_BYTES) -> tuple[int, list[str]]:
     raw = subprocess.check_output(['git', '-C', str(root), 'ls-files', '-z']).decode().strip('\0')
     tracked = [rel for rel in raw.split('\0') if rel]
     hits: list[str] = []
     scanned = 0
     for rel in sorted(tracked):
         path = root / rel
-        if path.is_symlink():
-            hits.append(f'{rel}: tracked symlink not permitted')
+        data, err = _read_bounded_regular_bytes(path, rel, max_file_bytes)
+        if err is not None:
+            hits.append(err)
             continue
-        if not path.is_file():
+        if data is None:
             continue
-        data = path.read_bytes()
         if rel.lower().endswith('.pdf'):
             scanned += 1
             hits.extend(scan_pdf_bytes(rel, data))

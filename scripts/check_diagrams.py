@@ -2,15 +2,19 @@
 """Validate all portfolio SVG diagrams (XML, explicit dimensions, safety, and spec parity)."""
 from __future__ import annotations
 
+import errno
 import math
+import os
 from pathlib import Path
 import re
+import stat
 import sys
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 DIAGRAMS_DIR = ROOT / 'diagrams'
 SPECS_DIR = DIAGRAMS_DIR / 'specs'
+MAX_SVG_BYTES = 2 * 1024 * 1024
 
 SVG_NS = 'http://www.w3.org/2000/svg'
 FORBIDDEN_TAGS = frozenset({
@@ -31,6 +35,7 @@ URL_ATTRS = frozenset({'href', 'src', 'action', 'formaction', 'data'})
 UNSAFE_SCHEME_RE = re.compile(r'^(?:javascript|vbscript|data|file|https?):|^//', re.IGNORECASE)
 CSS_URL_RE = re.compile(r'url\(\s*["\']?([^"\')]+)["\']?\s*\)', re.IGNORECASE)
 CSS_IMPORT_RE = re.compile(r'@import\b', re.IGNORECASE)
+FORBIDDEN_XML_DECL_RE = re.compile(r'<!(?:DOCTYPE|ENTITY)', re.IGNORECASE)
 
 
 def _local_name(tag: str) -> str:
@@ -70,11 +75,43 @@ def _check_element_safety(svg_name: str, root: ET.Element) -> list[str]:
     return errors
 
 
-def validate_svg_file(svg_path: Path) -> list[str]:
-    errors: list[str] = []
+def _read_bounded_svg(svg_path: Path, max_bytes: int = MAX_SVG_BYTES) -> tuple[str | None, str | None]:
     if svg_path.is_symlink():
-        return [f'{svg_path.name}: symlink not permitted']
-    text = svg_path.read_text(encoding='utf-8')
+        return None, f'{svg_path.name}: symlink not permitted'
+    flags = os.O_RDONLY | getattr(os, 'O_NOFOLLOW', 0) | getattr(os, 'O_NONBLOCK', 0)
+    try:
+        fd = os.open(svg_path, flags)
+    except OSError as exc:
+        if exc.errno == errno.ELOOP:
+            return None, f'{svg_path.name}: symlink not permitted'
+        return None, f'{svg_path.name}: failed to read file ({exc})'
+    try:
+        st = os.fstat(fd)
+        if not stat.S_ISREG(st.st_mode):
+            return None, f'{svg_path.name}: not a regular file'
+        if st.st_size > max_bytes:
+            return None, f'{svg_path.name}: file exceeds {max_bytes} byte limit'
+        with os.fdopen(fd, 'rb') as f:
+            fd = -1
+            raw = f.read(max_bytes + 1)
+    finally:
+        if fd != -1:
+            os.close(fd)
+    if len(raw) > max_bytes:
+        return None, f'{svg_path.name}: file exceeds {max_bytes} byte limit'
+    try:
+        return raw.decode('utf-8'), None
+    except UnicodeDecodeError as exc:
+        return None, f'{svg_path.name}: invalid UTF-8 ({exc})'
+
+
+def validate_svg_file(svg_path: Path, max_bytes: int = MAX_SVG_BYTES) -> list[str]:
+    errors: list[str] = []
+    text, read_err = _read_bounded_svg(svg_path, max_bytes=max_bytes)
+    if read_err is not None or text is None:
+        return [read_err or f'{svg_path.name}: unreadable SVG']
+    if FORBIDDEN_XML_DECL_RE.search(text):
+        return [f'{svg_path.name}: disallowed XML DOCTYPE/ENTITY declaration']
     try:
         root = ET.fromstring(text)
     except ET.ParseError as exc:
