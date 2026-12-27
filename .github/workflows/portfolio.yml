@@ -18,6 +18,9 @@ jobs:
         with:
           node-version: '24.24.0'
           package-manager-cache: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.13.13'
       - run: python3 -c 'import ast, glob; [ast.parse(open(p, encoding="utf-8").read(), p) for p in sorted(glob.glob("scripts/*.py"))]'
       - run: python3 -m unittest scripts/test_checks.py
       - run: python3 scripts/check_links.py
@@ -36,4 +39,7 @@ jobs:
           git diff --exit-code -- index.html
       - name: Browser smoke
         working-directory: demos/engineering-replays
-        run: CHROME_BIN="$(command -v google-chrome)" node scripts/smoke.mjs
+        run: |
+          CHROME_BIN="$(command -v google-chrome)"
+          export CHROME_BIN
+          node scripts/smoke.mjs

@@ -1,4 +1,5 @@
 """Verify hiring PDFs match their source Markdown (validity, page count, URI parity, and freshness)."""
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -12,12 +13,13 @@ EXPECTED_DOCS = (
 )
 
 MD_URL_RE = re.compile(r'https?://[^\s\)\]>]+')
-PDF_URI_RE = re.compile(rb'/URI\s*\(([^)]+)\)')
+PDF_URI_LIT_RE = re.compile(rb'/URI\s*\(((?:\\.|[^\\()])+)\)')
+PDF_URI_HEX_RE = re.compile(rb'/URI\s*<([0-9A-Fa-f\s]+)>')
 PDF_PAGE_RE = re.compile(rb'/Type\s*/Page\b')
 
 
 def _norm_url(url: str) -> str:
-    return url.rstrip('/').rstrip('.,;')
+    return url.rstrip('.,;').rstrip('/')
 
 
 def extract_markdown_urls(text: str) -> set[str]:
@@ -25,10 +27,25 @@ def extract_markdown_urls(text: str) -> set[str]:
 
 
 def extract_pdf_uris(data: bytes) -> set[str]:
-    uris = set()
-    for match in PDF_URI_RE.finditer(data):
+    uris: set[str] = set()
+    for match in PDF_URI_LIT_RE.finditer(data):
         raw = match.group(1).decode('latin-1', errors='replace')
         raw = re.sub(r'\\([\\()])', r'\1', raw)
+        if raw.startswith(('http://', 'https://')):
+            uris.add(_norm_url(raw))
+    for match in PDF_URI_HEX_RE.finditer(data):
+        clean = re.sub(rb'\s+', b'', match.group(1)).decode('ascii', errors='ignore')
+        if len(clean) % 2 == 1:
+            clean += '0'
+        try:
+            raw_bytes = bytes.fromhex(clean)
+        except ValueError:
+            continue
+        raw = (
+            raw_bytes[2:].decode('utf-16-be', errors='replace')
+            if raw_bytes.startswith(b'\xfe\xff')
+            else raw_bytes.decode('latin-1', errors='replace')
+        )
         if raw.startswith(('http://', 'https://')):
             uris.add(_norm_url(raw))
     return uris
@@ -47,7 +64,22 @@ def _git_last_commit_ts(root: Path, rel: str) -> int | None:
         return None
 
 
-def check_hiring_pdfs(root: Path = ROOT) -> list[str]:
+def _git_is_dirty(root: Path, rel: str) -> bool | None:
+    try:
+        out = subprocess.check_output(
+            ['git', 'status', '--porcelain', '--', rel],
+            cwd=root,
+            stderr=subprocess.DEVNULL,
+            text=True,
+        )
+        return bool(out.strip())
+    except Exception:
+        return None
+
+
+def check_hiring_pdfs(root: Path = ROOT, require_git_history: bool | None = None) -> list[str]:
+    if require_git_history is None:
+        require_git_history = os.environ.get('CI', '').lower() == 'true'
     errors: list[str] = []
     for stem, expected_pages in EXPECTED_DOCS:
         md_rel = f'hiring/{stem}.md'
@@ -72,10 +104,19 @@ def check_hiring_pdfs(root: Path = ROOT) -> list[str]:
         missing = sorted(md_urls - pdf_uris)
         if missing:
             errors.append(f'{pdf_rel}: missing Markdown link(s) in PDF: {", ".join(missing)}')
+        extra = sorted(pdf_uris - md_urls)
+        if extra:
+            errors.append(f'{pdf_rel}: stale extra URI(s) not in {md_rel}: {", ".join(extra)}')
         md_ts = _git_last_commit_ts(root, md_rel)
         pdf_ts = _git_last_commit_ts(root, pdf_rel)
-        if md_ts is not None and pdf_ts is not None and pdf_ts < md_ts:
+        if require_git_history and (md_ts is None or pdf_ts is None):
+            errors.append(f'{pdf_rel}: unable to verify git commit freshness (shallow clone or untracked file)')
+        elif md_ts is not None and pdf_ts is not None and pdf_ts < md_ts:
             errors.append(f'{pdf_rel}: older than last commit to {md_rel} (regenerate PDF)')
+        md_dirty = _git_is_dirty(root, md_rel)
+        pdf_dirty = _git_is_dirty(root, pdf_rel)
+        if md_dirty is True and pdf_dirty is False:
+            errors.append(f'{pdf_rel}: {md_rel} has uncommitted edits but {pdf_rel} was not regenerated')
     return errors
 
 
@@ -85,7 +126,7 @@ def main() -> int:
         for err in errors:
             print(f'ERROR: {err}', file=sys.stderr)
         return 1
-    print(f'Verified {len(EXPECTED_DOCS)} hiring PDFs (validity, page count, URI parity, commit freshness)')
+    print(f'Verified {len(EXPECTED_DOCS)} hiring PDFs (validity, page count, symmetric URI parity, freshness)')
     return 0
 
 

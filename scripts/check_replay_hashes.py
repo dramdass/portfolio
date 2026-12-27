@@ -9,7 +9,7 @@ expected = {
     'static/assets/engineering-replays.css',
     'scripts/test-replays.mjs',
 }
-rows = re.findall(r'\|\s*\[[^\]]+\]\(([^)]*)\)\s*\|\s*`([a-f0-9]{64})`\s*\|', (bundle/'README.md').read_text())
+rows = re.findall(r'\|\s*\[[^\]]+\]\(([^)]*)\)\s*\|\s*`([a-f0-9]{64})`\s*\|', (bundle/'README.md').read_text(encoding='utf-8'))
 if len(rows) != len(expected) or {name for name, _ in rows} != expected:
     raise SystemExit('Replay hash table must name each expected asset exactly once')
 for name, digest in rows:

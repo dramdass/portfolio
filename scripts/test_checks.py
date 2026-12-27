@@ -109,6 +109,51 @@ class PrivacyCheckTests(unittest.TestCase):
             self.assertEqual(scanned, 3)
             self.assertEqual(len(hits), 2)
 
+    def test_pdf_tounicode_cmap_decoding_zip_bomb_and_real_resume(self):
+        # 1. Synthetic Chromium-style /ToUnicode CMap encoding a leaked local path via hex CIDs.
+        secret = '/' + 'Users/leak'
+        bfchar_lines = '\n'.join(f'<{i + 1:04X}> <{ord(ch):04X}>' for i, ch in enumerate(secret))
+        cmap = (
+            b'begincmap\n'
+            + f'{len(secret)} beginbfchar\n{bfchar_lines}\nendbfchar\n'.encode()
+            + b'endcmap\n'
+        )
+        hex_cids = ''.join(f'{i + 1:04X}' for i in range(len(secret))).encode()
+        content = b'BT /F4 12 Tf <' + hex_cids + b'> Tj ET'
+        cmap_z = zlib.compress(cmap)
+        content_z = zlib.compress(content)
+        cmap_pdf = (
+            b'%PDF-1.4\n'
+            b'1 0 obj << /Type /Page /Resources << /Font << /F4 2 0 R >> >> >> endobj\n'
+            b'2 0 obj << /Type /Font /Subtype /Type0 /ToUnicode 3 0 R >> endobj\n'
+            b'3 0 obj << /Filter /FlateDecode /Length ' + str(len(cmap_z)).encode() + b' >>\nstream\n' + cmap_z + b'\nendstream\nendobj\n'
+            b'4 0 obj << /Filter /FlateDecode /Length ' + str(len(content_z)).encode() + b' >>\nstream\n' + content_z + b'\nendstream\nendobj\n'
+            b'%%EOF\n'
+        )
+        hits = check_privacy.scan_pdf_bytes('cmap-leak.pdf', cmap_pdf)
+        self.assertTrue(any('local path' in h for h in hits), hits)
+
+        # 2. Zip-bomb stream exceeding max_stream_bytes must fail closed.
+        bomb_pdf = _build_pdf(b'', b'A' * 4096)
+        bomb_hits = check_privacy.scan_pdf_bytes('bomb.pdf', bomb_pdf, max_stream_bytes=512)
+        self.assertTrue(any('oversize compressed PDF stream' in h for h in bomb_hits), bomb_hits)
+
+        # 3. Real Chromium hiring PDF body text must decode cleanly ("Dennis Ramdass", "Upbound").
+        real_resume = check_privacy.ROOT / 'hiring' / 'Dennis-Ramdass-Resume.pdf'
+        decoded = '\n'.join(text for _, text in check_privacy.extract_pdf_text(real_resume.read_bytes()))
+        self.assertIn('Dennis Ramdass', decoded)
+        self.assertIn('Upbound', decoded)
+
+    def test_scan_repo_rejects_symlinks(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            subprocess.run(['git', 'init', '-q'], cwd=root, check=True)
+            (root / 'ok.md').write_text('Hello\n', encoding='utf-8')
+            (root / 'link.md').symlink_to('ok.md')
+            subprocess.run(['git', 'add', 'ok.md', 'link.md'], cwd=root, check=True)
+            _, hits = check_privacy.scan_repo(root)
+            self.assertTrue(any('tracked symlink' in h for h in hits), hits)
+
 
 class LinkCheckTests(unittest.TestCase):
     def test_uri_scheme_allowlist(self):
@@ -193,6 +238,23 @@ class LinkCheckTests(unittest.TestCase):
             self.assertEqual(len(outside_errs), 1)
             self.assertIn('outside repository', outside_errs[0])
 
+    def test_ref_autolink_unquoted_html_and_symlinks_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            subprocess.run(['git', 'init', '-q'], cwd=root, check=True)
+            bad = '\n'.join([
+                '[ref]: javascript:alert(1)',
+                '<javascript:alert(2)>',
+                '<a href=javascript:alert(3)>bad</a>',
+                '[ang](<javascript:alert(4)>)',
+            ]) + '\n'
+            (root / 'bad.md').write_text(bad, encoding='utf-8')
+            (root / 'sym.md').symlink_to('bad.md')
+            subprocess.run(['git', 'add', 'bad.md', 'sym.md'], cwd=root, check=True)
+            _, errors = check_links.check_repo(root)
+            self.assertEqual(sum('disallowed URI scheme' in e for e in errors), 4, errors)
+            self.assertTrue(any('tracked symlink' in e for e in errors), errors)
+
 
 class HiringPdfAndExternalLinkTests(unittest.TestCase):
     def test_hiring_pdf_parity_detects_missing_uri_and_page_count(self):
@@ -224,28 +286,53 @@ class HiringPdfAndExternalLinkTests(unittest.TestCase):
             )
             (hiring / 'Dennis-Ramdass-Resume.pdf').write_bytes(good_resume)
             (hiring / 'Dennis-Ramdass-Cover-Letter.pdf').write_bytes(good_cover)
-            self.assertEqual(check_hiring_pdfs.check_hiring_pdfs(root), [])
+            self.assertEqual(check_hiring_pdfs.check_hiring_pdfs(root, require_git_history=False), [])
+
+            # Extra stale URI in PDF must fail symmetric parity; hex + escaped parens must parse.
+            extra_cover = (
+                b'%PDF-1.4\n1 0 obj << /Type /Page >> endobj\n'
+                b'2 0 obj << /URI (https://dramdass.com/) >> endobj\n'
+                b'3 0 obj << /URI <68747470733a2f2f65787472612e6578616d706c65> >> endobj\n%%EOF\n'
+            )
+            (hiring / 'Dennis-Ramdass-Cover-Letter.pdf').write_bytes(extra_cover)
+            extra_errors = check_hiring_pdfs.check_hiring_pdfs(root, require_git_history=False)
+            self.assertTrue(any('stale extra URI' in e for e in extra_errors), extra_errors)
 
             # Missing URI and wrong page count must fail.
             bad_cover = b'%PDF-1.4\n1 0 obj << /Type /Page >> endobj\n2 0 obj << /Type /Page >> endobj\n%%EOF\n'
             (hiring / 'Dennis-Ramdass-Cover-Letter.pdf').write_bytes(bad_cover)
-            errors = check_hiring_pdfs.check_hiring_pdfs(root)
+            errors = check_hiring_pdfs.check_hiring_pdfs(root, require_git_history=False)
             self.assertEqual(len(errors), 2)
             self.assertTrue(any('expected 1 page' in e for e in errors))
             self.assertTrue(any('missing Markdown link' in e for e in errors))
 
-    def test_external_url_extractor_skips_fenced_blocks(self):
+    def test_external_url_extractor_and_ssrf_guard(self):
         md = '\n'.join([
             'See [live](https://dramdass.com/portfolio/).',
             '```md',
             '[fenced](https://example.invalid/ignore)',
             '```',
-            'And [repo](https://github.com/dramdass/portfolio).',
+            'And [repo](https://github.com/dramdass/portfolio) plus <https://example.org/auto>.',
+            '[ref]: https://example.net/ref',
         ])
         self.assertEqual(
             check_external_links.extract_external_urls(md),
-            {'https://dramdass.com/portfolio/', 'https://github.com/dramdass/portfolio'},
+            {
+                'https://dramdass.com/portfolio/',
+                'https://github.com/dramdass/portfolio',
+                'https://example.org/auto',
+                'https://example.net/ref',
+            },
         )
+        ok_http, reason_http = check_external_links.validate_public_https_url('http://example.com')
+        self.assertFalse(ok_http)
+        self.assertIn('unsafe scheme', reason_http)
+        ok_priv, reason_priv = check_external_links.validate_public_https_url('https://127.0.0.1/')
+        self.assertFalse(ok_priv)
+        self.assertIn('non-public IP', reason_priv)
+        status, detail = check_external_links.check_url('https://127.0.0.1/')
+        self.assertEqual(status, 'fail')
+        self.assertIn('blocked target', str(detail))
 
 
 if __name__ == '__main__':

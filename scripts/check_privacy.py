@@ -5,6 +5,9 @@ import subprocess
 import zlib
 
 ROOT = Path(__file__).resolve().parents[1]
+MAX_STREAM_BYTES = 16 * 1024 * 1024
+MAX_BFRANGE_SPAN = 65536
+
 TEXT_EXTS = (
     '.md', '.html', '.js', '.mjs', '.css', '.yml', '.yaml', '.json',
     '.py', '.toml', '.sh', '.txt', '.svg', '.dot',
@@ -34,10 +37,33 @@ FORBIDDEN = [
 ]
 # FORBIDDEN_PATTERNS_END
 
+PDF_OBJ_RE = re.compile(rb'(\d+)\s+\d+\s+obj\b(.*?)endobj', re.S)
 PDF_STREAM_RE = re.compile(rb'stream\r?\n(.*?)\r?\n?endstream', re.S)
 PDF_TJ_ARRAY_RE = re.compile(r'\[(.*?)\]\s*TJ', re.S)
 PDF_LITERAL_STR_RE = re.compile(r'\(((?:\\.|[^\\()])*)\)')
 PDF_HEX_UTF16_RE = re.compile(rb'<(feff(?:[0-9a-fA-F]{4})+)>', re.I)
+PDF_FONT_REF_RE = re.compile(rb'/([A-Za-z0-9_+-]+)\s+(\d+)\s+\d+\s+R')
+PDF_TOUNICODE_RE = re.compile(rb'/ToUnicode\s+(\d+)\s+\d+\s+R')
+PDF_BFCHAR_BLOCK_RE = re.compile(r'beginbfchar\s+(.*?)\s+endbfchar', re.S)
+PDF_BFRANGE_BLOCK_RE = re.compile(r'beginbfrange\s+(.*?)\s+endbfrange', re.S)
+PDF_BFCHAR_ENTRY_RE = re.compile(r'<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>')
+PDF_BFRANGE_ENTRY_RE = re.compile(
+    r'<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>\s*(?:<([0-9A-Fa-f]+)>|\[(.*?)\])',
+    re.S,
+)
+PDF_TEXT_OP_RE = re.compile(
+    r'/([A-Za-z0-9_+-]+)\s+[-+]?\d*\.?\d+\s+Tf'
+    r'|\[(.*?)\]\s*TJ'
+    r'|<([0-9A-Fa-f\s]+)>\s*Tj'
+    r'|\(((?:\\.|[^\\()])*)\)\s*Tj'
+    r'|\b(T\*|ET)\b',
+    re.S,
+)
+PDF_TJ_ITEM_RE = re.compile(r'<([0-9A-Fa-f\s]+)>|\(((?:\\.|[^\\()])*)\)|([-+]?\d*\.?\d+)')
+
+
+class PdfStreamOversizeError(ValueError):
+    """Raised when a compressed PDF stream exceeds MAX_STREAM_BYTES."""
 
 
 def _unescape_pdf_literal(text: str) -> str:
@@ -75,17 +101,111 @@ def scan_text(rel: str, text: str) -> list[str]:
     return hits
 
 
-def _decompress_stream(raw: bytes) -> bytes | None:
+def _decompress_stream(raw: bytes, max_bytes: int = MAX_STREAM_BYTES) -> bytes | None:
     for candidate, wbits in (
         (raw, zlib.MAX_WBITS),
         (raw.rstrip(b'\r\n'), zlib.MAX_WBITS),
         (raw, -zlib.MAX_WBITS),
     ):
         try:
-            return zlib.decompress(candidate, wbits)
+            decomp = zlib.decompressobj(wbits)
+            out = decomp.decompress(candidate, max_bytes + 1)
+            if len(out) > max_bytes or decomp.unconsumed_tail:
+                raise PdfStreamOversizeError(f'decompressed PDF stream exceeds {max_bytes} bytes')
+            tail = decomp.flush(max_bytes + 1 - len(out))
+            out += tail
+            if len(out) > max_bytes:
+                raise PdfStreamOversizeError(f'decompressed PDF stream exceeds {max_bytes} bytes')
+            return out
+        except PdfStreamOversizeError:
+            raise
         except zlib.error:
             continue
     return None
+
+
+def _decode_utf16_hex(hex_str: str) -> str:
+    clean = re.sub(r'\s+', '', hex_str)
+    if len(clean) % 2 == 1:
+        clean = '0' + clean
+    raw = bytes.fromhex(clean)
+    if len(raw) == 1:
+        return chr(raw[0])
+    if len(raw) % 2 == 1:
+        raw = b'\x00' + raw
+    return raw.decode('utf-16-be', errors='replace')
+
+
+def _parse_tounicode_cmap(text: str) -> tuple[dict[tuple[int, int], str], set[int]]:
+    """Parse PDF /ToUnicode CMap bfchar/bfrange tables into {(byte_len, code): unicode}."""
+    mapping: dict[tuple[int, int], str] = {}
+    widths: set[int] = set()
+    for block in PDF_BFCHAR_BLOCK_RE.findall(text):
+        for src_hex, dst_hex in PDF_BFCHAR_ENTRY_RE.findall(block):
+            width = max(1, (len(src_hex) + 1) // 2)
+            widths.add(width)
+            mapping[(width, int(src_hex, 16))] = _decode_utf16_hex(dst_hex)
+    for block in PDF_BFRANGE_BLOCK_RE.findall(text):
+        for start_hex, end_hex, dst_hex, arr_body in PDF_BFRANGE_ENTRY_RE.findall(block):
+            width = max(1, (len(start_hex) + 1) // 2)
+            widths.add(width)
+            start = int(start_hex, 16)
+            end = int(end_hex, 16)
+            if end < start or (end - start) > MAX_BFRANGE_SPAN:
+                continue
+            if dst_hex:
+                base_val = int(dst_hex, 16)
+                dst_bytes = max(2, (len(dst_hex) + 1) // 2)
+                if dst_bytes % 2 == 1:
+                    dst_bytes += 1
+                for offset in range(end - start + 1):
+                    val = base_val + offset
+                    try:
+                        decoded = val.to_bytes(dst_bytes, 'big').decode('utf-16-be', errors='replace')
+                    except OverflowError:
+                        break
+                    mapping[(width, start + offset)] = decoded
+            elif arr_body:
+                entries = re.findall(r'<([0-9A-Fa-f]+)>', arr_body)
+                for offset, entry_hex in enumerate(entries):
+                    if start + offset > end:
+                        break
+                    mapping[(width, start + offset)] = _decode_utf16_hex(entry_hex)
+    return mapping, widths
+
+
+def _decode_hex_cid_string(
+    hex_str: str,
+    cmap: dict[tuple[int, int], str],
+    widths: list[int],
+) -> str:
+    clean = re.sub(r'\s+', '', hex_str)
+    if len(clean) % 2 == 1:
+        clean += '0'
+    raw = bytes.fromhex(clean)
+    if not cmap:
+        if raw.startswith(b'\xfe\xff'):
+            return raw[2:].decode('utf-16-be', errors='replace')
+        return raw.decode('latin-1', errors='replace')
+    out: list[str] = []
+    pos = 0
+    n = len(raw)
+    ordered_widths = widths or [2, 1]
+    while pos < n:
+        matched = False
+        for w in ordered_widths:
+            if pos + w <= n:
+                code = int.from_bytes(raw[pos:pos + w], 'big')
+                ch = cmap.get((w, code))
+                if ch is not None:
+                    out.append(ch)
+                    pos += w
+                    matched = True
+                    break
+        if not matched:
+            step = ordered_widths[0] if pos + ordered_widths[0] <= n else 1
+            pos += step
+    return ''.join(out)
 
 
 def _extract_pdf_tj_text(stream_text: str) -> list[str]:
@@ -97,15 +217,104 @@ def _extract_pdf_tj_text(stream_text: str) -> list[str]:
     return extracted
 
 
-def scan_pdf_bytes(rel: str, data: bytes) -> list[str]:
+def extract_pdf_text(data: bytes, max_stream_bytes: int = MAX_STREAM_BYTES) -> list[tuple[str, str]]:
+    """Extract decoded text chunks from PDF content streams using /ToUnicode CMaps and literals."""
+    objs: dict[int, bytes] = {}
+    for m in PDF_OBJ_RE.finditer(data):
+        objs[int(m.group(1))] = m.group(2)
+
+    # 1. Decompress all numbered object streams and parse any /ToUnicode CMaps.
+    cmaps_by_obj: dict[int, tuple[dict[tuple[int, int], str], list[int]]] = {}
+    merged_cmap: dict[tuple[int, int], str] = {}
+    merged_widths: set[int] = set()
+    decompressed_objs: dict[int, bytes] = {}
+
+    for obj_num, body in objs.items():
+        sm = PDF_STREAM_RE.search(body)
+        if not sm:
+            continue
+        raw_stream = sm.group(1)
+        dec = _decompress_stream(raw_stream, max_bytes=max_stream_bytes)
+        payload = dec if dec is not None else raw_stream
+        decompressed_objs[obj_num] = payload
+        if b'begincmap' in payload and (b'beginbfchar' in payload or b'beginbfrange' in payload):
+            mapping, widths = _parse_tounicode_cmap(payload.decode('latin-1', errors='replace'))
+            if mapping:
+                cmaps_by_obj[obj_num] = (mapping, sorted(widths, reverse=True))
+                merged_cmap.update(mapping)
+                merged_widths.update(widths)
+
+    # 2. Map PDF font objects -> /ToUnicode CMap, then font resource names (/F4) -> CMap.
+    font_obj_to_cmap: dict[int, tuple[dict[tuple[int, int], str], list[int]]] = {}
+    for obj_num, body in objs.items():
+        tm = PDF_TOUNICODE_RE.search(body)
+        if tm:
+            cmap_obj = int(tm.group(1))
+            if cmap_obj in cmaps_by_obj:
+                font_obj_to_cmap[obj_num] = cmaps_by_obj[cmap_obj]
+
+    font_name_to_cmap: dict[str, tuple[dict[tuple[int, int], str], list[int]]] = {}
+    for body in objs.values():
+        if b'/Font' not in body:
+            continue
+        for fname_b, ref_b in PDF_FONT_REF_RE.findall(body):
+            ref_num = int(ref_b)
+            if ref_num in font_obj_to_cmap:
+                font_name_to_cmap[fname_b.decode('latin-1', errors='replace')] = font_obj_to_cmap[ref_num]
+
+    fallback_cmap = (merged_cmap, sorted(merged_widths, reverse=True)) if merged_cmap else ({}, [2, 1])
+
+    # 3. Decode content streams (both numbered objects and any unnumbered streams).
+    decoded_chunks: list[tuple[str, str]] = []
+    for idx, match in enumerate(PDF_STREAM_RE.finditer(data), 1):
+        raw_stream = match.group(1)
+        dec = _decompress_stream(raw_stream, max_bytes=max_stream_bytes)
+        payload = dec if dec is not None else raw_stream
+        stream_text = payload.decode('latin-1', errors='replace')
+        if 'begincmap' in stream_text:
+            continue
+        if 'Tj' not in stream_text and 'TJ' not in stream_text:
+            continue
+        active_cmap, active_widths = fallback_cmap
+        pieces: list[str] = []
+        for op in PDF_TEXT_OP_RE.finditer(stream_text):
+            fname, tj_arr, hex_tj, lit_tj, brk = op.groups()
+            if fname is not None:
+                active_cmap, active_widths = font_name_to_cmap.get(fname, fallback_cmap)
+            elif hex_tj is not None:
+                pieces.append(_decode_hex_cid_string(hex_tj, active_cmap, active_widths))
+            elif lit_tj is not None:
+                pieces.append(_unescape_pdf_literal(lit_tj))
+            elif tj_arr is not None:
+                for item in PDF_TJ_ITEM_RE.finditer(tj_arr):
+                    i_hex, i_lit, i_num = item.groups()
+                    if i_hex is not None:
+                        pieces.append(_decode_hex_cid_string(i_hex, active_cmap, active_widths))
+                    elif i_lit is not None:
+                        pieces.append(_unescape_pdf_literal(i_lit))
+                    elif i_num is not None:
+                        try:
+                            if float(i_num) < -180.0:
+                                pieces.append(' ')
+                        except ValueError:
+                            pass
+            elif brk is not None:
+                pieces.append('\n')
+        text_out = ''.join(pieces).strip()
+        if text_out:
+            decoded_chunks.append((f'stream#{idx}:decoded', text_out))
+    return decoded_chunks
+
+
+def scan_pdf_bytes(rel: str, data: bytes, max_stream_bytes: int = MAX_STREAM_BYTES) -> list[str]:
     hits: list[str] = []
-    seen: set[tuple[str, str, str]] = set()
+    seen: set[tuple[str, str]] = set()
 
     def _scan_chunk(source: str, text: str) -> None:
         for label, pattern in FORBIDDEN:
             match = pattern.search(text)
             if match:
-                key = (source, label, match.group(0))
+                key = (label, match.group(0))
                 if key not in seen:
                     seen.add(key)
                     hits.append(f'{rel} ({source}): forbidden {label}: {match.group(0)!r}')
@@ -117,18 +326,23 @@ def scan_pdf_bytes(rel: str, data: bytes) -> list[str]:
             _scan_chunk('utf16-metadata', decoded)
         except ValueError:
             pass
-    for idx, match in enumerate(PDF_STREAM_RE.finditer(data), 1):
-        raw_stream = match.group(1)
-        decompressed = _decompress_stream(raw_stream)
-        payload = decompressed if decompressed is not None else raw_stream
-        stream_text = payload.decode('latin-1', errors='replace')
-        _scan_chunk(f'stream#{idx}', stream_text)
-        utf8_text = payload.decode('utf-8', errors='replace')
-        if utf8_text != stream_text:
-            _scan_chunk(f'stream#{idx}', utf8_text)
-        tj_lines = _extract_pdf_tj_text(stream_text)
-        if tj_lines:
-            _scan_chunk(f'stream#{idx}:TJ', '\n'.join(tj_lines))
+    try:
+        for idx, match in enumerate(PDF_STREAM_RE.finditer(data), 1):
+            raw_stream = match.group(1)
+            decompressed = _decompress_stream(raw_stream, max_bytes=max_stream_bytes)
+            payload = decompressed if decompressed is not None else raw_stream
+            stream_text = payload.decode('latin-1', errors='replace')
+            _scan_chunk(f'stream#{idx}', stream_text)
+            utf8_text = payload.decode('utf-8', errors='replace')
+            if utf8_text != stream_text:
+                _scan_chunk(f'stream#{idx}', utf8_text)
+            tj_lines = _extract_pdf_tj_text(stream_text)
+            if tj_lines:
+                _scan_chunk(f'stream#{idx}:TJ', '\n'.join(tj_lines))
+        for source, decoded_text in extract_pdf_text(data, max_stream_bytes=max_stream_bytes):
+            _scan_chunk(source, decoded_text)
+    except PdfStreamOversizeError as exc:
+        hits.append(f'{rel}: rejected oversize compressed PDF stream ({exc})')
     return hits
 
 
@@ -139,6 +353,9 @@ def scan_repo(root: Path = ROOT) -> tuple[int, list[str]]:
     scanned = 0
     for rel in sorted(tracked):
         path = root / rel
+        if path.is_symlink():
+            hits.append(f'{rel}: tracked symlink not permitted')
+            continue
         if not path.is_file():
             continue
         data = path.read_bytes()

@@ -8,8 +8,10 @@ from urllib.parse import unquote, urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 ALLOWED_SCHEMES = {'http', 'https', 'mailto'}
 
-MD_LINK_RE = re.compile(r'\]\(([^\s)]+)(?:\s+(?:"[^"]*"|\'[^\']*\'))?\)')
-HTML_LINK_RE = re.compile(r'\b(?:href|src)=(["\'])([^"\']+)\1')
+MD_LINK_RE = re.compile(r'\]\((?:<([^>]+)>|([^\s)]+))(?:\s+(?:"[^"]*"|\'[^\']*\'))?\)')
+MD_REF_DEF_RE = re.compile(r'^\s*\[[^\]]+\]:\s*(?:<([^>]+)>|(\S+))')
+MD_AUTOLINK_RE = re.compile(r'(?<!\()<([a-zA-Z][a-zA-Z0-9+.-]*:[^>\s]+)>')
+HTML_LINK_RE = re.compile(r'\b(?:href|src)\s*=\s*(?:"([^"]*)"|\'([^\']*)\'|([^\s"\'=<>`]+))', re.I)
 OPEN_BACKTICK_FENCE_RE = re.compile(r'^\s*(`{3,})[^`]*$')
 OPEN_TILDE_FENCE_RE = re.compile(r'^\s*(~{3,}).*$')
 HEADING_RE = re.compile(r'^#{1,6}\s+(.+?)\s*$')
@@ -85,10 +87,14 @@ def check_target(
     if raw_url.strip().startswith('/'):
         errors.append(f'{filename}:{line_no}: root-relative local link outside checkout: {raw_url}')
         return True
-    target = (source.parent / unquote(url.path)).resolve() if url.path else source.resolve()
+    raw_target = (source.parent / unquote(url.path)) if url.path else source
+    target = raw_target.resolve()
     resolved_root = root.resolve()
     if not target.is_relative_to(resolved_root):
         errors.append(f'{filename}:{line_no}: outside repository: {raw_url}')
+        return True
+    if raw_target.is_symlink():
+        errors.append(f'{filename}:{line_no}: symlink target not permitted: {raw_url}')
         return True
     rel = target.relative_to(resolved_root).as_posix()
     tracked_set = tracked if tracked is not None else set()
@@ -108,16 +114,29 @@ def check_repo(root: Path = ROOT) -> tuple[int, list[str]]:
         if not filename.endswith(('.md', '.html')):
             continue
         source = root / filename
+        if source.is_symlink():
+            errors.append(f'{filename}: tracked symlink not permitted')
+            continue
         text = source.read_text(encoding='utf-8')
         is_md = filename.endswith('.md')
         lines = iter_markdown_lines(text) if is_md else enumerate(text.splitlines(), 1)
         for line_no, line in lines:
             if is_md:
                 for match in MD_LINK_RE.finditer(line):
+                    target_url = match.group(1) or match.group(2)
+                    if check_target(filename, line_no, target_url, source, errors, root, tracked):
+                        count += 1
+                ref_match = MD_REF_DEF_RE.match(line)
+                if ref_match:
+                    ref_url = ref_match.group(1) or ref_match.group(2)
+                    if check_target(filename, line_no, ref_url, source, errors, root, tracked):
+                        count += 1
+                for match in MD_AUTOLINK_RE.finditer(line):
                     if check_target(filename, line_no, match.group(1), source, errors, root, tracked):
                         count += 1
             for match in HTML_LINK_RE.finditer(line):
-                if check_target(filename, line_no, match.group(2), source, errors, root, tracked):
+                html_url = match.group(1) or match.group(2) or match.group(3)
+                if check_target(filename, line_no, html_url, source, errors, root, tracked):
                     count += 1
     return count, errors
 
