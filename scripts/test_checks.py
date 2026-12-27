@@ -571,6 +571,7 @@ class HiringPdfAndExternalLinkTests(unittest.TestCase):
             '/labs/%2f/bad',
             'https://github.com/dramdass/../evil/repo',
             'https://github.com/dramdass/%2e%2e/evil',
+            'https://github.com/thinking-machines-lab/../evil/repo',
             'https://github.com/dramdass/portfolio\n',
             'https://user:pass@github.com/dramdass/portfolio',
             'https://github.com@evil.example/dramdass/',

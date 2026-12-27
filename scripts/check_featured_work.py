@@ -16,6 +16,7 @@ ALLOWED_EXTERNAL_PREFIXES = (
     'https://github.com/dramdass/',
     'https://github.com/modelplaneai/',
     'https://github.com/OutcomeRouter/',
+    'https://github.com/thinking-machines-lab/',
     'https://modelplane.ai/',
     'https://www.upbound.io/',
     'https://blogs.vmware.com/',
