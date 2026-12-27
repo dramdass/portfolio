@@ -1,6 +1,6 @@
 # Engineering replays
 
-Ten runnable, local demonstrations of engineering decisions and published measurements. These are the same deterministic project models used on [dramdass.com/engineering-replays/](https://dramdass.com/labs/engineering-replays/), with a portable HTML wrapper. No server deployment, API key, package installation, private conversation or model call is required.
+Ten runnable, local demonstrations of engineering decisions and published measurements. These are the same deterministic project models used on [dramdass.com/labs/engineering-replays/](https://dramdass.com/labs/engineering-replays/), with a portable HTML wrapper. No server deployment, API key, package installation, private conversation or model call is required.
 
 New to evaluating AI agents? The [newcomer guide](https://dramdass.com/labs/chat-analytics/#evals-start) explains what an eval and a recorded trajectory are, then links a two-minute example and the public benchmark evidence.
 

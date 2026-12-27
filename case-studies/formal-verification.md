@@ -1,9 +1,9 @@
 # Formal verification of AI system contracts
 
-I use executable specifications to check system behavior that is difficult to
-cover with example-based tests: concurrent changes, retries, stale approvals
-and recovery. These two public projects show what the models establish and
-where the implementation still needs testing.
+I use executable specifications and proof assistants to check system behavior that is difficult to
+cover with example-based tests: concurrent changes, retries, stale approvals,
+invariants and recovery. The public TLA+ projects below show what bounded models establish and
+where implementations still need testing; ongoing work extends this into Lean 4 and AI agent planning.
 
 | System | Property | Evidence |
 |---|---|---|
@@ -27,11 +27,18 @@ allows a normal cold start. The model checks safety and eventual service
 properties. The proposed integration was open when this case study was written;
 the workshop also measured three successful restores independently.
 
+## Lean 4 and formal planning for AI agents (in progress)
+
+Beyond bounded state-space checking in TLA+, I use Lean 4 for machine-checked proofs of core protocol invariants and state-transition contracts that hold across unbounded parameters rather than only within TLC's finite bounds.
+
+I am also developing a formal-verification planning skill for AI coding agents (in progress, not yet publicly released). The workflow asks an agent to model non-trivial state machines, concurrency boundaries, or migration plans with finite-state checks, TLA+ (TLC), and Lean 4 before modifying production code, turning design assumptions into checkable specifications rather than prose alone.
+
 ## Evidence and scope
 
-The models describe bounded designs, not the deployed code. State counts are
+The TLA+ models describe bounded designs, not the deployed code. State counts are
 specific to the chosen model and bounds. The next engineering step is to test
-implementation behavior against the same properties.
+implementation behavior against the same properties. The Lean 4 work and the
+formal-verification agent planning skill are active, unpublished work in progress.
 
 - [OutcomeRouter formal specifications](https://github.com/OutcomeRouter/open/tree/main/formal)
 - [Modelplane checkpoint integration proposal](https://github.com/modelplaneai/modelplane/pull/747)

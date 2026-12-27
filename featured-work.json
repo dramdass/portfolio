@@ -13,7 +13,7 @@
       "stat": "CNCF Sandbox · v0.8",
       "overview": "Core maintainer and API co-designer of Modelplane, an open-source Kubernetes control plane for GPU inference fleets (CNCF Sandbox, v0.8).",
       "builder": "Core maintainer and co-designer of Modelplane’s open-source Kubernetes API separating GPU pool operations from model deployment across serving engines, accepted into CNCF Sandbox through v0.8. Built node-local NVMe storage, B300 engine passthrough, high-availability endpoint routing, DRA GPU telemetry, and safe multi-copy GPU rollouts, alongside serving-capacity and 21\u00a0s checkpoint-restore benchmarks.",
-      "portfolio_builder": "Core maintainer and co-designer of Modelplane’s Kubernetes API separating platform GPU pools from model deployments, accepted into CNCF Sandbox through v0.8. Built node-local NVMe storage, engine volume and probe passthrough for B300 deployments, high-availability endpoint pickers, DRA GPU telemetry, spec-hashed claim rollouts, and generation-scoped readiness, plus merged designs for rank routing, session affinity, and checkpoint restore.",
+      "portfolio_builder": "Core maintainer and co-designer of Modelplane’s Kubernetes API separating platform GPU pools from model deployments, accepted into CNCF Sandbox through v0.8. Built node-local NVMe storage, engine volume and probe passthrough for B300 deployments, high-availability endpoint pickers, DRA GPU telemetry, spec-hashed claim rollouts, and generation-scoped readiness, plus merged designs for rank routing and session affinity, and a checkpoint-restore proposal.",
       "deep": "CNCF Sandbox v0.8 · PRs #570, #572, #573, #575, #613, #691, #717, #719 · 21 to 22\u00a0s checkpoint RFC #747 (2.6M-state TLA+) · rank-routing & session-affinity RFCs (#721, #722)",
       "links": [
         {
@@ -115,9 +115,9 @@
       "featured_on_home": true,
       "kicker": "Open source · Benchmarks",
       "title": "Agent evals and serving capacity",
-      "stat": "20 sessions · ≤ $2.88/hr",
+      "stat": "20 sessions · ≤ $2.88/session-hr",
       "overview": "Released ATIF-evals and ATIF Analytics and published 32-GPU coding-agent serving capacity tests.",
-      "builder": "Two SGLang model-server instances on 32 GPUs met service targets through 20 concurrent coding-agent sessions at or below the $2.88 baseline. Released ATIF-evals and ATIF Analytics to audit recorded agent traces and test outputs independently.",
+      "builder": "Two SGLang model-server instances on 32 GPUs met service targets through 20 concurrent coding-agent sessions at or below the $2.88/session-hour baseline. Released ATIF-evals and ATIF Analytics to audit recorded agent traces and test outputs independently.",
       "deep": "16-GPU vLLM ($2.88) vs 2×vLLM ($4.03) vs 2×SGLang (≤ $2.88) · semantic-v3 joint k-anonymity",
       "links": [
         {
@@ -139,7 +139,7 @@
       "category": "benchmark",
       "featured_on_home": false,
       "title": "Serving capacity",
-      "stat": "≥ 20 sessions · ≤ $2.88/hr",
+      "stat": "≥ 20 sessions · ≤ $2.88/session-hr",
       "builder": "Two SGLang replicas on 32 GPUs met service targets through 20 concurrent replay sessions, compared with about 10 on the 16-GPU baseline.",
       "links": [
         {
@@ -159,7 +159,7 @@
       "featured_on_home": false,
       "title": "GPU checkpoint restore",
       "stat": "21 to 22\u00a0s vs 110\u00a0s cold",
-      "builder": "On one L4, Qwen3-8B measured 110\u00a0s cold readiness versus 21, 21 and 22\u00a0s restore. Capture took 163\u00a0s and about 20 GB in these workshop runs.",
+      "builder": "On one L4, Qwen3-8B measured 110\u00a0s cold readiness versus 21, 21, and 22\u00a0s restore. Capture took 163\u00a0s and about 20 GB in these workshop runs.",
       "links": [
         {
           "label": "Case study",
@@ -178,7 +178,7 @@
       "featured_on_home": false,
       "title": "ATIF-evals and ATIF Analytics",
       "stat": "113/334 fail check",
-      "builder": "Open-source trajectory verification and privacy-bounded collaboration analytics.",
+      "builder": "Open-source trajectory verification and privacy-bounded collaboration analytics, including a public audit where 113 of 334 completed agent runs failed independent checks.",
       "links": [
         {
           "label": "Live Atlas",
@@ -205,7 +205,7 @@
       "featured_on_home": false,
       "title": "Build-security, decision models, and speech",
       "stat": "Isolated verifiers",
-      "builder": "Independently checked generated artifacts separating model, harness, infrastructure, and verifier failures, alongside decision-model and speech inference studies.",
+      "builder": "Evaluated generated build-security artifacts in isolated verifiers—separating model, harness, infrastructure, and verifier failures—alongside decision-model and speech-inference studies.",
       "links": [
         {
           "label": "Build-security",
@@ -253,8 +253,8 @@
       "category": "research",
       "featured_on_home": false,
       "title": "Formal verification",
-      "stat": "TLA+ specs",
-      "builder": "TLA+ specifications for checkpoint compatibility, recovery, and settlement, paired with guard-removal counterexamples over bounded state spaces.",
+      "stat": "TLA+ · Lean 4",
+      "builder": "TLA+ specifications for checkpoint compatibility, recovery, and settlement paired with guard-removal counterexamples over bounded state spaces, alongside Lean 4 verification and an in-progress formal-verification skill for AI agent planning.",
       "links": [
         {
           "label": "Case study",
@@ -318,7 +318,7 @@
     },
     {
       "title": "Formal & harness methods",
-      "body": "TLA+ models check checkpoint compatibility, recovery, and settlement invariants over bounded state spaces with guard-removal counterexamples. Paired agent evaluations run in read-only, non-root Docker sandboxes with fail-closed receipt verification."
+      "body": "TLA+ models check checkpoint compatibility, recovery, and settlement invariants over bounded state spaces with guard-removal counterexamples, alongside Lean 4 theorem proving and an in-progress formal-verification planning skill for AI agents. Paired agent evaluations run in read-only, non-root Docker sandboxes with fail-closed receipt verification."
     }
   ]
 }

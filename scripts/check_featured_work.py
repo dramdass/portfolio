@@ -25,7 +25,7 @@ ID_RE = re.compile(r'^[a-z0-9][a-z0-9-]{0,47}$')
 
 
 def _is_nonempty_str(val, max_len: int) -> bool:
-    return isinstance(val, str) and 0 < len(val.strip()) <= max_len
+    return isinstance(val, str) and bool(val.strip()) and len(val) <= max_len
 
 
 def validate_featured_work(data: object, root: Path | None = ROOT) -> list[str]:
@@ -66,9 +66,10 @@ def validate_featured_work(data: object, root: Path | None = ROOT) -> list[str]:
             errors.append(f'{item_id}: featured_on_home must be bool')
         elif featured:
             home_count += 1
-            for req in ('kicker', 'overview', 'deep'):
-                if not _is_nonempty_str(item.get(req), 400):
-                    errors.append(f'{item_id}: missing or invalid {req}')
+            if not _is_nonempty_str(item.get('kicker'), 120):
+                errors.append(f'{item_id}: missing or invalid kicker')
+        elif 'kicker' in item and not _is_nonempty_str(item['kicker'], 120):
+            errors.append(f'{item_id}: invalid optional kicker')
 
         if not _is_nonempty_str(item.get('title'), 120):
             errors.append(f'{item_id}: invalid title')
@@ -103,6 +104,10 @@ def validate_featured_work(data: object, root: Path | None = ROOT) -> list[str]:
                         errors.append(f'{item_id}.links[{l_idx}] missing portfolio file: {rel}')
             elif not SAFE_INTERNAL_RE.match(href):
                 errors.append(f'{item_id}.links[{l_idx}] disallowed href: {href}')
+            if 'external' in link and not isinstance(link['external'], bool):
+                errors.append(f'{item_id}.links[{l_idx}] external must be bool')
+            if 'min_depth' in link and (type(link['min_depth']) is not int or link['min_depth'] not in (1, 2, 3)):
+                errors.append(f'{item_id}.links[{l_idx}] min_depth must be 1, 2, or 3')
 
     if home_count < 1 or home_count > 6:
         errors.append(f'featured_on_home count must be 1..6, got {home_count}')
@@ -135,13 +140,14 @@ def validate_featured_work(data: object, root: Path | None = ROOT) -> list[str]:
                 if 'deep' in lab and not _is_nonempty_str(lab['deep'], 240):
                     errors.append(f'featured_labs[{idx}] invalid deep')
 
-    highlights = data.get('deep_highlights')
-    if not isinstance(highlights, list) or not (1 <= len(highlights) <= 6):
-        errors.append('deep_highlights must be a list of 1..6 entries')
-    else:
-        for idx, entry in enumerate(highlights):
-            if not isinstance(entry, dict) or not _is_nonempty_str(entry.get('title'), 80) or not _is_nonempty_str(entry.get('body'), 500):
-                errors.append(f'deep_highlights[{idx}] invalid entry')
+    if 'deep_highlights' in data:
+        highlights = data['deep_highlights']
+        if not isinstance(highlights, list) or not (1 <= len(highlights) <= 6):
+            errors.append('deep_highlights must be a list of 1..6 entries')
+        else:
+            for idx, entry in enumerate(highlights):
+                if not isinstance(entry, dict) or not _is_nonempty_str(entry.get('title'), 80) or not _is_nonempty_str(entry.get('body'), 500):
+                    errors.append(f'deep_highlights[{idx}] invalid entry')
     return errors
 
 
@@ -157,7 +163,8 @@ def main() -> int:
             print(f'ERROR: {err}', file=sys.stderr)
         return 1
     home_n = sum(1 for i in data['items'] if i.get('featured_on_home'))
-    print(f'Verified featured-work.json ({len(data["items"])} items, {home_n} featured on home, {len(data["deep_highlights"])} deep highlights)')
+    highlights_n = len(data.get('deep_highlights', []))
+    print(f'Verified featured-work.json ({len(data["items"])} items, {home_n} featured on home, {highlights_n} deep highlights)')
     return 0
 
 

@@ -154,5 +154,5 @@
       "tone": "teal"
     }
   ],
-  "footer": "Hardened main (3af74e1): 288 regression tests, hash-locked CPU envs, and fail-closed receipt checks."
+  "footer": "Hardened main (3af74e1): 288 tests, hardened Docker sandbox (or local mode), hash-locked envs, and fail-closed receipts."
 }

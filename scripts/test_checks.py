@@ -360,6 +360,26 @@ class HiringPdfAndExternalLinkTests(unittest.TestCase):
         self.assertTrue(any('disallowed href' in e for e in errs_lab), errs_lab)
         self.assertTrue(any('invalid visual' in e for e in errs_lab), errs_lab)
 
+        bad_types = json.loads(json.dumps(manifest))
+        bad_types['items'][0]['kicker'] = 'x' * 121
+        bad_types['items'][0]['stat'] = ' ' * 80 + 'ok'
+        bad_types['items'][0]['links'][0]['external'] = 'true'
+        bad_types['items'][0]['links'][0]['min_depth'] = True
+        errs_types = check_featured_work.validate_featured_work(bad_types, check_featured_work.ROOT)
+        self.assertTrue(any('kicker' in e for e in errs_types), errs_types)
+        self.assertTrue(any('invalid stat' in e for e in errs_types), errs_types)
+        self.assertTrue(any('external must be bool' in e for e in errs_types), errs_types)
+        self.assertTrue(any('min_depth' in e for e in errs_types), errs_types)
+
+        minimal = json.loads(json.dumps(manifest))
+        minimal.pop('deep_highlights', None)
+        for item in minimal['items']:
+            item.pop('overview', None)
+            item.pop('deep', None)
+            for link in item['links']:
+                link.pop('min_depth', None)
+        self.assertEqual(check_featured_work.validate_featured_work(minimal, check_featured_work.ROOT), [])
+
 
 class DiagramCheckTests(unittest.TestCase):
     def test_validate_svg_file_accepts_valid_and_rejects_broken_or_unsafe(self):
