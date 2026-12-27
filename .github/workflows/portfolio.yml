@@ -12,6 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
@@ -21,6 +22,7 @@ jobs:
       - run: python3 -m unittest scripts/test_checks.py
       - run: python3 scripts/check_links.py
       - run: python3 scripts/check_privacy.py
+      - run: python3 scripts/check_hiring_pdfs.py
       - run: python3 scripts/check_replay_hashes.py
       - name: Replay tests and deterministic build
         working-directory: demos/engineering-replays

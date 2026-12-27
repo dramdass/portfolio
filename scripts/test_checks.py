@@ -7,6 +7,8 @@ import unittest
 import zlib
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import check_external_links
+import check_hiring_pdfs
 import check_links
 import check_privacy
 
@@ -190,6 +192,60 @@ class LinkCheckTests(unittest.TestCase):
             check_links.check_target('case-studies/study.md', 1, '../..', doc, outside_errs, root, tracked)
             self.assertEqual(len(outside_errs), 1)
             self.assertIn('outside repository', outside_errs[0])
+
+
+class HiringPdfAndExternalLinkTests(unittest.TestCase):
+    def test_hiring_pdf_parity_detects_missing_uri_and_page_count(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            hiring = root / 'hiring'
+            hiring.mkdir()
+            (hiring / 'Dennis-Ramdass-Resume.md').write_text(
+                '[Site](https://dramdass.com) [GitHub](https://github.com/dramdass/portfolio)\n',
+                encoding='utf-8',
+            )
+            (hiring / 'Dennis-Ramdass-Cover-Letter.md').write_text(
+                '[Site](https://dramdass.com)\n',
+                encoding='utf-8',
+            )
+            good_resume = (
+                b'%PDF-1.4\n'
+                b'1 0 obj << /Type /Page >> endobj\n'
+                b'2 0 obj << /Type /Page >> endobj\n'
+                b'3 0 obj << /URI (https://dramdass.com/) >> endobj\n'
+                b'4 0 obj << /URI (https://github.com/dramdass/portfolio) >> endobj\n'
+                b'%%EOF\n'
+            )
+            good_cover = (
+                b'%PDF-1.4\n'
+                b'1 0 obj << /Type /Page >> endobj\n'
+                b'2 0 obj << /URI (https://dramdass.com/) >> endobj\n'
+                b'%%EOF\n'
+            )
+            (hiring / 'Dennis-Ramdass-Resume.pdf').write_bytes(good_resume)
+            (hiring / 'Dennis-Ramdass-Cover-Letter.pdf').write_bytes(good_cover)
+            self.assertEqual(check_hiring_pdfs.check_hiring_pdfs(root), [])
+
+            # Missing URI and wrong page count must fail.
+            bad_cover = b'%PDF-1.4\n1 0 obj << /Type /Page >> endobj\n2 0 obj << /Type /Page >> endobj\n%%EOF\n'
+            (hiring / 'Dennis-Ramdass-Cover-Letter.pdf').write_bytes(bad_cover)
+            errors = check_hiring_pdfs.check_hiring_pdfs(root)
+            self.assertEqual(len(errors), 2)
+            self.assertTrue(any('expected 1 page' in e for e in errors))
+            self.assertTrue(any('missing Markdown link' in e for e in errors))
+
+    def test_external_url_extractor_skips_fenced_blocks(self):
+        md = '\n'.join([
+            'See [live](https://dramdass.com/portfolio/).',
+            '```md',
+            '[fenced](https://example.invalid/ignore)',
+            '```',
+            'And [repo](https://github.com/dramdass/portfolio).',
+        ])
+        self.assertEqual(
+            check_external_links.extract_external_urls(md),
+            {'https://dramdass.com/portfolio/', 'https://github.com/dramdass/portfolio'},
+        )
 
 
 if __name__ == '__main__':
