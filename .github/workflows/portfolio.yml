@@ -2,6 +2,9 @@ name: Portfolio integrity
 on: [push, pull_request]
 permissions:
   contents: read
+concurrency:
+  group: portfolio-ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 jobs:
   verify:
     runs-on: ubuntu-latest
@@ -14,6 +17,7 @@ jobs:
         with:
           node-version: '24.24.0'
           package-manager-cache: false
+      - run: python3 -c 'import ast, glob; [ast.parse(open(p, encoding="utf-8").read(), p) for p in sorted(glob.glob("scripts/*.py"))]'
       - run: python3 -m unittest scripts/test_checks.py
       - run: python3 scripts/check_links.py
       - run: python3 scripts/check_privacy.py
@@ -22,6 +26,9 @@ jobs:
         working-directory: demos/engineering-replays
         run: |
           node --check static/assets/engineering-replays.js
+          node --check scripts/build.mjs
+          node --check scripts/smoke.mjs
+          node --check scripts/test-replays.mjs
           node --test scripts/test-replays.mjs
           node scripts/build.mjs
           git diff --exit-code -- index.html

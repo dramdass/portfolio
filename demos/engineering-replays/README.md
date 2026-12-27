@@ -46,12 +46,12 @@ CHROME_BIN="/path/to/chromium" node scripts/smoke.mjs
 
 The checked-in page is generated from the source models. The standalone builder uses a local stylesheet and script, resolves site-only navigation to the live website, and links rather than bundles the separate ATIF replay. It does not alter the engineering model code or source test.
 
-On December 25, 2026, the standalone suite passed all fourteen model and rendering tests and browser checks at 320, 390, 768 and 1440 pixels. It verified control changes, keyboard progression, slider, live status announcements, direct-anchor expansion, blocked/false completion in the synthetic incident, and a readable default when JavaScript is disabled.
+On December 27, 2026, the standalone suite passed all fourteen model and rendering tests and browser checks at 320, 390, 768 and 1440 pixels. It verified control changes, keyboard progression, slider, live status announcements, direct-anchor expansion, blocked/false completion in the synthetic incident, and a readable default when JavaScript is disabled.
 
 The extracted source and test hashes (SHA-256) match the site's QA-approved assets:
 
 | File | SHA-256 |
 |---|---|
-| [engineering-replays.js](static/assets/engineering-replays.js) | `e0f2229270793b1375b4e9b38b4ec04f47848c4f230bb75dbc4c0930b7319a26` |
-| [engineering-replays.css](static/assets/engineering-replays.css) | `2ded1711bc75d82b10e66badc37ac1bba9db9cf054bdf52faf2880a7b7b059b9` |
+| [engineering-replays.js](static/assets/engineering-replays.js) | `171235fbc527c2720a5f42c037b92846863361dd53a96bf718ba7b04995cf963` |
+| [engineering-replays.css](static/assets/engineering-replays.css) | `b7986fd87b32ff0822b10c30f71441c98585cd56dae99fbfc06e2fe070c2c93f` |
 | [test-replays.mjs](scripts/test-replays.mjs) | `d1ff79041c0135493c917d56caa5673bffa58ff8dd22edaffb115d47d7318e04` |

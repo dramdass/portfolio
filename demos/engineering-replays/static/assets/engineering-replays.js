@@ -194,13 +194,12 @@ const definitions={
     }
   },}
 const ids=Object.keys(definitions)
-const groups=[
-  {id:'production',title:'Production work',replays:['modelplane']},
-  {id:'tako',title:'Tako: four successive capabilities',replays:['tako-search','tako-semantic','tako-analyst','tako-proactive']},
-  {id:'vmware',title:'VMware: engineering and observability',replays:['trinidad']},
-  {id:'measurements',title:'Published serving measurements',replays:['serving-capacity','checkpoint']},
-  {id:'experiments',title:'Experimental tools and harnesses',replays:['harness-selection','inference-sre']},
+const railGroups=[
+  {title:'Production & serving',items:[['modelplane','Modelplane GPU rollout'],['serving-capacity','Serving capacity'],['checkpoint','GPU checkpoint restore'],['inference-sre','Inference incident']]},
+  {title:'Agent evals & observability',items:[['atif-replay','ATIF trajectory replay'],['harness-selection','Independent check'],['trinidad','VMware Trinidad eBPF']]},
+  {title:'Tako agents',items:[['tako-search','Search 1s deadline'],['tako-semantic','Semantic knowledge graph'],['tako-analyst','Warehouse analyst'],['tako-proactive','Proactive alerting']]},
 ]
+const hashAliases={production:'modelplane',tako:'tako-search',vmware:'trinidad',measurements:'serving-capacity',experiments:'harness-selection',atif:'atif-replay'}
 function configFor(id,config){
   const def=definitions[id];if(!def||!Object.hasOwn(definitions,id))throw new TypeError('Unknown replay')
   return Object.fromEntries(def.controls.map(c=>[c.id,c.options.some(o=>o.value===config?.[c.id])?config[c.id]:c.options[0].value]))
@@ -290,11 +289,11 @@ function renderFrame(frame){
 }
 function replayCard(id,open=false){
   const d=definitions[id],f=compute(id),measured=d.kind==='Published measurement'
-  return '<details id="'+id+'" class="replay-card'+(measured?' replay-card-measured':'')+'" data-replay="'+id+'"'+(open?' open':'')+'><summary><span class="replay-badge'+(measured?' replay-badge-measured':'')+'">'+E(d.kind)+'</span><strong>'+E(d.title)+'</strong></summary><div class="replay-card-body"><p class="replay-question">'+E(d.question)+'</p>'+
+  return '<details id="'+id+'" class="replay-card'+(measured?' replay-card-measured':'')+(open?' is-active':'')+'" data-replay="'+id+'" data-replay-item="'+id+'"'+(open?' open':'')+'><summary><span class="replay-badge'+(measured?' replay-badge-measured':'')+'">'+E(d.kind)+'</span><strong>'+E(d.title)+'</strong></summary><div class="replay-card-body"><p class="replay-question">'+E(d.question)+'</p>'+
    '<div class="replay-controls">'+d.controls.map(c=>'<label><span>'+E(c.label)+'</span><select data-control="'+c.id+'" disabled>'+c.options.map(o=>'<option value="'+E(o.value)+'"'+(o.value===f.config[c.id]?' selected':'')+'>'+E(o.text)+'</option>').join('')+'</select></label>').join('')+'</div>'+
    '<div class="replay-navigation"><button type="button" data-action="start" disabled>Start</button><button type="button" data-action="prev" disabled>Previous</button><label class="replay-slider"><span data-step-label>Step '+(f.step+1)+' of '+f.steps.length+'</span><input type="range" data-step min="0" max="'+(f.steps.length-1)+'" step="1" value="'+f.step+'" aria-label="Replay step: '+E(d.title)+'" disabled></label><button type="button" data-action="next" disabled>Next</button></div>'+
    '<p class="replay-announcement replay-sr-only" role="status" aria-live="polite"></p><div data-frame>'+renderFrame(f)+'</div>'+
-   '<details class="replay-evidence" data-expand-at="3"><summary>Evidence and limits</summary><p>'+E(d.evidence)+'</p><p>'+E(d.limits)+'</p><p>'+d.sources.map(([label,url])=>'<a href="'+E(url)+'">'+E(label)+'</a>').join(' · ')+'</p></details><noscript><p class="replay-small">Your browser has JavaScript off. The default final state and evidence remain readable here, and turning JavaScript on enables scenario and step controls.</p></noscript></div></details>'
+   '<details class="replay-evidence"><summary>Evidence and limits</summary><p>'+E(d.evidence)+'</p><p>'+E(d.limits)+'</p><p>'+d.sources.map(([label,url])=>'<a href="'+E(url)+'">'+E(label)+'</a>').join(' · ')+'</p></details><noscript><p class="replay-small">Your browser has JavaScript off. The default final state and evidence remain readable here, and turning JavaScript on enables scenario and step controls.</p></noscript></div></details>'
 }
 function newcomer(onAnalytics=false,hasReplay=true,headingTag='h3'){
  const tag=headingTag==='h2'?'h2':'h3'
@@ -303,10 +302,20 @@ function newcomer(onAnalytics=false,hasReplay=true,headingTag='h3'){
 }
 function render(atifReplayHtml=''){
   const cohort='https://github.com/dramdass/atif-evals/blob/c037660b3e0cf525b0cbbe7a9a914dd751fcb8b8/examples/tb2-audit/results/terminus2-glm5-public-replay.md'
-  return '<article class="engineering-replays"><header class="replay-header"><p class="replay-kicker">Engineering portfolio · interactive evidence</p><h1>Engineering replays</h1><p>Open a replay, change an option, and use Start and Next to step through the decision. Results update at each step, with source links inside Evidence and limits below. Synthetic illustrations model design trade-offs while published measurements report recorded observations, without customer data or private traces.</p><aside class="depth-inline" data-min-depth="3" aria-label="Replay verification contract"><div class="depth-inline-head"><span class="depth-tag">Verification scope</span><strong>Deterministic models and pinned cohorts</strong></div><dl class="depth-spec-row"><div><dt>State models</dt><dd>Pure local JS · zero external fetches</dd></div><div><dt>ATIF viewer</dt><dd><code>atif-replay-v0.1.9</code> (SHA-256 locked)</dd></div><div><dt>Published cohort</dt><dd>Terminus2 + GLM-5 · 78 tasks · <code>c037660b</code></dd></div></dl></aside><p><a href="/portfolio/">Full engineering portfolio</a> · <a href="https://github.com/dramdass/portfolio/tree/main/demos/engineering-replays">Run the project demos locally</a> · <a href="/chat-analytics/#run-your-own">Run an ATIF audit locally</a></p><nav class="replay-jump" aria-label="Replay sections">'+groups.map(g=>'<a href="#'+g.id+'">'+E(g.title.split(':')[0])+'</a>').join('')+'<a href="#atif">ATIF and evaluation</a><a href="#further-evidence" data-min-depth="2">Further evidence</a></nav></header>'+
-  groups.map((g,index)=>'<section class="replay-group" aria-labelledby="'+g.id+'"><h2 id="'+g.id+'">'+E(g.title)+'</h2>'+g.replays.map((id,j)=>replayCard(id,index===0&&j===0)).join('')+'</section>').join('')+
-  '<section id="atif" class="replay-group"><h2>AI evaluation and agent records (ATIF)</h2><p><a href="/chat-analytics/">Live collaboration analytics</a> · <a href="/chat-analytics/#run-your-own">Audit your own recorded sessions</a>.</p>'+newcomer(false,Boolean(atifReplayHtml))+(atifReplayHtml?'<details id="atif-replay" class="replay-card" data-expand-at="3"><summary><span class="replay-badge">Synthetic illustration</span><strong>ATIF: what did an agent actually do?</strong></summary><div class="replay-card-body"><p class="replay-question">Compare a full record (messages, tool calls, and observations) with human messages only, then reveal the separate test of whether the generated code works.</p>'+atifReplayHtml+'<p><a href="https://github.com/dramdass/atif-visuals/tree/v0.1.9/examples/replay">Reproduce this synthetic fixture and viewer</a></p></div></details>':'')+'<div class="replay-source-panel" id="verified-outcomes"><span class="replay-badge replay-badge-measured">Published historical cohort</span><h3>When an agent reports completion</h3><p><strong>113 of 334</strong> runs marked complete with clean termination across 78 tasks failed an independent verifier (an automated test of the result): 33.8% (95% task-resampled interval 24.7% to 43.2%). The pinned Terminus2 + GLM-5 cohort contains 445 converted runs, 428 verifier-labeled runs, and 231 passes, excluding 17 runs without verifier labels. This cohort reports one historical submission from the public archive.</p><p><a href="'+cohort+'">Reproduce the recorded outcome audit and inspect the aggregate evidence</a></p></div></section>'+
-  '<section id="further-evidence" class="replay-group" data-min-depth="2"><h2>Further engineering evidence</h2><p>For these projects, the published figures, traces, or architecture notes are the evidence. A browser demo would add little.</p><ul class="replay-further">'+[['formal-verification','Formal verification and counterexamples'],['build-security-agent','Build-security agent evaluation'],['decision-models','Decision-model comparison'],['speech-pipeline','Speech inference experiments'],['model-adaptation','Historical model-adaptation programs'],['new-models','Muse / Ergo model serving measurements'],['pickllm','PickLLM trade-off studies'],['agent-evals','OutcomeRouter and independent evaluation'],['world-models','World-model research (in progress)']].map(([file,label])=>'<li><a href="'+CASE+file+'.md">'+E(label)+'</a></li>').join('')+'</ul><p><a href="https://github.com/dramdass/portfolio#full-case-study-archive">Browse the full case-study archive</a>.</p></section></article><script src="/assets/engineering-replays.js" defer></script><script src="/assets/atif-replay-v0.1.9/atif-replay.js" defer></script>'
+  const hasAtif=Boolean(atifReplayHtml)
+  const rail=railGroups.map(g=>{
+    const items=g.items.filter(([id])=>id!=='atif-replay'||hasAtif)
+    return '<div class="replay-rail-group"><span class="replay-rail-heading">'+E(g.title)+'</span><ul>'+items.map(([id,label])=>{
+      const measured=Object.hasOwn(definitions,id)&&definitions[id].kind==='Published measurement'
+      return '<li><button type="button" class="replay-nav-item" data-replay-select="'+id+'" aria-pressed="'+(id==='modelplane'?'true':'false')+'"><span class="replay-nav-dot'+(measured?' replay-nav-dot-measured':'')+'" aria-hidden="true"></span><span>'+E(label)+'</span></button></li>'
+    }).join('')+'</ul></div>'
+  }).join('')
+  const stageCards=ids.map(id=>replayCard(id,id==='modelplane')).join('')+(hasAtif?'<details id="atif-replay" class="replay-card" data-replay-item="atif-replay"><summary><span class="replay-badge">Synthetic illustration</span><strong>ATIF: what did an agent actually do?</strong></summary><div class="replay-card-body"><p class="replay-question">Compare a full record (messages, tool calls, and observations) with human messages only, then reveal the separate test of whether the generated code works.</p>'+atifReplayHtml+'<p><a href="https://github.com/dramdass/atif-visuals/tree/v0.1.9/examples/replay">Reproduce this synthetic fixture and viewer</a></p></div></details>':'')
+  return '<article class="engineering-replays"><header class="replay-header"><p class="replay-kicker">Interactive lab · deterministic models &amp; measured benchmarks</p><h1>Engineering replays</h1><p>Pick a system to inspect, adjust its controls, and step through the decision. Synthetic illustrations model design trade-offs while published measurements report recorded observations, without customer data or private traces.</p></header>'+
+  '<section aria-labelledby="workbench-demos"><h2 class="replay-sr-only" id="workbench-demos">Interactive replay workbench</h2><div class="replay-workbench" data-replay-workbench><aside class="replay-rail" data-replay-rail hidden aria-label="Select a replay">'+rail+'</aside><div class="replay-stage" data-replay-stage>'+stageCards+'</div></div></section>'+
+  '<section class="replay-footer-band" aria-label="Published benchmark cohort and archive"><div class="replay-source-panel" id="verified-outcomes"><span class="replay-badge replay-badge-measured">Published historical cohort</span><h2>When an agent reports completion</h2><p><strong>113 of 334</strong> runs marked complete with clean termination across 78 tasks failed an independent verifier (an automated test of the result): 33.8% (95% task-resampled interval 24.7% to 43.2%). The pinned Terminus2 + GLM-5 cohort contains 445 converted runs, 428 verifier-labeled runs, and 231 passes, excluding 17 runs without verifier labels. This cohort reports one historical submission from the public archive.</p><p><a href="'+cohort+'">Reproduce the recorded outcome audit and inspect the aggregate evidence ↗</a></p></div>'+
+  '<details class="replay-disclosure" id="evals-primer"><summary>New to evaluating AI agents? Start here.</summary>'+newcomer(false,hasAtif)+'</details>'+
+  '<details class="replay-disclosure" id="further-evidence"><summary>Further engineering evidence (9 case studies)</summary><p>For these projects, the published figures, traces, or architecture notes are the evidence. A browser demo would add little.</p><ul class="replay-further">'+[['formal-verification','Formal verification and counterexamples'],['build-security-agent','Build-security agent evaluation'],['decision-models','Decision-model comparison'],['speech-pipeline','Speech inference experiments'],['model-adaptation','Historical model-adaptation programs'],['new-models','Muse / Ergo model serving measurements'],['pickllm','PickLLM trade-off studies'],['agent-evals','OutcomeRouter and independent evaluation'],['world-models','World-model research (in progress)']].map(([file,label])=>'<li><a href="'+CASE+file+'.md">'+E(label)+'</a></li>').join('')+'</ul><p><a href="https://github.com/dramdass/portfolio#full-case-study-archive">Browse the full case-study archive ↗</a> · <a href="https://github.com/dramdass/portfolio/tree/main/demos/engineering-replays">Run these demos locally ↗</a></p></details></section></article><script src="/assets/engineering-replays.js" defer></script><script src="/assets/atif-replay-v0.1.9/atif-replay.js" defer></script>'
 }
 function bind(root){
   for(const card of root.querySelectorAll('[data-replay]')){
@@ -330,17 +339,76 @@ function bind(root){
     buttons.next.addEventListener('click',()=>{slider.value=String(Number(slider.value)+1);update()})
     update(false)
   }
+  const workbench=root.querySelector('[data-replay-workbench]')
+  const rail=workbench?.querySelector('[data-replay-rail]')
+  const items=workbench?[...workbench.querySelectorAll('[data-replay-item]')]:[]
+  const navButtons=rail?[...rail.querySelectorAll('[data-replay-select]')]:[]
+  const selectItem=(id,{updateHash=false,scroll=false}={})=>{
+    const card=items.find(el=>el.dataset.replayItem===id)||items[0]
+    if(!card)return false
+    for(const el of items){
+      const active=el===card
+      el.classList.toggle('is-active',active)
+      if(active)el.open=true
+    }
+    for(const btn of navButtons){
+      btn.setAttribute('aria-pressed',btn.dataset.replaySelect===card.dataset.replayItem?'true':'false')
+    }
+    if(updateHash&&globalThis.history?.replaceState){
+      try{globalThis.history.replaceState(globalThis.history.state,'','#'+card.dataset.replayItem)}catch{}
+    }
+    if(scroll)card.scrollIntoView({block:'nearest'})
+    return true
+  }
+  if(workbench&&rail&&items.length&&!workbench.dataset.workbenchReady){
+    workbench.dataset.workbenchReady='true'
+    rail.hidden=false
+    for(const card of items){
+      const sum=card.querySelector(':scope > summary')
+      if(sum)sum.addEventListener('click',ev=>{if(workbench.dataset.workbenchReady==='true'&&card.classList.contains('is-active'))ev.preventDefault()})
+    }
+    navButtons.forEach((btn,idx)=>{
+      btn.addEventListener('click',()=>selectItem(btn.dataset.replaySelect,{updateHash:true}))
+      btn.addEventListener('keydown',ev=>{
+        let next=null
+        if(ev.key==='ArrowDown'||ev.key==='ArrowRight')next=(idx+1)%navButtons.length
+        else if(ev.key==='ArrowUp'||ev.key==='ArrowLeft')next=(idx-1+navButtons.length)%navButtons.length
+        else if(ev.key==='Home')next=0
+        else if(ev.key==='End')next=navButtons.length-1
+        if(next!==null){
+          ev.preventDefault()
+          navButtons[next].focus()
+          selectItem(navButtons[next].dataset.replaySelect,{updateHash:true})
+        }
+      })
+    })
+  }
   function revealHash(){
-    if(!globalThis.location||!globalThis.location.hash||globalThis.location.hash.length<2)return
-    let id
-    try{id=decodeURIComponent(globalThis.location.hash.slice(1))}catch{return}
+    if(!globalThis.location||!globalThis.location.hash||globalThis.location.hash.length<2){
+      if(items.length)selectItem('modelplane')
+      return
+    }
+    let raw
+    try{raw=decodeURIComponent(globalThis.location.hash.slice(1))}catch{return}
+    const aliased=Object.hasOwn(hashAliases,raw)?hashAliases[raw]:raw
+    if(items.some(el=>el.dataset.replayItem===aliased)){
+      selectItem(aliased,{scroll:true})
+      return
+    }
     const doc=typeof root.getElementById==='function'?root:root.ownerDocument
-    const target=doc?.getElementById(id);if(!target)return
-    const card=target.closest('details.replay-card')||(target.matches('h2[id], section.replay-group')?(target.matches('section.replay-group')?target:target.closest('.replay-group'))?.querySelector('details.replay-card'):null)
-    if(card){card.open=true;target.scrollIntoView({block:'start'})}
+    const target=doc?.getElementById(raw)
+    if(!target)return
+    const insideCard=target.closest('[data-replay-item]')
+    if(insideCard){selectItem(insideCard.dataset.replayItem,{scroll:true});return}
+    const disc=target.closest('details.replay-disclosure')
+    if(disc)disc.open=true
+    target.scrollIntoView({block:'start'})
   }
   revealHash()
-  if(typeof globalThis.addEventListener==='function')globalThis.addEventListener('hashchange',revealHash)
+  if(typeof globalThis.addEventListener==='function'&&!workbench?.dataset.hashBound){
+    if(workbench)workbench.dataset.hashBound='1'
+    globalThis.addEventListener('hashchange',revealHash)
+  }
 }
 if(typeof document!=='undefined'){
   const ready=()=>bind(document)
