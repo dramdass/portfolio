@@ -120,7 +120,7 @@ test('domain diagrams use actual replay state, shared scales and accessible valu
 
 test('first-visit explanations define the project and the decision',()=>{
  const html=replays.render('<div>synthetic replay</div>')
- for(const context of ['one eight-GPU copy with two four-GPU copies','cannot change these allocation requests (claims) in place','customer applications that stopped waiting after one second','semantic graph, linking companies, measures and dates','wrote code to query a data warehouse','event already reported','records activity within Linux workloads','does adding GPUs help enough','checkpoint saves running state','multiples of both','95% of requests finish within this time','Agent Trajectory Interchange Format','separate test of whether the generated code works'])assert.ok(html.includes(context),context)
+ for(const context of ['one eight-GPU copy with two four-GPU copies','cannot change these allocation requests (claims) in place','customer applications that stopped waiting after one second','semantic graph, linking companies, measures, and dates','wrote code to query a data warehouse','event already reported','records activity within Linux workloads','does adding GPUs help enough','checkpoint saves running state','multiples of both','95% of requests finish within this time','Agent Trajectory Interchange Format','separate test of whether the generated code works'])assert.ok(html.includes(context),context)
 })
 
 
