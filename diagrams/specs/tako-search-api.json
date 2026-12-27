@@ -1,136 +1,52 @@
 {
-  "kind": "diagram",
-  "width": 920,
-  "height": 340,
-  "kicker": "Historical architecture sketch · stage timings undisclosed",
-  "title": "Real-time search API: request path under a hard 1-second cutoff",
-  "subtitle": "Customer proxy dropped requests exceeding 1,000 ms. End-to-end latency budgeted every stage.",
-  "desc": "External integration calls Search API, which runs critical-path LLM calls and structured data lookup before returning a grounded response prior to the 1-second proxy cutoff.",
-  "zones": [
+  "kind": "waterfall",
+  "width": 900,
+  "height": 444,
+  "kicker": "Conceptual latency budget · internal timings private",
+  "title": "Real-time search API: fitting every synchronous stage inside 1,000 ms",
+  "subtitle": "The customer proxy dropped any request past 1,000 ms, so model latency alone could not satisfy the SLA.",
+  "desc": "Conceptual serial latency waterfall from 0 ms to a 1,000 ms vertical proxy cutoff line showing sequential budget shares across proxy ingress, Search API routing and validation, critical-path LLM inference, structured entity lookup, and serialization plus network return.",
+  "maxMs": 1060,
+  "cutoffMs": 1000,
+  "cutoffLabel": "1,000 ms PROXY CUTOFF",
+  "ticks": [0, 250, 500, 750, 1000],
+  "stages": [
     {
-      "id": "z-bud",
-      "x": 230,
-      "y": 112,
-      "w": 658,
-      "h": 132,
-      "label": "Total request budget < 1,000 ms (external proxy hard cutoff)",
-      "tone": "accent"
-    }
-  ],
-  "nodes": [
-    {
-      "id": "ext",
-      "x": 32,
-      "y": 148,
-      "w": 170,
-      "h": 74,
+      "label": "1. Proxy & network ingress",
+      "start": 0,
+      "end": 95,
       "tone": "input",
-      "title": "External integration",
-      "lines": [
-        "Proxy enforces",
-        "1,000 ms cutoff"
-      ]
+      "note": "External client hop"
     },
     {
-      "id": "api",
-      "x": 248,
-      "y": 148,
-      "w": 140,
-      "h": 74,
+      "label": "2. Search API routing",
+      "start": 95,
+      "end": 210,
       "tone": "process",
-      "title": "Search API",
-      "lines": [
-        "Request routing",
-        "& validation"
-      ]
+      "note": "Auth, schema check & dispatch"
     },
     {
-      "id": "llm",
-      "x": 408,
-      "y": 148,
-      "w": 146,
-      "h": 74,
+      "label": "3. Critical-path LLM",
+      "start": 210,
+      "end": 640,
       "tone": "boundary",
-      "title": "Critical-path LLM",
-      "lines": [
-        "Optimized calls",
-        "under deadline"
-      ]
+      "note": "Optimized call under deadline"
     },
     {
-      "id": "ret",
-      "x": 574,
-      "y": 148,
-      "w": 148,
-      "h": 74,
-      "tone": "process",
-      "title": "Structured lookup",
-      "lines": [
-        "Grounded entities",
-        "& observations"
-      ]
+      "label": "4. Structured data lookup",
+      "start": 640,
+      "end": 835,
+      "tone": "check",
+      "note": "Entity & metric provenance"
     },
     {
-      "id": "res",
-      "x": 742,
-      "y": 148,
-      "w": 132,
-      "h": 74,
+      "label": "5. Serialize & return",
+      "start": 835,
+      "end": 945,
       "tone": "output",
-      "title": "Response",
-      "lines": [
-        "Data card +",
-        "provenance"
-      ]
+      "note": "Grounded card before cutoff"
     }
   ],
-  "edges": [
-    {
-      "from": "ext",
-      "to": "api",
-      "fromSide": "r",
-      "toSide": "l"
-    },
-    {
-      "from": "api",
-      "to": "llm",
-      "fromSide": "r",
-      "toSide": "l"
-    },
-    {
-      "from": "llm",
-      "to": "ret",
-      "fromSide": "r",
-      "toSide": "l"
-    },
-    {
-      "from": "ret",
-      "to": "res",
-      "fromSide": "r",
-      "toSide": "l"
-    },
-    {
-      "from": "res",
-      "to": "ext",
-      "fromSide": "b",
-      "toSide": "b",
-      "via": [
-        [
-          808,
-          276
-        ],
-        [
-          117,
-          276
-        ]
-      ],
-      "tone": "teal",
-      "label": "grounded response before 1 s cutoff (<1 s p90 · 99.9% SLA)",
-      "labelPos": [
-        462,
-        276
-      ]
-    }
-  ],
-  "footer": "Stage-level timings, model choices, and cache hit rates remain private."
+  "summaryBand": "Recorded historical SLA: <1 s p90 latency · 99.9% contractual uptime",
+  "footer": "Bar widths show serial budget structure only. Actual stage timings, model choices, and cache hit rates remain private."
 }

@@ -31,6 +31,8 @@ A gateway proxy also cut off long reasoning requests silently at exactly 60 seco
 | Qwen, 60s idle | 4/11 |
 | Qwen, 30m idle | 5/5 |
 
+![Build-security agent local stage passes and gateway timeout replay](../diagrams/build-security-results.svg)
+
 Switching the auxiliary helper to MiMo resolved a separate helper-model stall. The harness logged infrastructure-aborted trials as unmeasured and reran them so network timeouts never corrupted model scores.
 
 ## Grader validation

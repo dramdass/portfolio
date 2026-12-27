@@ -11,6 +11,9 @@
     <marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
       <path d="M1 1.5L9 5L1 8.5Z" fill="#1f5951"/>
     </marker>
+    <marker id="arrow-ochre" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M1 1.5L9 5L1 8.5Z" fill="#8f6b29"/>
+    </marker>
   </defs>
   <rect x="0.5" y="0.5" width="919" height="469" rx="3" fill="#faf9f6" stroke="#e2ddd2" stroke-width="1"/>
   <text x="32" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600" letter-spacing="0.7" fill="#6d675e">PUBLISHED EXPERIMENT · OCTOBER 2026</text>

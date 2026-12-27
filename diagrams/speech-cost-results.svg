@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="466" viewBox="0 0 880 466" role="img" aria-labelledby="title desc">
+  <title id="title">Transcription cost per audio hour: self-hosted L40S versus hosted APIs</title>
+  <desc id="desc">Log-scale cost comparison showing one busy L40S at 128 requests in flight costing $0.0019 per audio hour (95x below OpenAI gpt-4o-mini-transcribe at $0.18), $0.022 at one request at a time, compared against Deepgram Nova-3 ($0.26 to $0.31), OpenAI gpt-transcribe ($0.27), Amazon Transcribe batch ($0.36), and OpenAI Whisper ($0.36).</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M1 1.5L9 5L1 8.5Z" fill="#524e47"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M1 1.5L9 5L1 8.5Z" fill="#b0461e"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M1 1.5L9 5L1 8.5Z" fill="#1f5951"/>
+    </marker>
+    <marker id="arrow-ochre" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M1 1.5L9 5L1 8.5Z" fill="#8f6b29"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="879" height="465" rx="3" fill="#faf9f6" stroke="#e2ddd2" stroke-width="1"/>
+  <text x="32" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600" letter-spacing="0.7" fill="#6d675e">MODELPLANE SPEECH ECONOMICS · DECEMBER 2026</text>
+  <text x="32" y="56" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="19.5" font-weight="650" letter-spacing="-0.3" fill="#171614">Transcription cost per audio hour: self-hosted L40S versus hosted APIs</text>
+  <text x="32" y="76" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="12.2" fill="#524e47">Log scale in US dollars per audio hour. L40S priced at $1.861/h on-demand (g6e.xlarge), list prices as of Dec 10, 2026.</text>
+  <line x1="32" y1="91" x2="848" y2="91" stroke="#e2ddd2" stroke-width="1"/>
+  <line x1="274.0" y1="118" x2="274.0" y2="416.0" stroke="#e2ddd2" stroke-width="1"/>
+  <text x="274.0" y="112" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8" fill="#6d675e">$0.001</text>
+  <line x1="430.7" y1="118" x2="430.7" y2="416.0" stroke="#e2ddd2" stroke-width="1"/>
+  <text x="430.7" y="112" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8" fill="#6d675e">$0.01</text>
+  <line x1="587.3" y1="118" x2="587.3" y2="416.0" stroke="#e2ddd2" stroke-width="1"/>
+  <text x="587.3" y="112" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8" fill="#6d675e">$0.10</text>
+  <line x1="744.0" y1="118" x2="744.0" y2="416.0" stroke="#e2ddd2" stroke-width="1"/>
+  <text x="744.0" y="112" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8" fill="#6d675e">$1.00</text>
+  <text x="32" y="142.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.2" font-weight="650" letter-spacing="0.7" fill="#6d675e">SELF-HOSTED WITH MODELPLANE (1× L40S)</text>
+  <text x="32" y="164.5" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="12.6" font-weight="650" fill="#171614">L40S, 128 requests in flight</text>
+  <rect x="274.0" y="152.0" width="470.0" height="18" rx="2" fill="#f4f2ec"/>
+  <rect x="274.0" y="152.0" width="43.7" height="18" rx="2" fill="#1f5951"/>
+  <text x="848" y="165.0" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#1f5951">$0.0019</text>
+  <text x="32" y="194.5" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="12.6" font-weight="500" fill="#524e47">L40S, 1 request at a time</text>
+  <rect x="274.0" y="182.0" width="470.0" height="18" rx="2" fill="#f4f2ec"/>
+  <rect x="274.0" y="182.0" width="210.3" height="18" rx="2" fill="#6b8f88"/>
+  <text x="848" y="195.0" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#171614">$0.022</text>
+  <text x="32" y="224.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.2" font-weight="650" letter-spacing="0.7" fill="#6d675e">HOSTED SPEECH-TO-TEXT APIS (LIST PRICE)</text>
+  <text x="32" y="246.5" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="12.6" font-weight="500" fill="#524e47">OpenAI gpt-4o-mini-transcribe</text>
+  <rect x="274.0" y="234.0" width="470.0" height="18" rx="2" fill="#f4f2ec"/>
+  <rect x="274.0" y="234.0" width="353.3" height="18" rx="2" fill="#a39d92"/>
+  <text x="848" y="247.0" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#171614">$0.18</text>
+  <text x="32" y="276.5" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="12.6" font-weight="500" fill="#524e47">Deepgram Nova-3, English</text>
+  <rect x="274.0" y="264.0" width="470.0" height="18" rx="2" fill="#f4f2ec"/>
+  <rect x="274.0" y="264.0" width="378.3" height="18" rx="2" fill="#a39d92"/>
+  <text x="848" y="277.0" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#171614">$0.26</text>
+  <text x="32" y="306.5" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="12.6" font-weight="500" fill="#524e47">OpenAI gpt-transcribe</text>
+  <rect x="274.0" y="294.0" width="470.0" height="18" rx="2" fill="#f4f2ec"/>
+  <rect x="274.0" y="294.0" width="380.9" height="18" rx="2" fill="#a39d92"/>
+  <text x="848" y="307.0" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#171614">$0.27</text>
+  <text x="32" y="336.5" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="12.6" font-weight="500" fill="#524e47">Deepgram Nova-3, multilingual</text>
+  <rect x="274.0" y="324.0" width="470.0" height="18" rx="2" fill="#f4f2ec"/>
+  <rect x="274.0" y="324.0" width="390.3" height="18" rx="2" fill="#a39d92"/>
+  <text x="848" y="337.0" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#171614">$0.31</text>
+  <text x="32" y="366.5" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="12.6" font-weight="500" fill="#524e47">Amazon Transcribe, batch</text>
+  <rect x="274.0" y="354.0" width="470.0" height="18" rx="2" fill="#f4f2ec"/>
+  <rect x="274.0" y="354.0" width="400.5" height="18" rx="2" fill="#a39d92"/>
+  <text x="848" y="367.0" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#171614">$0.36</text>
+  <text x="32" y="396.5" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="12.6" font-weight="500" fill="#524e47">OpenAI Whisper</text>
+  <rect x="274.0" y="384.0" width="470.0" height="18" rx="2" fill="#f4f2ec"/>
+  <rect x="274.0" y="384.0" width="400.5" height="18" rx="2" fill="#a39d92"/>
+  <text x="848" y="397.0" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#171614">$0.36</text>
+  <rect x="516.0" y="144.0" width="228.0" height="72.0" rx="3.5" fill="#f2f7f6" stroke="#1f5951" stroke-width="1.2"/>
+  <text x="528.0" y="164.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.2" font-weight="650" letter-spacing="0.6" fill="#1f5951">BUSY GPU VS CHEAPEST API</text>
+  <text x="528.0" y="188.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="19" font-weight="650" fill="#171614">95× lower unit cost</text>
+  <text x="528.0" y="206.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="10.8" fill="#524e47">$0.0019 vs $0.18 per audio hour</text>
+  <line x1="32" y1="429" x2="848" y2="429" stroke="#e2ddd2" stroke-width="1"/>
+  <text x="32" y="445" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11" fill="#6d675e">Direct GPU rate excludes idle capacity, cluster overhead, gateway, and extraction model. Source: modelplane.ai/blog/cohere-transcribe-2-day-zero.</text>
+</svg>

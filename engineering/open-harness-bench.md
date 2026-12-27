@@ -90,6 +90,8 @@ The exchange simulator starts from a revoked approval and logs every worker acti
 
 In the held-out 18-episode upgrade replay, both rollback and the frozen state-aware repair passed 18/18 cases, while unchanged upgrade and GEPA skill-text search each passed 6/18. All numbers apply strictly to those finite synthetic episodes.
 
+![Open Harness Bench 2x2 interaction probe and 18-episode upgrade study](../diagrams/harness-interaction-results.svg)
+
 [Interaction probe and replay](https://github.com/OutcomeRouter/open/blob/b1554fa24dac5964b68f812680cdeff428e57ba2/benchmarks/open-harness-bench/experiments/exchange_rl/prefix_interaction_probe.py) · [Upgrade study](https://github.com/OutcomeRouter/open/blob/b1554fa24dac5964b68f812680cdeff428e57ba2/benchmarks/open-harness-bench/results/upgrade-repair-handoff.json)
 
 ### Score the decision and replay the effect

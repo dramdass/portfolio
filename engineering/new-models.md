@@ -24,6 +24,8 @@ We ran a Modelplane build between v0.6 and v0.7 on BYO EKS Spot nodes while nati
 | Our Muse real | 44,806 | 305 | 80 | 7.9s |
 | Our Ergo real | 30,838 | 206 | 72 | 0.5s |
 
+![Muse Spark Open and Ergo throughput per GPU versus p90 interactivity](../diagrams/muse-pareto-results.svg)
+
 Each row reflects one run. Muse simulated speculative decoding reached an acceptance length of 4.05 compared with ~3.4 on real decoding because simulation keeps incorrect draft tokens for throughput comparison only. Roughly 97% cached prompt tokens on Muse explain the large gap between total tokens and generated tokens. Short 2K-token synthetic demo prompts produce very different throughput than long-context AgentX sessions and belong outside the benchmark table.
 
 ## Bugs uncovered during bring-up

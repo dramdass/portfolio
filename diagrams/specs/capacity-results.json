@@ -1,41 +1,46 @@
 {
   "kind": "capacity-chart",
   "width": 880,
-  "height": 430,
-  "kicker": "Measured serving capacity · October 2026",
+  "height": 420,
+  "kicker": "Upbound Part 5 capacity study · October 2026",
   "title": "Concurrent sessions at service targets",
   "subtitle": "Mixed AgentX closed-loop replay · TTFT p90 ≤ 5.3 s, slow tail ≥ 10 tok/s, errors < 2%.",
-  "desc": "Observed passing session counts and GPU cost per passing session-hour across five tested serving recipes against the 15-session target.",
+  "desc": "Observed passing session counts, limiting bottlenecks, and GPU cost per passing session-hour across five tested serving recipes against the 15-session target.",
   "maxValue": 22,
   "targetValue": 15,
   "targetLabel": "15-session target",
   "rows": [
     {
       "label": "vLLM baseline · 16 GPUs",
+      "note": "Limited by TTFT · $0.63/M tok",
       "value": 10,
       "valueLabel": "~10",
       "cost": "$2.88"
     },
     {
       "label": "SGLang · 16 GPUs",
+      "note": "Interactivity limit (10 to 12) · $0.68/M",
       "value": 11,
       "valueLabel": "~11",
       "cost": "$2.72"
     },
     {
       "label": "2 × vLLM · 32 GPUs",
+      "note": "Limited by TTFT (13.7 to 15) · $0.62/M tok",
       "value": 14,
       "valueLabel": "~14",
       "cost": "$4.03"
     },
     {
       "label": "2 × SGLang + HiCache · 32 GPUs",
+      "note": "Limited by TTFT (18.2 to 20) · $0.92/M tok",
       "value": 19,
       "valueLabel": "~19",
       "cost": "$3.00"
     },
     {
       "label": "2 × SGLang · 32 GPUs",
+      "note": "Ceiling unreached at 20 · $0.78/M tok",
       "value": 20,
       "valueLabel": "≥20",
       "cost": "≤$2.88",

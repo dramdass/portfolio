@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="440" viewBox="0 0 880 440" role="img" aria-labelledby="title desc">
+  <title id="title">Muse Spark Open and Ergo: throughput per GPU versus p90 interactivity</title>
+  <desc id="desc">XY Pareto frontier plotting p90 interactivity (output tokens per second per user) against total tokens per second per GPU for InferenceX simulated Muse points (c16 through c48), Modelplane simulated Muse at c38 (49,097 tok/s/GPU at 109 tok/s), Modelplane real Muse at c38 (44,806 tok/s/GPU at 80 tok/s), and Modelplane real Ergo at c41 (30,838 tok/s/GPU at 72 tok/s).</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M1 1.5L9 5L1 8.5Z" fill="#524e47"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M1 1.5L9 5L1 8.5Z" fill="#b0461e"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M1 1.5L9 5L1 8.5Z" fill="#1f5951"/>
+    </marker>
+    <marker id="arrow-ochre" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M1 1.5L9 5L1 8.5Z" fill="#8f6b29"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="879" height="439" rx="3" fill="#faf9f6" stroke="#e2ddd2" stroke-width="1"/>
+  <text x="32" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600" letter-spacing="0.7" fill="#6d675e">MODELPLANE B300 BENCHMARK · DECEMBER 2026</text>
+  <text x="32" y="56" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="19.5" font-weight="650" letter-spacing="-0.3" fill="#171614">Muse Spark Open and Ergo: throughput per GPU versus p90 interactivity</text>
+  <text x="32" y="76" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="12.2" fill="#524e47">AgentX long-context replay on BYO EKS Spot B300s comparing simulated speculative acceptance against real decoding.</text>
+  <line x1="32" y1="91" x2="848" y2="91" stroke="#e2ddd2" stroke-width="1"/>
+  <line x1="92.0" y1="324.9" x2="836.0" y2="324.9" stroke="#e2ddd2" stroke-width="1"/>
+  <text x="82.0" y="328.4" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" fill="#6d675e">20k</text>
+  <line x1="92.0" y1="274.7" x2="836.0" y2="274.7" stroke="#e2ddd2" stroke-width="1"/>
+  <text x="82.0" y="278.2" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" fill="#6d675e">30k</text>
+  <line x1="92.0" y1="224.4" x2="836.0" y2="224.4" stroke="#e2ddd2" stroke-width="1"/>
+  <text x="82.0" y="227.9" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" fill="#6d675e">40k</text>
+  <line x1="92.0" y1="174.2" x2="836.0" y2="174.2" stroke="#e2ddd2" stroke-width="1"/>
+  <text x="82.0" y="177.7" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" fill="#6d675e">50k</text>
+  <line x1="92.0" y1="124.0" x2="836.0" y2="124.0" stroke="#e2ddd2" stroke-width="1"/>
+  <text x="82.0" y="127.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" fill="#6d675e">60k</text>
+  <line x1="92.0" y1="124.0" x2="92.0" y2="350.0" stroke="#e2ddd2" stroke-width="0.7" opacity="0.7"/>
+  <text x="92.0" y="368.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" fill="#6d675e">40</text>
+  <line x1="267.1" y1="124.0" x2="267.1" y2="350.0" stroke="#e2ddd2" stroke-width="0.7" opacity="0.7"/>
+  <text x="267.1" y="368.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" fill="#6d675e">80</text>
+  <line x1="442.1" y1="124.0" x2="442.1" y2="350.0" stroke="#e2ddd2" stroke-width="0.7" opacity="0.7"/>
+  <text x="442.1" y="368.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" fill="#6d675e">120</text>
+  <line x1="617.2" y1="124.0" x2="617.2" y2="350.0" stroke="#e2ddd2" stroke-width="0.7" opacity="0.7"/>
+  <text x="617.2" y="368.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" fill="#6d675e">160</text>
+  <line x1="792.2" y1="124.0" x2="792.2" y2="350.0" stroke="#e2ddd2" stroke-width="0.7" opacity="0.7"/>
+  <text x="792.2" y="368.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" fill="#6d675e">200</text>
+  <line x1="92.0" y1="350.0" x2="836.0" y2="350.0" stroke="#c8c1b4" stroke-width="1.2"/>
+  <text x="464.0" y="388.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#524e47">p90 interactivity (output tokens per second per user)</text>
+  <text x="92.0" y="112.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.6" font-weight="650" letter-spacing="0.6" fill="#6d675e">TOTAL TOKENS PER SECOND PER GPU (INPUT + OUTPUT)</text>
+  <polyline points="221.1,143.7 390.0,184.7 446.1,212.6 519.1,227.8 788.7,299.4" fill="none" stroke="#524e47" stroke-width="1.6" stroke-dasharray="5 3.5"/>
+  <circle cx="221.1" cy="143.7" r="4.2" fill="#faf9f6" stroke="#524e47" stroke-width="2"/>
+  <text x="221.1" y="133.7" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8" font-weight="650" fill="#524e47">c48</text>
+  <circle cx="390.0" cy="184.7" r="4.2" fill="#faf9f6" stroke="#524e47" stroke-width="2"/>
+  <text x="404.0" y="198.7" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8" font-weight="650" fill="#524e47">c38</text>
+  <circle cx="446.1" cy="212.6" r="4.2" fill="#faf9f6" stroke="#524e47" stroke-width="2"/>
+  <text x="460.1" y="204.6" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8" font-weight="650" fill="#524e47">c32</text>
+  <circle cx="519.1" cy="227.8" r="4.2" fill="#faf9f6" stroke="#524e47" stroke-width="2"/>
+  <text x="511.1" y="243.8" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8" font-weight="650" fill="#524e47">c28</text>
+  <circle cx="788.7" cy="299.4" r="4.2" fill="#faf9f6" stroke="#524e47" stroke-width="2"/>
+  <text x="788.7" y="288.4" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8" font-weight="650" fill="#524e47">c16</text>
+  <circle cx="394.0" cy="178.8" r="5.8" fill="#8f6b29" stroke="#8f6b29" stroke-width="2"/>
+  <text x="388.0" y="148.8" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8" font-weight="650" fill="#8f6b29">Modelplane Muse (sim, c38)</text>
+  <text x="388.0" y="161.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="10.2" fill="#524e47">49,097 tok/s · 109 tok/s p90</text>
+  <circle cx="267.1" cy="200.3" r="6.0" fill="#1f5951" stroke="#1f5951" stroke-width="2"/>
+  <text x="253.1" y="218.3" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8" font-weight="650" fill="#1f5951">Modelplane Muse (real, c38)</text>
+  <text x="253.1" y="231.3" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="10.2" fill="#524e47">44,806 tok/s · 80 tok/s p90</text>
+  <circle cx="232.0" cy="270.5" r="6.0" fill="#b0461e" stroke="#b0461e" stroke-width="2"/>
+  <text x="244.0" y="268.5" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8" font-weight="650" fill="#b0461e">Modelplane Ergo (real, c41)</text>
+  <text x="244.0" y="281.5" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="10.2" fill="#524e47">30,838 tok/s · 72 tok/s · 0.5 s TTFT</text>
+  <line x1="376.5" y1="181.8" x2="286.8" y2="196.8" stroke="#b0461e" stroke-width="1.35" stroke-dasharray="3 2.5" marker-end="url(#arrow-accent)"/>
+  <text x="301.6" y="177.3" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.6" font-weight="650" fill="#b0461e">4.05 sim vs ~3.4 real</text>
+  <rect x="524.0" y="134.0" width="308.0" height="86.0" rx="3" fill="#ffffff" stroke="#e2ddd2" stroke-width="1"/>
+  <line x1="534.0" y1="148.5" x2="550.0" y2="148.5" stroke="#524e47" stroke-width="1.6" stroke-dasharray="4 3"/>
+  <text x="558.0" y="152.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="10.6" fill="#524e47">InferenceX published Muse (simulated, 4.05)</text>
+  <circle cx="542.0" cy="166.5" r="4" fill="#8f6b29" stroke="#8f6b29" stroke-width="1.8"/>
+  <text x="558.0" y="170.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="10.6" fill="#524e47">Modelplane Muse simulated (4× B300, SGLang)</text>
+  <circle cx="542.0" cy="184.5" r="4" fill="#1f5951" stroke="#1f5951" stroke-width="1.8"/>
+  <text x="558.0" y="188.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="10.6" fill="#524e47">Modelplane Muse real decoding (4× B300, SGLang)</text>
+  <circle cx="542.0" cy="202.5" r="4" fill="#b0461e" stroke="#b0461e" stroke-width="1.8"/>
+  <text x="558.0" y="206.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="10.6" fill="#524e47">Modelplane Ergo real decoding (8× B300, vLLM)</text>
+  <line x1="32" y1="403" x2="848" y2="403" stroke="#e2ddd2" stroke-width="1"/>
+  <text x="32" y="419" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11" fill="#6d675e">One run per setup. ~97% Muse prefix cache separates total from generated tokens (modelplane.ai/blog/muse-and-ergo-on-spot-b300).</text>
+</svg>

@@ -21,7 +21,11 @@ The default endpoint picker lacked multipart form parsing. Overriding to v1.1.0 
 
 ## Throughput versus latency
 
+![Cohere Transcribe 2 throughput versus p95 latency on one L40S](../diagrams/speech-throughput-results.svg)
+
 To isolate raw engine throughput, a load job bypassed the gateway and padded sampled clips with slight silence to prevent cache reuse. At concurrency 1, one L40S processed 86 audio hours per hour. At concurrency 64, throughput hit 864 audio hours per hour with 2.4s p95 latency. At concurrency 128, throughput peaked at 978 audio hours per hour with 4.3s p95 latency, after which additional concurrency stopped adding throughput. Dividing hourly GPU cost (`$1.861 / 978 ≈ $0.0019` per audio hour) excludes gateway overhead, cluster operations, idle GPU time, and the downstream extraction model.
+
+![Transcription cost per audio hour on one L40S versus hosted APIs](../diagrams/speech-cost-results.svg)
 
 ## Demonstration scope
 

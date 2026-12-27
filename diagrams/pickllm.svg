@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="920" height="390" viewBox="0 0 920 390" role="img" aria-labelledby="title desc">
-  <title id="title">PickLLM: learning a per-session model-selection policy</title>
-  <desc id="desc">Application requests enter a stateless selection policy (gradient automaton or epsilon-greedy Q-learning) that picks from a four-model pool. Independent observations of quality, latency, and cost compute a normalized reward that updates the policy within the session.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="400" viewBox="0 0 900 400" role="img" aria-labelledby="title desc">
+  <title id="title">PickLLM: closed-loop per-session model selection</title>
+  <desc id="desc">Curved feedback control loop where application requests enter a stateless selection policy (gradient automaton or epsilon-greedy Q-learning) choosing from a four-model pool to return a response, while independent observations of quality, latency, and cost compute a weighted reward that loops back to update within-session action probabilities.</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
       <path d="M1 1.5L9 5L1 8.5Z" fill="#524e47"/>
@@ -11,47 +11,55 @@
     <marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
       <path d="M1 1.5L9 5L1 8.5Z" fill="#1f5951"/>
     </marker>
+    <marker id="arrow-ochre" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M1 1.5L9 5L1 8.5Z" fill="#8f6b29"/>
+    </marker>
   </defs>
-  <rect x="0.5" y="0.5" width="919" height="389" rx="3" fill="#faf9f6" stroke="#e2ddd2" stroke-width="1"/>
+  <rect x="0.5" y="0.5" width="899" height="399" rx="3" fill="#faf9f6" stroke="#e2ddd2" stroke-width="1"/>
   <text x="32" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600" letter-spacing="0.7" fill="#6d675e">PUBLISHED RESEARCH · 2024 PREPRINT / AAAI SEAS 2025</text>
-  <text x="32" y="56" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="19.5" font-weight="650" letter-spacing="-0.3" fill="#171614">PickLLM: learning a per-session model-selection policy</text>
-  <text x="32" y="76" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="12.2" fill="#524e47">Treats model routing as an online action problem updated from weighted quality, latency, and cost.</text>
-  <line x1="32" y1="91" x2="888" y2="91" stroke="#e2ddd2" stroke-width="1"/>
-  <path d="M184.0 178.0L214.0 178.0" fill="none" stroke="#524e47" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <path d="M416.0 178.0L448.0 178.0" fill="none" stroke="#524e47" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <path d="M632.0 178.0L664.0 178.0" fill="none" stroke="#1f5951" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-teal)"/>
-  <path d="M776.0 214.0L776.0 260.0" fill="none" stroke="#524e47" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <path d="M664.0 295.0L632.0 295.0" fill="none" stroke="#524e47" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <path d="M448.0 295.0L416.0 295.0" fill="none" stroke="#524e47" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <path d="M315.0 260.0L315.0 214.0" fill="none" stroke="#b0461e" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-accent)"/>
-  <rect x="32" y="142" width="152" height="72" rx="3.5" fill="#f3f0e8" stroke="#b5aea0" stroke-width="1.1"/>
-  <text x="108.0" y="167.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="13.2" font-weight="600" fill="#171614">App request</text>
-  <text x="108.0" y="183.6" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.2" fill="#4c4841">State +</text>
-  <text x="108.0" y="198.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.2" fill="#4c4841">constraints</text>
-  <rect x="214" y="142" width="202" height="72" rx="3.5" fill="#fdf6f3" stroke="#b0461e" stroke-width="1.45"/>
-  <text x="315.0" y="167.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="13.2" font-weight="600" fill="#171614">Selection policy</text>
-  <text x="315.0" y="183.6" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.2" fill="#753117">Gradient automaton or</text>
-  <text x="315.0" y="198.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.2" fill="#753117">ε-greedy Q-learning</text>
-  <rect x="448" y="142" width="184" height="72" rx="3.5" fill="#ffffff" stroke="#c8c1b4" stroke-width="1.1"/>
-  <text x="540.0" y="167.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="13.2" font-weight="600" fill="#171614">Model pool</text>
-  <text x="540.0" y="183.6" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.2" fill="#524e47">4 candidate LLMs</text>
-  <text x="540.0" y="198.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.2" fill="#524e47">(e.g. Llama2, Mixtral)</text>
-  <rect x="664" y="142" width="224" height="72" rx="3.5" fill="#f2f7f6" stroke="#1f5951" stroke-width="1.35"/>
-  <text x="776.0" y="174.6" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="13.2" font-weight="600" fill="#171614">Selected response</text>
-  <text x="776.0" y="191.2" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.2" fill="#1c4741">Returned to caller</text>
-  <rect x="664" y="260" width="224" height="70" rx="3.5" fill="#fbf8f1" stroke="#8f6b29" stroke-width="1.25"/>
-  <text x="776.0" y="291.6" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="13.2" font-weight="600" fill="#171614">Independent metrics</text>
-  <text x="776.0" y="308.2" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.2" fill="#5c461f">Quality · latency · cost</text>
-  <rect x="448" y="260" width="184" height="70" rx="3.5" fill="#ffffff" stroke="#c8c1b4" stroke-width="1.1"/>
-  <text x="540.0" y="284.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="13.2" font-weight="600" fill="#171614">Weighted reward</text>
-  <text x="540.0" y="300.6" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.2" fill="#524e47">Normalized to user</text>
-  <text x="540.0" y="315.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.2" fill="#524e47">preference weights</text>
-  <rect x="214" y="260" width="202" height="70" rx="3.5" fill="#f2f7f6" stroke="#1f5951" stroke-width="1.35"/>
-  <text x="315.0" y="284.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="13.2" font-weight="600" fill="#171614">Within-session update</text>
-  <text x="315.0" y="300.6" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.2" fill="#1c4741">Shift action probabilities</text>
-  <text x="315.0" y="315.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.2" fill="#1c4741">toward target trade-off</text>
-  <rect x="295.3" y="229.5" width="39.5" height="15" rx="2" fill="#faf9f6"/>
-  <text x="315.0" y="240.2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="600" fill="#b0461e">adapt</text>
-  <line x1="32" y1="353" x2="888" y2="353" stroke="#e2ddd2" stroke-width="1"/>
-  <text x="32" y="369" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11" fill="#6d675e">Stateless per-session routing with fixed model weights. Observed 52% latency and ~60% cost drops depend on pool and weights.</text>
+  <text x="32" y="56" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="19.5" font-weight="650" letter-spacing="-0.3" fill="#171614">PickLLM: closed-loop per-session model selection</text>
+  <text x="32" y="76" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="12.2" fill="#524e47">Models LLM routing as an online bandit updated from weighted quality, latency, and cost observations.</text>
+  <line x1="32" y1="91" x2="868" y2="91" stroke="#e2ddd2" stroke-width="1"/>
+  <path d="M176.0 174.0L230.0 174.0" fill="none" stroke="#524e47" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M426.0 174.0L476.0 174.0" fill="none" stroke="#524e47" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M658.0 174.0L706.0 174.0" fill="none" stroke="#1f5951" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-teal)"/>
+  <path d="M787.0 208.0Q816.0 240.0 750.0 268.0" fill="none" stroke="#524e47" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M650.0 302.0L598.0 302.0" fill="none" stroke="#524e47" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M392.0 302.0L342.0 302.0" fill="none" stroke="#524e47" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M244.0 268.0Q244.0 242.0 328.0 214.0" fill="none" stroke="#b0461e" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-accent)"/>
+  <rect x="32" y="140" width="144" height="68" rx="18" fill="#f3f0e8" stroke="#b5aea0" stroke-width="1.1"/>
+  <text x="104.0" y="163.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="13.2" font-weight="600" fill="#171614">App request</text>
+  <text x="104.0" y="179.6" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.2" fill="#4c4841">Query state +</text>
+  <text x="104.0" y="194.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.2" fill="#4c4841">user weights</text>
+  <rect x="230" y="134" width="196" height="80" rx="3.5" fill="#fdf6f3" stroke="#b0461e" stroke-width="1.45"/>
+  <text x="328.0" y="163.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="13.2" font-weight="600" fill="#171614">Selection policy</text>
+  <text x="328.0" y="179.6" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.2" fill="#753117">Gradient automaton or</text>
+  <text x="328.0" y="194.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.2" fill="#753117">ε-greedy Q-learning</text>
+  <rect x="476" y="134" width="182" height="80" rx="3.5" fill="#ffffff" stroke="#c8c1b4" stroke-width="1.1"/>
+  <text x="567.0" y="163.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="13.2" font-weight="600" fill="#171614">Model pool</text>
+  <text x="567.0" y="179.6" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.2" fill="#524e47">4 candidate LLMs</text>
+  <text x="567.0" y="194.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.2" fill="#524e47">(e.g. Llama2, Mixtral)</text>
+  <rect x="706" y="140" width="162" height="68" rx="18" fill="#f2f7f6" stroke="#1f5951" stroke-width="1.35"/>
+  <text x="787.0" y="170.6" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="13.2" font-weight="600" fill="#171614">Selected response</text>
+  <text x="787.0" y="187.2" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.2" fill="#1c4741">Returned to caller</text>
+  <rect x="650" y="268" width="200" height="68" rx="3.5" fill="#fbf8f1" stroke="#8f6b29" stroke-width="1.25"/>
+  <text x="750.0" y="291.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="13.2" font-weight="600" fill="#171614">Independent metrics</text>
+  <text x="750.0" y="307.6" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.2" fill="#5c461f">Measured quality,</text>
+  <text x="750.0" y="322.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.2" fill="#5c461f">latency &amp; token cost</text>
+  <rect x="392" y="268" width="206" height="68" rx="3.5" fill="#ffffff" stroke="#c8c1b4" stroke-width="1.1"/>
+  <text x="495.0" y="291.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="13.2" font-weight="600" fill="#171614">Weighted reward</text>
+  <text x="495.0" y="307.6" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.2" fill="#524e47">Normalized to active</text>
+  <text x="495.0" y="322.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.2" fill="#524e47">cost / latency / quality</text>
+  <rect x="146" y="268" width="196" height="68" rx="3.5" fill="#f2f7f6" stroke="#1f5951" stroke-width="1.35"/>
+  <text x="244.0" y="291.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="13.2" font-weight="600" fill="#171614">Session policy update</text>
+  <text x="244.0" y="307.6" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.2" fill="#1c4741">Shift action probabilities</text>
+  <text x="244.0" y="322.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.2" fill="#1c4741">toward target trade-off</text>
+  <rect x="434.2" y="166.5" width="33.6" height="15" rx="2" fill="#faf9f6"/>
+  <text x="451.0" y="177.2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="600" fill="#524e47">pick</text>
+  <rect x="780.4" y="230.5" width="51.2" height="15" rx="2" fill="#faf9f6"/>
+  <text x="806.0" y="241.2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="600" fill="#524e47">observe</text>
+  <rect x="258.3" y="232.5" width="39.5" height="15" rx="2" fill="#faf9f6"/>
+  <text x="278.0" y="243.2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="600" fill="#b0461e">adapt</text>
+  <line x1="32" y1="363" x2="868" y2="363" stroke="#e2ddd2" stroke-width="1"/>
+  <text x="32" y="379" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11" fill="#6d675e">Stateless per-session routing with fixed model weights. Observed 52% latency and ~60% cost drops depend on pool and weights.</text>
 </svg>

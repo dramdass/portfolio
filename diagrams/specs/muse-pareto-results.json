@@ -1,0 +1,87 @@
+{
+  "kind": "xy-curve",
+  "width": 880,
+  "height": 440,
+  "kicker": "Modelplane B300 benchmark · December 2026",
+  "title": "Muse Spark Open and Ergo: throughput per GPU versus p90 interactivity",
+  "subtitle": "AgentX long-context replay on BYO EKS Spot B300s comparing simulated speculative acceptance against real decoding.",
+  "desc": "XY Pareto frontier plotting p90 interactivity (output tokens per second per user) against total tokens per second per GPU for InferenceX simulated Muse points (c16 through c48), Modelplane simulated Muse at c38 (49,097 tok/s/GPU at 109 tok/s), Modelplane real Muse at c38 (44,806 tok/s/GPU at 80 tok/s), and Modelplane real Ergo at c41 (30,838 tok/s/GPU at 72 tok/s).",
+  "xMin": 40,
+  "xMax": 210,
+  "yMin": 15000,
+  "yMax": 60000,
+  "xLabel": "p90 interactivity (output tokens per second per user)",
+  "yLabel": "Total tokens per second per GPU (input + output)",
+  "xTicks": [
+    { "value": 40, "label": "40" },
+    { "value": 80, "label": "80" },
+    { "value": 120, "label": "120" },
+    { "value": 160, "label": "160" },
+    { "value": 200, "label": "200" }
+  ],
+  "yTicks": [
+    { "value": 20000, "label": "20k" },
+    { "value": 30000, "label": "30k" },
+    { "value": 40000, "label": "40k" },
+    { "value": 50000, "label": "50k" },
+    { "value": 60000, "label": "60k" }
+  ],
+  "series": [
+    {
+      "tone": "default",
+      "dashed": true,
+      "hollow": true,
+      "strokeWidth": 1.6,
+      "r": 4.2,
+      "points": [
+        { "x": 69.5, "y": 56084, "label": "c48", "dy": -10 },
+        { "x": 108.1, "y": 47916, "label": "c38", "dx": 14, "dy": 14 },
+        { "x": 120.9, "y": 42359, "label": "c32", "dx": 14, "dy": -8 },
+        { "x": 137.6, "y": 39341, "label": "c28", "dx": -8, "dy": 16 },
+        { "x": 199.2, "y": 25078, "label": "c16", "dx": 0, "dy": -11 }
+      ]
+    },
+    {
+      "tone": "ochre",
+      "connect": false,
+      "points": [
+        { "x": 109.0, "y": 49097, "r": 5.8, "label": "Modelplane Muse (sim, c38)", "sublabel": "49,097 tok/s · 109 tok/s p90", "dx": -6, "dy": -30, "anchor": "middle" }
+      ]
+    },
+    {
+      "tone": "teal",
+      "connect": false,
+      "points": [
+        { "x": 80.0, "y": 44806, "r": 6.0, "label": "Modelplane Muse (real, c38)", "sublabel": "44,806 tok/s · 80 tok/s p90", "dx": -14, "dy": 18, "anchor": "middle" }
+      ]
+    },
+    {
+      "tone": "accent",
+      "connect": false,
+      "points": [
+        { "x": 72.0, "y": 30838, "r": 6.0, "label": "Modelplane Ergo (real, c41)", "sublabel": "30,838 tok/s · 72 tok/s · 0.5 s TTFT", "dx": 12, "dy": -2, "anchor": "start" }
+      ]
+    }
+  ],
+  "callouts": [
+    {
+      "from": [105.0, 48500],
+      "to": [84.5, 45500],
+      "tone": "accent",
+      "label": "4.05 sim vs ~3.4 real",
+      "dx": -30,
+      "dy": -12,
+      "anchor": "end"
+    }
+  ],
+  "seriesLegend": [
+    { "tone": "default", "dashed": true, "label": "InferenceX published Muse (simulated, 4.05)" },
+    { "tone": "ochre", "label": "Modelplane Muse simulated (4× B300, SGLang)" },
+    { "tone": "teal", "label": "Modelplane Muse real decoding (4× B300, SGLang)" },
+    { "tone": "accent", "label": "Modelplane Ergo real decoding (8× B300, vLLM)" }
+  ],
+  "legendX": 524,
+  "legendY": 134,
+  "legendW": 308,
+  "footer": "One run per setup. ~97% Muse prefix cache separates total from generated tokens (modelplane.ai/blog/muse-and-ergo-on-spot-b300)."
+}

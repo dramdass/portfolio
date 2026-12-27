@@ -1,0 +1,39 @@
+{
+  "kind": "log-bar",
+  "width": 880,
+  "height": 466,
+  "kicker": "Modelplane speech economics · December 2026",
+  "title": "Transcription cost per audio hour: self-hosted L40S versus hosted APIs",
+  "subtitle": "Log scale in US dollars per audio hour. L40S priced at $1.861/h on-demand (g6e.xlarge), list prices as of Dec 10, 2026.",
+  "desc": "Log-scale cost comparison showing one busy L40S at 128 requests in flight costing $0.0019 per audio hour (95x below OpenAI gpt-4o-mini-transcribe at $0.18), $0.022 at one request at a time, compared against Deepgram Nova-3 ($0.26 to $0.31), OpenAI gpt-transcribe ($0.27), Amazon Transcribe batch ($0.36), and OpenAI Whisper ($0.36).",
+  "minValue": 0.001,
+  "maxValue": 1.0,
+  "barLeft": 274,
+  "barWidth": 470,
+  "ticks": [
+    { "value": 0.001, "label": "$0.001" },
+    { "value": 0.01, "label": "$0.01" },
+    { "value": 0.1, "label": "$0.10" },
+    { "value": 1.0, "label": "$1.00" }
+  ],
+  "rows": [
+    { "group": "Self-hosted with Modelplane (1× L40S)", "label": "L40S, 128 requests in flight", "value": 0.0019, "valueLabel": "$0.0019", "highlight": true, "selfHosted": true },
+    { "label": "L40S, 1 request at a time", "value": 0.022, "valueLabel": "$0.022", "selfHosted": true },
+    { "group": "Hosted speech-to-text APIs (list price)", "label": "OpenAI gpt-4o-mini-transcribe", "value": 0.18, "valueLabel": "$0.18" },
+    { "label": "Deepgram Nova-3, English", "value": 0.26, "valueLabel": "$0.26" },
+    { "label": "OpenAI gpt-transcribe", "value": 0.27, "valueLabel": "$0.27" },
+    { "label": "Deepgram Nova-3, multilingual", "value": 0.31, "valueLabel": "$0.31" },
+    { "label": "Amazon Transcribe, batch", "value": 0.36, "valueLabel": "$0.36" },
+    { "label": "OpenAI Whisper", "value": 0.36, "valueLabel": "$0.36" }
+  ],
+  "callout": {
+    "x": 516,
+    "y": 144,
+    "w": 228,
+    "h": 72,
+    "kicker": "Busy GPU vs cheapest API",
+    "headline": "95× lower unit cost",
+    "detail": "$0.0019 vs $0.18 per audio hour"
+  },
+  "footer": "Direct GPU rate excludes idle capacity, cluster overhead, gateway, and extraction model. Source: modelplane.ai/blog/cohere-transcribe-2-day-zero."
+}

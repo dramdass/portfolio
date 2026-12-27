@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="920" height="400" viewBox="0 0 920 400" role="img" aria-labelledby="title desc">
-  <title id="title">VMware: progression from Kubernetes platform to AI Labs portfolio</title>
-  <desc id="desc">Career progression at VMware from AppDefense (2018), Project Pacific (2019 to 2020), VM Service (2020 to 2021), and Project Thunder / VM Operator GPU enablement (2021) to Director of Engineering for AI Labs Americas (2022 to 2024) and Acting Senior Director (2023).</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="420" viewBox="0 0 920 420" role="img" aria-labelledby="title desc">
+  <title id="title">VMware: platform engineering to AI Labs leadership</title>
+  <desc id="desc">Scaled 2018 to 2024 timeline covering platform work across AppDefense and Project Pacific, plus VM Service and Project Thunder GPU enablement. A second track covers Director of Engineering for AI Labs Americas (Mar 2022 to Jul 2024, scaling 15 to 25 engineers) alongside Acting Senior Director (May to Sep 2023).</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
       <path d="M1 1.5L9 5L1 8.5Z" fill="#524e47"/>
@@ -11,50 +11,60 @@
     <marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
       <path d="M1 1.5L9 5L1 8.5Z" fill="#1f5951"/>
     </marker>
+    <marker id="arrow-ochre" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M1 1.5L9 5L1 8.5Z" fill="#8f6b29"/>
+    </marker>
   </defs>
-  <rect x="0.5" y="0.5" width="919" height="399" rx="3" fill="#faf9f6" stroke="#e2ddd2" stroke-width="1"/>
+  <rect x="0.5" y="0.5" width="919" height="419" rx="3" fill="#faf9f6" stroke="#e2ddd2" stroke-width="1"/>
   <text x="32" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600" letter-spacing="0.7" fill="#6d675e">CAREER CHRONOLOGY · MAY 2018 TO JUL 2024</text>
-  <text x="32" y="56" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="19.5" font-weight="650" letter-spacing="-0.3" fill="#171614">VMware: progression from Kubernetes platform to AI Labs portfolio</text>
-  <text x="32" y="76" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="12.2" fill="#524e47">From individual contributor on cluster lifecycle to Director of Engineering scaling AI Labs from 15 to 25.</text>
+  <text x="32" y="56" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="19.5" font-weight="650" letter-spacing="-0.3" fill="#171614">VMware: platform engineering to AI Labs leadership</text>
+  <text x="32" y="76" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="12.2" fill="#524e47">Six-year timeline separating cloud/Kubernetes platform engineering from AI Labs director tenure.</text>
   <line x1="32" y1="91" x2="888" y2="91" stroke="#e2ddd2" stroke-width="1"/>
-  <rect x="32" y="112" width="856" height="112" rx="3.5" fill="#f5f2eb" stroke="#d5cec0" stroke-width="1" stroke-dasharray="4 3"/>
-  <text x="44" y="131" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.2" font-weight="650" letter-spacing="0.75" fill="#6d675e">PHASE 1 · CLOUD SECURITY &amp; KUBERNETES PLATFORM (2018 TO 2021)</text>
-  <rect x="32" y="242" width="856" height="112" rx="3.5" fill="#f3f7f6" stroke="#c4d8d3" stroke-width="1" stroke-dasharray="4 3"/>
-  <text x="44" y="261" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.2" font-weight="650" letter-spacing="0.75" fill="#1f5951">PHASE 2 · AI LABS AMERICAS LEADERSHIP (MAR 2022 TO JUL 2024)</text>
-  <path d="M224.0 175.0L252.0 175.0" fill="none" stroke="#524e47" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <path d="M446.0 175.0L474.0 175.0" fill="none" stroke="#524e47" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <path d="M656.0 175.0L684.0 175.0" fill="none" stroke="#524e47" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <path d="M778.0 208.0L778.0 227.0Q778.0 232.0 773.0 232.0L183.0 232.0Q178.0 232.0 178.0 237.0L178.0 272.0" fill="none" stroke="#1f5951" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-teal)"/>
-  <path d="M308.0 306.0L348.0 306.0" fill="none" stroke="#524e47" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <path d="M622.0 306.0L658.0 306.0" fill="none" stroke="#524e47" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3.5" marker-end="url(#arrow)"/>
-  <rect x="48" y="142" width="176" height="66" rx="3.5" fill="#f3f0e8" stroke="#b5aea0" stroke-width="1.1"/>
-  <text x="136.0" y="164.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="13.2" font-weight="600" fill="#171614">AppDefense</text>
-  <text x="136.0" y="180.6" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.2" fill="#4c4841">May to Dec 2018</text>
-  <text x="136.0" y="195.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.2" fill="#4c4841">Multi-region AWS / Go</text>
-  <rect x="252" y="142" width="194" height="66" rx="3.5" fill="#ffffff" stroke="#c8c1b4" stroke-width="1.1"/>
-  <text x="349.0" y="164.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="13.2" font-weight="600" fill="#171614">Project Pacific</text>
-  <text x="349.0" y="180.6" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.2" fill="#524e47">Jan 2019 to Jun 2020</text>
-  <text x="349.0" y="195.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.2" fill="#524e47">Core K8s / CAPI dev</text>
-  <rect x="474" y="142" width="182" height="66" rx="3.5" fill="#ffffff" stroke="#c8c1b4" stroke-width="1.1"/>
-  <text x="565.0" y="164.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="13.2" font-weight="600" fill="#171614">VM Service</text>
-  <text x="565.0" y="180.6" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.2" fill="#524e47">Jun 2020 to Feb 2021</text>
-  <text x="565.0" y="195.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.2" fill="#524e47">Declarative VM APIs</text>
-  <rect x="684" y="142" width="188" height="66" rx="3.5" fill="#ffffff" stroke="#c8c1b4" stroke-width="1.1"/>
-  <text x="778.0" y="164.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="13.2" font-weight="600" fill="#171614">Project Thunder</text>
-  <text x="778.0" y="180.6" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.2" fill="#524e47">Feb 2021 onward</text>
-  <text x="778.0" y="195.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.2" fill="#524e47">VM Operator · GPUs</text>
-  <rect x="48" y="272" width="260" height="68" rx="3.5" fill="#f2f7f6" stroke="#1f5951" stroke-width="1.35"/>
-  <text x="178.0" y="295.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="13.2" font-weight="600" fill="#171614">Director, AI Labs Americas</text>
-  <text x="178.0" y="311.6" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.2" fill="#1c4741">Mar 2022 to Jul 2024</text>
-  <text x="178.0" y="326.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.2" fill="#1c4741">Grew team 15 → 25 engineers</text>
-  <rect x="348" y="272" width="274" height="68" rx="3.5" fill="#ffffff" stroke="#c8c1b4" stroke-width="1.1"/>
-  <text x="485.0" y="295.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="13.2" font-weight="600" fill="#171614">Technical program tracks</text>
-  <text x="485.0" y="311.6" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.2" fill="#524e47">Project Trinidad (eBPF) · Keswick</text>
-  <text x="485.0" y="326.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.2" fill="#524e47">RAG &amp; fine-tuned code assistants</text>
-  <rect x="658" y="272" width="214" height="68" rx="3.5" fill="#fbf8f1" stroke="#8f6b29" stroke-width="1.25"/>
-  <text x="765.0" y="295.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="13.2" font-weight="600" fill="#171614">Acting Senior Director</text>
-  <text x="765.0" y="311.6" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.2" fill="#5c461f">May to Sep 2023</text>
-  <text x="765.0" y="326.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.2" fill="#5c461f">Concurrent org scope</text>
-  <line x1="32" y1="363" x2="888" y2="363" stroke="#e2ddd2" stroke-width="1"/>
-  <text x="32" y="379" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11" fill="#6d675e">Grounded in public VMware announcements, open-source repositories, published patent applications, and career history.</text>
+  <line x1="168.0" y1="120.0" x2="168.0" y2="362.0" stroke="#e2ddd2" stroke-width="1"/>
+  <text x="168.0" y="114.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" font-weight="600" fill="#6d675e">2018</text>
+  <line x1="274.4" y1="120.0" x2="274.4" y2="362.0" stroke="#e2ddd2" stroke-width="1"/>
+  <text x="274.4" y="114.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" font-weight="600" fill="#6d675e">2019</text>
+  <line x1="380.7" y1="120.0" x2="380.7" y2="362.0" stroke="#e2ddd2" stroke-width="1"/>
+  <text x="380.7" y="114.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" font-weight="600" fill="#6d675e">2020</text>
+  <line x1="487.1" y1="120.0" x2="487.1" y2="362.0" stroke="#e2ddd2" stroke-width="1"/>
+  <text x="487.1" y="114.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" font-weight="600" fill="#6d675e">2021</text>
+  <line x1="593.5" y1="120.0" x2="593.5" y2="362.0" stroke="#e2ddd2" stroke-width="1"/>
+  <text x="593.5" y="114.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" font-weight="600" fill="#6d675e">2022</text>
+  <line x1="699.9" y1="120.0" x2="699.9" y2="362.0" stroke="#e2ddd2" stroke-width="1"/>
+  <text x="699.9" y="114.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" font-weight="600" fill="#6d675e">2023</text>
+  <line x1="806.2" y1="120.0" x2="806.2" y2="362.0" stroke="#e2ddd2" stroke-width="1"/>
+  <text x="806.2" y="114.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" font-weight="600" fill="#6d675e">2024</text>
+  <rect x="32" y="128.0" width="856" height="74.0" rx="2" fill="#f4f2ec" opacity="0.7"/>
+  <text x="42" y="161.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="12.2" font-weight="650" fill="#171614">Platform IC / Lead</text>
+  <text x="42" y="177.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#6d675e">AWS · K8s · GPUs</text>
+  <rect x="197.8" y="142.0" width="76.6" height="46.0" rx="3" fill="#f3f0e8" stroke="#b5aea0" stroke-width="1.1"/>
+  <text x="204.8" y="162.5" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="10.4" font-weight="650" fill="#171614">AppDefense</text>
+  <text x="204.8" y="177.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="10" fill="#4c4841">AWS / Go</text>
+  <rect x="279.7" y="142.0" width="152.1" height="46.0" rx="3" fill="#ffffff" stroke="#c8c1b4" stroke-width="1.1"/>
+  <text x="286.7" y="162.5" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.4" font-weight="650" fill="#171614">Project Pacific</text>
+  <text x="286.7" y="177.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="10" fill="#524e47">Core K8s / CAPI lead</text>
+  <rect x="436.1" y="142.0" width="68.1" height="46.0" rx="3" fill="#ffffff" stroke="#c8c1b4" stroke-width="1.1"/>
+  <text x="443.1" y="162.5" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.4" font-weight="650" fill="#171614">VM Svc</text>
+  <text x="443.1" y="177.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="10" fill="#524e47">VM APIs</text>
+  <rect x="508.4" y="142.0" width="101.1" height="46.0" rx="3" fill="#fbf8f1" stroke="#8f6b29" stroke-width="1.25"/>
+  <text x="515.4" y="162.5" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.4" font-weight="650" fill="#171614">Thunder</text>
+  <text x="515.4" y="177.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="10" fill="#5c461f">VM Op · GPUs</text>
+  <text x="42" y="245.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="12.2" font-weight="650" fill="#171614">AI Labs Leadership</text>
+  <text x="42" y="261.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#6d675e">Americas · 15 → 25</text>
+  <rect x="614.8" y="212.0" width="250.0" height="44.0" rx="3" fill="#f2f7f6" stroke="#1f5951" stroke-width="1.35"/>
+  <text x="621.8" y="231.5" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.4" font-weight="650" fill="#171614">Director, AI Labs Americas</text>
+  <text x="621.8" y="246.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="10" fill="#1c4741">Grew team 15 → 25 · strategy &amp; delivery</text>
+  <rect x="735.0" y="262.0" width="44.7" height="24.0" rx="3" fill="#fdf6f3" stroke="#b0461e" stroke-width="1.45" stroke-dasharray="4 3"/>
+  <text x="727.0" y="278.0" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#753117">Acting Sr Director (May to Sep 2023)</text>
+  <rect x="32" y="296.0" width="856" height="68.0" rx="2" fill="#f4f2ec" opacity="0.7"/>
+  <text x="42" y="326.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="12.2" font-weight="650" fill="#171614">AI Labs Programs</text>
+  <text x="42" y="342.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#6d675e">xLabs &amp; Private AI</text>
+  <rect x="614.8" y="308.0" width="110.6" height="44.0" rx="3" fill="#fdf6f3" stroke="#b0461e" stroke-width="1.45"/>
+  <text x="621.8" y="327.5" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.4" font-weight="650" fill="#171614">Trinidad</text>
+  <text x="621.8" y="342.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="10" fill="#753117">eBPF · patents</text>
+  <rect x="731.8" y="308.0" width="133.0" height="44.0" rx="3" fill="#fbf8f1" stroke="#8f6b29" stroke-width="1.25"/>
+  <text x="738.8" y="327.5" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.4" font-weight="650" fill="#171614">Keswick &amp; Private AI</text>
+  <text x="738.8" y="342.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="10" fill="#5c461f">Edge · RAG · code</text>
+  <line x1="32" y1="383" x2="888" y2="383" stroke="#e2ddd2" stroke-width="1"/>
+  <text x="32" y="399" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11" fill="#6d675e">Public VMware announcements (Pacific 2019, Tanzu GPUs 2021, Keswick 2023), open-source repos, patents, and career record.</text>
 </svg>

@@ -1,32 +1,89 @@
 {
-  "kind": "decision-chart",
-  "width": 880,
-  "height": 360,
-  "kicker": "Measured spam classification · December 2026",
-  "title": "Accuracy and estimated cost per 1,000 decisions",
-  "subtitle": "Balanced 600-item UCI SMS spam sample · 5-predicate rows include all five calls.",
-  "desc": "OTel with five predicates scored 97.7% accuracy at an estimated $0.059 per 1,000 decisions versus 98.0% at $1.521 for Opus, up from 89.2% at $0.016 for one broad prompt.",
-  "maxCost": 1.65,
-  "rows": [
+  "kind": "scatter-panels",
+  "width": 900,
+  "height": 430,
+  "kicker": "Modelplane decision benchmark · December 2026",
+  "title": "Decision models versus general LLMs: accuracy and log cost across two tasks",
+  "subtitle": "Arrows trace moving from one broad question (open circle) to five parallel checks (filled circle) on balanced N=600 samples.",
+  "desc": "Two-panel accuracy versus log-cost scatter plot comparing OTel Decision 26B, MiMo-V2.6-Flash, and Claude Opus 5.5 on UCI SMS spam and Civil Comments toxicity. On spam, five checks raise OTel from 89.2% ($0.016) to 97.7% ($0.059), matching Opus 5-check accuracy (98.0% at $1.521). On toxicity, a broad 5-check OR drops OTel from 74.0% ($0.011) to 67.5% ($0.056) and MiMo from 76.3% ($0.014) to 63.2% ($0.064).",
+  "minCost": 0.005,
+  "maxCost": 3.0,
+  "minAcc": 55,
+  "maxAcc": 102,
+  "xLabel": "Estimated $ per 1,000 decisions (log scale)",
+  "xTicks": [
+    { "value": 0.01, "label": "$0.01" },
+    { "value": 0.1, "label": "$0.10" },
+    { "value": 1.0, "label": "$1.00" }
+  ],
+  "yTicks": [60, 70, 80, 90, 100],
+  "panels": [
     {
-      "label": "OTel, broad prompt",
-      "accuracy": 89.2,
-      "cost": 0.016,
-      "costLabel": "$0.016"
+      "title": "UCI SMS spam (five checks help)",
+      "subtitle": "Explicit promotional cues paired with nonpersonal check",
+      "pairs": [
+        {
+          "tone": "teal",
+          "one": { "acc": 89.2, "cost": 0.016 },
+          "five": { "acc": 97.7, "cost": 0.059 },
+          "label": "OTel 97.7% ($0.059)",
+          "dx": -8,
+          "dy": -10,
+          "anchor": "end"
+        },
+        {
+          "tone": "ochre",
+          "one": { "acc": 93.8, "cost": 0.008 },
+          "five": { "acc": 97.0, "cost": 0.048 },
+          "label": "MiMo 97.0%",
+          "dx": 8,
+          "dy": 14,
+          "anchor": "start"
+        },
+        {
+          "tone": "accent",
+          "one": { "acc": 96.0, "cost": 0.467 },
+          "five": { "acc": 98.0, "cost": 1.521 },
+          "label": "Opus 98.0% ($1.52)",
+          "dx": -8,
+          "dy": -10,
+          "anchor": "end"
+        }
+      ]
     },
     {
-      "label": "OTel, 5 predicates",
-      "accuracy": 97.7,
-      "cost": 0.059,
-      "costLabel": "$0.059",
-      "winner": true
-    },
-    {
-      "label": "Opus, 5 predicates",
-      "accuracy": 98.0,
-      "cost": 1.521,
-      "costLabel": "$1.521"
+      "title": "Civil Comments toxicity (broad OR hurts)",
+      "subtitle": "One over-triggering hostility predicate added 123 clean false positives",
+      "pairs": [
+        {
+          "tone": "teal",
+          "one": { "acc": 74.0, "cost": 0.011 },
+          "five": { "acc": 67.5, "cost": 0.056 },
+          "label": "OTel 74.0% → 67.5%",
+          "dx": 8,
+          "dy": 4,
+          "anchor": "start"
+        },
+        {
+          "tone": "ochre",
+          "one": { "acc": 76.3, "cost": 0.014 },
+          "five": { "acc": 63.2, "cost": 0.064 },
+          "label": "MiMo 76.3% → 63.2%",
+          "dx": 8,
+          "dy": 4,
+          "anchor": "start"
+        },
+        {
+          "tone": "accent",
+          "one": { "acc": 75.3, "cost": 0.935 },
+          "five": { "acc": 75.8, "cost": 1.915 },
+          "label": "Opus 75.8% ($1.92)",
+          "dx": -6,
+          "dy": -11,
+          "anchor": "end"
+        }
+      ]
     }
   ],
-  "footer": "GPU cost ($1.861/h on one L40S) assumes fully queued throughput. Low arrival rates reduce that advantage."
+  "footer": "Local GPU cost ($1.861/h L40S) assumes saturated throughput across all five calls. Source: modelplane.ai/blog/decision-models-on-modelplane."
 }

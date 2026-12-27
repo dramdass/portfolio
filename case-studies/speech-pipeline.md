@@ -24,6 +24,14 @@ The experiment has three different evidence boundaries: multilingual transcripti
 
 *The two-model workflow is a demonstration rather than a production claims system. The parity and direct-throughput tests use different measurement boundaries.* [Diagram spec](../diagrams/specs/speech-pipeline.json).
 
+## Measured results
+
+![Cohere Transcribe 2 throughput versus p95 latency on one L40S](../diagrams/speech-throughput-results.svg)
+
+![Transcription cost per audio hour on one L40S versus hosted APIs](../diagrams/speech-cost-results.svg)
+
+*Direct-GPU scaling sweep and log-scale unit cost from the Modelplane Transcribe 2 benchmark; excludes idle GPU time, gateway, and extraction model.* [Throughput spec](../diagrams/specs/speech-throughput-results.json) · [Cost spec](../diagrams/specs/speech-cost-results.json).
+
 ## Sources
 
 - [Transcribe 2 deployment and benchmark](https://modelplane.ai/blog/cohere-transcribe-2-day-zero)

@@ -1,0 +1,84 @@
+{
+  "kind": "eval-panels",
+  "width": 900,
+  "height": 440,
+  "kicker": "Upbound Part 3 benchmark · October 2026",
+  "title": "Build-security agent: local stage passes and gateway timeout isolation",
+  "subtitle": "Deterministic artifact checks on pinned Go repos (left) separated from 60-second proxy idle aborts (right).",
+  "desc": "Two-panel chart showing local remediation pass counts across MiMo, Qwen3.8, and Sonnet 4.5 for Scan (14/15, 15/15, 15/15), Plan (12/12, 9/12, 12/12), Fix (11/12, 9/12, 8/12), and all three repeats passed (11/13, 9/13, 11/13), alongside gateway replay results showing Qwen completing 4/11 at a 60 s idle timeout versus 5/5 after raising idle limits to 30 minutes.",
+  "leftPanel": {
+    "title": "Local remediation stages (latest round)",
+    "subtitle": "Pinned Go modules and frozen Grype vulnerability database",
+    "models": [
+      { "label": "MiMo-V2.6-Flash (2× RTX PRO 6000)", "tone": "teal" },
+      { "label": "Qwen3.8 (1× L40S FP8)", "tone": "ochre" },
+      { "label": "Sonnet 4.5 (hosted API)", "tone": "default" }
+    ],
+    "stages": [
+      {
+        "label": "Scan",
+        "denomLabel": "out of 15",
+        "values": [
+          { "passed": 14, "total": 15 },
+          { "passed": 15, "total": 15 },
+          { "passed": 15, "total": 15 }
+        ]
+      },
+      {
+        "label": "Plan",
+        "denomLabel": "out of 12",
+        "values": [
+          { "passed": 12, "total": 12 },
+          { "passed": 9, "total": 12 },
+          { "passed": 12, "total": 12 }
+        ]
+      },
+      {
+        "label": "Fix",
+        "denomLabel": "out of 12",
+        "values": [
+          { "passed": 11, "total": 12 },
+          { "passed": 9, "total": 12 },
+          { "passed": 8, "total": 12 }
+        ]
+      },
+      {
+        "label": "All 3 repeats",
+        "denomLabel": "out of 13 cases",
+        "values": [
+          { "passed": 11, "total": 13 },
+          { "passed": 9, "total": 13 },
+          { "passed": 11, "total": 13 }
+        ]
+      }
+    ]
+  },
+  "rightPanel": {
+    "title": "Gateway idle-timeout replay",
+    "subtitle": "Slow reasoning hit silent 60 s load-balancer cutoffs",
+    "bars": [
+      {
+        "label": "MiMo · 60 s idle limit",
+        "passed": 3,
+        "total": 3,
+        "tone": "teal",
+        "note": "Completed under 60 s cutoff"
+      },
+      {
+        "label": "Qwen3.8 · 60 s idle limit",
+        "passed": 4,
+        "total": 11,
+        "tone": "accent",
+        "note": "7 aborts cut off at exactly 60 s"
+      },
+      {
+        "label": "Qwen3.8 · 30 m idle limit",
+        "passed": 5,
+        "total": 5,
+        "tone": "teal",
+        "note": "Recovered after raising upstream load-balancer limits"
+      }
+    ]
+  },
+  "footer": "Small fixture denominators diagnose harness and timeout failure shapes without estimating fleet security coverage."
+}

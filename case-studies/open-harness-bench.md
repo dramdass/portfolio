@@ -55,6 +55,10 @@ and [4B recorded actions](https://github.com/OutcomeRouter/open/blob/b1554fa24da
 The filter alone did not recover the larger checkpoint. Neither did resetting
 context alone. The combined change did.
 
+![Open Harness Bench 2x2 interaction probe and 18-episode upgrade study](../diagrams/harness-interaction-results.svg)
+
+*Simulated 2×2 context-and-filter interaction matrix alongside the 18-episode held-out upgrade comparison.* [Chart spec](../diagrams/specs/harness-interaction-results.json).
+
 A separate held-out upgrade study compares 18 episodes per arm. The
 unchanged 4B upgrade completed six, while retaining the 1.7B checkpoint
 completed all 18. A state-aware action filter restored the 4B checkpoint to

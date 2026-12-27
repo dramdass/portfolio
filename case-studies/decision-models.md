@@ -32,9 +32,9 @@ A deployment would tune error costs and thresholds against its real base rate, r
 
 ## Measured results
 
-![Balanced spam benchmark accuracy and estimated fully queued decision cost; cost is workload dependent.](../diagrams/decision-results.svg)
+![Decision models versus general LLMs: accuracy and log cost across SMS spam and toxicity](../diagrams/decision-results.svg)
 
-*Balanced spam benchmark accuracy and estimated fully queued decision cost; cost is workload dependent.*
+*Accuracy versus estimated log cost per 1,000 decisions across balanced N=600 SMS spam and Civil Comments toxicity samples; local GPU cost assumes saturated throughput.* [Chart spec](../diagrams/specs/decision-results.json).
 
 ## Sources
 

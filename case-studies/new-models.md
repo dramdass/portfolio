@@ -24,6 +24,12 @@ The common gateway demo tested serving, streaming and tool calls. The separate b
 
 *The dashboard and benchmark use distinct data paths. Simulated accepted-draft throughput must not be conflated with actual generated-token throughput.* [Diagram spec](../diagrams/specs/new-models.json).
 
+## Measured results
+
+![Muse Spark Open and Ergo throughput per GPU versus p90 interactivity](../diagrams/muse-pareto-results.svg)
+
+*AgentX Pareto comparison separating simulated speculative decoding (4.05 accepted) from real decoding (~3.4 accepted) on Spot B300s.* [Chart spec](../diagrams/specs/muse-pareto-results.json).
+
 ## Sources
 
 - [Muse and Ergo experiment, including manifests and raw exports](https://modelplane.ai/blog/muse-and-ergo-on-spot-b300)

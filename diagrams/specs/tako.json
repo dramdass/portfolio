@@ -1,139 +1,62 @@
 {
-  "kind": "diagram",
-  "width": 920,
-  "height": 390,
-  "kicker": "Historical summary · Jul 2024 to Jan 2026",
-  "title": "Tako: four successive product capabilities",
-  "subtitle": "Built in sequence over a shared structured data foundation, each with its own evaluation boundary.",
-  "desc": "Tako built a real-time search API (10M+ queries at peak under a 99.9% SLA), a semantic search agent, a business analyst agent, and an always-on monitoring agent over a shared structured data foundation.",
-  "zones": [
-    {
-      "id": "z-seq",
-      "x": 32,
-      "y": 112,
-      "w": 856,
-      "h": 134,
-      "label": "Sequential capability buildout",
-      "tone": "slate"
-    }
-  ],
-  "nodes": [
-    {
-      "id": "data",
-      "x": 46,
-      "y": 148,
-      "w": 142,
-      "h": 76,
-      "tone": "input",
-      "title": "Data foundation",
-      "lines": [
-        "Structured schemas",
-        "& provenance"
-      ]
-    },
-    {
-      "id": "api",
-      "x": 210,
-      "y": 148,
-      "w": 158,
-      "h": 76,
-      "tone": "boundary",
-      "title": "1. Real-time API",
-      "lines": [
-        "Optimized LLM path",
-        "<1 s p90 target"
-      ]
-    },
-    {
-      "id": "sem",
-      "x": 390,
-      "y": 148,
-      "w": 156,
-      "h": 76,
-      "tone": "process",
-      "title": "2. Semantic search",
-      "lines": [
-        "Classifiers +",
-        "OpenSearch graph"
-      ]
-    },
-    {
-      "id": "ana",
-      "x": 568,
-      "y": 148,
-      "w": 148,
-      "h": 76,
-      "tone": "process",
-      "title": "3. Analyst agent",
-      "lines": [
-        "Warehouse JIT",
-        "code execution"
-      ]
-    },
-    {
-      "id": "pro",
-      "x": 738,
-      "y": 148,
-      "w": 136,
-      "h": 76,
-      "tone": "process",
-      "title": "4. Always-on",
-      "lines": [
-        "Always-on",
-        "monitoring"
-      ]
-    },
+  "kind": "stack",
+  "width": 900,
+  "height": 488,
+  "kicker": "Historical product strata · Jul 2024 to Jan 2026",
+  "title": "Tako: four product layers over a shared structured data foundation",
+  "subtitle": "Built in sequence from synchronous search up to always-on monitoring, with an independent evaluation bar per layer.",
+  "desc": "Layered product stack built at Tako: customer integrations at 10M+ peak queries and 99.9% API uptime sit over four product strata (always-on monitoring agent, warehouse code-execution analyst, OpenSearch semantic search agent, and sub-second natural-language search API) grounded on a shared structured data foundation.",
+  "stackX": 32,
+  "stackW": 836,
+  "startY": 108,
+  "layerGap": 8,
+  "layers": [
     {
       "id": "cust",
-      "x": 156,
-      "y": 276,
-      "w": 608,
-      "h": 64,
-      "tone": "output",
-      "title": "Customer integrations · 10M+ queries at peak · 99.9% API uptime SLA",
-      "lines": [
-        "Served across two production customer integrations during peak traffic"
-      ]
+      "title": "Customer integrations · 10M+ peak queries across two integrations",
+      "rightNote": "99.9% API uptime SLA",
+      "h": 44,
+      "tone": "output"
+    },
+    {
+      "id": "l4",
+      "title": "4. Always-on monitoring agent",
+      "detail": "Event checks, dedupe, freshness & interruption policy",
+      "rightNote": "Usage metrics private",
+      "h": 48,
+      "tone": "process"
+    },
+    {
+      "id": "l3",
+      "title": "3. Business analyst agent",
+      "detail": "Just-in-time sandboxed code execution against warehouse tables",
+      "rightNote": "<5 s p90 · reproducible code",
+      "h": 48,
+      "tone": "check"
+    },
+    {
+      "id": "l2",
+      "title": "2. Semantic search agent",
+      "detail": "Classifier routing over an OpenSearch semantic knowledge graph",
+      "rightNote": "nDCG · pass@k · side-by-side",
+      "h": 48,
+      "tone": "check"
+    },
+    {
+      "id": "l1",
+      "title": "1. Real-time search API",
+      "detail": "Synchronous natural-language search with optimized LLM calls",
+      "rightNote": "<1 s p90 · 1,000 ms cutoff",
+      "h": 48,
+      "tone": "boundary"
+    },
+    {
+      "id": "base",
+      "title": "Shared structured data foundation",
+      "detail": "Curated entities, metric definitions, aligned time series & source provenance",
+      "h": 48,
+      "tone": "input"
     }
   ],
-  "edges": [
-    {
-      "from": "data",
-      "to": "api",
-      "fromSide": "r",
-      "toSide": "l"
-    },
-    {
-      "from": "api",
-      "to": "sem",
-      "fromSide": "r",
-      "toSide": "l"
-    },
-    {
-      "from": "sem",
-      "to": "ana",
-      "fromSide": "r",
-      "toSide": "l"
-    },
-    {
-      "from": "ana",
-      "to": "pro",
-      "fromSide": "r",
-      "toSide": "l"
-    },
-    {
-      "from": "api",
-      "to": "cust",
-      "fromSide": "b",
-      "toSide": "t",
-      "toOffset": -171,
-      "tone": "teal",
-      "label": "served integrations",
-      "labelPos": [
-        358,
-        258
-      ]
-    }
-  ],
-  "footer": "Each layer has its own evaluation boundary across latency SLA, retrieval nDCG, reproducible code, and alert policy."
+  "footer": "Historical summary across Jul 2024 to Jan 2026. Exact query aggregation window, per-layer attribution, and internal traces remain private."
 }

@@ -1,151 +1,109 @@
 {
   "kind": "diagram",
-  "width": 920,
-  "height": 390,
+  "width": 900,
+  "height": 400,
   "kicker": "Published research · 2024 preprint / AAAI SEAS 2025",
-  "title": "PickLLM: learning a per-session model-selection policy",
-  "subtitle": "Treats model routing as an online action problem updated from weighted quality, latency, and cost.",
-  "desc": "Application requests enter a stateless selection policy (gradient automaton or epsilon-greedy Q-learning) that picks from a four-model pool. Independent observations of quality, latency, and cost compute a normalized reward that updates the policy within the session.",
+  "title": "PickLLM: closed-loop per-session model selection",
+  "subtitle": "Models LLM routing as an online bandit updated from weighted quality, latency, and cost observations.",
+  "desc": "Curved feedback control loop where application requests enter a stateless selection policy (gradient automaton or epsilon-greedy Q-learning) choosing from a four-model pool to return a response, while independent observations of quality, latency, and cost compute a weighted reward that loops back to update within-session action probabilities.",
   "nodes": [
     {
       "id": "req",
       "x": 32,
-      "y": 142,
-      "w": 152,
-      "h": 72,
+      "y": 140,
+      "w": 144,
+      "h": 68,
+      "rx": 18,
       "tone": "input",
       "title": "App request",
-      "lines": [
-        "State +",
-        "constraints"
-      ]
+      "lines": ["Query state +", "user weights"]
     },
     {
       "id": "pol",
-      "x": 214,
-      "y": 142,
-      "w": 202,
-      "h": 72,
+      "x": 230,
+      "y": 134,
+      "w": 196,
+      "h": 80,
       "tone": "boundary",
       "title": "Selection policy",
-      "lines": [
-        "Gradient automaton or",
-        "ε-greedy Q-learning"
-      ]
+      "lines": ["Gradient automaton or", "ε-greedy Q-learning"]
     },
     {
       "id": "pool",
-      "x": 448,
-      "y": 142,
-      "w": 184,
-      "h": 72,
+      "x": 476,
+      "y": 134,
+      "w": 182,
+      "h": 80,
       "tone": "process",
       "title": "Model pool",
-      "lines": [
-        "4 candidate LLMs",
-        "(e.g. Llama2, Mixtral)"
-      ]
+      "lines": ["4 candidate LLMs", "(e.g. Llama2, Mixtral)"]
     },
     {
       "id": "resp",
-      "x": 664,
-      "y": 142,
-      "w": 224,
-      "h": 72,
+      "x": 706,
+      "y": 140,
+      "w": 162,
+      "h": 68,
+      "rx": 18,
       "tone": "output",
       "title": "Selected response",
-      "lines": [
-        "Returned to caller"
-      ]
+      "lines": ["Returned to caller"]
     },
     {
       "id": "obs",
-      "x": 664,
-      "y": 260,
-      "w": 224,
-      "h": 70,
+      "x": 650,
+      "y": 268,
+      "w": 200,
+      "h": 68,
       "tone": "check",
       "title": "Independent metrics",
-      "lines": [
-        "Quality · latency · cost"
-      ]
+      "lines": ["Measured quality,", "latency & token cost"]
     },
     {
       "id": "rew",
-      "x": 448,
-      "y": 260,
-      "w": 184,
-      "h": 70,
+      "x": 392,
+      "y": 268,
+      "w": 206,
+      "h": 68,
       "tone": "process",
       "title": "Weighted reward",
-      "lines": [
-        "Normalized to user",
-        "preference weights"
-      ]
+      "lines": ["Normalized to active", "cost / latency / quality"]
     },
     {
       "id": "upd",
-      "x": 214,
-      "y": 260,
-      "w": 202,
-      "h": 70,
+      "x": 146,
+      "y": 268,
+      "w": 196,
+      "h": 68,
       "tone": "output",
-      "title": "Within-session update",
-      "lines": [
-        "Shift action probabilities",
-        "toward target trade-off"
-      ]
+      "title": "Session policy update",
+      "lines": ["Shift action probabilities", "toward target trade-off"]
     }
   ],
   "edges": [
-    {
-      "from": "req",
-      "to": "pol",
-      "fromSide": "r",
-      "toSide": "l"
-    },
-    {
-      "from": "pol",
-      "to": "pool",
-      "fromSide": "r",
-      "toSide": "l"
-    },
-    {
-      "from": "pool",
-      "to": "resp",
-      "fromSide": "r",
-      "toSide": "l",
-      "tone": "teal"
-    },
+    { "from": "req", "to": "pol", "fromSide": "r", "toSide": "l" },
+    { "from": "pol", "to": "pool", "fromSide": "r", "toSide": "l", "label": "pick", "labelPos": [451, 174] },
+    { "from": "pool", "to": "resp", "fromSide": "r", "toSide": "l", "tone": "teal" },
     {
       "from": "resp",
       "to": "obs",
       "fromSide": "b",
-      "toSide": "t"
+      "toSide": "t",
+      "curve": [[816, 240]],
+      "label": "observe",
+      "labelPos": [806, 238]
     },
-    {
-      "from": "obs",
-      "to": "rew",
-      "fromSide": "l",
-      "toSide": "r"
-    },
-    {
-      "from": "rew",
-      "to": "upd",
-      "fromSide": "l",
-      "toSide": "r"
-    },
+    { "from": "obs", "to": "rew", "fromSide": "l", "toSide": "r" },
+    { "from": "rew", "to": "upd", "fromSide": "l", "toSide": "r" },
     {
       "from": "upd",
       "to": "pol",
       "fromSide": "t",
       "toSide": "b",
+      "curve": [[244, 242]],
       "tone": "accent",
       "label": "adapt",
-      "labelPos": [
-        315,
-        237
-      ]
+      "labelPos": [278, 240]
     }
   ],
   "footer": "Stateless per-session routing with fixed model weights. Observed 52% latency and ~60% cost drops depend on pool and weights."

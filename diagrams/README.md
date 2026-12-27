@@ -4,7 +4,7 @@ Each figure marks whether it documents a published system, a historical architec
 
 Stone and white boxes show inputs and components. Terracotta and ochre borders mark checks, gates, and policy layers. Teal marks outputs and measured results.
 
-All 30 SVGs render deterministically from JSON specs in [specs/](specs/) via [scripts/render_diagrams.py](../scripts/render_diagrams.py).
+All 35 SVGs render deterministically from JSON specs in [specs/](specs/) via [scripts/render_diagrams.py](../scripts/render_diagrams.py), spanning swimlane schematics, layered stacks, latency waterfalls, curved control loops, Gantt timelines, XY Pareto plots, log-cost charts, and interaction heatmaps.
 
 | Diagram | Evidence scope | Engineering note | Spec |
 |---|---|---|---|
@@ -38,6 +38,11 @@ All 30 SVGs render deterministically from JSON specs in [specs/](specs/) via [sc
 
 ## Experiment charts
 
-- [Capacity at service targets](capacity-results.svg) ([JSON](specs/capacity-results.json)): passing session count and GPU economics.
-- [Cold launch vs checkpoint restoration](cold-start-results.svg) ([JSON](specs/cold-start-results.json)): measured readiness time.
-- [Decision-model accuracy and cost](decision-results.svg) ([JSON](specs/decision-results.json)): balanced sample and workload-dependent estimates.
+- [Capacity at service targets](capacity-results.svg) ([JSON](specs/capacity-results.json)): passing session counts and GPU economics with limiting bottlenecks across serving recipes.
+- [Cold launch vs checkpoint restoration](cold-start-results.svg) ([JSON](specs/cold-start-results.json)): cold readiness breakdown against three checkpoint restore runs.
+- [Decision-model accuracy and cost](decision-results.svg) ([JSON](specs/decision-results.json)): two-panel accuracy versus log-cost scatter across UCI SMS spam and Civil Comments toxicity.
+- [Muse and Ergo Pareto frontier](muse-pareto-results.svg) ([JSON](specs/muse-pareto-results.json)): B300 AgentX throughput versus p90 interactivity comparing simulated speculative decoding against real decoding.
+- [Speech throughput versus latency](speech-throughput-results.svg) ([JSON](specs/speech-throughput-results.json)): direct-GPU scaling curve for Cohere Transcribe 2 across 1 to 256 requests in flight on one L40S.
+- [Speech cost per audio hour](speech-cost-results.svg) ([JSON](specs/speech-cost-results.json)): log-scale unit cost comparing one self-hosted L40S against hosted transcription APIs.
+- [Build-security stages and timeout replay](build-security-results.svg) ([JSON](specs/build-security-results.json)): local remediation stage passes paired with 60-second versus 30-minute gateway idle replay.
+- [Open Harness Bench interaction heatmap](harness-interaction-results.svg) ([JSON](specs/harness-interaction-results.json)): 2×2 context-and-filter interaction matrix alongside the 18-episode upgrade comparison.

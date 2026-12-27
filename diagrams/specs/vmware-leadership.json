@@ -1,173 +1,112 @@
 {
-  "kind": "diagram",
+  "kind": "timeline",
   "width": 920,
-  "height": 400,
+  "height": 420,
   "kicker": "Career chronology · May 2018 to Jul 2024",
-  "title": "VMware: progression from Kubernetes platform to AI Labs portfolio",
-  "subtitle": "From individual contributor on cluster lifecycle to Director of Engineering scaling AI Labs from 15 to 25.",
-  "desc": "Career progression at VMware from AppDefense (2018), Project Pacific (2019 to 2020), VM Service (2020 to 2021), and Project Thunder / VM Operator GPU enablement (2021) to Director of Engineering for AI Labs Americas (2022 to 2024) and Acting Senior Director (2023).",
-  "zones": [
+  "title": "VMware: platform engineering to AI Labs leadership",
+  "subtitle": "Six-year timeline separating cloud/Kubernetes platform engineering from AI Labs director tenure.",
+  "desc": "Scaled 2018 to 2024 timeline covering platform work across AppDefense and Project Pacific, plus VM Service and Project Thunder GPU enablement. A second track covers Director of Engineering for AI Labs Americas (Mar 2022 to Jul 2024, scaling 15 to 25 engineers) alongside Acting Senior Director (May to Sep 2023).",
+  "axisLeft": 168,
+  "axisRight": 886,
+  "minYear": 2018.0,
+  "maxYear": 2024.75,
+  "ticks": [2018, 2019, 2020, 2021, 2022, 2023, 2024],
+  "tracks": [
     {
-      "id": "z-p1",
-      "x": 32,
-      "y": 112,
-      "w": 856,
-      "h": 112,
-      "label": "Phase 1 · Cloud security & Kubernetes platform (2018 to 2021)",
-      "tone": "slate"
-    },
-    {
-      "id": "z-p2",
-      "x": 32,
-      "y": 242,
-      "w": 856,
-      "h": 112,
-      "label": "Phase 2 · AI Labs Americas leadership (Mar 2022 to Jul 2024)",
-      "tone": "teal"
-    }
-  ],
-  "nodes": [
-    {
-      "id": "ad",
-      "x": 48,
-      "y": 142,
-      "w": 176,
-      "h": 66,
-      "tone": "input",
-      "title": "AppDefense",
-      "lines": [
-        "May to Dec 2018",
-        "Multi-region AWS / Go"
+      "label": "Platform IC / Lead",
+      "sublabel": "AWS · K8s · GPUs",
+      "height": 74,
+      "items": [
+        {
+          "title": "AppDefense",
+          "titleSize": 10.4,
+          "detail": "AWS / Go",
+          "start": 2018.28,
+          "end": 2019.0,
+          "tone": "input",
+          "yOffset": 14,
+          "h": 46
+        },
+        {
+          "title": "Project Pacific",
+          "detail": "Core K8s / CAPI lead",
+          "start": 2019.05,
+          "end": 2020.48,
+          "tone": "process",
+          "yOffset": 14,
+          "h": 46
+        },
+        {
+          "title": "VM Svc",
+          "detail": "VM APIs",
+          "start": 2020.52,
+          "end": 2021.16,
+          "tone": "process",
+          "yOffset": 14,
+          "h": 46
+        },
+        {
+          "title": "Thunder",
+          "detail": "VM Op · GPUs",
+          "start": 2021.2,
+          "end": 2022.15,
+          "tone": "check",
+          "yOffset": 14,
+          "h": 46
+        }
       ]
     },
     {
-      "id": "pac",
-      "x": 252,
-      "y": 142,
-      "w": 194,
-      "h": 66,
-      "tone": "process",
-      "title": "Project Pacific",
-      "lines": [
-        "Jan 2019 to Jun 2020",
-        "Core K8s / CAPI dev"
+      "label": "AI Labs Leadership",
+      "sublabel": "Americas · 15 → 25",
+      "height": 94,
+      "items": [
+        {
+          "title": "Director, AI Labs Americas",
+          "detail": "Grew team 15 → 25 · strategy & delivery",
+          "start": 2022.2,
+          "end": 2024.55,
+          "tone": "output",
+          "yOffset": 10,
+          "h": 44
+        },
+        {
+          "title": "Acting Sr Director (May to Sep 2023)",
+          "start": 2023.33,
+          "end": 2023.75,
+          "tone": "boundary",
+          "dashed": true,
+          "labelLeft": true,
+          "yOffset": 60,
+          "h": 24
+        }
       ]
     },
     {
-      "id": "vms",
-      "x": 474,
-      "y": 142,
-      "w": 182,
-      "h": 66,
-      "tone": "process",
-      "title": "VM Service",
-      "lines": [
-        "Jun 2020 to Feb 2021",
-        "Declarative VM APIs"
-      ]
-    },
-    {
-      "id": "thu",
-      "x": 684,
-      "y": 142,
-      "w": 188,
-      "h": 66,
-      "tone": "process",
-      "title": "Project Thunder",
-      "lines": [
-        "Feb 2021 onward",
-        "VM Operator · GPUs"
-      ]
-    },
-    {
-      "id": "dir",
-      "x": 48,
-      "y": 272,
-      "w": 260,
-      "h": 68,
-      "tone": "output",
-      "title": "Director, AI Labs Americas",
-      "lines": [
-        "Mar 2022 to Jul 2024",
-        "Grew team 15 → 25 engineers"
-      ]
-    },
-    {
-      "id": "tr",
-      "x": 348,
-      "y": 272,
-      "w": 274,
-      "h": 68,
-      "tone": "process",
-      "title": "Technical program tracks",
-      "lines": [
-        "Project Trinidad (eBPF) · Keswick",
-        "RAG & fine-tuned code assistants"
-      ]
-    },
-    {
-      "id": "sr",
-      "x": 658,
-      "y": 272,
-      "w": 214,
-      "h": 68,
-      "tone": "check",
-      "title": "Acting Senior Director",
-      "lines": [
-        "May to Sep 2023",
-        "Concurrent org scope"
+      "label": "AI Labs Programs",
+      "sublabel": "xLabs & Private AI",
+      "height": 68,
+      "items": [
+        {
+          "title": "Trinidad",
+          "detail": "eBPF · patents",
+          "start": 2022.2,
+          "end": 2023.24,
+          "tone": "boundary",
+          "yOffset": 12,
+          "h": 44
+        },
+        {
+          "title": "Keswick & Private AI",
+          "detail": "Edge · RAG · code",
+          "start": 2023.3,
+          "end": 2024.55,
+          "tone": "check",
+          "yOffset": 12,
+          "h": 44
+        }
       ]
     }
   ],
-  "edges": [
-    {
-      "from": "ad",
-      "to": "pac",
-      "fromSide": "r",
-      "toSide": "l"
-    },
-    {
-      "from": "pac",
-      "to": "vms",
-      "fromSide": "r",
-      "toSide": "l"
-    },
-    {
-      "from": "vms",
-      "to": "thu",
-      "fromSide": "r",
-      "toSide": "l"
-    },
-    {
-      "from": "thu",
-      "to": "dir",
-      "fromSide": "b",
-      "toSide": "t",
-      "via": [
-        [
-          778,
-          232
-        ],
-        [
-          178,
-          232
-        ]
-      ],
-      "tone": "teal"
-    },
-    {
-      "from": "dir",
-      "to": "tr",
-      "fromSide": "r",
-      "toSide": "l"
-    },
-    {
-      "from": "tr",
-      "to": "sr",
-      "fromSide": "r",
-      "toSide": "l",
-      "dashed": true
-    }
-  ],
-  "footer": "Grounded in public VMware announcements, open-source repositories, published patent applications, and career history."
+  "footer": "Public VMware announcements (Pacific 2019, Tanzu GPUs 2021, Keswick 2023), open-source repos, patents, and career record."
 }

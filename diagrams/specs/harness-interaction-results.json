@@ -1,0 +1,67 @@
+{
+  "kind": "heatmap-bars",
+  "width": 900,
+  "height": 424,
+  "kicker": "Open Harness Bench experiments · December 2026",
+  "title": "Harness layers interact non-additively across context and action filters",
+  "subtitle": "Simulated exchange recovery after revoked approval (left) and 18-episode held-out upgrade comparison (right).",
+  "desc": "Left panel shows 2x2 interaction heatmaps for Qwen3-1.7B and Qwen3-4B across previous history versus fresh context and no filter versus state-aware filter: Qwen3-4B passes 0/32 under either change alone and 32/32 when both combine. Right panel compares 18 held-out upgrade episodes: rollback 1.7B passes 18/18 (57 calls), unchanged 4B passes 6/18, GEPA skill search passes 6/18, and 4B with state-aware filter passes 18/18 in 45 calls.",
+  "leftPanel": {
+    "title": "2×2 interaction probe (16 cases × 2 seeds)",
+    "subtitle": "Verified outcomes out of 32 attempts per cell",
+    "rowLabels": ["Previous history", "Fresh context"],
+    "colLabels": ["No filter", "State filter"],
+    "grids": [
+      {
+        "model": "Qwen3-1.7B",
+        "cells": [
+          [{ "passed": 0, "total": 32 }, { "passed": 0, "total": 32 }],
+          [{ "passed": 16, "total": 32 }, { "passed": 32, "total": 32 }]
+        ]
+      },
+      {
+        "model": "Qwen3-4B",
+        "cells": [
+          [{ "passed": 0, "total": 32 }, { "passed": 0, "total": 32 }],
+          [{ "passed": 0, "total": 32 }, { "passed": 32, "total": 32 }]
+        ]
+      }
+    ],
+    "takeaway": "Neither resetting context nor filtering actions recovered 4B alone."
+  },
+  "rightPanel": {
+    "title": "Held-out upgrade study (18 episodes)",
+    "subtitle": "Verified completions across upgrade strategies",
+    "bars": [
+      {
+        "label": "4B + state-aware filter",
+        "passed": 18,
+        "total": 18,
+        "tone": "teal",
+        "note": "45 total model calls"
+      },
+      {
+        "label": "Rollback to 1.7B",
+        "passed": 18,
+        "total": 18,
+        "tone": "default",
+        "note": "57 total model calls"
+      },
+      {
+        "label": "Unchanged 4B upgrade",
+        "passed": 6,
+        "total": 18,
+        "tone": "accent",
+        "note": "Regressed on revoked-approval state"
+      },
+      {
+        "label": "GEPA skill-text search",
+        "passed": 6,
+        "total": 18,
+        "tone": "ochre",
+        "note": "Prompt edits did not fix invalid actions"
+      }
+    ]
+  },
+  "footer": "Synthetic simulator outcomes recorded at commit 3af74e1. Separate from the 515/539 coding-corpus reference qualification."
+}

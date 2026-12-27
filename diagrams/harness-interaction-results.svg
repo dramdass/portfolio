@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="424" viewBox="0 0 900 424" role="img" aria-labelledby="title desc">
+  <title id="title">Harness layers interact non-additively across context and action filters</title>
+  <desc id="desc">Left panel shows 2x2 interaction heatmaps for Qwen3-1.7B and Qwen3-4B across previous history versus fresh context and no filter versus state-aware filter: Qwen3-4B passes 0/32 under either change alone and 32/32 when both combine. Right panel compares 18 held-out upgrade episodes: rollback 1.7B passes 18/18 (57 calls), unchanged 4B passes 6/18, GEPA skill search passes 6/18, and 4B with state-aware filter passes 18/18 in 45 calls.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M1 1.5L9 5L1 8.5Z" fill="#524e47"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M1 1.5L9 5L1 8.5Z" fill="#b0461e"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M1 1.5L9 5L1 8.5Z" fill="#1f5951"/>
+    </marker>
+    <marker id="arrow-ochre" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M1 1.5L9 5L1 8.5Z" fill="#8f6b29"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="899" height="423" rx="3" fill="#faf9f6" stroke="#e2ddd2" stroke-width="1"/>
+  <text x="32" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600" letter-spacing="0.7" fill="#6d675e">OPEN HARNESS BENCH EXPERIMENTS · DECEMBER 2026</text>
+  <text x="32" y="56" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="19.5" font-weight="650" letter-spacing="-0.3" fill="#171614">Harness layers interact non-additively across context and action filters</text>
+  <text x="32" y="76" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="12.2" fill="#524e47">Simulated exchange recovery after revoked approval (left) and 18-episode held-out upgrade comparison (right).</text>
+  <line x1="32" y1="91" x2="868" y2="91" stroke="#e2ddd2" stroke-width="1"/>
+  <text x="32" y="116" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="13.5" font-weight="650" fill="#171614">2×2 interaction probe (16 cases × 2 seeds)</text>
+  <text x="32" y="131" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="10.8" fill="#6d675e">Verified outcomes out of 32 attempts per cell</text>
+  <text x="226.0" y="154" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.6" font-weight="700" fill="#171614">Qwen3-1.7B</text>
+  <text x="182.0" y="170" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.2" fill="#6d675e">No filter</text>
+  <text x="270.0" y="170" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.2" fill="#6d675e">State filter</text>
+  <text x="128" y="205.0" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.2" font-weight="600" fill="#524e47">Previous history</text>
+  <rect x="140.0" y="180.0" width="84.0" height="42.0" rx="3" fill="#fdf6f3" stroke="#d9a48f" stroke-width="1.2"/>
+  <text x="182.0" y="205.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#b0461e">0/32</text>
+  <rect x="228.0" y="180.0" width="84.0" height="42.0" rx="3" fill="#fdf6f3" stroke="#d9a48f" stroke-width="1.2"/>
+  <text x="270.0" y="205.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#b0461e">0/32</text>
+  <text x="128" y="251.0" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.2" font-weight="600" fill="#524e47">Fresh context</text>
+  <rect x="140.0" y="226.0" width="84.0" height="42.0" rx="3" fill="#fbf8f1" stroke="#8f6b29" stroke-width="1.2"/>
+  <text x="182.0" y="251.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#5c461f">16/32</text>
+  <rect x="228.0" y="226.0" width="84.0" height="42.0" rx="3" fill="#1f5951" stroke="#1f5951" stroke-width="1.2"/>
+  <text x="270.0" y="251.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#ffffff">32/32</text>
+  <text x="430.0" y="154" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.6" font-weight="700" fill="#171614">Qwen3-4B</text>
+  <text x="386.0" y="170" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.2" fill="#6d675e">No filter</text>
+  <text x="474.0" y="170" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.2" fill="#6d675e">State filter</text>
+  <rect x="344.0" y="180.0" width="84.0" height="42.0" rx="3" fill="#fdf6f3" stroke="#d9a48f" stroke-width="1.2"/>
+  <text x="386.0" y="205.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#b0461e">0/32</text>
+  <rect x="432.0" y="180.0" width="84.0" height="42.0" rx="3" fill="#fdf6f3" stroke="#d9a48f" stroke-width="1.2"/>
+  <text x="474.0" y="205.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#b0461e">0/32</text>
+  <rect x="344.0" y="226.0" width="84.0" height="42.0" rx="3" fill="#fdf6f3" stroke="#d9a48f" stroke-width="1.2"/>
+  <text x="386.0" y="251.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#b0461e">0/32</text>
+  <rect x="432.0" y="226.0" width="84.0" height="42.0" rx="3" fill="#1f5951" stroke="#1f5951" stroke-width="1.2"/>
+  <text x="474.0" y="251.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#ffffff">32/32</text>
+  <text x="138" y="294" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11" fill="#524e47">Neither resetting context nor filtering actions recovered 4B alone.</text>
+  <line x1="532.0" y1="106" x2="532.0" y2="378" stroke="#e2ddd2" stroke-width="1"/>
+  <text x="556.0" y="116" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="13.5" font-weight="650" fill="#171614">Held-out upgrade study (18 episodes)</text>
+  <text x="556.0" y="131" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="10.8" fill="#6d675e">Verified completions across upgrade strategies</text>
+  <text x="556.0" y="156.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#171614">4B + state-aware filter</text>
+  <rect x="556.0" y="162.0" width="260.0" height="18" rx="2" fill="#f4f2ec"/>
+  <rect x="556.0" y="162.0" width="260.0" height="18" rx="2" fill="#1f5951"/>
+  <text x="824.0" y="175.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.2" font-weight="700" fill="#1f5951">18/18</text>
+  <text x="556.0" y="192.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.2" fill="#6d675e">45 total model calls</text>
+  <text x="556.0" y="210.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#171614">Rollback to 1.7B</text>
+  <rect x="556.0" y="216.0" width="260.0" height="18" rx="2" fill="#f4f2ec"/>
+  <rect x="556.0" y="216.0" width="260.0" height="18" rx="2" fill="#524e47"/>
+  <text x="824.0" y="229.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.2" font-weight="700" fill="#524e47">18/18</text>
+  <text x="556.0" y="246.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.2" fill="#6d675e">57 total model calls</text>
+  <text x="556.0" y="264.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#171614">Unchanged 4B upgrade</text>
+  <rect x="556.0" y="270.0" width="260.0" height="18" rx="2" fill="#f4f2ec"/>
+  <rect x="556.0" y="270.0" width="86.7" height="18" rx="2" fill="#b0461e"/>
+  <text x="824.0" y="283.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.2" font-weight="700" fill="#b0461e">6/18</text>
+  <text x="556.0" y="300.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.2" fill="#6d675e">Regressed on revoked-approval state</text>
+  <text x="556.0" y="318.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#171614">GEPA skill-text search</text>
+  <rect x="556.0" y="324.0" width="260.0" height="18" rx="2" fill="#f4f2ec"/>
+  <rect x="556.0" y="324.0" width="86.7" height="18" rx="2" fill="#8f6b29"/>
+  <text x="824.0" y="337.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.2" font-weight="700" fill="#8f6b29">6/18</text>
+  <text x="556.0" y="354.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.2" fill="#6d675e">Prompt edits did not fix invalid actions</text>
+  <line x1="32" y1="387" x2="868" y2="387" stroke="#e2ddd2" stroke-width="1"/>
+  <text x="32" y="403" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11" fill="#6d675e">Synthetic simulator outcomes recorded at commit 3af74e1. Separate from the 515/539 coding-corpus reference qualification.</text>
+</svg>

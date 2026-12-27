@@ -30,6 +30,12 @@ Unattended remediation needs repeat reliability. Check intermediate state, sourc
 
 *The grader tests outcomes, not persuasive plans. Mutation controls test whether the grader itself detects a wrong artifact.* [Diagram spec](../diagrams/specs/build-security-agent.json).
 
+## Measured results
+
+![Build-security agent local stage passes and gateway timeout replay](../diagrams/build-security-results.svg)
+
+*Local stage outcomes alongside the 60-second versus 30-minute gateway idle-timeout replay.* [Chart spec](../diagrams/specs/build-security-results.json).
+
 ## Sources
 
 - [Original build-security agent evaluation](https://www.upbound.io/blog/drinking-our-own-champagne-part-3-use-case-1-the-build-security-agent)
