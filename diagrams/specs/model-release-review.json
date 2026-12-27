@@ -1,0 +1,152 @@
+{
+  "kind": "diagram",
+  "width": 920,
+  "height": 400,
+  "kicker": "Draft RFC · November 2026 · conceptual",
+  "title": "Model release review: claims, evidence, and affected people",
+  "subtitle": "Separates technical claims from affected-group impact so decisions revisit as evidence changes.",
+  "desc": "A proposed release weighs technical evidence alongside affected groups under four review principles (fairness, resilience, recourse, collaboration), producing an inspectable decision record that loops back when evidence changes.",
+  "nodes": [
+    {
+      "id": "prop",
+      "x": 32,
+      "y": 168,
+      "w": 164,
+      "h": 76,
+      "tone": "input",
+      "title": "Proposed release",
+      "lines": [
+        "Objective +",
+        "stated claims"
+      ]
+    },
+    {
+      "id": "ev",
+      "x": 234,
+      "y": 118,
+      "w": 194,
+      "h": 70,
+      "tone": "process",
+      "title": "Evidence",
+      "lines": [
+        "Measures, limits,",
+        "and failure modes"
+      ]
+    },
+    {
+      "id": "aff",
+      "x": 234,
+      "y": 222,
+      "w": 194,
+      "h": 70,
+      "tone": "process",
+      "title": "Affected people",
+      "lines": [
+        "Costs, risks, delays",
+        "& opportunities"
+      ]
+    },
+    {
+      "id": "pr",
+      "x": 468,
+      "y": 152,
+      "w": 200,
+      "h": 108,
+      "tone": "boundary",
+      "title": "Review principles",
+      "lines": [
+        "Fairness · Resilience",
+        "Empowerment",
+        "Collaboration"
+      ]
+    },
+    {
+      "id": "rec",
+      "x": 708,
+      "y": 122,
+      "w": 180,
+      "h": 74,
+      "tone": "output",
+      "title": "Decision record",
+      "lines": [
+        "Rationale, trade-offs",
+        "& disagreements"
+      ]
+    },
+    {
+      "id": "rev",
+      "x": 708,
+      "y": 230,
+      "w": 180,
+      "h": 72,
+      "tone": "check",
+      "title": "Revisit trigger",
+      "lines": [
+        "New evidence or",
+        "changed outcomes"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "prop",
+      "to": "ev",
+      "fromSide": "r",
+      "toSide": "l"
+    },
+    {
+      "from": "prop",
+      "to": "aff",
+      "fromSide": "r",
+      "toSide": "l"
+    },
+    {
+      "from": "ev",
+      "to": "pr",
+      "fromSide": "r",
+      "toSide": "l",
+      "toOffset": -20
+    },
+    {
+      "from": "aff",
+      "to": "pr",
+      "fromSide": "r",
+      "toSide": "l",
+      "toOffset": 20
+    },
+    {
+      "from": "pr",
+      "to": "rec",
+      "fromSide": "r",
+      "toSide": "l",
+      "fromOffset": -24,
+      "tone": "teal"
+    },
+    {
+      "from": "rec",
+      "to": "rev",
+      "fromSide": "b",
+      "toSide": "t"
+    },
+    {
+      "from": "rev",
+      "to": "pr",
+      "fromSide": "l",
+      "toSide": "b",
+      "via": [
+        [
+          568,
+          266
+        ]
+      ],
+      "dashed": true,
+      "tone": "accent",
+      "label": "re-evaluate",
+      "labelPos": [
+        634,
+        300
+      ]
+    }
+  ],
+  "footer": "Conceptual governance workflow from RFC 0001 and RFC 0002 (dramdass/model-release-review)."
+}

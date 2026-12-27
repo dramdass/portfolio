@@ -1,28 +1,28 @@
-# When a one-token model is enough (engineering notes)
+# One-token decision models versus frontier APIs
 
-**Context:** Upbound · Modelplane · Dec 4, 2026 (publication)
+Upbound · Modelplane · Dec 4, 2026 · Principal AI Engineer, experiment and write-up
 
-**My role:** Principal AI Engineer, experiment and write-up
+[Case study](../case-studies/decision-models.md) · [Diagram spec](../diagrams/specs/decision-models.json)
 
-[Case study and diagram](../case-studies/decision-models.md) · [Diagram source](../diagrams/decision-models.dot)
+![Decision model separating signal estimation from deterministic policy](../diagrams/decision-models.svg)
 
-## Mechanism and experiment
+## Mechanism and setup
 
-A shared Modelplane endpoint served OTel-2.0-Decision-26B-A4B (4-bit, one L40S) and MiMo-V2.6-Flash (two RTX PRO 6000s). OTel emits a single token at temperature zero. From the top token probabilities, the evaluator normalizes Yes against Yes+No and thresholds at 0.5. Five calls run concurrently, sharing the text prefix. A deterministic rule combines their binary values. Opus answered the five predicates together using JSON.
+One Modelplane endpoint served `OTel-2.0-Decision-26B-A4B` (4-bit on one L40S GPU) alongside `MiMo-V2.6-Flash` (two RTX PRO 6000 GPUs). OTel emits one token at temperature zero. From top-token log probabilities, the evaluator normalizes `Yes` against `Yes + No` and thresholds at 0.5. The harness runs five predicate prompts concurrently over a shared text prefix, and an inspectable deterministic rule combines their five binary votes. Opus evaluated the same five predicates in one JSON response.
 
-The datasets were UCI SMS spam and Civil Comments. Each used 300 positive and 300 negative cases sampled with seed 0. The toxicity labels excluded ambiguous rater scores. The predicates were fixed ahead of the run.
+Benchmarks ran on UCI SMS spam and Civil Comments, sampling 300 positive and 300 negative cases each with seed 0. Toxicity ground truth excluded ambiguous rater scores, and I fixed the five predicates before running inference.
 
-## What the error analysis changed
+## Findings from error analysis
 
-- Spam: a broad single question mislabeled many ordinary personal messages. Explicit positive indicators gated by nonpersonal content reduced false positives to 3 from 55.
-- Toxicity: OTel's broad question scored 74.0% vs 75.3% for Opus; the five-predicate OR rule fell to 67.5%. One predicate accounted for 123 clean-only false positives. Removing it after observing results improved measured accuracy but is exploratory, not an independent validation.
-- Repeated five-predicate runs changed eight final decisions despite temperature zero; a separate batch-invariance test removed a small number of flips on its particular audit-log task.
+- **SMS spam.** Asking one broad spam question misclassified dozens of ordinary personal messages. Pairing explicit spam signals with a non-personal gate cut false positives from 55 down to 3.
+- **Toxicity.** OTel's single broad question scored 74.0% accuracy against 75.3% for Opus, while combining five predicates with a broad OR dropped accuracy to 67.5%. One over-triggering predicate caused 123 false positives on clean text. Dropping that predicate after inspecting errors raised accuracy, though that post-hoc edit needs a fresh validation set before trusting the gain.
+- **Temperature-zero variability.** Repeating the five-predicate run at temperature zero flipped eight final decisions. A separate batch-invariance trial removed minor flips on its audit-log task.
 
-## Economics and reproducibility
+## Economics and base-rate limits
 
-The benchmark prices GPU capacity ($1.861/hour) divided by measured fully queued decision throughput, against billed input/output API tokens for alternatives. It includes all five OTel calls, not just the selected output. At low arrival rates, idle capacity can erase the advantage. A balanced spam set also inflates apparent real-world precision: a deployment with low prevalence must recalculate it at that base rate. See the original article for confidence intervals and the full result table.
+![Decision-model accuracy and estimated fully queued cost](../diagrams/decision-results.svg)
 
-[Measured results figure](../diagrams/decision-results.svg). Balanced spam benchmark accuracy and estimated fully queued decision cost; cost is workload dependent.
+Cost estimates divide hourly L40S capacity (`$1.861/hour`) by measured fully queued decision throughput across all five concurrent OTel calls, compared with billed input and output API tokens for hosted baselines. Low arrival rates leave GPUs idle and erode that cost gap. Balanced 50/50 benchmark samples also inflate apparent precision relative to low-prevalence production traffic, where operators must recompute precision at the live base rate. The published article contains full confidence intervals and raw tables.
 
 ## Sources
 

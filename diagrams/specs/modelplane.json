@@ -1,0 +1,231 @@
+{
+  "kind": "diagram",
+  "width": 920,
+  "height": 520,
+  "kicker": "Published API architecture · July 2026",
+  "title": "Modelplane: fleet and workload API",
+  "subtitle": "Control cluster runs without GPUs. Declarative reconciliation runs independently of the inference request path.",
+  "desc": "Platform and ML teams author separate APIs reconciled by Crossplane into workload resources and GPU pools. Client requests traverse InferenceGateway and ModelService gateway directly to engine pods.",
+  "zones": [
+    {
+      "id": "z-cp",
+      "x": 32,
+      "y": 112,
+      "w": 484,
+      "h": 252,
+      "label": "Control plane (no GPUs)",
+      "tone": "slate"
+    },
+    {
+      "id": "z-dp",
+      "x": 536,
+      "y": 112,
+      "w": 352,
+      "h": 252,
+      "label": "Data plane (serving path)",
+      "tone": "teal"
+    },
+    {
+      "id": "z-wk",
+      "x": 32,
+      "y": 382,
+      "w": 856,
+      "h": 92,
+      "label": "Workload cluster & GPU pool",
+      "tone": "surface"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "plat",
+      "x": 48,
+      "y": 144,
+      "w": 218,
+      "h": 62,
+      "tone": "input",
+      "title": "Platform team",
+      "lines": [
+        "InferenceCluster + InferenceClass"
+      ]
+    },
+    {
+      "id": "ml",
+      "x": 282,
+      "y": 144,
+      "w": 218,
+      "h": 62,
+      "tone": "input",
+      "title": "ML team",
+      "lines": [
+        "ModelDeployment + ModelService"
+      ]
+    },
+    {
+      "id": "xp",
+      "x": 116,
+      "y": 224,
+      "w": 316,
+      "h": 54,
+      "tone": "process",
+      "title": "Crossplane compositions",
+      "lines": [
+        "Reconcile desired fleet and workload state"
+      ]
+    },
+    {
+      "id": "rep",
+      "x": 116,
+      "y": 296,
+      "w": 316,
+      "h": 54,
+      "tone": "boundary",
+      "title": "ModelReplica + ModelEndpoint",
+      "lines": [
+        "Spec-hashed claims · readiness status"
+      ]
+    },
+    {
+      "id": "client",
+      "x": 556,
+      "y": 144,
+      "w": 312,
+      "h": 56,
+      "tone": "output",
+      "title": "Application client",
+      "lines": [
+        "OpenAI-compatible inference request"
+      ]
+    },
+    {
+      "id": "igw",
+      "x": 556,
+      "y": 220,
+      "w": 312,
+      "h": 54,
+      "tone": "process",
+      "title": "InferenceGateway",
+      "lines": [
+        "Client-facing route and model name rewrite"
+      ]
+    },
+    {
+      "id": "msgw",
+      "x": 556,
+      "y": 296,
+      "w": 312,
+      "h": 54,
+      "tone": "check",
+      "title": "ModelService gateway",
+      "lines": [
+        "HA endpoint pickers and health filtering"
+      ]
+    },
+    {
+      "id": "gpu",
+      "x": 190,
+      "y": 408,
+      "w": 540,
+      "h": 54,
+      "tone": "output",
+      "title": "GPU pool · DRA claims & serving engine pods",
+      "lines": [
+        "vLLM / SGLang · node-local NVMe · DRA DCGM telemetry"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "plat",
+      "to": "xp",
+      "fromSide": "b",
+      "toSide": "t",
+      "toOffset": -60
+    },
+    {
+      "from": "ml",
+      "to": "xp",
+      "fromSide": "b",
+      "toSide": "t",
+      "toOffset": 60
+    },
+    {
+      "from": "xp",
+      "to": "rep",
+      "fromSide": "b",
+      "toSide": "t"
+    },
+    {
+      "from": "rep",
+      "to": "gpu",
+      "fromSide": "b",
+      "toSide": "t",
+      "toOffset": -186,
+      "label": "reconcile",
+      "labelPos": [
+        274,
+        376
+      ]
+    },
+    {
+      "from": "rep",
+      "to": "msgw",
+      "fromSide": "r",
+      "toSide": "l",
+      "dashed": true,
+      "label": "endpoint status",
+      "labelPos": [
+        494,
+        323
+      ]
+    },
+    {
+      "from": "client",
+      "to": "igw",
+      "fromSide": "b",
+      "toSide": "t",
+      "tone": "teal"
+    },
+    {
+      "from": "igw",
+      "to": "msgw",
+      "fromSide": "b",
+      "toSide": "t",
+      "tone": "teal"
+    },
+    {
+      "from": "msgw",
+      "to": "gpu",
+      "fromSide": "b",
+      "toSide": "t",
+      "toOffset": 252,
+      "tone": "teal",
+      "label": "inference",
+      "labelPos": [
+        712,
+        376
+      ]
+    }
+  ],
+  "legend": [
+    {
+      "tone": "input",
+      "label": "API intent"
+    },
+    {
+      "tone": "boundary",
+      "label": "Reconciled contract"
+    },
+    {
+      "tone": "check",
+      "label": "Routing boundary"
+    },
+    {
+      "tone": "output",
+      "label": "Serving path"
+    },
+    {
+      "tone": "dashed",
+      "label": "Status feedback"
+    }
+  ]
+}

@@ -1,0 +1,277 @@
+{
+  "kind": "diagram",
+  "width": 920,
+  "height": 470,
+  "kicker": "Published experiment · December 2026",
+  "title": "Day-zero inference: comparable measurement paths on Spot B300s",
+  "subtitle": "Shared cluster and gateway for functional demos. Direct in-cluster AgentX path for comparable throughput.",
+  "desc": "Modelplane deploys Muse Spark Open on 4 B300 GPUs with SGLang and Amazon Ergo on 8 B300 GPUs with vLLM nightly. A gateway serves functional demos while direct in-cluster AgentX replays separate simulated from real decoding.",
+  "zones": [
+    {
+      "id": "z-eks",
+      "x": 32,
+      "y": 112,
+      "w": 524,
+      "h": 300,
+      "label": "BYO EKS · Spot B300 pool (DRA)",
+      "tone": "slate"
+    },
+    {
+      "id": "z-meas",
+      "x": 576,
+      "y": 112,
+      "w": 312,
+      "h": 300,
+      "label": "Separate measurement paths",
+      "tone": "teal"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "mp",
+      "x": 48,
+      "y": 146,
+      "w": 214,
+      "h": 68,
+      "tone": "input",
+      "title": "Modelplane control plane",
+      "lines": [
+        "Deploy · place · expose",
+        "PR #711 / #712 recipes"
+      ]
+    },
+    {
+      "id": "ax",
+      "x": 48,
+      "y": 234,
+      "w": 214,
+      "h": 68,
+      "tone": "check",
+      "title": "AgentX in-cluster replay",
+      "lines": [
+        "Direct engine path",
+        "38 Muse · 41 Ergo sessions"
+      ]
+    },
+    {
+      "id": "gw",
+      "x": 48,
+      "y": 322,
+      "w": 214,
+      "h": 68,
+      "tone": "process",
+      "title": "InferenceGateway demo",
+      "lines": [
+        "Streaming & tool calls",
+        "(separate from benchmark)"
+      ]
+    },
+    {
+      "id": "muse",
+      "x": 304,
+      "y": 164,
+      "w": 232,
+      "h": 78,
+      "tone": "process",
+      "title": "Muse Spark Open (816B)",
+      "lines": [
+        "SGLang · NVFP4 · 4× B300"
+      ]
+    },
+    {
+      "id": "ergo",
+      "x": 304,
+      "y": 296,
+      "w": 232,
+      "h": 78,
+      "tone": "process",
+      "title": "Amazon Ergo (1.1T)",
+      "lines": [
+        "vLLM nightly · MXFP4 · 8× B300"
+      ]
+    },
+    {
+      "id": "sim",
+      "x": 596,
+      "y": 146,
+      "w": 272,
+      "h": 70,
+      "tone": "boundary",
+      "title": "Simulated Muse decoding",
+      "lines": [
+        "49,097 total tok/s/GPU · 331 out",
+        "Acceptance 4.05 (perf parity only)"
+      ]
+    },
+    {
+      "id": "real",
+      "x": 596,
+      "y": 236,
+      "w": 272,
+      "h": 72,
+      "tone": "output",
+      "title": "Real Muse decoding",
+      "lines": [
+        "44,806 total tok/s/GPU · 305 out",
+        "Acceptance ~3.4 · 97% cached prompt"
+      ]
+    },
+    {
+      "id": "ergor",
+      "x": 596,
+      "y": 328,
+      "w": 272,
+      "h": 68,
+      "tone": "output",
+      "title": "Real Ergo decoding",
+      "lines": [
+        "30,838 total tok/s/GPU · 206 out",
+        "p90 TTFT 0.5 s"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "mp",
+      "to": "muse",
+      "fromSide": "r",
+      "toSide": "l",
+      "toOffset": -18
+    },
+    {
+      "from": "mp",
+      "to": "ergo",
+      "fromSide": "r",
+      "toSide": "l",
+      "fromOffset": 12,
+      "via": [
+        [
+          278,
+          192
+        ],
+        [
+          278,
+          314
+        ]
+      ],
+      "toOffset": -20
+    },
+    {
+      "from": "ax",
+      "to": "muse",
+      "fromSide": "r",
+      "toSide": "l",
+      "fromOffset": -10,
+      "via": [
+        [
+          286,
+          258
+        ],
+        [
+          286,
+          212
+        ]
+      ],
+      "toOffset": 10,
+      "dashed": true
+    },
+    {
+      "from": "ax",
+      "to": "ergo",
+      "fromSide": "r",
+      "toSide": "l",
+      "fromOffset": 12,
+      "via": [
+        [
+          286,
+          280
+        ],
+        [
+          286,
+          336
+        ]
+      ],
+      "dashed": true
+    },
+    {
+      "from": "muse",
+      "to": "gw",
+      "fromSide": "l",
+      "toSide": "r",
+      "fromOffset": 28,
+      "via": [
+        [
+          294,
+          231
+        ],
+        [
+          294,
+          348
+        ]
+      ],
+      "toOffset": -8
+    },
+    {
+      "from": "ergo",
+      "to": "gw",
+      "fromSide": "l",
+      "toSide": "r",
+      "fromOffset": 20,
+      "toOffset": 14
+    },
+    {
+      "from": "muse",
+      "to": "sim",
+      "fromSide": "r",
+      "toSide": "l",
+      "fromOffset": -16,
+      "via": [
+        [
+          560,
+          187
+        ],
+        [
+          560,
+          181
+        ]
+      ],
+      "dashed": true
+    },
+    {
+      "from": "muse",
+      "to": "real",
+      "fromSide": "r",
+      "toSide": "l",
+      "fromOffset": 16,
+      "via": [
+        [
+          560,
+          219
+        ],
+        [
+          560,
+          272
+        ]
+      ],
+      "tone": "teal"
+    },
+    {
+      "from": "ergo",
+      "to": "ergor",
+      "fromSide": "r",
+      "toSide": "l",
+      "via": [
+        [
+          560,
+          335
+        ],
+        [
+          560,
+          362
+        ]
+      ],
+      "tone": "teal"
+    }
+  ],
+  "footer": "One run per setup. Simulated decoding retains invalid draft tokens and differs from real decoding."
+}

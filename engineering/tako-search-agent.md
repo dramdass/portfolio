@@ -1,30 +1,30 @@
-# Search agent over a semantic knowledge graph (engineering notes)
+# Semantic search agent over a knowledge graph
 
-**Context:** Tako · Jul 2024-Jan 2026 (employment)
+Tako · Jul 2024 to Jan 2026 · Founding engineer, semantic search and agent development
 
-**My role:** founding engineer, semantic search and agent development
+[Case study](../case-studies/tako-search-agent.md) · [Diagram spec](../diagrams/specs/tako-search-agent.json)
 
-[Case study and diagram](../case-studies/tako-search-agent.md) · [Diagram source](../diagrams/tako-search-agent.dot)
+![Semantic search classification and graph retrieval](../diagrams/tako-search-agent.svg)
 
 ## Retrieval problem
 
-The agent combines a semantic knowledge graph in OpenSearch and classifiers. The graph stores structured knowledge. Classification and an LLM help interpret the question. The exact index schema, model training objectives and ranking features are not disclosed.
+The agent paired an OpenSearch semantic knowledge graph with classifiers and LLM query interpretation. OpenSearch stored structured knowledge while classifiers and models mapped natural language onto candidate records. Index schemas, training objectives, and ranking features remain proprietary.
 
-Consider "revenue per employee for two software companies last fiscal year." A retrieval system needs correct company identities, a compatible definition of revenue and headcount, fiscal periods and data availability. A similar-looking revenue chart is not a correct answer. Resolve entities and locate coverage before computing derived metrics. This example explains the challenge. It is not a captured production trace.
+As an illustrative example, consider asking for revenue per employee across two software companies in the last fiscal year. Answering accurately requires resolving company identities and aligning revenue and headcount definitions across matching fiscal periods, then verifying coverage before computing ratios. Returning a visually plausible revenue chart fails the user's question.
 
-## What to measure separately
+## Separating evaluation by stage
 
-| Stage | Failure mode | Evaluation |
+| Stage | Failure mode | Metric or check |
 |---|---|---|
-| Query interpretation | Same text refers to a different entity or intent | Classification error analysis |
-| Candidate generation | The right dataset never enters candidate set | Candidate recall |
-| Ranked retrieval | The correct evidence appears too low | NDCG on judged results |
-| Agent attempts | One attempt succeeds but another fails | pass@k, paired task comparisons |
-| Answer grounding | Wrong quantity, units or provenance | Compare values and source with reference |
+| Query interpretation | Ambiguous text maps to the wrong entity or intent | Classification error analysis |
+| Candidate generation | Relevant dataset never enters the candidate pool | Candidate recall |
+| Ranked retrieval | Correct evidence ranks too low | nDCG on judged results |
+| Agent attempts | Behavior varies across repeated runs | pass@k and paired task comparisons |
+| Answer grounding | Wrong quantity, unit, or provenance | Value and source match against reference |
 
-At Tako I built search and LLM evaluations using nDCG, pass@k, and side-by-side comparisons. Those benchmarks informed the selection of Cerebras. The labeled query set, cutoffs, and historical scores are not disclosed. Candidate recall and grounding checks above explain how to localize failures, not report historical eval scores.
+At Tako, I built search and LLM evaluation suites using nDCG, pass@k, and side-by-side comparisons, which informed adopting Cerebras for serving. The labeled query sets, cutoffs, and historical score tables remain proprietary. The breakdown above outlines how to localize failures across retrieval and generation stages.
 
-Current public Data Graph documentation shows how a search query pins resolved IDs. That separates entity resolution from ranked retrieval. It does not establish which feature existed in every earlier release. A public benchmark table needs the labeled query set, cutoffs and baseline versions. That material is not available for this portfolio.
+Tako's public Data Graph documentation shows queries pinning resolved IDs, separating entity resolution from ranked retrieval. That public documentation reflects the current product interface while earlier internal versions and benchmark datasets stay unpublished.
 
 ## Sources
 

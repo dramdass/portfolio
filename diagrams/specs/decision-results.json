@@ -1,0 +1,32 @@
+{
+  "kind": "decision-chart",
+  "width": 880,
+  "height": 360,
+  "kicker": "Measured spam classification · December 2026",
+  "title": "Accuracy and estimated cost per 1,000 decisions",
+  "subtitle": "Balanced 600-item UCI SMS spam sample · 5-predicate rows include all five calls.",
+  "desc": "OTel with five predicates scored 97.7% accuracy at an estimated $0.059 per 1,000 decisions versus 98.0% at $1.521 for Opus, up from 89.2% at $0.016 for one broad prompt.",
+  "maxCost": 1.65,
+  "rows": [
+    {
+      "label": "OTel, broad prompt",
+      "accuracy": 89.2,
+      "cost": 0.016,
+      "costLabel": "$0.016"
+    },
+    {
+      "label": "OTel, 5 predicates",
+      "accuracy": 97.7,
+      "cost": 0.059,
+      "costLabel": "$0.059",
+      "winner": true
+    },
+    {
+      "label": "Opus, 5 predicates",
+      "accuracy": 98.0,
+      "cost": 1.521,
+      "costLabel": "$1.521"
+    }
+  ],
+  "footer": "GPU cost ($1.861/h on one L40S) assumes fully queued throughput. Low arrival rates reduce that advantage."
+}

@@ -1,1 +1,47 @@
-<svg font-family="Arial, sans-serif" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" role="img" aria-label="Spam classification: accuracy and estimated cost"><rect width="760" height="310" fill="#fff"/><text x="24" y="34" font-size="22" font-weight="700" fill="#14243b">Spam classification: accuracy and estimated cost</text><text x="24" y="56" font-size="13" fill="#53677d">Balanced 600-item sample · all five predicate calls included in cost</text><g font-family="Arial, sans-serif"><text x="24" y="83" font-size="13" fill="#53677d" text-anchor="start" font-weight="700">ACCURACY</text><text x="405" y="83" font-size="13" fill="#53677d" text-anchor="start" font-weight="700">EST. COST PER 1,000 DECISIONS</text><text x="24" y="119" font-size="12" fill="#213950" text-anchor="start" font-weight="400">OTel, broad</text><rect x="160" y="106" width="156.992" height="18" rx="3" fill="#88a6c7"/><text x="385" y="120" font-size="12" fill="#213950" text-anchor="end" font-weight="400">89.2%</text><text x="405" y="120" font-size="12" fill="#53677d" text-anchor="start" font-weight="400">Not shown</text><text x="24" y="169" font-size="12" fill="#213950" text-anchor="start" font-weight="400">OTel, 5 predicates</text><rect x="160" y="156" width="171.952" height="18" rx="3" fill="#357f72"/><text x="385" y="170" font-size="12" fill="#213950" text-anchor="end" font-weight="400">97.7%</text><rect x="405" y="156" width="10.085470085470085" height="18" rx="3" fill="#357f72"/><text x="725" y="170" font-size="12" fill="#213950" text-anchor="end" font-weight="400">$0.059</text><text x="24" y="219" font-size="12" fill="#213950" text-anchor="start" font-weight="400">Opus, 5 predicates</text><rect x="160" y="206" width="172.48" height="18" rx="3" fill="#53677d"/><text x="385" y="220" font-size="12" fill="#213950" text-anchor="end" font-weight="400">98.0%</text><rect x="405" y="206" width="260.0" height="18" rx="3" fill="#53677d"/><text x="725" y="220" font-size="12" fill="#213950" text-anchor="end" font-weight="400">$1.521</text><text x="24" y="281" font-size="12" fill="#53677d" text-anchor="start" font-weight="400">Cost assumes measured fully queued GPU throughput; lower utilization can change the economics.</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="360" viewBox="0 0 880 360" role="img" aria-labelledby="title desc">
+  <title id="title">Accuracy and estimated cost per 1,000 decisions</title>
+  <desc id="desc">OTel with five predicates scored 97.7% accuracy at an estimated $0.059 per 1,000 decisions versus 98.0% at $1.521 for Opus, up from 89.2% at $0.016 for one broad prompt.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M1 1.5L9 5L1 8.5Z" fill="#524e47"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M1 1.5L9 5L1 8.5Z" fill="#b0461e"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M1 1.5L9 5L1 8.5Z" fill="#1f5951"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="879" height="359" rx="3" fill="#faf9f6" stroke="#e2ddd2" stroke-width="1"/>
+  <text x="32" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600" letter-spacing="0.7" fill="#6d675e">MEASURED SPAM CLASSIFICATION · DECEMBER 2026</text>
+  <text x="32" y="56" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="19.5" font-weight="650" letter-spacing="-0.3" fill="#171614">Accuracy and estimated cost per 1,000 decisions</text>
+  <text x="32" y="76" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="12.2" fill="#524e47">Balanced 600-item UCI SMS spam sample · 5-predicate rows include all five calls.</text>
+  <line x1="32" y1="91" x2="848" y2="91" stroke="#e2ddd2" stroke-width="1"/>
+  <text x="32" y="120" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8" font-weight="650" letter-spacing="0.7" fill="#6d675e">MODEL &amp; FORMULATION</text>
+  <text x="200" y="120" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8" font-weight="650" letter-spacing="0.7" fill="#6d675e">ACCURACY (BALANCED N=600)</text>
+  <text x="505" y="120" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8" font-weight="650" letter-spacing="0.7" fill="#6d675e">EST. COST PER 1,000 DECISIONS</text>
+  <line x1="482" y1="110" x2="482" y2="286" stroke="#e2ddd2" stroke-width="1"/>
+  <text x="32" y="159.5" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="13.2" font-weight="500" fill="#524e47">OTel, broad prompt</text>
+  <rect x="200" y="144" width="210" height="22" rx="2" fill="#f4f2ec"/>
+  <rect x="200" y="144" width="187.3" height="22" rx="2" fill="#a39d92"/>
+  <text x="464" y="159.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.8" font-weight="700" fill="#171614">89.2%</text>
+  <rect x="505" y="144" width="265" height="22" rx="2" fill="#f4f2ec"/>
+  <rect x="505" y="144" width="8.0" height="22" rx="2" fill="#a39d92"/>
+  <text x="848" y="159.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.8" font-weight="700" fill="#171614">$0.016</text>
+  <text x="32" y="211.5" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="13.2" font-weight="650" fill="#171614">OTel, 5 predicates</text>
+  <rect x="200" y="196" width="210" height="22" rx="2" fill="#f4f2ec"/>
+  <rect x="200" y="196" width="205.2" height="22" rx="2" fill="#1f5951"/>
+  <text x="464" y="211.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.8" font-weight="700" fill="#1f5951">97.7%</text>
+  <rect x="505" y="196" width="265" height="22" rx="2" fill="#f4f2ec"/>
+  <rect x="505" y="196" width="9.5" height="22" rx="2" fill="#1f5951"/>
+  <text x="848" y="211.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.8" font-weight="700" fill="#1f5951">$0.059</text>
+  <text x="32" y="263.5" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="13.2" font-weight="500" fill="#524e47">Opus, 5 predicates</text>
+  <rect x="200" y="248" width="210" height="22" rx="2" fill="#f4f2ec"/>
+  <rect x="200" y="248" width="205.8" height="22" rx="2" fill="#635e56"/>
+  <text x="464" y="263.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.8" font-weight="700" fill="#171614">98.0%</text>
+  <rect x="505" y="248" width="265" height="22" rx="2" fill="#f4f2ec"/>
+  <rect x="505" y="248" width="244.3" height="22" rx="2" fill="#635e56"/>
+  <text x="848" y="263.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.8" font-weight="700" fill="#171614">$1.521</text>
+  <line x1="32" y1="323" x2="848" y2="323" stroke="#e2ddd2" stroke-width="1"/>
+  <text x="32" y="339" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11" fill="#6d675e">GPU cost ($1.861/h on one L40S) assumes fully queued throughput. Low arrival rates reduce that advantage.</text>
+</svg>

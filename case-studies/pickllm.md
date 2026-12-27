@@ -22,7 +22,7 @@ The key comparison is between selection policies under the same model pool, data
 
 ![PickLLM | learning a selection policy](../diagrams/pickllm.svg)
 
-*The policy learns from measured outcomes under weighted quality, latency and cost. Reported savings depend on the comparison baseline.* [Diagram source](../diagrams/pickllm.dot).
+*The policy learns from measured outcomes under weighted quality, latency and cost. Reported savings depend on the comparison baseline.* [Diagram spec](../diagrams/specs/pickllm.json).
 
 ## Sources
 

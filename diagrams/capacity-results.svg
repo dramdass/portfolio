@@ -1,1 +1,55 @@
-<svg font-family="Arial, sans-serif" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 390" role="img" aria-label="Capacity at the service targets"><rect width="760" height="390" fill="#fff"/><text x="24" y="34" font-size="22" font-weight="700" fill="#14243b">Capacity at the service targets</text><text x="24" y="56" font-size="13" fill="#53677d">serving-capacity study · mixed closed-loop replay · observed passing session count</text><g font-family="Arial, sans-serif"><text x="24" y="113" font-size="13" fill="#213950" text-anchor="start" font-weight="400">vLLM baseline · 16 GPUs</text><rect x="277" y="97" width="175.0" height="24" rx="3" fill="#88a6c7"/><text x="460.0" y="114" font-size="14" fill="#213950" text-anchor="start" font-weight="600">~10</text><text x="735" y="114" font-size="13" fill="#213950" text-anchor="end" font-weight="400">$2.88</text><text x="24" y="160" font-size="13" fill="#213950" text-anchor="start" font-weight="400">SGLang · 16 GPUs</text><rect x="277" y="144" width="192.5" height="24" rx="3" fill="#88a6c7"/><text x="477.5" y="161" font-size="14" fill="#213950" text-anchor="start" font-weight="600">~11</text><text x="735" y="161" font-size="13" fill="#213950" text-anchor="end" font-weight="400">$2.72</text><text x="24" y="207" font-size="13" fill="#213950" text-anchor="start" font-weight="400">2 × vLLM · 32 GPUs</text><rect x="277" y="191" width="245.0" height="24" rx="3" fill="#88a6c7"/><text x="530.0" y="208" font-size="14" fill="#213950" text-anchor="start" font-weight="600">~14</text><text x="735" y="208" font-size="13" fill="#213950" text-anchor="end" font-weight="400">$4.03</text><text x="24" y="254" font-size="13" fill="#213950" text-anchor="start" font-weight="400">2 × SGLang + HiCache · 32 GPUs</text><rect x="277" y="238" width="332.5" height="24" rx="3" fill="#88a6c7"/><text x="617.5" y="255" font-size="14" fill="#213950" text-anchor="start" font-weight="600">~19</text><text x="735" y="255" font-size="13" fill="#213950" text-anchor="end" font-weight="400">$3.00</text><text x="24" y="301" font-size="13" fill="#213950" text-anchor="start" font-weight="400">2 × SGLang · 32 GPUs</text><rect x="277" y="285" width="350.0" height="24" rx="3" fill="#357f72"/><text x="635.0" y="302" font-size="14" fill="#213950" text-anchor="start" font-weight="600">≥20</text><text x="735" y="302" font-size="13" fill="#213950" text-anchor="end" font-weight="400">≤$2.88</text><text x="735" y="82" font-size="11" fill="#213950" text-anchor="end" font-weight="400">GPU $/session-h</text><line x1="539.5" y1="81" x2="539.5" y2="330" stroke="#bd8243" stroke-dasharray="4 4" stroke-width="2"/><text x="539.5" y="348" font-size="12" fill="#9b672d" text-anchor="middle" font-weight="400">15 target</text><text x="24" y="375" font-size="12" fill="#53677d" text-anchor="start" font-weight="400">20 was the highest tested stress step, not a measured capacity ceiling.</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="430" viewBox="0 0 880 430" role="img" aria-labelledby="title desc">
+  <title id="title">Concurrent sessions at service targets</title>
+  <desc id="desc">Observed passing session counts and GPU cost per passing session-hour across five tested serving recipes against the 15-session target.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M1 1.5L9 5L1 8.5Z" fill="#524e47"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M1 1.5L9 5L1 8.5Z" fill="#b0461e"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M1 1.5L9 5L1 8.5Z" fill="#1f5951"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="879" height="429" rx="3" fill="#faf9f6" stroke="#e2ddd2" stroke-width="1"/>
+  <text x="32" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600" letter-spacing="0.7" fill="#6d675e">MEASURED SERVING CAPACITY · OCTOBER 2026</text>
+  <text x="32" y="56" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="19.5" font-weight="650" letter-spacing="-0.3" fill="#171614">Concurrent sessions at service targets</text>
+  <text x="32" y="76" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="12.2" fill="#524e47">Mixed AgentX closed-loop replay · TTFT p90 ≤ 5.3 s, slow tail ≥ 10 tok/s, errors &lt; 2%.</text>
+  <line x1="32" y1="91" x2="848" y2="91" stroke="#e2ddd2" stroke-width="1"/>
+  <text x="32" y="118" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8" font-weight="650" letter-spacing="0.7" fill="#6d675e">SERVING RECIPE</text>
+  <text x="290" y="118" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8" font-weight="650" letter-spacing="0.7" fill="#6d675e">PASSING CONCURRENT SESSIONS</text>
+  <text x="848" y="118" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8" font-weight="650" letter-spacing="0.7" fill="#6d675e">GPU $/SESSION-H</text>
+  <line x1="374.1" y1="128" x2="374.1" y2="362" stroke="#e2ddd2" stroke-width="1"/>
+  <line x1="458.2" y1="128" x2="458.2" y2="362" stroke="#e2ddd2" stroke-width="1"/>
+  <line x1="626.4" y1="128" x2="626.4" y2="362" stroke="#e2ddd2" stroke-width="1"/>
+  <rect x="290" y="140" width="370" height="24" rx="2" fill="#f4f2ec"/>
+  <rect x="290" y="140" width="168.2" height="24" rx="2" fill="#a39d92"/>
+  <text x="32" y="156" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="13.2" font-weight="500" fill="#524e47">vLLM baseline · 16 GPUs</text>
+  <text x="448.2" y="156.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.2" font-weight="700" fill="#ffffff">~10</text>
+  <text x="848" y="156.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.8" font-weight="500" fill="#171614">$2.88</text>
+  <rect x="290" y="186" width="370" height="24" rx="2" fill="#f4f2ec"/>
+  <rect x="290" y="186" width="185.0" height="24" rx="2" fill="#a39d92"/>
+  <text x="32" y="202" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="13.2" font-weight="500" fill="#524e47">SGLang · 16 GPUs</text>
+  <text x="465.0" y="202.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.2" font-weight="700" fill="#ffffff">~11</text>
+  <text x="848" y="202.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.8" font-weight="500" fill="#171614">$2.72</text>
+  <rect x="290" y="232" width="370" height="24" rx="2" fill="#f4f2ec"/>
+  <rect x="290" y="232" width="235.5" height="24" rx="2" fill="#635e56"/>
+  <text x="32" y="248" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="13.2" font-weight="500" fill="#524e47">2 × vLLM · 32 GPUs</text>
+  <text x="515.5" y="248.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.2" font-weight="700" fill="#ffffff">~14</text>
+  <text x="848" y="248.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.8" font-weight="500" fill="#171614">$4.03</text>
+  <rect x="290" y="278" width="370" height="24" rx="2" fill="#f4f2ec"/>
+  <rect x="290" y="278" width="319.5" height="24" rx="2" fill="#635e56"/>
+  <text x="32" y="294" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="13.2" font-weight="500" fill="#524e47">2 × SGLang + HiCache · 32 GPUs</text>
+  <text x="599.5" y="294.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.2" font-weight="700" fill="#ffffff">~19</text>
+  <text x="848" y="294.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.8" font-weight="500" fill="#171614">$3.00</text>
+  <rect x="290" y="324" width="370" height="24" rx="2" fill="#f4f2ec"/>
+  <rect x="290" y="324" width="336.4" height="24" rx="2" fill="#1f5951"/>
+  <text x="32" y="340" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="13.2" font-weight="650" fill="#171614">2 × SGLang · 32 GPUs</text>
+  <text x="616.4" y="340.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.2" font-weight="700" fill="#ffffff">≥20</text>
+  <text x="848" y="340.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.8" font-weight="700" fill="#1f5951">≤$2.88</text>
+  <line x1="542.3" y1="126" x2="542.3" y2="368" stroke="#b0461e" stroke-width="1.5" stroke-dasharray="4 3.5"/>
+  <text x="542.3" y="382" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="650" fill="#b0461e">15-session target</text>
+  <line x1="32" y1="393" x2="848" y2="393" stroke="#e2ddd2" stroke-width="1"/>
+  <text x="32" y="409" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11" fill="#6d675e">Nominal capacity at $28.80/h (16 GPUs) and $57.60/h (32 GPUs). 20 concurrent sessions was the last tested step.</text>
+</svg>

@@ -18,7 +18,7 @@ An enterprise coding assistant needs both adaptable behavior and current reposit
 
 ![Model adaptation | behavior and knowledge](../diagrams/model-adaptation.svg)
 
-*The VMware program included RAG and fine-tuned coding models. The illustrated evaluation and combination are a framework, not a claim about the training pipeline, model sizes or historical metrics.* [Diagram source](../diagrams/model-adaptation.dot).
+*The VMware program included RAG and fine-tuned coding models. The illustrated evaluation and combination are a framework, not a claim about the training pipeline, model sizes or historical metrics.* [Diagram spec](../diagrams/specs/model-adaptation.json).
 
 ## Sources
 

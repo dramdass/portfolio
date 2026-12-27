@@ -1,14 +1,14 @@
-# When the eval is wrong: a build-security agent (engineering notes)
+# Evaluating a build-security remediation agent
 
-**Context:** Upbound · build-security agent evaluation · Oct 12, 2026 (publication)
+Upbound · Oct 12, 2026 · Principal AI Engineer, evaluation author
 
-**My role:** Principal AI Engineer, authored evaluation and findings
+[Case study](../case-studies/build-security-agent.md) · [Diagram spec](../diagrams/specs/build-security-agent.json)
 
-[Case study and diagram](../case-studies/build-security-agent.md) · [Diagram source](../diagrams/build-security-agent.dot)
+![Build-security independent acceptance pipeline](../diagrams/build-security-agent.svg)
 
 ## Evaluation contract
 
-Rather than score an answer with another LLM, Inspect starts the real skill container against pinned Go modules and a fixed Grype database. Intermediate files flow between skills. The grader computes the required dependency versions from the scan report, inspects actual modified files, re-scans after a fix, checks source state and verifies no unintended Git commits. Four local stages are gradable; remote publishing was excluded.
+Inspect launches the real remediation skill container against pinned Go modules and a frozen Grype vulnerability database, passing intermediate files between skill stages. The grader derives required dependency versions from the scan report and inspects modified files directly. After fixes run, it rescans the repository and checks working-tree state. It also rejects unintended Git commits. Evaluation runs the four local stages and excludes remote publishing.
 
 | Stage (latest round) | MiMo | Qwen3.8 | Sonnet 4.5 |
 |---|---:|---:|---:|
@@ -17,13 +17,13 @@ Rather than score an answer with another LLM, Inspect starts the real skill cont
 | Fix | 11/12 | 9/12 | 8/12 |
 | All three repeats passed | 11/13 | 9/13 | 11/13 |
 
-MiMo ran on two RTX PRO 6000s, Qwen on one L40S (FP8), both vLLM; Sonnet via hosted API. These are small denominators and selected task fixtures, not security-effectiveness estimates.
+MiMo ran on two RTX PRO 6000 GPUs and Qwen ran on one L40S in FP8, both on vLLM. Sonnet ran over its hosted API. Small fixture counts measure harness reliability and failure shapes on selected repositories while leaving broader security coverage unmeasured.
 
-## Debugging the experiment
+## Debugging the harness
 
-A dynamic scanner database changed the ground truth between runs (a previously clean Go version acquired 13 advisories). Pinning the database fixed comparison validity. An apparent failure to produce the scan artifact traced to a skill waiting for a missing result; common context requiring file verification resolved it without maintaining model-specific forks.
+An unpinned scanner database drifted mid-study when a previously clean Go version gained 13 new advisories, invalidating cross-run comparisons until we froze the database. A separate scan failure traced to a skill waiting on an absent result file, which shared context requiring file verification fixed across the tested models without maintaining model-specific forks.
 
-A proxy showed exactly 60-second silent failures on large reasoning requests. Adjusting the ModelService timeout alone wasn't enough: two load balancers and retry behavior were also implicated.
+A gateway proxy also cut off long reasoning requests silently at exactly 60 seconds. Raising the `ModelService` timeout alone failed because two upstream load balancers and retry settings also enforced idle limits.
 
 | Gateway replay | Completed |
 |---|---:|
@@ -31,16 +31,18 @@ A proxy showed exactly 60-second silent failures on large reasoning requests. Ad
 | Qwen, 60s idle | 4/11 |
 | Qwen, 30m idle | 5/5 |
 
-A separate helper-model stall was addressed by using MiMo for the helper. Infrastructure-aborted trials were recorded as unmeasured and rerun, not assigned a model-error score.
+Switching the auxiliary helper to MiMo resolved a separate helper-model stall. The harness logged infrastructure-aborted trials as unmeasured and reran them so network timeouts never corrupted model scores.
 
 ## Grader validation
 
-Use merged human fixes as positive controls and altered fixes as negative controls: insufficient versions, missing dependency, or a false assertion that no fix exists. This revealed a missing check. Hide fixture labels from the worker; otherwise a model can recognize the scenario rather than solve it. Check the final scanner state because a valid minimum on one release branch can remain vulnerable on another.
+We tested the grader itself against merged human fixes as positive controls and deliberately broken fixes as negative controls. Negative mutations included insufficient dependency bumps, omitted dependencies, and false claims that no fix existed. Those controls caught a missing grader check early.
 
-The original publication contains more detailed trace examples, including model latency and the different failure modes. The practical conclusion was not model equivalence but identifying the safer failure behavior and the need for repeat reliability in unattended automation.
+Hide fixture names from the worker so models solve the repository state directly. Rerun the vulnerability scanner at the end, since a version bump that clears one release branch can remain vulnerable on another.
+
+The published article contains detailed latency distributions and trace examples. For unattended security automation, safe failure behavior and repeatable passes across trials mattered most.
 
 ## Sources
 
-- [Original build-security agent evaluation](https://www.upbound.io/blog/drinking-our-own-champagne-part-3-use-case-1-the-build-security-agent)
+- [Build-security agent evaluation](https://www.upbound.io/blog/drinking-our-own-champagne-part-3-use-case-1-the-build-security-agent)
 - [Inspect evaluation framework](https://inspect.aisi.org.uk/)
 - [Case study](../case-studies/build-security-agent.md)

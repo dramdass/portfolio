@@ -20,7 +20,7 @@ In the draft process, missing required review, insufficient evidence or unresolv
 
 ![Release review | claims, evidence and affected people](../diagrams/model-release-review.svg)
 
-*Proposed review framework. No actual model performance, certification or deployment is claimed.* [Diagram source](../diagrams/model-release-review.dot).
+*Proposed review framework. No actual model performance, certification or deployment is claimed.* [Diagram spec](../diagrams/specs/model-release-review.json).
 
 ## Sources
 

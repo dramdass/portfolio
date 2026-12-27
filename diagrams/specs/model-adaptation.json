@@ -1,0 +1,130 @@
+{
+  "kind": "diagram",
+  "width": 900,
+  "height": 380,
+  "kicker": "Conceptual architecture · VMware AI Labs scope",
+  "title": "Model adaptation: separating behavior from enterprise knowledge",
+  "subtitle": "Fine-tuning shapes coding behavior while retrieval supplies current enterprise context.",
+  "desc": "An engineering task splits across fine-tuned behavior models and enterprise retrieval, combining inside an assistant that passes evaluation before a release decision against baseline.",
+  "nodes": [
+    {
+      "id": "task",
+      "x": 32,
+      "y": 168,
+      "w": 142,
+      "h": 72,
+      "tone": "input",
+      "title": "Engineering task",
+      "lines": [
+        "Code & domain",
+        "request"
+      ]
+    },
+    {
+      "id": "beh",
+      "x": 210,
+      "y": 116,
+      "w": 200,
+      "h": 72,
+      "tone": "process",
+      "title": "Behavior path",
+      "lines": [
+        "Fine-tuned code models",
+        "(internal assistants)"
+      ]
+    },
+    {
+      "id": "kn",
+      "x": 210,
+      "y": 220,
+      "w": 200,
+      "h": 72,
+      "tone": "process",
+      "title": "Knowledge path",
+      "lines": [
+        "Retrieval over enterprise",
+        "data (Private AI)"
+      ]
+    },
+    {
+      "id": "ast",
+      "x": 446,
+      "y": 168,
+      "w": 146,
+      "h": 72,
+      "tone": "process",
+      "title": "Assistant",
+      "lines": [
+        "Adapted model",
+        "+ context"
+      ]
+    },
+    {
+      "id": "ev",
+      "x": 626,
+      "y": 168,
+      "w": 116,
+      "h": 72,
+      "tone": "check",
+      "title": "Evaluation",
+      "lines": [
+        "Correctness,",
+        "latency & cost"
+      ]
+    },
+    {
+      "id": "dec",
+      "x": 774,
+      "y": 168,
+      "w": 94,
+      "h": 72,
+      "tone": "output",
+      "title": "Release",
+      "lines": [
+        "vs baseline"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "task",
+      "to": "beh",
+      "fromSide": "r",
+      "toSide": "l"
+    },
+    {
+      "from": "task",
+      "to": "kn",
+      "fromSide": "r",
+      "toSide": "l"
+    },
+    {
+      "from": "beh",
+      "to": "ast",
+      "fromSide": "r",
+      "toSide": "l",
+      "toOffset": -14
+    },
+    {
+      "from": "kn",
+      "to": "ast",
+      "fromSide": "r",
+      "toSide": "l",
+      "toOffset": 14
+    },
+    {
+      "from": "ast",
+      "to": "ev",
+      "fromSide": "r",
+      "toSide": "l"
+    },
+    {
+      "from": "ev",
+      "to": "dec",
+      "fromSide": "r",
+      "toSide": "l",
+      "tone": "teal"
+    }
+  ],
+  "footer": "Documents 2022 to 2024 program scope. Internal training recipes and benchmark figures remain private."
+}

@@ -22,7 +22,7 @@ For a question about revenue per employee across two years, check company identi
 
 ![Semantic search | classification and graph retrieval](../diagrams/tako-search-agent.svg)
 
-*Classifier models and OpenSearch were part of the stack. Exact ranking algorithms and the detailed request path remain undisclosed.* [Diagram source](../diagrams/tako-search-agent.dot).
+*Classifier models and OpenSearch were part of the stack. Exact ranking algorithms and the detailed request path remain undisclosed.* [Diagram spec](../diagrams/specs/tako-search-agent.json).
 
 ## Sources
 

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="430" viewBox="0 0 920 430" role="img" aria-labelledby="title desc">
+  <title id="title">ATIF Analytics: local-to-public privacy and digest boundary</title>
+  <desc id="desc">Local harness logs and ATIF records remain on the local machine for classification and blind calibration. A privacy gate enforces closed labels, distinct-session floors, and opt-in project allowlists before publishing paired snapshots validated by ATIF Visuals.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M1 1.5L9 5L1 8.5Z" fill="#524e47"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M1 1.5L9 5L1 8.5Z" fill="#b0461e"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M1 1.5L9 5L1 8.5Z" fill="#1f5951"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="919" height="429" rx="3" fill="#faf9f6" stroke="#e2ddd2" stroke-width="1"/>
+  <text x="32" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600" letter-spacing="0.7" fill="#6d675e">RELEASED PIPELINE · ATIF ANALYTICS V0.4.0 &amp; VISUALS V0.1.9</text>
+  <text x="32" y="56" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="19.5" font-weight="650" letter-spacing="-0.3" fill="#171614">ATIF Analytics: local-to-public privacy and digest boundary</text>
+  <text x="32" y="76" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="12.2" fill="#524e47">Raw transcripts remain local. Only aggregate counts and digests publish to the static site.</text>
+  <line x1="32" y1="91" x2="888" y2="91" stroke="#e2ddd2" stroke-width="1"/>
+  <rect x="32" y="112" width="320" height="264" rx="3.5" fill="#f5f2eb" stroke="#d5cec0" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="44" y="131" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.2" font-weight="650" letter-spacing="0.75" fill="#6d675e">LOCAL / PRIVATE MACHINE</text>
+  <rect x="372" y="112" width="248" height="264" rx="3.5" fill="#faf4f1" stroke="#e1c5b9" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="384" y="131" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.2" font-weight="650" letter-spacing="0.75" fill="#b0461e">PRIVACY BOUNDARY (SEMANTIC-V3)</text>
+  <rect x="640" y="112" width="248" height="264" rx="3.5" fill="#f3f7f6" stroke="#c4d8d3" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="652" y="131" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.2" font-weight="650" letter-spacing="0.75" fill="#1f5951">PUBLIC STATIC HOST</text>
+  <path d="M115.0 204.0L115.0 228.0" fill="none" stroke="#524e47" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M268.0 204.0L268.0 228.0" fill="none" stroke="#524e47" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M152.0 284.0L152.0 306.0" fill="none" stroke="#524e47" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M232.0 306.0L232.0 284.0" fill="none" stroke="#524e47" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3.5" marker-end="url(#arrow)"/>
+  <path d="M336.0 256.0L357.0 256.0Q362.0 256.0 362.0 251.0L362.0 199.0Q362.0 194.0 367.0 194.0L388.0 194.0" fill="none" stroke="#b0461e" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-accent)"/>
+  <path d="M496.0 236.0L496.0 268.0" fill="none" stroke="#524e47" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M604.0 309.0L621.0 309.0Q626.0 309.0 626.0 304.0L626.0 199.0Q626.0 194.0 631.0 194.0L656.0 194.0" fill="none" stroke="#1f5951" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-teal)"/>
+  <path d="M764.0 236.0L764.0 268.0" fill="none" stroke="#1f5951" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-teal)"/>
+  <rect x="48" y="146" width="134" height="58" rx="3.5" fill="#f3f0e8" stroke="#b5aea0" stroke-width="1.1"/>
+  <text x="115.0" y="171.6" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="13.2" font-weight="600" fill="#171614">Harness logs</text>
+  <text x="115.0" y="188.2" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.2" fill="#4c4841">ATIF-evals adapters</text>
+  <rect x="200" y="146" width="136" height="58" rx="3.5" fill="#f3f0e8" stroke="#b5aea0" stroke-width="1.1"/>
+  <text x="268.0" y="171.6" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="13.2" font-weight="600" fill="#171614">ATIF records</text>
+  <text x="268.0" y="188.2" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.2" fill="#4c4841">Local sessions</text>
+  <rect x="48" y="228" width="288" height="56" rx="3.5" fill="#ffffff" stroke="#c8c1b4" stroke-width="1.1"/>
+  <text x="192.0" y="252.6" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="13.2" font-weight="600" fill="#171614">Local analytics collector</text>
+  <text x="192.0" y="269.2" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.2" fill="#524e47">Dedupe · fixed taxonomy · flow windows</text>
+  <rect x="48" y="306" width="288" height="52" rx="3.5" fill="#ffffff" stroke="#c8c1b4" stroke-width="1.1"/>
+  <text x="192.0" y="328.6" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="13.2" font-weight="600" fill="#171614">Private review &amp; blind calibration</text>
+  <text x="192.0" y="345.2" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.2" fill="#524e47">Session-grouped dev / test bundles</text>
+  <rect x="388" y="152" width="216" height="84" rx="3.5" fill="#fdf6f3" stroke="#b0461e" stroke-width="1.45"/>
+  <text x="496.0" y="175.4" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="13.2" font-weight="600" fill="#171614">Publication privacy gate</text>
+  <text x="496.0" y="192.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.2" fill="#753117">Closed labels &amp; allowlist</text>
+  <text x="496.0" y="207.2" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.2" fill="#753117">Min count &amp; ≥5 sessions</text>
+  <text x="496.0" y="222.4" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.2" fill="#753117">Zero text, paths, or IDs</text>
+  <rect x="388" y="268" width="216" height="82" rx="3.5" fill="#fbf8f1" stroke="#8f6b29" stroke-width="1.25"/>
+  <text x="496.0" y="298.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="13.2" font-weight="600" fill="#171614">Paired snapshots</text>
+  <text x="496.0" y="314.6" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.2" fill="#5c461f">semantic-v3 + flow</text>
+  <text x="496.0" y="329.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.2" fill="#5c461f">+ projects-v2 + digests</text>
+  <rect x="656" y="152" width="216" height="84" rx="3.5" fill="#fbf8f1" stroke="#8f6b29" stroke-width="1.25"/>
+  <text x="764.0" y="183.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="13.2" font-weight="600" fill="#171614">ATIF Visuals check</text>
+  <text x="764.0" y="199.6" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.2" fill="#5c461f">Schema, count conservation</text>
+  <text x="764.0" y="214.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.2" fill="#5c461f">&amp; semantic_digest match</text>
+  <rect x="656" y="268" width="216" height="82" rx="3.5" fill="#f2f7f6" stroke="#1f5951" stroke-width="1.35"/>
+  <text x="764.0" y="298.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="13.2" font-weight="600" fill="#171614">Public AI Atlas</text>
+  <text x="764.0" y="314.6" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.2" fill="#1c4741">Static host rendering</text>
+  <text x="764.0" y="329.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.2" fill="#1c4741">Fail-closed on mismatch</text>
+  <line x1="32" y1="393" x2="888" y2="393" stroke="#e2ddd2" stroke-width="1"/>
+  <text x="32" y="409" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11" fill="#6d675e">Digests verify artifact integrity and pairing across snapshots. Private review bundles remain outside Git.</text>
+</svg>

@@ -24,7 +24,7 @@ The [bounded settlement model](https://github.com/OutcomeRouter/open/tree/main/f
 
 ![OutcomeRouter | independent acceptance boundary](../diagrams/agent-evals.svg)
 
-*Open Harness Bench supplies 539 task IDs (515 reference-qualified in the integrated reference-qualification audit); the formal model checks settlement invariants. The diagram is not a claim that private commercial routing is public or production deployed.* [Diagram source](../diagrams/agent-evals.dot).
+*Open Harness Bench supplies 539 task IDs (515 reference-qualified in the integrated reference-qualification audit); the formal model checks settlement invariants. The diagram is not a claim that private commercial routing is public or production deployed.* [Diagram spec](../diagrams/specs/agent-evals.json).
 
 See [Open Harness Bench](open-harness-bench.md) for controlled harness-layer experiments and [formal verification across systems](formal-verification.md).
 

@@ -1,0 +1,220 @@
+{
+  "kind": "diagram",
+  "width": 920,
+  "height": 430,
+  "kicker": "Public code · ATIF-evals v0.1.12",
+  "title": "ATIF-evals: agent traces to calibrated benchmarks",
+  "subtitle": "Deterministic conversion, blind human labeling, held-out calibration, and live Harbor reuse.",
+  "desc": "Multi-harness logs normalize into ATIF files, undergo trace-linked human review and deterministic dev/test splitting, calibrate Inspect scorers via TPR and TNR on held-out labels, and transfer unchanged into live Harbor benchmarks.",
+  "zones": [
+    {
+      "id": "z-tr",
+      "x": 32,
+      "y": 112,
+      "w": 856,
+      "h": 118,
+      "label": "1. Trace normalization & blind labeling",
+      "tone": "slate"
+    },
+    {
+      "id": "z-cal",
+      "x": 32,
+      "y": 252,
+      "w": 856,
+      "h": 124,
+      "label": "2. Scorer calibration & live benchmark reuse",
+      "tone": "teal"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "logs",
+      "x": 48,
+      "y": 144,
+      "w": 184,
+      "h": 68,
+      "tone": "input",
+      "title": "Harness logs",
+      "lines": [
+        "Claude · Pi · Codex",
+        "Inspect · OpenTelemetry"
+      ]
+    },
+    {
+      "id": "conv",
+      "x": 256,
+      "y": 144,
+      "w": 192,
+      "h": 68,
+      "tone": "process",
+      "title": "ATIF converter",
+      "lines": [
+        "1 file per trajectory",
+        "v1.0 to v1.8 validator"
+      ]
+    },
+    {
+      "id": "rev",
+      "x": 472,
+      "y": 144,
+      "w": 184,
+      "h": 68,
+      "tone": "process",
+      "title": "Human review",
+      "lines": [
+        "Trace-linked notes",
+        "& failure taxonomy"
+      ]
+    },
+    {
+      "id": "ds",
+      "x": 680,
+      "y": 144,
+      "w": 192,
+      "h": 68,
+      "tone": "boundary",
+      "title": "Dataset builder",
+      "lines": [
+        "Session-grouped dev",
+        "and held-out splits"
+      ]
+    },
+    {
+      "id": "sc",
+      "x": 48,
+      "y": 286,
+      "w": 192,
+      "h": 70,
+      "tone": "process",
+      "title": "Inspect scorer",
+      "lines": [
+        "Objective code check",
+        "or LLM judge"
+      ]
+    },
+    {
+      "id": "cal",
+      "x": 272,
+      "y": 286,
+      "w": 196,
+      "h": 70,
+      "tone": "check",
+      "title": "Calibration gate",
+      "lines": [
+        "TPR & TNR against",
+        "held-out human labels"
+      ]
+    },
+    {
+      "id": "har",
+      "x": 500,
+      "y": 286,
+      "w": 186,
+      "h": 70,
+      "tone": "process",
+      "title": "Harbor benchmark",
+      "lines": [
+        "Reuse same calibrated",
+        "scorer on live tasks"
+      ]
+    },
+    {
+      "id": "rep",
+      "x": 714,
+      "y": 286,
+      "w": 158,
+      "h": 70,
+      "tone": "output",
+      "title": "Audit report",
+      "lines": [
+        "Measured agreement",
+        "& outcome splits"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "logs",
+      "to": "conv",
+      "fromSide": "r",
+      "toSide": "l"
+    },
+    {
+      "from": "conv",
+      "to": "rev",
+      "fromSide": "r",
+      "toSide": "l"
+    },
+    {
+      "from": "rev",
+      "to": "ds",
+      "fromSide": "r",
+      "toSide": "l"
+    },
+    {
+      "from": "ds",
+      "to": "sc",
+      "fromSide": "b",
+      "toSide": "t",
+      "via": [
+        [
+          744,
+          240
+        ],
+        [
+          144,
+          240
+        ]
+      ],
+      "label": "dev split",
+      "labelPos": [
+        250,
+        240
+      ]
+    },
+    {
+      "from": "ds",
+      "to": "cal",
+      "fromSide": "b",
+      "toSide": "t",
+      "fromOffset": 32,
+      "via": [
+        [
+          808,
+          246
+        ],
+        [
+          370,
+          246
+        ]
+      ],
+      "tone": "accent",
+      "label": "held-out",
+      "labelPos": [
+        590,
+        246
+      ]
+    },
+    {
+      "from": "sc",
+      "to": "cal",
+      "fromSide": "r",
+      "toSide": "l"
+    },
+    {
+      "from": "cal",
+      "to": "har",
+      "fromSide": "r",
+      "toSide": "l",
+      "tone": "teal"
+    },
+    {
+      "from": "har",
+      "to": "rep",
+      "fromSide": "r",
+      "toSide": "l",
+      "tone": "teal"
+    }
+  ],
+  "footer": "Also supports fail-closed decision-receipt joins and Harbor completion-vs-verifier audits."
+}

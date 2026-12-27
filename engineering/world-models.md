@@ -1,20 +1,20 @@
-# What should a world model remember? (engineering notes)
+# World models: information versus action budgets
 
-**Context:** Independent research · 2026 · ongoing
+Independent research exploration · 2026 · Ongoing, unpublished
 
-**My role:** Independent research exploration
+[Case study](../case-studies/world-models.md) · [Diagram spec](../diagrams/specs/world-models.json)
 
-[Case study and diagram](../case-studies/world-models.md) · [Diagram source](../diagrams/world-models.dot)
+![World-model research comparing memory against costly probes](../diagrams/world-models.svg)
 
-## Research note: information and action budgets
+## Information and action budgets
 
-An agent sees only a portion of its environment. Sometimes it can discard an observation because a low-cost probe can recover the missing information; sometimes the probe consumes a scarce move or changes the state irreversibly.
+A partially observed agent faces a recurring trade-off between storing history and probing its environment. Dropping an observation works cleanly when a cheap probe recovers the missing fact, while failing when probing burns scarce moves or triggers irreversible state changes.
 
-The useful comparison separates memory representation from planner, observation privileges and budget. Consider two worlds with identical current observations but different histories that require different actions. A planner without the relevant distinction must either guess, recover the information or take a robust action. Evaluate decision quality and action cost rather than state reconstruction alone.
+Clean comparisons decouple memory representation from the planner, observation privileges, and compute or action budget. Picture two environments presenting identical current observations whose distinct histories require different actions. A planner lacking that state distinction must guess, pay to probe, or fall back to a conservative action. Scoring decision quality alongside total action cost captures that trade-off better than state-reconstruction error alone.
 
-Important experimental hygiene: fixed seeds and paired inputs, matched action and clock budgets, strong recency/recurrent baselines, held-out environment compositions, and labeling any supplied structure. These are methodological constraints. Detailed methods, source code and experimental results are not released.
+## Experimental hygiene
 
-Results are unpublished.
+Meaningful trials require fixed seeds on paired inputs, matched action and wall-clock budgets, strong recency and recurrent baselines, held-out environment compositions, and explicit labeling of any hand-supplied domain structure. Methods, code, and empirical results remain unpublished.
 
 ## Sources
 

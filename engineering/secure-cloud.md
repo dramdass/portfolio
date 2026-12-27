@@ -1,24 +1,24 @@
-# A startup pivot to cloud threat defense (engineering notes)
+# Cloud threat defense below the guest OS
 
-**Context:** Bracket Computing · May 2014–May 2018
+Bracket Computing · May 2014 to May 2018 · Staff Software Engineer, technical lead, and forward-deployed engineer
 
-**My role:** Staff Software Engineer; technical lead and forward-deployed engineer
+[Case study](../case-studies/secure-cloud.md) · [Diagram spec](../diagrams/specs/secure-cloud.json)
 
-[Case study and diagram](../case-studies/secure-cloud.md) · [Diagram source](../diagrams/secure-cloud.dot)
+![Bracket Computing guest and hypervisor boundary](../diagrams/secure-cloud.svg)
 
-## Architectural evidence
+## Architectural boundary
 
-The public Threat Defense Techniques patent (US9892256B1) names Jason Lango, Dennis Ramdass and James Voll and describes defenses using an intermediary guest manager between the guest operating system and hypervisor. That layer changes the trust boundary relative to instrumentation embedded in the workload. A related tag-based network policy patent represents another platform control effort.
+The granted Threat Defense Techniques patent ([US9892256B1](https://patents.google.com/patent/US9892256B1/en)), co-invented by Jason Lango, Dennis Ramdass, and James Voll, places an intermediary guest manager between the guest operating system and the hypervisor. Positioning enforcement below the guest kernel moves the trust boundary outside application-level agents. A companion patent ([US10652281B1](https://patents.google.com/patent/US10652281B1/en)) covers tag-based network policy enforcement at the platform layer.
 
-My historical role involved initiating and leading the Server Guard POC, cloud management/control-plane engineering, and working with enterprise customers. Separately, the company pivoted its product direction and was acquired by VMware. Those facts are not evidence that every control described in the patent shipped or that I alone created the product.
+At Bracket Computing, I initiated and led the Server Guard proof of concept while building cloud control-plane services and working directly with enterprise customers. Later, Bracket Computing pivoted toward threat defense before VMware acquired the company in 2018, though neither milestone establishes that every patent control entered production or that I built the product alone.
 
-## Trade-off
+## Engineering trade-off
 
-Moving enforcement outside applications trades deployment friction and tampering concerns for a harder platform integration problem: collecting meaningful security observations at the right layer while managing workload compatibility and operational effects. Demonstrating detection without application instrumentation was central to the proof of concept. No deployment-specific performance or security test results are released here.
+Moving security inspection below the guest OS eliminates per-application instrumentation and reduces agent tampering exposure, while introducing a harder integration problem at the platform boundary. The intermediary layer must extract reliable security signals without breaking guest OS compatibility or degrading workload performance. Proving detection without in-app agents was central to the Server Guard proof of concept, while internal performance and security benchmarks remain private.
 
 ## Sources
 
-- [Threat defense patent](https://patents.google.com/patent/US9892256B1/en)
-- [Tag-based network policy patent](https://patents.google.com/patent/US10652281B1/en)
+- [Threat defense patent (US9892256B1)](https://patents.google.com/patent/US9892256B1/en)
+- [Tag-based network policy patent (US10652281B1)](https://patents.google.com/patent/US10652281B1/en)
 - [Career history](../hiring/Dennis-Ramdass-Resume.md)
 - [Case study](../case-studies/secure-cloud.md)

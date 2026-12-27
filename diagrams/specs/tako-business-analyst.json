@@ -1,0 +1,163 @@
+{
+  "kind": "diagram",
+  "width": 900,
+  "height": 390,
+  "kicker": "Historical architecture sketch · exact execution stack undisclosed",
+  "title": "Analyst agent: just-in-time code execution against warehouse data",
+  "subtitle": "Computes derived answers with executable code instead of asking an LLM to estimate numbers in prose.",
+  "desc": "An analytic question and semantic warehouse context guide the analyst agent to generate code that executes inside a sandbox against warehouse data, returning computed results, code, sources, and charts.",
+  "zones": [
+    {
+      "id": "z-ex",
+      "x": 446,
+      "y": 112,
+      "w": 422,
+      "h": 224,
+      "label": "Auditable computation boundary",
+      "tone": "teal"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "q",
+      "x": 32,
+      "y": 134,
+      "w": 176,
+      "h": 64,
+      "tone": "input",
+      "title": "Analytic question",
+      "lines": [
+        "Comparable metrics",
+        "& time periods"
+      ]
+    },
+    {
+      "id": "sem",
+      "x": 32,
+      "y": 234,
+      "w": 176,
+      "h": 68,
+      "tone": "process",
+      "title": "Semantic layer",
+      "lines": [
+        "Warehouse schema",
+        "& metric definitions"
+      ]
+    },
+    {
+      "id": "ag",
+      "x": 246,
+      "y": 174,
+      "w": 172,
+      "h": 84,
+      "tone": "process",
+      "title": "Analyst agent",
+      "lines": [
+        "Interpret question",
+        "& generate code"
+      ]
+    },
+    {
+      "id": "sbx",
+      "x": 466,
+      "y": 146,
+      "w": 184,
+      "h": 76,
+      "tone": "boundary",
+      "title": "Sandboxed execution",
+      "lines": [
+        "Run analysis code",
+        "deterministically"
+      ]
+    },
+    {
+      "id": "wh",
+      "x": 466,
+      "y": 252,
+      "w": 184,
+      "h": 64,
+      "tone": "process",
+      "title": "Data warehouse",
+      "lines": [
+        "Source rows",
+        "& observations"
+      ]
+    },
+    {
+      "id": "out",
+      "x": 684,
+      "y": 172,
+      "w": 168,
+      "h": 98,
+      "tone": "output",
+      "title": "Reproducible output",
+      "lines": [
+        "Computed result",
+        "Analysis code",
+        "Sources & chart"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "q",
+      "to": "ag",
+      "fromSide": "r",
+      "toSide": "l",
+      "toOffset": -14
+    },
+    {
+      "from": "sem",
+      "to": "ag",
+      "fromSide": "r",
+      "toSide": "l",
+      "toOffset": 14
+    },
+    {
+      "from": "ag",
+      "to": "sbx",
+      "fromSide": "r",
+      "toSide": "l",
+      "label": "code",
+      "labelPos": [
+        442,
+        198
+      ]
+    },
+    {
+      "from": "sbx",
+      "to": "wh",
+      "fromSide": "b",
+      "toSide": "t",
+      "fromOffset": -26,
+      "toOffset": -26,
+      "label": "query",
+      "labelPos": [
+        506,
+        237
+      ]
+    },
+    {
+      "from": "wh",
+      "to": "sbx",
+      "fromSide": "t",
+      "toSide": "b",
+      "fromOffset": 26,
+      "toOffset": 26,
+      "dashed": true,
+      "label": "rows",
+      "labelPos": [
+        606,
+        237
+      ]
+    },
+    {
+      "from": "sbx",
+      "to": "out",
+      "fromSide": "r",
+      "toSide": "l",
+      "tone": "teal"
+    }
+  ],
+  "footer": "Historical résumé records <5 s p90 response latency for the analyst and visualization agent. Task success rates remain private."
+}

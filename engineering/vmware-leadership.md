@@ -1,55 +1,49 @@
-# From research prototypes to engineering programs (engineering notes)
+# VMware: Kubernetes platform to AI Labs leadership
 
-**Context:** VMware · May 2018–Jul 2024; AI Labs director Mar 2022–Jul 2024
+VMware · May 2018 to Jul 2024 · Director of Engineering, Americas (AI Labs Mar 2022 to Jul 2024, Acting Senior Director May to Sep 2023)
 
-**My role:** Director of Engineering, Americas; Acting Senior Director in 2023
+[Case study](../case-studies/vmware-leadership.md) · [Diagram spec](../diagrams/specs/vmware-leadership.json)
 
-[Case study and diagram](../case-studies/vmware-leadership.md) · [Diagram source](../diagrams/vmware-leadership.dot)
+![VMware platform engineering to AI Labs leadership chronology](../diagrams/vmware-leadership.svg)
 
 ## Engineering chronology
 
-- **May–Dec 2018, AppDefense:** multi-tenant security control plane; automated AWS multi-region infrastructure using Terraform, zero-downtime releases, operational monitoring and remediation using Go and AWS managed services. Deployed independent regions in Sydney and Tokyo.
-- **Jan 2019–Jun 2020, Project Pacific:** one of the first core developers and subteam technical lead for native vSphere Kubernetes cluster lifecycle. Implemented Go controllers, APIs and tools based on Kubernetes Cluster API; the supervisor cluster provided declarative management of workload clusters. Public Pacific announcement was August 2019, vSphere with Tanzu followed in 2020.
-- **Jun 2020–Feb 2021, VM service:** declarative Kubernetes-managed virtual machine infrastructure.
-- **Feb 2021 onward, Project Thunder:** led work on open-sourcing VM Operator and enabling NVIDIA GPUs for Tanzu Kubernetes Grid Service. VMware published GPU support in 2021. This is earlier infrastructure/systems work, not the AI Labs director period.
-- **Mar 2022–Jul 2024, Director AI Labs:** Trinidad technical delivery and technology transfer; Keswick/Edge Cloud Orchestrator, with public 2023 announcement; generative AI RAG and fine-tuned code assistants. Acting Senior Director May–Sep 2023.
+- **May to Dec 2018, AppDefense.** Built a multi-tenant security control plane with automated AWS multi-region Terraform, zero-downtime releases, operational monitoring, and remediation using Go and AWS managed services, deploying independent regions in Sydney and Tokyo.
+- **Jan 2019 to Jun 2020, Project Pacific.** Served as one of the first core developers and subteam technical lead for native vSphere Kubernetes cluster lifecycle, building Go controllers, APIs, and Cluster API tooling on the Supervisor Cluster. VMware announced Project Pacific in August 2019 and released vSphere with Tanzu in 2020.
+- **Jun 2020 to Feb 2021, VM Service.** Built declarative Kubernetes-managed virtual machine lifecycle APIs and controllers on vSphere.
+- **From Feb 2021, Project Thunder.** Led open-sourcing VM Operator and enabling NVIDIA GPUs for Tanzu Kubernetes Grid Service. VMware announced GPU support in 2021. This earlier infrastructure period precedes the AI Labs director role.
+- **Mar 2022 to Jul 2024, Director of Engineering, AI Labs.** Grew the Americas organization from 15 to 25 engineers and served as Acting Senior Director from May to September 2023. Led technical delivery and technology transfer across Project Trinidad, Project Keswick (Edge Cloud Orchestrator, announced 2023), and generative AI RAG and fine-tuned coding assistant programs.
 
-## Technical program portfolio and ownership
+## Technical program ownership
 
-| Program | My work | What can be inspected |
+| Program | Role and scope | Public record |
 |---|---|---|
-| Kubernetes / Tanzu (2019–22) | Core developer, delivery lead; managed 20-developer scrum team | Pacific, VM Service, GPU support |
-| [Project Trinidad](project-trinidad.md) | Built eBPF telemetry sensor; led program | Published team FML experiment; anomaly-detection patent records |
-| Project Keswick (director period; 2023 announcement) | Technical delivery, product transfer and partner program | VMware Edge Cloud Orchestrator public announcement |
-| AI Labs (Mar 2022–Jul 2024) | Director; grew team from 15 to 25, acting Sr Director May–Sep 2023 | Applied AI program scope, hiring/strategy/budget responsibility |
+| Kubernetes and Tanzu (2019 to 2022) | Core developer, technical lead, and manager of a 20-developer scrum team | Project Pacific, VM Service, and Tanzu GPU announcements |
+| [Project Trinidad](project-trinidad.md) | Built eBPF telemetry sensor and led program delivery | Published team federated-learning blog and co-invented patent applications |
+| Project Keswick (director period, 2023 announcement) | Technical delivery, product transfer, and partner program | VMware Edge Cloud Orchestrator public announcement (2023) |
+| AI Labs (Mar 2022 to Jul 2024) | Director of Engineering (15 to 25 engineers) and Acting Senior Director (May to Sep 2023) | Applied AI portfolio, hiring, strategy, and budget scope |
 
-## Trinidad: telemetry and learning boundaries
+## Project Trinidad boundaries
 
-The project targeted API traffic visibility and anomaly detection across microservices. Team member Yujing Chen's public article describes an evolution from per-application centralized models to OpenFL horizontal federated learning, with matching feature spaces and local datasets. The team tested point anomalies on Online Boutique and sequence anomalies on HotROD demonstration applications. Chen developed feature-processing blocks and explored privacy protection and aggregation.
+Project Trinidad investigated API visibility and anomaly detection across microservice workloads. Team member Yujing Chen published the ML team's progression from centralized per-application models to horizontal federated learning with OpenFL, testing point anomalies on Online Boutique and sequence anomalies on HotROD alongside feature-processing blocks and privacy aggregation.
 
-My technical work was the eBPF telemetry/sensor and engineering leadership; Chen's modeling work is attributed to her. The article describes preliminary results, not production detection or measured privacy guarantees. Related published patent applications describe anomalous API call techniques and microservice anomaly detection. See [Project Trinidad engineering note](project-trinidad.md) for a distinct source-grounded treatment.
+My technical work covered the eBPF telemetry sensor and program leadership, while Yujing Chen and the ML team owned the modeling work. Chen's article reports preliminary demonstration results. Two co-invented patent applications cover the trace-collection architecture and API anomaly-detection models. See the [Project Trinidad engineering note](project-trinidad.md) for details.
 
-## What the leadership record establishes
+## Inspectable platform repositories
 
-Scope increased from an individual contributor building platform internals to technical lead and then director responsible for investment, multidisciplinary execution, people and cross-organizational coordination. No private headcount breakdowns, personnel records, budget totals, transfer adoption numbers or fabricated program-level lift are included.
+- [VM Operator API](https://github.com/vmware-tanzu/vm-operator-api) defines declarative Kubernetes resources for virtual machines, classes, and images separating desired state from observed status.
+- [VM Operator](https://github.com/vmware-tanzu/vm-operator) houses the Go controllers reconciling virtual machines on vSphere. Both repositories reflect team output from the VM Service and Project Thunder periods, while my résumé records my leadership and GPU enablement timeline.
 
-## Public platform interfaces
-
-- [VM Operator API](https://github.com/vmware-tanzu/vm-operator-api) defines declarative resources for VMs and related classes and images: separate intent and observed status.
-- [VM Operator implementation](https://github.com/vmware-tanzu/vm-operator) illustrates controllers that reconcile VM resources against vSphere-backed infrastructure. These public repositories document team output. My CV documents technical leadership and GPU enablement dates.
-- Trinidad's eBPF observation and team federated learning are separate layers; Chen's public results concern aligned features and local model training, whereas my role was the telemetry sensor and technical program leadership.
-
-These identify artifacts an interviewer can inspect, rather than claim a commit's authorship or unpublished metrics.
+The leadership record spans individual platform engineering through director-level portfolio ownership while keeping internal personnel records, budgets, and private adoption figures confidential.
 
 ## Sources
 
 - [Career history](../hiring/Dennis-Ramdass-Resume.md)
 - [Project Trinidad federated-learning experiments, Yujing Chen](https://blogs.vmware.com/opensource/2022/08/31/federated-learning-with-openfl-for-microservices-applications-2/)
-- [Anomalous API calls patent application](https://patents.google.com/patent/US20230409714A1/en)
-- [Anomaly detection for microservices application](https://patents.google.com/patent/US20230409412A1/en)
+- [Anomalous API calls patent application (US20230409714A1)](https://patents.google.com/patent/US20230409714A1/en)
+- [Microservice anomaly detection patent application (US20230409412A1)](https://patents.google.com/patent/US20230409412A1/en)
 - [Model adaptation program](model-adaptation.md)
-- [Case study](../case-studies/vmware-leadership.md)
-
 - [Project Pacific announcement](https://blogs.vmware.com/tanzu/project-pacific-kubernetes-to-the-core/)
 - [Tanzu GPU support, 2021](https://blogs.vmware.com/tanzu/tanzu-kubernetes-grid-supports-gpus-across-clouds/)
 - [Project Keswick in Edge Cloud Orchestrator, 2023](https://blogs.vmware.com/sase/2023/10/10/future-proofing-for-ai-vmware-edge-with-vsan-leads-enterprises-to-the-next-frontier/)
+- [Case study](../case-studies/vmware-leadership.md)

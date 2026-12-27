@@ -22,7 +22,7 @@ My [Modelplane snapshot design #747](https://github.com/modelplaneai/modelplane/
 
 ![Inference readiness | checkpoint and restore](../diagrams/gpu-cold-start.svg)
 
-*The measured cold-start components sum to 110 seconds; snapshot creation is a separate one-time cost. The three restored readiness measurements are individual runs.* [Diagram source](../diagrams/gpu-cold-start.dot).
+*The measured cold-start components sum to 110 seconds; snapshot creation is a separate one-time cost. The three restored readiness measurements are individual runs.* [Diagram spec](../diagrams/specs/gpu-cold-start.json).
 
 ## Measured results
 

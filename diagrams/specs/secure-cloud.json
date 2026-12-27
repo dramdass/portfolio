@@ -1,0 +1,123 @@
+{
+  "kind": "diagram",
+  "width": 880,
+  "height": 420,
+  "kicker": "Conceptual topology from public patent · 2014 to 2018",
+  "title": "Bracket Computing: guest and hypervisor mediation boundary",
+  "subtitle": "Places security mediation below an unmodified guest OS outside application code.",
+  "desc": "A cloud management control plane configures a guest management layer sitting between unmodified guest workloads and the hypervisor/cloud substrate, streaming workload behavior observations to threat defense.",
+  "nodes": [
+    {
+      "id": "cp",
+      "x": 84,
+      "y": 126,
+      "w": 320,
+      "h": 68,
+      "tone": "input",
+      "title": "Cloud management control plane",
+      "lines": [
+        "Policy, lifecycle & tag controls"
+      ]
+    },
+    {
+      "id": "gw",
+      "x": 476,
+      "y": 126,
+      "w": 320,
+      "h": 68,
+      "tone": "process",
+      "title": "Guest workload",
+      "lines": [
+        "Unmodified OS & application binaries"
+      ]
+    },
+    {
+      "id": "med",
+      "x": 150,
+      "y": 226,
+      "w": 580,
+      "h": 66,
+      "tone": "boundary",
+      "title": "Guest management layer (mediation boundary)",
+      "lines": [
+        "Mediates between guest OS and underlying hypervisor without in-app agents"
+      ]
+    },
+    {
+      "id": "hyp",
+      "x": 84,
+      "y": 322,
+      "w": 320,
+      "h": 60,
+      "tone": "process",
+      "title": "Hypervisor / cloud substrate",
+      "lines": [
+        "Public cloud compute infrastructure"
+      ]
+    },
+    {
+      "id": "td",
+      "x": 476,
+      "y": 322,
+      "w": 320,
+      "h": 60,
+      "tone": "output",
+      "title": "Threat defense",
+      "lines": [
+        "Inspects mediated workload behavior"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "cp",
+      "to": "med",
+      "fromSide": "b",
+      "toSide": "t",
+      "toOffset": -120,
+      "label": "policy",
+      "labelPos": [
+        244,
+        210
+      ]
+    },
+    {
+      "from": "gw",
+      "to": "med",
+      "fromSide": "b",
+      "toSide": "t",
+      "toOffset": 120,
+      "label": "guest boundary",
+      "labelPos": [
+        636,
+        210
+      ]
+    },
+    {
+      "from": "med",
+      "to": "hyp",
+      "fromSide": "b",
+      "toSide": "t",
+      "fromOffset": -120,
+      "label": "platform",
+      "labelPos": [
+        244,
+        307
+      ]
+    },
+    {
+      "from": "med",
+      "to": "td",
+      "fromSide": "b",
+      "toSide": "t",
+      "fromOffset": 120,
+      "tone": "teal",
+      "label": "observations",
+      "labelPos": [
+        636,
+        307
+      ]
+    }
+  ],
+  "footer": "Derived from public patents US9892256B1 and US10652281B1. Deployment benchmarks remain private."
+}

@@ -1,0 +1,227 @@
+{
+  "kind": "diagram",
+  "width": 920,
+  "height": 430,
+  "kicker": "Public prototype · December 2025",
+  "title": "AgentFleet: parallel branch tournament in isolated worktrees",
+  "subtitle": "Criteria, tests, and weights lock before agents code. Each approach runs on its own branch.",
+  "desc": "A task and named approaches enter the supervisor, which defines tests, metrics, and weights upfront. Parallel agents build in isolated Git worktrees, then a tournament evaluator ranks branches and decision trails for human PR review.",
+  "zones": [
+    {
+      "id": "z-wt",
+      "x": 314,
+      "y": 112,
+      "w": 212,
+      "h": 264,
+      "label": "Isolated Git worktrees",
+      "tone": "slate"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "task",
+      "x": 32,
+      "y": 142,
+      "w": 242,
+      "h": 64,
+      "tone": "input",
+      "title": "Task + named approaches",
+      "lines": [
+        "Local or cloned GitHub repo"
+      ]
+    },
+    {
+      "id": "sup",
+      "x": 32,
+      "y": 244,
+      "w": 242,
+      "h": 84,
+      "tone": "check",
+      "title": "Supervisor / planner",
+      "lines": [
+        "Define tests, metrics &",
+        "weights before coding"
+      ]
+    },
+    {
+      "id": "a1",
+      "x": 332,
+      "y": 146,
+      "w": 176,
+      "h": 60,
+      "tone": "process",
+      "title": "Agent A",
+      "lines": [
+        "worktree / branch A"
+      ]
+    },
+    {
+      "id": "a2",
+      "x": 332,
+      "y": 222,
+      "w": 176,
+      "h": 60,
+      "tone": "process",
+      "title": "Agent B",
+      "lines": [
+        "worktree / branch B"
+      ]
+    },
+    {
+      "id": "a3",
+      "x": 332,
+      "y": 298,
+      "w": 176,
+      "h": 60,
+      "tone": "process",
+      "title": "Agent C",
+      "lines": [
+        "worktree / branch C"
+      ]
+    },
+    {
+      "id": "eval",
+      "x": 566,
+      "y": 146,
+      "w": 322,
+      "h": 64,
+      "tone": "boundary",
+      "title": "Tournament evaluator",
+      "lines": [
+        "Score all branches on same criteria"
+      ]
+    },
+    {
+      "id": "rank",
+      "x": 566,
+      "y": 228,
+      "w": 322,
+      "h": 58,
+      "tone": "process",
+      "title": "Ranked branches + decision trails",
+      "lines": [
+        "Preserve trade-offs & failure iterations"
+      ]
+    },
+    {
+      "id": "pr",
+      "x": 566,
+      "y": 304,
+      "w": 322,
+      "h": 58,
+      "tone": "output",
+      "title": "Optional pull request",
+      "lines": [
+        "Proposes candidate for human review"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "task",
+      "to": "sup",
+      "fromSide": "b",
+      "toSide": "t"
+    },
+    {
+      "from": "sup",
+      "to": "a1",
+      "fromSide": "r",
+      "toSide": "l",
+      "via": [
+        [
+          294,
+          270
+        ],
+        [
+          294,
+          176
+        ]
+      ]
+    },
+    {
+      "from": "sup",
+      "to": "a2",
+      "fromSide": "r",
+      "toSide": "l",
+      "via": [
+        [
+          294,
+          286
+        ],
+        [
+          294,
+          252
+        ]
+      ]
+    },
+    {
+      "from": "sup",
+      "to": "a3",
+      "fromSide": "r",
+      "toSide": "l",
+      "via": [
+        [
+          294,
+          302
+        ],
+        [
+          294,
+          328
+        ]
+      ]
+    },
+    {
+      "from": "a1",
+      "to": "eval",
+      "fromSide": "r",
+      "toSide": "l"
+    },
+    {
+      "from": "a2",
+      "to": "eval",
+      "fromSide": "r",
+      "toSide": "l",
+      "via": [
+        [
+          542,
+          252
+        ],
+        [
+          542,
+          178
+        ]
+      ]
+    },
+    {
+      "from": "a3",
+      "to": "eval",
+      "fromSide": "r",
+      "toSide": "l",
+      "via": [
+        [
+          542,
+          328
+        ],
+        [
+          542,
+          186
+        ]
+      ]
+    },
+    {
+      "from": "eval",
+      "to": "rank",
+      "fromSide": "b",
+      "toSide": "t"
+    },
+    {
+      "from": "rank",
+      "to": "pr",
+      "fromSide": "b",
+      "toSide": "t",
+      "tone": "teal"
+    }
+  ],
+  "footer": "Supervisor checks reflect the chosen objective. Human review and adversarial tests still apply."
+}

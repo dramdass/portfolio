@@ -30,7 +30,7 @@ Malformed tool outputs also occurred while serving metrics looked healthy. A sub
 
 ![Serving capacity | replay and acceptance](../diagrams/serving-capacity.svg)
 
-*A replay client drives the application-shaped load; telemetry determines the acceptance boundary. Twenty sessions was the last tested stress step, not a maximum-capacity claim.* [Diagram source](../diagrams/serving-capacity.dot).
+*A replay client drives the application-shaped load; telemetry determines the acceptance boundary. Twenty sessions was the last tested stress step, not a maximum-capacity claim.* [Diagram spec](../diagrams/specs/serving-capacity.json).
 
 ## Measured results
 

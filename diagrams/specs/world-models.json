@@ -1,0 +1,148 @@
+{
+  "kind": "diagram",
+  "width": 920,
+  "height": 380,
+  "kicker": "Research question · 2026 · illustrative, unpublished",
+  "title": "World models and memory: information gathering vs. action",
+  "subtitle": "Evaluates bounded memory by decision quality and action cost under partial observability.",
+  "desc": "A partially observed environment emits observations into bounded memory. The planner chooses either an environment action or an information-gathering probe, looping under a fixed budget to score decision quality and interaction cost.",
+  "nodes": [
+    {
+      "id": "env",
+      "x": 32,
+      "y": 142,
+      "w": 160,
+      "h": 74,
+      "tone": "input",
+      "title": "Partial environment",
+      "lines": [
+        "Hidden state,",
+        "shared obs"
+      ]
+    },
+    {
+      "id": "obs",
+      "x": 220,
+      "y": 142,
+      "w": 146,
+      "h": 74,
+      "tone": "process",
+      "title": "Observation",
+      "lines": [
+        "Current input",
+        "+ history"
+      ]
+    },
+    {
+      "id": "mem",
+      "x": 394,
+      "y": 142,
+      "w": 148,
+      "h": 74,
+      "tone": "check",
+      "title": "Bounded memory",
+      "lines": [
+        "What state",
+        "to retain?"
+      ]
+    },
+    {
+      "id": "pln",
+      "x": 570,
+      "y": 142,
+      "w": 154,
+      "h": 74,
+      "tone": "boundary",
+      "title": "Planner",
+      "lines": [
+        "Act directly or",
+        "run info probe"
+      ]
+    },
+    {
+      "id": "trn",
+      "x": 752,
+      "y": 142,
+      "w": 136,
+      "h": 74,
+      "tone": "process",
+      "title": "Transition",
+      "lines": [
+        "State update",
+        "+ probe cost"
+      ]
+    },
+    {
+      "id": "out",
+      "x": 570,
+      "y": 266,
+      "w": 318,
+      "h": 64,
+      "tone": "output",
+      "title": "Evaluated outcome (fixed budget)",
+      "lines": [
+        "Decision quality + total interaction cost"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "env",
+      "to": "obs",
+      "fromSide": "r",
+      "toSide": "l"
+    },
+    {
+      "from": "obs",
+      "to": "mem",
+      "fromSide": "r",
+      "toSide": "l"
+    },
+    {
+      "from": "mem",
+      "to": "pln",
+      "fromSide": "r",
+      "toSide": "l"
+    },
+    {
+      "from": "pln",
+      "to": "trn",
+      "fromSide": "r",
+      "toSide": "l"
+    },
+    {
+      "from": "trn",
+      "to": "obs",
+      "fromSide": "b",
+      "toSide": "b",
+      "fromOffset": -28,
+      "via": [
+        [
+          792,
+          246
+        ],
+        [
+          293,
+          246
+        ]
+      ],
+      "dashed": true,
+      "tone": "accent",
+      "label": "new observation",
+      "labelPos": [
+        440,
+        246
+      ]
+    },
+    {
+      "from": "trn",
+      "to": "out",
+      "fromSide": "b",
+      "toSide": "t",
+      "fromOffset": 28,
+      "toOffset": 120,
+      "tone": "teal"
+    }
+  ],
+  "footer": "Research methodology frame only. Code, environments, and empirical results remain unpublished."
+}

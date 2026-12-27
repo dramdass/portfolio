@@ -1,34 +1,34 @@
-# BioBrain: symbolic active inference (engineering notes)
+# BioBrain: symbolic active inference prototype
 
-**Context:** Independent open-source research prototype · public updates Jun 1, 2026
+Independent open-source research prototype · Jun 1, 2026 · Author and research engineer
 
-**My role:** Author and research engineer
+[Case study](../case-studies/biobrain.md) · [Diagram spec](../diagrams/specs/biobrain.json)
 
-[Case study and diagram](../case-studies/biobrain.md) · [Diagram source](../diagrams/biobrain.dot)
+![BioBrain v0.2 commit-and-monitor architecture](../diagrams/biobrain.svg)
 
 ## Public v0.2 architecture
 
 | Component | Function |
 |---|---|
 | Motor cortex | DSL action vocabulary |
-| Perception | Pluggable encoder and finer attention |
-| Salience | Curate observations for reasoning |
-| Curiosity | Bayesian world model and intrinsic-curiosity mechanism |
+| Perception | Pluggable state encoder and attention focus |
+| Salience | Select relevant observations for reasoning |
+| Curiosity | Bayesian world model and intrinsic-curiosity signal |
 | Critic | Library of goal detectors |
-| Simulator | Forward queries using the world model |
+| Simulator | Forward rollouts over the world model |
 | Ledger | Per-game program memory |
 | Planner | Commit to a program and monitor predicted transitions |
 
-The generic brain API is typed over state and action, separating the environment adapter from the brain. The composer coordinates the components. An observation transition comprises previous state, action, next state and detected events. A compute budget bounds the decision. The planner can commit to a program, execute it while monitoring predictions, and re-engage reasoning when a prediction is violated.
+A typed brain interface parameterized over state and action decouples the environment adapter from internal modules, while the composer coordinates calls between components. Each observed transition records previous state, action, next state, and detected events under a bounded compute budget. The planner commits to a candidate program while monitoring expected transitions. Whenever observations diverge from predictions, it triggers replanning.
 
-Resetting the game and resetting an attempt have different meanings: knowledge can persist across attempts in the same game, but a new game resets per-game state. The public design also describes research iterations. The diagram represents v0.2 as described in the README rather than claiming all later described changes are implemented.
+Attempt resets and game resets follow distinct rules: learned programs persist across retries inside one game while starting a new game clears per-game memory. The diagram covers the v0.2 architecture from the README. Later research iterations in `docs/DESIGN.md` remain unbuilt design notes.
 
-## What is and is not proven
+## Evaluation status
 
-Reported passing unit tests establish component-level functionality, not puzzle-solving performance. A meaningful comparison needs per-game results under the same interaction budgets, seeds, reset rules, action vocabulary and observation privileges, plus ablations for planning and memory. The repository says end-to-end evaluation of the public game set is TBD.
+Unit tests verify individual module behavior while end-to-end game benchmarks remain marked TBD in the repository. Credible puzzle-solving claims require per-game scores under identical interaction budgets, random seeds, reset rules, action vocabularies, and observation privileges, paired with planning and memory ablations.
 
 ## Sources
 
-- [README](https://github.com/dramdass/biobrain)
-- [Public design](https://github.com/dramdass/biobrain/blob/main/docs/DESIGN.md)
+- [Repository README](https://github.com/dramdass/biobrain)
+- [Public design document](https://github.com/dramdass/biobrain/blob/main/docs/DESIGN.md)
 - [Case study](../case-studies/biobrain.md)

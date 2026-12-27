@@ -1,0 +1,180 @@
+{
+  "kind": "diagram",
+  "width": 920,
+  "height": 434,
+  "kicker": "Published experiment · December 2026",
+  "title": "Speech inference: multipart routing and structured extraction",
+  "subtitle": "Separate gateway-routed transcription workflow from direct-GPU throughput and FLEURS parity checks.",
+  "desc": "Audio uploads route through llm-d-router v1.1.0 to Cohere Transcribe 2 on an L40S, then through the gateway to MiMo for claim extraction requiring human verification. FLEURS parity and 128-inflight direct-GPU load test the ASR engine separately.",
+  "zones": [
+    {
+      "id": "z-wf",
+      "x": 32,
+      "y": 112,
+      "w": 856,
+      "h": 134,
+      "label": "Demo workflow path (OpenAI transcription + extraction)",
+      "tone": "slate"
+    },
+    {
+      "id": "z-val",
+      "x": 32,
+      "y": 286,
+      "w": 856,
+      "h": 96,
+      "label": "Direct engine validation",
+      "tone": "teal"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "up",
+      "x": 46,
+      "y": 148,
+      "w": 126,
+      "h": 74,
+      "tone": "input",
+      "title": "Audio upload",
+      "lines": [
+        "Multipart form",
+        "request"
+      ]
+    },
+    {
+      "id": "pick",
+      "x": 190,
+      "y": 148,
+      "w": 162,
+      "h": 74,
+      "tone": "boundary",
+      "title": "Endpoint picker",
+      "lines": [
+        "llm-d-router v1.1.0",
+        "32 MiB · PR #728/#733"
+      ]
+    },
+    {
+      "id": "asr",
+      "x": 370,
+      "y": 148,
+      "w": 174,
+      "h": 74,
+      "tone": "process",
+      "title": "Cohere Transcribe 2",
+      "lines": [
+        "vLLM · 1× L40S (4 GB)",
+        "0.5 to 1.7 s/utterance"
+      ]
+    },
+    {
+      "id": "mimo",
+      "x": 594,
+      "y": 148,
+      "w": 134,
+      "h": 74,
+      "tone": "process",
+      "title": "MiMo extract",
+      "lines": [
+        "Structured JSON",
+        "~9 s extraction"
+      ]
+    },
+    {
+      "id": "out",
+      "x": 746,
+      "y": 148,
+      "w": 128,
+      "h": 74,
+      "tone": "check",
+      "title": "Claim fields",
+      "lines": [
+        "Human review",
+        "required"
+      ]
+    },
+    {
+      "id": "fl",
+      "x": 120,
+      "y": 316,
+      "w": 320,
+      "h": 54,
+      "tone": "output",
+      "title": "FLEURS multilingual parity",
+      "lines": [
+        "28 clips · 14 languages · error 11.46 to 11.73%"
+      ]
+    },
+    {
+      "id": "tp",
+      "x": 480,
+      "y": 316,
+      "w": 340,
+      "h": 54,
+      "tone": "output",
+      "title": "Direct-GPU throughput sweep",
+      "lines": [
+        "128 in-flight · 978 audio h/h · p95 4.3 s"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "up",
+      "to": "pick",
+      "fromSide": "r",
+      "toSide": "l"
+    },
+    {
+      "from": "pick",
+      "to": "asr",
+      "fromSide": "r",
+      "toSide": "l"
+    },
+    {
+      "from": "asr",
+      "to": "mimo",
+      "fromSide": "r",
+      "toSide": "l",
+      "label": "text",
+      "labelPos": [
+        569,
+        185
+      ]
+    },
+    {
+      "from": "mimo",
+      "to": "out",
+      "fromSide": "r",
+      "toSide": "l"
+    },
+    {
+      "from": "fl",
+      "to": "asr",
+      "fromSide": "t",
+      "toSide": "b",
+      "toOffset": -32,
+      "tone": "teal",
+      "dashed": true,
+      "label": "parity",
+      "labelPos": [
+        356,
+        264
+      ]
+    },
+    {
+      "from": "tp",
+      "to": "asr",
+      "fromSide": "t",
+      "toSide": "b",
+      "toOffset": 32,
+      "tone": "teal",
+      "dashed": true,
+      "label": "direct load",
+      "labelPos": [
+        566,
+        264
+      ]
+    }
+  ],
+  "footer": "Direct-GPU cost (~$0.0019/audio-h at 128 in-flight) excludes idle GPU time, gateway, and extraction model."
+}

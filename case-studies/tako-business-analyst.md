@@ -22,7 +22,7 @@ A proposed evaluation would preserve source rows, generated code, computed table
 
 ![Analyst agent | just-in-time analysis](../diagrams/tako-business-analyst.svg)
 
-*The confirmed components are a semantic data layer, generated code, warehouse data and sandbox execution. Exact tools and safeguards are not released.* [Diagram source](../diagrams/tako-business-analyst.dot).
+*The confirmed components are a semantic data layer, generated code, warehouse data and sandbox execution. Exact tools and safeguards are not released.* [Diagram spec](../diagrams/specs/tako-business-analyst.json).
 
 ## Sources
 

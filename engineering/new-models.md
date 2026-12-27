@@ -1,10 +1,10 @@
-# Day-zero serving and comparative benchmarks (engineering notes)
+# Day-zero serving on Spot B300s
 
-**Context:** Upbound · Modelplane · Dec 2–4, 2026
+Upbound · Modelplane · Dec 2 to 4, 2026 · Principal AI Engineer, deployment, benchmarks, and write-up
 
-**My role:** Principal AI Engineer, deployment, benchmark and published analysis
+[Case study](../case-studies/new-models.md) · [Diagram spec](../diagrams/specs/new-models.json)
 
-[Case study and diagram](../case-studies/new-models.md) · [Diagram source](../diagrams/new-models.dot)
+![Day-zero inference measurement paths](../diagrams/new-models.svg)
 
 ## Deployment boundary
 
@@ -13,7 +13,7 @@
 | Muse Spark Open (816B, 42B active) | SGLang | NVFP4 | 4 B300 | 38 |
 | Ergo (1.1T, 55B active) | vLLM nightly | MXFP4 | 8 B300 | 41 |
 
-Modelplane build between v0.6 and v0.7; EKS Spot nodes, BYO cluster because native Spot provisioning was unavailable. ModelService brought both behind the gateway for functional demos. Automated load ran in-cluster directly against each engine for comparable AgentX methodology.
+We ran a Modelplane build between v0.6 and v0.7 on BYO EKS Spot nodes while native Spot provisioning remained unavailable. `ModelService` exposed both models behind `InferenceGateway` for functional streaming and tool-call demos. Automated AgentX load ran in-cluster directly against each engine to keep benchmark methodology comparable.
 
 ## Measurements and comparability
 
@@ -24,20 +24,22 @@ Modelplane build between v0.6 and v0.7; EKS Spot nodes, BYO cluster because nati
 | Our Muse real | 44,806 | 305 | 80 | 7.9s |
 | Our Ergo real | 30,838 | 206 | 72 | 0.5s |
 
-One run per row. Muse simulated acceptance length 4.05 versus ~3.4 actual; simulation can keep incorrect draft tokens and is for performance comparison only. ~97% cached prompt tokens for Muse explains why total tokens are so much greater than generated tokens. Demo throughput (2K-token synthetic input) cannot be interchanged with long-context AgentX.
+Each row reflects one run. Muse simulated speculative decoding reached an acceptance length of 4.05 compared with ~3.4 on real decoding because simulation keeps incorrect draft tokens for throughput comparison only. Roughly 97% cached prompt tokens on Muse explain the large gap between total tokens and generated tokens. Short 2K-token synthetic demo prompts produce very different throughput than long-context AgentX sessions and belong outside the benchmark table.
 
-## Bugs and fixes
+## Bugs uncovered during bring-up
 
-BYO setup required removing the old GPU device plugin in favor of DRA. Weight staging consumed 1.5 TB root disks; enabling parallel Hugging Face transfer improved the observed download rate. Resizing Muse from an eight-GPU to four-GPU replica exposed a stale ResourceClaimTemplate ([#710](https://github.com/modelplaneai/modelplane/issues/710)); v0.8 fixes the rollout. Full recipes, benchmark client and raw exports are linked in the original article. It is a useful reproduction, not a randomized engine competition between equivalent models.
+BYO EKS bring-up required removing the legacy GPU device plugin so DRA could allocate devices cleanly. Staging the 816B and 1.1T checkpoints saturated 1.5 TB root disks until we expanded storage and enabled parallel Hugging Face transfers to raise download rates. Resizing Muse from an eight-GPU replica to four GPUs also exposed an immutable `ResourceClaimTemplate` bug ([issue #710](https://github.com/modelplaneai/modelplane/issues/710)) that v0.8 later resolved.
 
-## Code and manifest evidence
+The published write-up links full manifests, the benchmark client, and raw exports. These trials reproduce public serving recipes on Spot hardware and omit a controlled head-to-head engine comparison.
 
-[#711](https://github.com/modelplaneai/modelplane/pull/711) merged working Muse/Ergo recipes on BYO EKS Spot B300s Dec 3; [#712](https://github.com/modelplaneai/modelplane/pull/712) backported them to release 0.7. The PR describes serving, streaming and tool calls via InferenceGateway, 38 Muse and 41 Ergo benchmark sessions, and a successful 190-manifest validation run. It explicitly excludes internal labels, requires sufficient disk space for weights and distinguishes a digest-pinned prerelease image from a stable release.
+## Merged manifests and fixes
 
-The immutable four-vs-eight-GPU resize issue was addressed in [#717](https://github.com/modelplaneai/modelplane/pull/717), with a new hash-keyed claim template and rollout tests. It is separate from the benchmark numbers above.
+[#711](https://github.com/modelplaneai/modelplane/pull/711) merged working Muse and Ergo recipes on BYO EKS Spot B300s on Dec 3, and [#712](https://github.com/modelplaneai/modelplane/pull/712) backported them to release 0.7. That PR verifies serving, streaming, and tool calls through `InferenceGateway` while passing a 190-manifest validation suite. It documents 38 Muse and 41 Ergo benchmark sessions and excludes internal labels. It also notes root-disk requirements alongside digest-pinned prerelease images.
+
+Separately, [#717](https://github.com/modelplaneai/modelplane/pull/717) fixed the four-versus-eight-GPU resize defect with hash-keyed claim templates and rollout tests.
 
 ## Sources
 
-- [Muse and Ergo experiment, including manifests and raw exports](https://modelplane.ai/blog/muse-and-ergo-on-spot-b300)
+- [Muse and Ergo experiment, manifests, and raw exports](https://modelplane.ai/blog/muse-and-ergo-on-spot-b300)
 - [Modelplane v0.8 release](https://modelplane.ai/blog/modelplane-v0-8)
 - [Case study](../case-studies/new-models.md)

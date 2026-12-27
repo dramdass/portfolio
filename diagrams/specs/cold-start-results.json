@@ -1,0 +1,40 @@
+{
+  "kind": "cold-start-chart",
+  "width": 880,
+  "height": 368,
+  "kicker": "Measured readiness · December 2026",
+  "title": "Cold-start breakdown vs. checkpoint restore",
+  "subtitle": "Elapsed pod creation to Ready (seconds) · 1× L4, Qwen3-8B, vLLM 0.35.",
+  "desc": "Cold readiness measured 110 seconds (16 s weights, 43 s compile/cache, 51 s setup) versus 21, 21, and 22 seconds across three checkpoint restore runs.",
+  "maxSeconds": 125,
+  "coldTotal": 110,
+  "coldSegments": [
+    {
+      "label": "Weights",
+      "seconds": 16
+    },
+    {
+      "label": "Compile & KV cache",
+      "seconds": 43
+    },
+    {
+      "label": "Other startup",
+      "seconds": 51
+    }
+  ],
+  "restores": [
+    {
+      "label": "Restore run 1",
+      "seconds": 21
+    },
+    {
+      "label": "Restore run 2",
+      "seconds": 21
+    },
+    {
+      "label": "Restore run 3",
+      "seconds": 22
+    }
+  ],
+  "footer": "Checkpoint capture took 163 s and ~20 GB once. Restore requires matching hardware, driver, kernel, and image."
+}

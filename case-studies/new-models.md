@@ -22,7 +22,7 @@ The common gateway demo tested serving, streaming and tool calls. The separate b
 
 ![Day-zero inference | comparable measurement paths](../diagrams/new-models.svg)
 
-*The dashboard and benchmark use distinct data paths. Simulated accepted-draft throughput must not be conflated with actual generated-token throughput.* [Diagram source](../diagrams/new-models.dot).
+*The dashboard and benchmark use distinct data paths. Simulated accepted-draft throughput must not be conflated with actual generated-token throughput.* [Diagram spec](../diagrams/specs/new-models.json).
 
 ## Sources
 

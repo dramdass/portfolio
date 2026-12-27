@@ -1,23 +1,23 @@
-# Model releases as evidence-backed decisions (engineering notes)
+# Model releases as evidence-backed decisions
 
-**Context:** Independent public RFC · Nov 25, 2026
+Independent draft RFC · Nov 25, 2026 · Author
 
-**My role:** Author
+[Case study](../case-studies/model-release-review.md) · [Diagram spec](../diagrams/specs/model-release-review.json)
 
-[Case study and diagram](../case-studies/model-release-review.md) · [Diagram source](../diagrams/model-release-review.dot)
+![Model release review separating claims, evidence, and affected people](../diagrams/model-release-review.svg)
 
 ## Proposed review boundary
 
-The proposed review separates the claim, the evidence, the people affected, and the decision. An evaluation result alone is not an objective: a model may improve one measure while increasing the risks or costs carried by a different group.
+RFC 0001 and RFC 0002 separate release claims, supporting evidence, affected groups, and the final release decision. A benchmark score alone omits who absorbs residual risk or cost when one metric improves at another group's expense.
 
-| Principle | Design question |
+| Principle | Review question |
 |---|---|
-| Fairness | Whose outcomes are measured, and who bears the costs, risks and delays? |
-| Resilience | Which bounded failures are anticipated, and how is recovery tested? |
-| Empowerment | What actions can affected people take, and how can restrictions be challenged? |
-| Collaboration | How can affected people influence decisions, and how are disagreements recorded? |
+| Fairness | Whose outcomes do teams measure, and who bears the costs, risks, and delays? |
+| Resilience | Which bounded failures do teams expect, and how do they test recovery? |
+| Empowerment | What recourse do affected people have, and how can they challenge restrictions? |
+| Collaboration | How do affected people shape decisions, and how do teams record disagreements? |
 
-The review output should make the assumptions and unresolved trade-offs inspectable. New evidence may change a decision, so review is revisitable rather than a one-time claim of compliance. This is a draft governance process. The diagram is a conceptual rendering of the RFC principles, not a deployed system.
+Review records make assumptions and open trade-offs inspectable so teams can revisit a decision whenever fresh field evidence arrives. Both draft RFCs describe a proposed governance process, and the diagram sketches those principles conceptually.
 
 ## Sources
 

@@ -1,39 +1,39 @@
-# Speech inference to a structured workflow (engineering notes)
+# Speech inference to structured extraction
 
-**Context:** Upbound · Modelplane · Dec 10, 2026 (publication)
+Upbound · Modelplane · Dec 10, 2026 · Principal AI Engineer, deployment, validation, and write-up
 
-**My role:** Principal AI Engineer, deployment, validation and demo write-up
+[Case study](../case-studies/speech-pipeline.md) · [Diagram spec](../diagrams/specs/speech-pipeline.json)
 
-[Case study and diagram](../case-studies/speech-pipeline.md) · [Diagram source](../diagrams/speech-pipeline.dot)
+![Speech inference routing and extraction pipeline](../diagrams/speech-pipeline.svg)
 
 ## Routing and parity
 
-Cohere's 2B vLLM checkpoint is ~4GB. The L40S has 48GB. The deployment uses the publisher's compatible image and the OpenAI transcription interface. Client → gateway → per-model picker → vLLM ASR, then transcript → same gateway → MiMo extraction.
+Cohere's 2B vLLM transcription checkpoint occupies ~4 GB on a 48 GB L40S GPU and exposes the OpenAI transcription endpoint from the publisher's compatible container image. Traffic flows from client through the gateway and per-model endpoint picker to vLLM ASR, then sends the resulting transcript back through the same gateway to MiMo for structured extraction.
 
-The default picker lacked multipart parsing; override v1.1.0 worked. Two failures on 84 concurrent gateway requests were multipart parsing errors; direct engine testing did not exhibit those errors. [Modelplane issue #692](https://github.com/modelplaneai/modelplane/issues/692) and [PR #728](https://github.com/modelplaneai/modelplane/pull/728) document the route.
+The default endpoint picker lacked multipart form parsing. Overriding to v1.1.0 enabled routing, though 84 concurrent gateway requests still hit two multipart parsing errors that direct engine calls avoided. [Issue #692](https://github.com/modelplaneai/modelplane/issues/692) and [PR #728](https://github.com/modelplaneai/modelplane/pull/728) record the gateway path.
 
-| Validation | Result |
+| Validation check | Measured result |
 |---|---|
-| FLEURS | 28 clips, 14 languages, seven runs |
-| Error vs human transcripts | 11.46–11.73%; reference 11.55% |
-| Agreement with model reference | 26–28 clips of 28 after normalization |
+| FLEURS sample | 28 clips, 14 languages, seven runs |
+| Error rate vs human transcripts | 11.46 to 11.73% (reference 11.55%) |
+| Agreement with model reference | 26 to 28 of 28 clips after normalization |
 | Single-clip median from laptop | 1.6s |
 
-## Throughput is not latency
+## Throughput versus latency
 
-A load job bypassed the gateway and sampled clips with slight silence padding to prevent cached reuse. At one request in flight the GPU processed 86 audio hours/hour. At 64: 864, p95 2.4s. At 128: 978, p95 4.3s. More concurrency did not add throughput. `1.861 / 978 ≈ $0.0019` per audio hour excludes gateway, cluster operation and the extraction model; idle GPU cost remains.
+To isolate raw engine throughput, a load job bypassed the gateway and padded sampled clips with slight silence to prevent cache reuse. At concurrency 1, one L40S processed 86 audio hours per hour. At concurrency 64, throughput hit 864 audio hours per hour with 2.4s p95 latency. At concurrency 128, throughput peaked at 978 audio hours per hour with 4.3s p95 latency, after which additional concurrency stopped adding throughput. Dividing hourly GPU cost (`$1.861 / 978 ≈ $0.0019` per audio hour) excludes gateway overhead, cluster operations, idle GPU time, and the downstream extraction model.
 
-## Demonstration boundary
+## Demonstration scope
 
-The recorded TTS call played utterance by utterance; lines came back in 0.5–1.7s, extraction took ~9s. Identifiers were wrong even though the claim had the expected schema. Real deployment requires record reconciliation and noisy/long-audio evaluation; no such production study was performed here. Original article links parity scripts, manifests and raw sweep results.
+A recorded TTS call streamed utterance by utterance with 0.5 to 1.7s transcription latency per line, followed by ~9s for structured claim extraction. Even when the extracted JSON matched the target schema, identifier fields contained errors. Production claims pipelines would require external record reconciliation plus noisy and long-audio evaluation. The original article links the parity scripts, manifests, and raw sweep exports.
 
-## Integration changes that shipped
+## Merged integration changes
 
-- [#728](https://github.com/modelplaneai/modelplane/pull/728): picker v0.9.0 had no multipart transcription parser. v1.1.0 forwards the body unchanged and uses llm-d.ai/v1 configuration. Both Unified and PrefillDecode configurations pass validation. The PR reports L40S reference testing and notes intermittent multipart errors; it does not claim that all end-to-end failure cases were resolved.
-- [#733](https://github.com/modelplaneai/modelplane/pull/733): align RBAC and sidecar examples; picker limits include 32 MiB/body, 60-second receiving timeout and 256 MiB held-body capacity. The example engine limit now matches the picker. Existing clusters can have CRDs absent on newly provisioned clusters.
-- [#736](https://github.com/modelplaneai/modelplane/pull/736): update the metrics fixture from v0.9.0 to a scrape of actual v1.1.0 traffic; correct an unanchored bucket-label match that mistook a role label for a histogram bucket boundary.
+- [#728](https://github.com/modelplaneai/modelplane/pull/728) upgraded the endpoint picker from v0.9.0 (which lacked multipart transcription parsing) to v1.1.0, forwarding request bodies unchanged under `llm-d.ai/v1` configuration. Both Unified and PrefillDecode configs pass validation. The PR records L40S reference tests alongside the remaining intermittent multipart errors.
+- [#733](https://github.com/modelplaneai/modelplane/pull/733) aligned RBAC and sidecar examples with picker body limits (32 MiB per body, 60-second receive timeout, 256 MiB held-body cap) and noted CRD differences between existing and freshly provisioned clusters.
+- [#736](https://github.com/modelplaneai/modelplane/pull/736) replaced the v0.9.0 metrics fixture with a real v1.1.0 traffic scrape and anchored a bucket-label regex that previously mistook a role label for a histogram bucket.
 
-Together, these address integration boundaries and regression tests, not transcription accuracy itself.
+These changes hardened gateway integration and regression fixtures independently of ASR model accuracy.
 
 ## Sources
 

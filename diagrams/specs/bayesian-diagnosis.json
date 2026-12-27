@@ -1,0 +1,170 @@
+{
+  "kind": "diagram",
+  "width": 900,
+  "height": 390,
+  "kicker": "MIT M.Eng. thesis methodology · 2009",
+  "title": "Bayesian diagnosis: combining expert knowledge with sparse evidence",
+  "subtitle": "Controls human elicitation burden when diagnosing multi-cause storage failures with limited training data.",
+  "desc": "Domain experts contribute qualitative structure and quantitative parameter estimates to construct a Bayesian network. Conditioning that network on available system observations via probabilistic inference produces a ranked diagnostic posterior.",
+  "nodes": [
+    {
+      "id": "exp",
+      "x": 32,
+      "y": 126,
+      "w": 178,
+      "h": 72,
+      "tone": "input",
+      "title": "Domain experts",
+      "lines": [
+        "Qualitative relations",
+        "+ sparse estimates"
+      ]
+    },
+    {
+      "id": "el",
+      "x": 292,
+      "y": 126,
+      "w": 198,
+      "h": 72,
+      "tone": "check",
+      "title": "Parameter elicitation",
+      "lines": [
+        "Augment estimates,",
+        "limit manual burden"
+      ]
+    },
+    {
+      "id": "bn",
+      "x": 292,
+      "y": 234,
+      "w": 198,
+      "h": 72,
+      "tone": "process",
+      "title": "Bayesian network",
+      "lines": [
+        "Dependency graph +",
+        "conditional probabilities"
+      ]
+    },
+    {
+      "id": "obs",
+      "x": 32,
+      "y": 234,
+      "w": 178,
+      "h": 72,
+      "tone": "input",
+      "title": "System observations",
+      "lines": [
+        "Available telemetry",
+        "& failure symptoms"
+      ]
+    },
+    {
+      "id": "inf",
+      "x": 514,
+      "y": 180,
+      "w": 172,
+      "h": 76,
+      "tone": "boundary",
+      "title": "Probabilistic inference",
+      "lines": [
+        "Condition network",
+        "on evidence"
+      ]
+    },
+    {
+      "id": "post",
+      "x": 716,
+      "y": 180,
+      "w": 156,
+      "h": 76,
+      "tone": "output",
+      "title": "Diagnostic posterior",
+      "lines": [
+        "Rank fault",
+        "hypotheses"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "exp",
+      "to": "el",
+      "fromSide": "r",
+      "toSide": "l",
+      "label": "estimates",
+      "labelPos": [
+        251,
+        162
+      ]
+    },
+    {
+      "from": "exp",
+      "to": "bn",
+      "fromSide": "b",
+      "toSide": "l",
+      "via": [
+        [
+          121,
+          214
+        ],
+        [
+          256,
+          214
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "dashed": true,
+      "label": "structure",
+      "labelPos": [
+        194,
+        214
+      ]
+    },
+    {
+      "from": "el",
+      "to": "bn",
+      "fromSide": "b",
+      "toSide": "t"
+    },
+    {
+      "from": "bn",
+      "to": "inf",
+      "fromSide": "r",
+      "toSide": "l",
+      "toOffset": -14
+    },
+    {
+      "from": "obs",
+      "to": "inf",
+      "fromSide": "b",
+      "toSide": "b",
+      "via": [
+        [
+          121,
+          330
+        ],
+        [
+          600,
+          330
+        ]
+      ],
+      "label": "evidence",
+      "labelPos": [
+        370,
+        330
+      ]
+    },
+    {
+      "from": "inf",
+      "to": "post",
+      "fromSide": "r",
+      "toSide": "l",
+      "tone": "teal"
+    }
+  ],
+  "footer": "MIT EECS thesis (2009). Later NetApp storage patents (US9231957, US9280289) are separate invention records."
+}

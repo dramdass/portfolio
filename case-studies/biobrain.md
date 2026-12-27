@@ -20,7 +20,7 @@ Commit-and-monitor planning executes a proposed program while comparing predicte
 
 ![BioBrain | commit-and-monitor agent](../diagrams/biobrain.svg)
 
-*Logical dependencies of the eight components. The composer coordinates interactions; arrows denote information or decision flow, not direct inter-component calls.* [Diagram source](../diagrams/biobrain.dot).
+*Logical dependencies of the eight components. The composer coordinates interactions; arrows denote information or decision flow, not direct inter-component calls.* [Diagram spec](../diagrams/specs/biobrain.json).
 
 ## Sources
 

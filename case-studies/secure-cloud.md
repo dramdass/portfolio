@@ -20,7 +20,7 @@ I built the Server Guard proof of concept and worked on the cloud management con
 
 ![Bracket Computing | guest and hypervisor boundary](../diagrams/secure-cloud.svg)
 
-*The public patent describes an intermediary guest manager between operating system and hypervisor; this drawing abstracts that boundary without exposing proprietary mechanisms.* [Diagram source](../diagrams/secure-cloud.dot).
+*The public patent describes an intermediary guest manager between operating system and hypervisor; this drawing abstracts that boundary without exposing proprietary mechanisms.* [Diagram spec](../diagrams/specs/secure-cloud.json).
 
 ## Sources
 

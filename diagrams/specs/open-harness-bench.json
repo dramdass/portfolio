@@ -1,0 +1,158 @@
+{
+  "kind": "diagram",
+  "width": 900,
+  "height": 520,
+  "kicker": "Public benchmark & research · integrated on main Dec 2026",
+  "title": "Open Harness Bench: one isolated change, paired verification",
+  "subtitle": "Hold tasks, digests, seeds, and verifiers identical so deltas come from the harness change.",
+  "desc": "Fixed tasks and budgets feed baseline and changed harnesses in parallel. Both outputs run through the same independent verifier, and a paired comparator computes group-weighted deltas and total spend before release evaluation on reserved cases.",
+  "zones": [
+    {
+      "id": "z-arms",
+      "x": 32,
+      "y": 198,
+      "w": 836,
+      "h": 168,
+      "label": "Paired execution arms",
+      "tone": "slate"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "fix",
+      "x": 190,
+      "y": 112,
+      "w": 520,
+      "h": 64,
+      "tone": "check",
+      "title": "Fixed contract & attempt budget",
+      "lines": [
+        "539 task IDs (515 reference-qualified) · fixture digest · seed · check plan"
+      ]
+    },
+    {
+      "id": "base",
+      "x": 56,
+      "y": 228,
+      "w": 370,
+      "h": 56,
+      "tone": "process",
+      "title": "Baseline harness",
+      "lines": [
+        "Worker · model · context · tools"
+      ]
+    },
+    {
+      "id": "chg",
+      "x": 474,
+      "y": 228,
+      "w": 370,
+      "h": 56,
+      "tone": "input",
+      "title": "Changed harness",
+      "lines": [
+        "One factor or declared interaction"
+      ]
+    },
+    {
+      "id": "v1",
+      "x": 56,
+      "y": 300,
+      "w": 370,
+      "h": 52,
+      "tone": "boundary",
+      "title": "Independent verifier",
+      "lines": [
+        "Restore protected files · ordered checks"
+      ]
+    },
+    {
+      "id": "v2",
+      "x": 474,
+      "y": 300,
+      "w": 370,
+      "h": 52,
+      "tone": "boundary",
+      "title": "Same independent verifier",
+      "lines": [
+        "Same checks, receipts & initial state"
+      ]
+    },
+    {
+      "id": "cmp",
+      "x": 110,
+      "y": 386,
+      "w": 370,
+      "h": 72,
+      "tone": "output",
+      "title": "Paired comparator",
+      "lines": [
+        "Group-weighted bootstrap · fail-closed",
+        "receipts · spend & unscored errors"
+      ]
+    },
+    {
+      "id": "rel",
+      "x": 514,
+      "y": 386,
+      "w": 276,
+      "h": 72,
+      "tone": "process",
+      "title": "Reserved-case decision",
+      "lines": [
+        "Freeze candidate before",
+        "independent evaluation"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "fix",
+      "to": "base",
+      "fromSide": "b",
+      "toSide": "t",
+      "fromOffset": -110
+    },
+    {
+      "from": "fix",
+      "to": "chg",
+      "fromSide": "b",
+      "toSide": "t",
+      "fromOffset": 110
+    },
+    {
+      "from": "base",
+      "to": "v1",
+      "fromSide": "b",
+      "toSide": "t"
+    },
+    {
+      "from": "chg",
+      "to": "v2",
+      "fromSide": "b",
+      "toSide": "t"
+    },
+    {
+      "from": "v1",
+      "to": "cmp",
+      "fromSide": "b",
+      "toSide": "t",
+      "toOffset": -54
+    },
+    {
+      "from": "v2",
+      "to": "cmp",
+      "fromSide": "b",
+      "toSide": "t",
+      "toOffset": 64
+    },
+    {
+      "from": "cmp",
+      "to": "rel",
+      "fromSide": "r",
+      "toSide": "l",
+      "tone": "teal"
+    }
+  ],
+  "footer": "Hardened main (3af74e1): 288 regression tests, hash-locked CPU envs, and fail-closed receipt checks."
+}

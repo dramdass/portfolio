@@ -1,0 +1,222 @@
+{
+  "kind": "diagram",
+  "width": 920,
+  "height": 430,
+  "kicker": "Released pipeline · ATIF Analytics v0.4.0 & Visuals v0.1.9",
+  "title": "ATIF Analytics: local-to-public privacy and digest boundary",
+  "subtitle": "Raw transcripts remain local. Only aggregate counts and digests publish to the static site.",
+  "desc": "Local harness logs and ATIF records remain on the local machine for classification and blind calibration. A privacy gate enforces closed labels, distinct-session floors, and opt-in project allowlists before publishing paired snapshots validated by ATIF Visuals.",
+  "zones": [
+    {
+      "id": "z-loc",
+      "x": 32,
+      "y": 112,
+      "w": 320,
+      "h": 264,
+      "label": "Local / private machine",
+      "tone": "slate"
+    },
+    {
+      "id": "z-priv",
+      "x": 372,
+      "y": 112,
+      "w": 248,
+      "h": 264,
+      "label": "Privacy boundary (semantic-v3)",
+      "tone": "accent"
+    },
+    {
+      "id": "z-pub",
+      "x": 640,
+      "y": 112,
+      "w": 248,
+      "h": 264,
+      "label": "Public static host",
+      "tone": "teal"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "logs",
+      "x": 48,
+      "y": 146,
+      "w": 134,
+      "h": 58,
+      "tone": "input",
+      "title": "Harness logs",
+      "lines": [
+        "ATIF-evals adapters"
+      ]
+    },
+    {
+      "id": "atif",
+      "x": 200,
+      "y": 146,
+      "w": 136,
+      "h": 58,
+      "tone": "input",
+      "title": "ATIF records",
+      "lines": [
+        "Local sessions"
+      ]
+    },
+    {
+      "id": "col",
+      "x": 48,
+      "y": 228,
+      "w": 288,
+      "h": 56,
+      "tone": "process",
+      "title": "Local analytics collector",
+      "lines": [
+        "Dedupe · fixed taxonomy · flow windows"
+      ]
+    },
+    {
+      "id": "cal",
+      "x": 48,
+      "y": 306,
+      "w": 288,
+      "h": 52,
+      "tone": "process",
+      "title": "Private review & blind calibration",
+      "lines": [
+        "Session-grouped dev / test bundles"
+      ]
+    },
+    {
+      "id": "gate",
+      "x": 388,
+      "y": 152,
+      "w": 216,
+      "h": 84,
+      "tone": "boundary",
+      "title": "Publication privacy gate",
+      "lines": [
+        "Closed labels & allowlist",
+        "Min count & ≥5 sessions",
+        "Zero text, paths, or IDs"
+      ]
+    },
+    {
+      "id": "snap",
+      "x": 388,
+      "y": 268,
+      "w": 216,
+      "h": 82,
+      "tone": "check",
+      "title": "Paired snapshots",
+      "lines": [
+        "semantic-v3 + flow",
+        "+ projects-v2 + digests"
+      ]
+    },
+    {
+      "id": "vis",
+      "x": 656,
+      "y": 152,
+      "w": 216,
+      "h": 84,
+      "tone": "check",
+      "title": "ATIF Visuals check",
+      "lines": [
+        "Schema, count conservation",
+        "& semantic_digest match"
+      ]
+    },
+    {
+      "id": "atlas",
+      "x": 656,
+      "y": 268,
+      "w": 216,
+      "h": 82,
+      "tone": "output",
+      "title": "Public AI Atlas",
+      "lines": [
+        "Static host rendering",
+        "Fail-closed on mismatch"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "logs",
+      "to": "col",
+      "fromSide": "b",
+      "toSide": "t",
+      "toOffset": -77
+    },
+    {
+      "from": "atif",
+      "to": "col",
+      "fromSide": "b",
+      "toSide": "t",
+      "toOffset": 76
+    },
+    {
+      "from": "col",
+      "to": "cal",
+      "fromSide": "b",
+      "toSide": "t",
+      "fromOffset": -40,
+      "toOffset": -40
+    },
+    {
+      "from": "cal",
+      "to": "col",
+      "fromSide": "t",
+      "toSide": "b",
+      "fromOffset": 40,
+      "toOffset": 40,
+      "dashed": true
+    },
+    {
+      "from": "col",
+      "to": "gate",
+      "fromSide": "r",
+      "toSide": "l",
+      "via": [
+        [
+          362,
+          256
+        ],
+        [
+          362,
+          194
+        ]
+      ],
+      "tone": "accent"
+    },
+    {
+      "from": "gate",
+      "to": "snap",
+      "fromSide": "b",
+      "toSide": "t"
+    },
+    {
+      "from": "snap",
+      "to": "vis",
+      "fromSide": "r",
+      "toSide": "l",
+      "via": [
+        [
+          626,
+          309
+        ],
+        [
+          626,
+          194
+        ]
+      ],
+      "tone": "teal"
+    },
+    {
+      "from": "vis",
+      "to": "atlas",
+      "fromSide": "b",
+      "toSide": "t",
+      "tone": "teal"
+    }
+  ],
+  "footer": "Digests verify artifact integrity and pairing across snapshots. Private review bundles remain outside Git."
+}

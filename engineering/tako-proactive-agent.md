@@ -1,24 +1,20 @@
-# Always-on proactive intelligence agent (engineering notes)
+# Always-on intelligence agent
 
-**Context:** Tako · Jul 2024–Jan 2026 (employment)
+Tako · Jul 2024 to Jan 2026 · Founding engineer, always-on monitoring agent
 
-**My role:** Founding engineer, proactive agent development
+[Case study](../case-studies/tako-proactive-agent.md) · [Diagram spec](../diagrams/specs/tako-proactive-agent.json)
 
-[Case study and diagram](../case-studies/tako-proactive-agent.md) · [Diagram source](../diagrams/tako-proactive-agent.dot)
+![Always-on intelligence act-or-withhold decision flow](../diagrams/tako-proactive-agent.svg)
 
 ## Historical scope
 
-I built this agent after the warehouse analyst. Its scheduler, feeds, delivery mechanism and usage metrics are unpublished.
+I built Tako's always-on intelligence agent after the warehouse analyst agent. Its scheduler, data feeds, delivery channels, and production usage metrics remain unpublished.
 
-## Evaluation design
+## Illustrative decision and evaluation design
 
-A monitoring agent could detect a deviation in a metric, retrieve source data, calculate a comparison and decide whether to notify. Repeated alerts require deduplication, and results need freshness checks. This is an illustrative workflow.
+An always-on monitoring loop checks for metric deviations and pulls backing data, then compares against alert thresholds before notifying the user or withholding output. Duplicate suppression and freshness checks prevent repeated alerts on stale data.
 
-An evaluation could replay meaningful and routine changes, measuring missed events, stale facts and repeated low-value alerts.
-
-## Evidence needed for a full retrospective
-
-A sanitized alert and non-alert trace, state lifetime, and measured cost, latency and usefulness would support a retrospective.
+An offline replay suite can mix real metric shifts with routine noise, tracking missed events alongside stale facts and repeat alerts. A full historical retrospective would require sanitized alert and non-alert traces with state retention windows, plus compute spend and alert latency with user utility data.
 
 ## Sources
 

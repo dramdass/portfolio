@@ -1,27 +1,27 @@
-# Learning which language model to call (engineering notes)
+# PickLLM: learning which language model to call
 
-**Context:** VMware/Broadcom research · preprint Dec 12, 2024 · AAAI SEAS 2025
+VMware / Broadcom research · Preprint Dec 12, 2024 · AAAI SEAS 2025 · Co-author with Dimitrios Sikeridis and Pranay Pareek
 
-**My role:** Co-author with Dimitrios Sikeridis and Pranay Pareek
+[Case study](../case-studies/pickllm.md) · [Diagram spec](../diagrams/specs/pickllm.json)
 
-[Case study and diagram](../case-studies/pickllm.md) · [Diagram source](../diagrams/pickllm.dot)
+![PickLLM model-selection policy loop](../diagrams/pickllm.svg)
 
 ## Router formulation
 
-Let a model selection be an action. The experiment computes a weighted reward from response quality, cost and latency. A selection algorithm updates action probabilities or values based on observations and can concentrate on one model across a session. That is a model-selection approach, not additional foundation-model training.
+PickLLM models LLM selection as a bandit action over a pool of existing models without additional weight training. Each query returns a weighted scalar reward combining measured response quality, token cost, and latency. Online selection updates action probabilities or value estimates across a session and can concentrate on one model for the active objective.
 
-The paper studies a gradient-ascent learning automaton and stateless epsilon-greedy Q-learning. Across session trials it varies the reward weights to stress different operational preferences. A separate evaluation scores responses, and HC3 topic-specific sessions compare outcomes with fixed alternative models, including Llama2-70B and Mixtral.
+The paper evaluates a gradient-ascent learning automaton alongside stateless epsilon-greedy Q-learning, sweeping reward weights to model cost-first, latency-first, and balanced regimes. Separate evaluation scores responses across HC3 topic sessions against fixed single-model baselines including Llama2-70B and Mixtral.
 
-## Results and limitations
+## Measured findings and limits
 
-- Cost-oriented trial: approximately 60% reduction relative to the maximum-cost scenario, conditional on the studied pool and reward weights.
-- Latency-oriented trial: 52% reduction compared with random selection in the best case studied.
-- Quality scores were competitive in the tested topic datasets but used judges rather than an objective verifier for every task. Cost and latency vary significantly by model/version/pricing.
+- **Cost-focused regime.** Cut inference spend by roughly 60% relative to the maximum-cost baseline under the paper's model pool and reward weights.
+- **Latency-focused regime.** Cut latency by up to 52% against random model selection in the strongest studied case.
+- **Quality trade-off.** Maintained competitive topic-dataset scores while relying on automated judges across open-ended responses, where actual cost and latency shift whenever model versions or pricing change.
 
-The experiments learn per-session preferences. A stateless learner cannot represent detailed conversation context or changing workloads directly. The paper leaves contextual/model-based routing as future work. See sections 3–4 for the exact reward normalization, update rules, setup and results, rather than treating these aggregate gains as guarantees.
+Because the learners are stateless per session, they do not condition on fine-grained prompt features or abrupt workload shifts. The paper leaves contextual routing to future work. Sections 3 and 4 of the paper give full reward normalization formulas, update rules, and experimental tables.
 
 ## Sources
 
-- [PickLLM paper, full text](https://arxiv.org/html/2412.12170v1)
+- [PickLLM paper (arXiv:2412.12170)](https://arxiv.org/html/2412.12170v1)
 - [AAAI SEAS 2025 accepted papers](https://seasworkshop.github.io/aaai25/accepted_papers.html)
 - [Case study](../case-studies/pickllm.md)

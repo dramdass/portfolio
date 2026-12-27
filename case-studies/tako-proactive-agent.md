@@ -20,7 +20,7 @@ I would replay material changes and benign fluctuations, then measure event reca
 
 ![Proactive intelligence | act or remain quiet](../diagrams/tako-proactive-agent.svg)
 
-*Only always-on proactive analysis is confirmed. Triggers, state, filtering and notification policies are illustrative engineering decisions, not asserted Tako internals.* [Diagram source](../diagrams/tako-proactive-agent.dot).
+*Only always-on proactive analysis is confirmed. Triggers, state, filtering and notification policies are illustrative engineering decisions, not asserted Tako internals.* [Diagram spec](../diagrams/specs/tako-proactive-agent.json).
 
 ## Sources
 

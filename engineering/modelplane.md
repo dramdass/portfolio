@@ -1,59 +1,61 @@
-# A control plane for inference fleets (engineering notes)
+# Modelplane inference fleet control plane
 
-**Context:** Upbound · Mar 2026–present · API design published Jul 14; v0.8 Dec 22, 2026
+Upbound · Mar 2026 to present (API design published Jul 14, v0.8 Dec 22, 2026) · Core maintainer, API design, serving experiments, and release notes
 
-**My role:** Core maintainer, API design, serving experiments and release writing
+[Case study](../case-studies/modelplane.md) · [Diagram spec](../diagrams/specs/modelplane.json)
 
-[Case study and diagram](../case-studies/modelplane.md) · [Diagram source](../diagrams/modelplane.dot)
+![Modelplane fleet and workload API](../diagrams/modelplane.svg)
 
 ## Control plane and data plane
 
-The control cluster has no accelerators. Desired resource composition and placement are distinct from the request data path. Both gateways can rewrite the route so the external model name stays stable when engine names change. Devices are selected using counts and CEL predicates, independent of the provisioning provider.
+The control cluster runs without accelerators. Declarative resource composition and placement run on a separate plane from the request data path. Both gateways rewrite routes so external model names stay consistent when backing engine names change. Modelplane selects devices through counts and CEL predicates independent of the underlying infrastructure provider.
 
-## Engineering choices
+## Core API choices
 
-| Choice | Why | Accepted drawback |
+| Choice | Reason | Trade-off |
 |---|---|---|
-| Container image and args, not per-engine schemas | New engine flags do not need fleet API releases | Invalid args can crash at runtime |
-| Topology expressed as engine/member shapes | One structure describes standalone, distributed and disaggregated roles | July v0.1 gang placement was restricted to one pool per engine |
-| Crossplane composites and composition functions | Reuse declarative infrastructure lifecycle | Placement must reconcile external state, not assume instantaneous allocation |
+| Container image and args instead of per-engine schemas | New engine flags work without a fleet API release | Invalid flags fail at runtime |
+| Engine and member topology shapes | One structure models standalone, distributed, and disaggregated roles | July v0.1 gang placement covered one pool per engine |
+| Crossplane composites and composition functions | Reuse declarative infrastructure reconciliation | Placement reconciles external state asynchronously |
 
-Scheduling and DRA allocate resources at workload clusters; July 2026 documentation notes poor packing for some single-GPU requests and a lack of cross-pool fabric awareness. Those are scope-labeled historical constraints, not an assertion about the current release.
+Workload clusters handle scheduling and DRA allocation. July 2026 API design documentation notes weak bin-packing on some single-GPU requests and missing cross-pool fabric awareness at that point in time.
 
-## Pressure from real deploys
+## Pressure from real deployments
 
-The v0.8 release exposed the operational side of the API: model workloads can stage weights using init containers, mount NVMe by a volume claim on `modelplane-local`, customize port and health probes, and observe staged provisioning status. A GPU-request change previously left a stale resource-claim template. The rollout now uses a new template ([#710](https://github.com/modelplaneai/modelplane/issues/710)). The endpoint picker upgrade removed a speech API parsing limitation. The future session-affinity work is documented separately from shipped features.
+The v0.8 release added operational primitives needed by live models. Workloads can stage weights with init containers and mount local NVMe through a volume claim on `modelplane-local`. Teams can also configure custom serving ports and health probes while observing staged provisioning status. Updating a GPU request once left a stale resource-claim template behind, which [issue #710](https://github.com/modelplaneai/modelplane/issues/710) tracked and v0.8 fixed by rolling to a new template. Upgrading the endpoint picker also lifted a speech API parsing limitation. Session-affinity routing remains a separate design proposal outside v0.8.
 
-## Merged code and design evidence
+## Merged code and design record
 
-| Failure / requirement | My change | Validation or accepted limit |
+| Failure or requirement | Merged change | Validation and scope |
 |---|---|---|
-| Immutable device claim when 8-GPU copy becomes 2 × 4 GPUs | [#717](https://github.com/modelplaneai/modelplane/pull/717), merged Dec 11: key both composed Object and template by spec hash. Update references, then garbage-collect old resource. | Tests cover changed claim while serving and after readiness; upgrades roll existing templates once. |
-| Ready status could describe earlier ReplicaSet | [#570](https://github.com/modelplaneai/modelplane/pull/570), merged Nov 3: current observedGeneration, updatedReplicas and replica count; model can serve while rolling. | CEL queries compared against eight status fixtures; Grove checked against upstream source, not cluster. |
-| Surge pod cannot obtain a GPU on a full pool | [#572](https://github.com/modelplaneai/modelplane/pull/572), merged Nov 3: maxSurge 0, maxUnavailable 1. | Fake-DRA reproduction had a Pending surge for nine minutes; changing strategy freed capacity. A single-copy engine loses availability while replacing. |
-| Change backend kind leaves former workload occupying GPUs | [#576](https://github.com/modelplaneai/modelplane/pull/576), merged Nov 4: key workload Object by backend and engine. | Unit-tested old observed Object; one-time upgrade recreation and transient Pending new pods are accepted trade-offs. Not live-tested in PR. |
-| Missing template.spec crashes composition | [#577](https://github.com/modelplaneai/modelplane/pull/577), merged Nov 4: require spec at admission in both XRDs. | envtest server-side validation accepted 29 existing manifests, rejected empty template. Pre-1.0 migration not implemented. |
-| Required engine port, probes, stage volumes and mounts | [#573](https://github.com/modelplaneai/modelplane/pull/573), [#691](https://github.com/modelplaneai/modelplane/pull/691), merged Dec 5: replica serving port, typed readiness/other probes, volume and init-container pass-through to native/Grove/llm-d. | Shared InferencePool port makes this replica-wide; reserved mount paths/volume names are checked at admission. |
-| NVMe local storage for KV offload | [#719](https://github.com/modelplaneai/modelplane/pull/719), merged Dec 14: InferenceClass opt-in, ServingStack installs local CSI and modelplane-local StorageClass, WaitForFirstConsumer. | Fixed-size EKS/GKE/AKS pools until storage-aware autoscaling is validated; Existing clusters supply their driver. |
-| A single endpoint picker fails closed during node drain | [#575](https://github.com/modelplaneai/modelplane/pull/575), merged Nov 4: two pickers with host spread and disruption budget. | A prior incident had ~4 minutes of 503 while engines were Ready. Separate picker histories trade cache locality for availability. |
-| GPU metrics omitted workload identity under DRA | [#613](https://github.com/modelplaneai/modelplane/pull/613), merged Nov 2: DRA-aware DCGM exporter, scoped labels and collector metric mapping. | Unit/KWOK tests pass per PR, real GPU verification still needed in PR; GKE managed exporter excluded. |
+| Changing an 8-GPU replica to 2 × 4 GPUs hit an immutable device claim | [#717](https://github.com/modelplaneai/modelplane/pull/717) (Dec 11) keyed both the composed Object and claim template by spec hash, updated references, and garbage-collected the old template | Tests cover claim changes while serving and after readiness. Upgrading rolls existing templates once |
+| Ready status could report an earlier ReplicaSet | [#570](https://github.com/modelplaneai/modelplane/pull/570) (Nov 3) checked current observedGeneration, updatedReplicas, and replica count so models can keep serving during rollout | CEL queries passed against eight status fixtures. Grove behavior matched upstream source without a cluster run |
+| A surge pod could not claim a GPU on a full pool | [#572](https://github.com/modelplaneai/modelplane/pull/572) (Nov 3) set maxSurge to 0 and maxUnavailable to 1 | Fake-DRA reproduction stalled a surge pod in Pending for nine minutes until the strategy change freed capacity. Single-replica engines take downtime while replacing |
+| Changing backend kind left the old workload holding GPUs | [#576](https://github.com/modelplaneai/modelplane/pull/576) (Nov 4) keyed the workload Object by backend and engine | Unit tests cover the prior observed Object without a live cluster run. One-time upgrade recreation and brief Pending pods remain accepted trade-offs |
+| Missing template.spec crashed composition | [#577](https://github.com/modelplaneai/modelplane/pull/577) (Nov 4) required spec at admission in both XRDs | Server-side envtest accepted 29 existing manifests and rejected empty templates. Pre-1.0 migration stays out of scope |
+| Engines needed custom ports, probes, staging volumes, and mounts | [#573](https://github.com/modelplaneai/modelplane/pull/573) and [#691](https://github.com/modelplaneai/modelplane/pull/691) (Dec 5) passed replica serving ports, typed probes, volumes, and init containers to native, Grove, and llm-d backends | Shared InferencePool ports make the serving port replica-wide. Admission checks block reserved mount paths and volume names |
+| KV offload needed local NVMe storage | [#719](https://github.com/modelplaneai/modelplane/pull/719) (Dec 14) added InferenceClass opt-in and ServingStack installation of local CSI plus `modelplane-local` StorageClass with WaitForFirstConsumer | Applies to fixed-size EKS, GKE, and AKS pools until storage-aware autoscaling completes validation. BYO clusters supply their own driver |
+| One endpoint picker failed closed during node drain | [#575](https://github.com/modelplaneai/modelplane/pull/575) (Nov 4) ran two pickers with host spread and a disruption budget | An earlier drain caused roughly four minutes of 503 responses while engines stayed Ready. Split picker histories trade cache locality for availability |
+| GPU metrics dropped workload identity under DRA | [#613](https://github.com/modelplaneai/modelplane/pull/613) (Nov 2) added a DRA-aware DCGM exporter, scoped labels, and collector metric mapping | Unit and KWOK tests passed in the PR, with real-GPU verification still pending at merge. Managed GKE exporters stay out of scope |
 
-The distinction between service and current-spec convergence is explicit:
+Modelplane separates serving traffic from current-spec convergence:
 
-- The old replica may continue receiving traffic while its replacement is pending.
-- A new claim template must be observed before the replica reports readiness of the new specification.
-- ModelServing depends on observed ready copies, not a new template's mere existence.
-- ModelReady requires the current desired resources to converge. A transition is therefore not classified as complete just because a previous-generation pod is healthy.
+- Existing replicas can continue serving traffic while replacement pods wait for scheduling.
+- A new claim template must appear in observed state before the replica reports readiness for the new spec.
+- `ModelServing` reflects observed ready copies once pods can answer traffic.
+- `ModelReady` waits for the current desired resources to converge, so a ready previous-generation pod cannot mark a rollout complete.
 
-## Cache locality designs (merged RFC, implementation not claimed)
+## Cache locality proposals
 
-[Rank routing #721](https://github.com/modelplaneai/modelplane/pull/721) reports a controlled GLM-5.3 SGLang serving comparison on one eight-B300 node: 96% cached prompt tokens using one TP8 attention group versus 64% with eight DP ranks. Pod-level routing did not identify which rank's cache contained a conversation. The proposed engine annotation describes rank topology without making Modelplane parse engine CLI flags; llm-d v1.1.0 can address individual ranks.
+Both RFCs below merged as designs and await engine and gateway builds before measuring fleet cache or cost gains.
 
-[Session affinity #722](https://github.com/modelplaneai/modelplane/pull/722) derives an affinity key at the gateway and hashes to a replica (Maglev) and then pod/rank (rendezvous hashing), with availability/queue filtering. The proposed default changes single-tier fleet routing away from least-request; multi-tier routing retains least-request due to retry semantics. This creates a cache-versus-load trade-off, and the design names needed upstream changes. These are designs, not a measured cache or cost improvement after implementation.
+[Rank routing #721](https://github.com/modelplaneai/modelplane/pull/721) cites a controlled GLM-5.3 SGLang comparison on one eight-B300 node showing 96% cached prompt tokens with one TP8 attention group against 64% across eight DP ranks. Pod-level routing lacked visibility into which rank held a conversation's cache. The proposed engine annotation exposes rank topology without forcing Modelplane to parse engine CLI flags, matching llm-d v1.1.0 rank addressing.
+
+[Session affinity #722](https://github.com/modelplaneai/modelplane/pull/722) derives an affinity key at the gateway and hashes requests to a replica via Maglev and then to a pod or rank via rendezvous hashing, filtered by availability and queue depth. The proposal moves single-tier fleet defaults away from least-request while keeping least-request on multi-tier fleets because of retry semantics. It documents the cache-versus-load trade-off and lists required upstream changes.
 
 ## Sources
 
 - [Modelplane API design, July 2026](https://modelplane.ai/blog/how-we-designed-modelplane)
 - [Modelplane v0.8 release](https://modelplane.ai/blog/modelplane-v0-8)
-- [Source code](https://github.com/modelplaneai/modelplane)
+- [Source repository](https://github.com/modelplaneai/modelplane)
 - [Case study](../case-studies/modelplane.md)

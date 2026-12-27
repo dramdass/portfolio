@@ -23,6 +23,7 @@ jobs:
           python-version: '3.13.13'
       - run: python3 -c 'import ast, glob; [ast.parse(open(p, encoding="utf-8").read(), p) for p in sorted(glob.glob("scripts/*.py"))]'
       - run: python3 -m unittest scripts/test_checks.py
+      - run: python3 scripts/check_diagrams.py
       - run: python3 scripts/check_links.py
       - run: python3 scripts/check_privacy.py
       - run: python3 scripts/check_hiring_pdfs.py

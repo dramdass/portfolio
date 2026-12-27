@@ -1,0 +1,241 @@
+{
+  "kind": "diagram",
+  "width": 920,
+  "height": 430,
+  "kicker": "Public code & TLA+ model · 2026",
+  "title": "OutcomeRouter: independent acceptance and settlement boundary",
+  "subtitle": "Separates agent execution from deterministic verification, one-time settlement, and total cost per pass.",
+  "desc": "A versioned task and acceptance contract drives both the worker harness and independent checks. A TLC-checked TLA+ settlement model pays passing outcomes at most once, while failed spend counts toward total cost per passing result.",
+  "zones": [
+    {
+      "id": "z-exec",
+      "x": 32,
+      "y": 112,
+      "w": 214,
+      "h": 260,
+      "label": "1. Task & execution",
+      "tone": "slate"
+    },
+    {
+      "id": "z-ver",
+      "x": 332,
+      "y": 112,
+      "w": 262,
+      "h": 260,
+      "label": "2. Verification & TLA+",
+      "tone": "ochre"
+    },
+    {
+      "id": "z-out",
+      "x": 622,
+      "y": 112,
+      "w": 266,
+      "h": 260,
+      "label": "3. Settlement & cost",
+      "tone": "teal"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "task",
+      "x": 46,
+      "y": 152,
+      "w": 186,
+      "h": 74,
+      "tone": "check",
+      "title": "Task + contract",
+      "lines": [
+        "Versioned criteria &",
+        "fixed attempt budget"
+      ]
+    },
+    {
+      "id": "work",
+      "x": 46,
+      "y": 262,
+      "w": 186,
+      "h": 74,
+      "tone": "process",
+      "title": "Worker / harness",
+      "lines": [
+        "Executes against task",
+        "produces artifacts"
+      ]
+    },
+    {
+      "id": "chk",
+      "x": 348,
+      "y": 152,
+      "w": 230,
+      "h": 74,
+      "tone": "boundary",
+      "title": "Independent checks",
+      "lines": [
+        "Grade observed end state",
+        "verify artifacts directly"
+      ]
+    },
+    {
+      "id": "set",
+      "x": 348,
+      "y": 262,
+      "w": 230,
+      "h": 74,
+      "tone": "check",
+      "title": "TLA+ settlement model",
+      "lines": [
+        "Binds contract version",
+        "pay after pass, at most once"
+      ]
+    },
+    {
+      "id": "pass",
+      "x": 638,
+      "y": 142,
+      "w": 234,
+      "h": 56,
+      "tone": "output",
+      "title": "Passing outcome",
+      "lines": [
+        "Eligible for settlement once"
+      ]
+    },
+    {
+      "id": "fail",
+      "x": 638,
+      "y": 212,
+      "w": 234,
+      "h": 56,
+      "tone": "boundary",
+      "title": "Failed result",
+      "lines": [
+        "Zero payout · spend counted"
+      ]
+    },
+    {
+      "id": "rep",
+      "x": 638,
+      "y": 290,
+      "w": 234,
+      "h": 64,
+      "tone": "output",
+      "title": "Cost per passing result",
+      "lines": [
+        "Total spend / passes + pass rate"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "task",
+      "to": "work",
+      "fromSide": "b",
+      "toSide": "t"
+    },
+    {
+      "from": "task",
+      "to": "chk",
+      "fromSide": "r",
+      "toSide": "l",
+      "fromOffset": -10,
+      "toOffset": -10,
+      "label": "fixed checks",
+      "labelPos": [
+        290,
+        179
+      ]
+    },
+    {
+      "from": "work",
+      "to": "chk",
+      "fromSide": "r",
+      "toSide": "l",
+      "via": [
+        [
+          290,
+          299
+        ],
+        [
+          290,
+          206
+        ]
+      ],
+      "toOffset": 16,
+      "label": "artifacts",
+      "labelPos": [
+        290,
+        254
+      ]
+    },
+    {
+      "from": "chk",
+      "to": "set",
+      "fromSide": "b",
+      "toSide": "t",
+      "label": "verdict",
+      "labelPos": [
+        463,
+        244
+      ]
+    },
+    {
+      "from": "set",
+      "to": "pass",
+      "fromSide": "r",
+      "toSide": "l",
+      "via": [
+        [
+          606,
+          286
+        ],
+        [
+          606,
+          170
+        ]
+      ],
+      "tone": "teal"
+    },
+    {
+      "from": "set",
+      "to": "fail",
+      "fromSide": "r",
+      "toSide": "l",
+      "via": [
+        [
+          612,
+          304
+        ],
+        [
+          612,
+          240
+        ]
+      ],
+      "tone": "accent"
+    },
+    {
+      "from": "pass",
+      "to": "rep",
+      "fromSide": "r",
+      "toSide": "r",
+      "via": [
+        [
+          880,
+          170
+        ],
+        [
+          880,
+          322
+        ]
+      ],
+      "tone": "teal"
+    },
+    {
+      "from": "fail",
+      "to": "rep",
+      "fromSide": "b",
+      "toSide": "t",
+      "dashed": true
+    }
+  ],
+  "footer": "Public repo covers Open Harness Bench (515/539 reference-qualified), interfaces, and TLC-checked settlement specs."
+}

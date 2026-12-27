@@ -24,6 +24,10 @@ These are review and evaluation decisions; no intervention count alone measures 
 
 ## The publication boundary
 
+![ATIF Analytics local-to-public data and authority boundary](../diagrams/atif-analytics.svg)
+
+*Raw conversations stay local. Published aggregate snapshots pass through distinct-session floors, opt-in allowlists, and fail-closed digest checks.* [Diagram spec](../diagrams/specs/atif-analytics.json).
+
 Raw sessions and private labels stay local. Named projects are opt-in and only their authorized aggregate counts are published; small groups and rare paths are suppressed or pooled. The latest published privacy contract requires distinct-session support for each disclosed nonempty project partition, so repeated activity from one long session cannot satisfy the floor. Consumers verify the versioned companion and hide unsupported legacy nested details. Successive publication batches reduce small-change disclosure through repository history, but this is not a formal differential-privacy guarantee. Project association describes observed conversations, not verified work outcomes or causal contribution.
 
 ## Verification

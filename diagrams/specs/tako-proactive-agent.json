@@ -1,0 +1,182 @@
+{
+  "kind": "diagram",
+  "width": 900,
+  "height": 390,
+  "kicker": "Illustrative design · historical internals private",
+  "title": "Always-on intelligence: relevance and interruption gates",
+  "subtitle": "Separate signal triage from user interruption and update state to avoid repeat alerts.",
+  "desc": "Incoming observations pass a relevance filter. Relevant signals run analysis and an interruption check that either notifies the user with source evidence or withholds output while updating state.",
+  "nodes": [
+    {
+      "id": "obs",
+      "x": 32,
+      "y": 144,
+      "w": 152,
+      "h": 72,
+      "tone": "input",
+      "title": "Incoming signal",
+      "lines": [
+        "Changing metric or",
+        "event observation"
+      ]
+    },
+    {
+      "id": "pol",
+      "x": 212,
+      "y": 144,
+      "w": 174,
+      "h": 72,
+      "tone": "check",
+      "title": "Relevance policy",
+      "lines": [
+        "Dedupe & freshness",
+        "Warrant analysis?"
+      ]
+    },
+    {
+      "id": "ana",
+      "x": 478,
+      "y": 144,
+      "w": 162,
+      "h": 72,
+      "tone": "process",
+      "title": "Analysis",
+      "lines": [
+        "Verify against",
+        "source data"
+      ]
+    },
+    {
+      "id": "dec",
+      "x": 674,
+      "y": 144,
+      "w": 194,
+      "h": 72,
+      "tone": "boundary",
+      "title": "Interruption gate",
+      "lines": [
+        "Does result justify",
+        "notifying user?"
+      ]
+    },
+    {
+      "id": "act",
+      "x": 674,
+      "y": 266,
+      "w": 194,
+      "h": 68,
+      "tone": "output",
+      "title": "Send notification",
+      "lines": [
+        "Source, delta &",
+        "backing evidence"
+      ]
+    },
+    {
+      "id": "qui",
+      "x": 230,
+      "y": 266,
+      "w": 320,
+      "h": 68,
+      "tone": "process",
+      "title": "Withhold & update state",
+      "lines": [
+        "Suppress duplicates, stale or routine shifts"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "obs",
+      "to": "pol",
+      "fromSide": "r",
+      "toSide": "l"
+    },
+    {
+      "from": "pol",
+      "to": "ana",
+      "fromSide": "r",
+      "toSide": "l",
+      "label": "investigate",
+      "labelPos": [
+        432,
+        180
+      ]
+    },
+    {
+      "from": "pol",
+      "to": "qui",
+      "fromSide": "b",
+      "toSide": "t",
+      "fromOffset": -20,
+      "toOffset": -88,
+      "dashed": true,
+      "label": "skip",
+      "labelPos": [
+        286,
+        240
+      ]
+    },
+    {
+      "from": "ana",
+      "to": "dec",
+      "fromSide": "r",
+      "toSide": "l"
+    },
+    {
+      "from": "dec",
+      "to": "act",
+      "fromSide": "b",
+      "toSide": "t",
+      "tone": "teal",
+      "label": "notify",
+      "labelPos": [
+        772,
+        240
+      ]
+    },
+    {
+      "from": "dec",
+      "to": "qui",
+      "fromSide": "b",
+      "toSide": "r",
+      "fromOffset": -44,
+      "via": [
+        [
+          728,
+          242
+        ],
+        [
+          588,
+          242
+        ],
+        [
+          588,
+          300
+        ]
+      ],
+      "dashed": true,
+      "label": "withhold",
+      "labelPos": [
+        658,
+        242
+      ]
+    },
+    {
+      "from": "qui",
+      "to": "pol",
+      "fromSide": "t",
+      "toSide": "b",
+      "fromOffset": 20,
+      "toOffset": 40,
+      "dashed": true,
+      "tone": "accent",
+      "label": "state",
+      "labelPos": [
+        384,
+        240
+      ]
+    }
+  ],
+  "footer": "Illustrative policy flow. Historical scheduler, feeds, and alert metrics remain private."
+}

@@ -22,7 +22,7 @@ The API returns structured information other applications can render. Evaluating
 
 ![Real-time search | request path under a hard deadline](../diagrams/tako-search-api.svg)
 
-*The direction represents a simplified logical path, not verified internal call order. Sub-second p90 and the uptime SLA are separate historical metrics.* [Diagram source](../diagrams/tako-search-api.dot).
+*The direction represents a simplified logical path, not verified internal call order. Sub-second p90 and the uptime SLA are separate historical metrics.* [Diagram spec](../diagrams/specs/tako-search-api.json).
 
 ## Sources
 

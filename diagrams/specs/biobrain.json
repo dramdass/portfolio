@@ -1,0 +1,288 @@
+{
+  "kind": "diagram",
+  "width": 920,
+  "height": 492,
+  "kicker": "Public v0.2 architecture · June 2026",
+  "title": "BioBrain: commit-and-monitor symbolic active inference",
+  "subtitle": "Separates perception, world-model curiosity, program ledger, and bounded commit-and-monitor planning.",
+  "desc": "Environment observations flow through perception and salience into curiosity, critic, simulator, and per-game ledger components. The planner commits to a program while monitoring predicted transitions, then issues DSL actions through the motor cortex.",
+  "zones": [
+    {
+      "id": "z-p",
+      "x": 32,
+      "y": 112,
+      "w": 200,
+      "h": 296,
+      "label": "Perception",
+      "tone": "slate"
+    },
+    {
+      "id": "z-m",
+      "x": 252,
+      "y": 112,
+      "w": 350,
+      "h": 296,
+      "label": "World model, critic & memory",
+      "tone": "surface"
+    },
+    {
+      "id": "z-a",
+      "x": 622,
+      "y": 112,
+      "w": 266,
+      "h": 296,
+      "label": "Bounded action loop",
+      "tone": "teal"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "env",
+      "x": 48,
+      "y": 146,
+      "w": 168,
+      "h": 68,
+      "tone": "input",
+      "title": "Environment",
+      "lines": [
+        "Observations +",
+        "available actions"
+      ]
+    },
+    {
+      "id": "per",
+      "x": 48,
+      "y": 236,
+      "w": 168,
+      "h": 64,
+      "tone": "process",
+      "title": "Perception",
+      "lines": [
+        "Pluggable encoder",
+        "+ attention"
+      ]
+    },
+    {
+      "id": "sal",
+      "x": 48,
+      "y": 322,
+      "w": 168,
+      "h": 66,
+      "tone": "process",
+      "title": "Salience",
+      "lines": [
+        "Curate transition",
+        "evidence"
+      ]
+    },
+    {
+      "id": "cur",
+      "x": 270,
+      "y": 146,
+      "w": 152,
+      "h": 72,
+      "tone": "process",
+      "title": "Curiosity",
+      "lines": [
+        "Bayesian world",
+        "model + ICM"
+      ]
+    },
+    {
+      "id": "sim",
+      "x": 438,
+      "y": 146,
+      "w": 146,
+      "h": 72,
+      "tone": "process",
+      "title": "Simulator",
+      "lines": [
+        "Forward world-",
+        "model queries"
+      ]
+    },
+    {
+      "id": "cri",
+      "x": 270,
+      "y": 240,
+      "w": 314,
+      "h": 58,
+      "tone": "check",
+      "title": "Critic · library of goal detectors",
+      "lines": [
+        "Scores progress and prediction mismatch"
+      ]
+    },
+    {
+      "id": "led",
+      "x": 270,
+      "y": 320,
+      "w": 314,
+      "h": 68,
+      "tone": "process",
+      "title": "Ledger · per-game program memory",
+      "lines": [
+        "Persists across retries · resets on new game"
+      ]
+    },
+    {
+      "id": "pln",
+      "x": 642,
+      "y": 168,
+      "w": 226,
+      "h": 96,
+      "tone": "boundary",
+      "title": "Planner",
+      "lines": [
+        "Commit to program,",
+        "monitor predictions,",
+        "re-plan on violation"
+      ]
+    },
+    {
+      "id": "mot",
+      "x": 642,
+      "y": 302,
+      "w": 226,
+      "h": 78,
+      "tone": "output",
+      "title": "Motor cortex",
+      "lines": [
+        "DSL action vocabulary",
+        "bounded compute budget"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "env",
+      "to": "per",
+      "fromSide": "b",
+      "toSide": "t"
+    },
+    {
+      "from": "per",
+      "to": "sal",
+      "fromSide": "b",
+      "toSide": "t"
+    },
+    {
+      "from": "sal",
+      "to": "cur",
+      "fromSide": "r",
+      "toSide": "l",
+      "via": [
+        [
+          238,
+          342
+        ],
+        [
+          238,
+          182
+        ]
+      ]
+    },
+    {
+      "from": "sal",
+      "to": "cri",
+      "fromSide": "r",
+      "toSide": "l",
+      "via": [
+        [
+          242,
+          356
+        ],
+        [
+          242,
+          269
+        ]
+      ]
+    },
+    {
+      "from": "cur",
+      "to": "sim",
+      "fromSide": "r",
+      "toSide": "l"
+    },
+    {
+      "from": "sim",
+      "to": "pln",
+      "fromSide": "r",
+      "toSide": "l",
+      "toOffset": -26
+    },
+    {
+      "from": "cri",
+      "to": "pln",
+      "fromSide": "r",
+      "toSide": "l",
+      "via": [
+        [
+          604,
+          269
+        ],
+        [
+          604,
+          224
+        ]
+      ]
+    },
+    {
+      "from": "led",
+      "to": "pln",
+      "fromSide": "r",
+      "toSide": "l",
+      "via": [
+        [
+          610,
+          344
+        ],
+        [
+          610,
+          246
+        ]
+      ],
+      "dashed": true
+    },
+    {
+      "from": "pln",
+      "to": "mot",
+      "fromSide": "b",
+      "toSide": "t",
+      "tone": "teal",
+      "label": "action",
+      "labelPos": [
+        755,
+        283
+      ]
+    },
+    {
+      "from": "mot",
+      "to": "env",
+      "fromSide": "b",
+      "toSide": "l",
+      "via": [
+        [
+          755,
+          424
+        ],
+        [
+          18,
+          424
+        ],
+        [
+          18,
+          180
+        ]
+      ],
+      "dashed": true,
+      "tone": "accent",
+      "label": "environment transition",
+      "labelPos": [
+        440,
+        424
+      ]
+    }
+  ],
+  "footer": "Matches v0.2 README architecture. Unit tests pass while end-to-end game benchmarks remain TBD."
+}

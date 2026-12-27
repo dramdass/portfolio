@@ -1,0 +1,196 @@
+{
+  "kind": "diagram",
+  "width": 920,
+  "height": 430,
+  "kicker": "Published experiment · December 2026",
+  "title": "Inference readiness: cold launch vs. checkpoint restore",
+  "subtitle": "1× NVIDIA L4 · Qwen3-8B · vLLM 0.35 on EKS + EFS (filesystem cache cleared between runs).",
+  "desc": "Cold launch takes 110 seconds across weights, compile/cache, and setup. One-time 163-second capture produces a 20 GB checkpoint that restores to readiness in 21 to 22 seconds after a compatibility check.",
+  "zones": [
+    {
+      "id": "z-cold",
+      "x": 32,
+      "y": 112,
+      "w": 856,
+      "h": 118,
+      "label": "Cold launch path (110 s total)",
+      "tone": "slate"
+    },
+    {
+      "id": "z-res",
+      "x": 32,
+      "y": 254,
+      "w": 856,
+      "h": 122,
+      "label": "Checkpoint & compatible restore path (21 to 22 s)",
+      "tone": "teal"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "launch",
+      "x": 48,
+      "y": 144,
+      "w": 154,
+      "h": 68,
+      "tone": "input",
+      "title": "Cold launch",
+      "lines": [
+        "1× L4 · Qwen3-8B"
+      ]
+    },
+    {
+      "id": "weights",
+      "x": 224,
+      "y": 144,
+      "w": 134,
+      "h": 68,
+      "tone": "process",
+      "title": "Weights",
+      "lines": [
+        "16 s"
+      ]
+    },
+    {
+      "id": "compile",
+      "x": 380,
+      "y": 144,
+      "w": 168,
+      "h": 68,
+      "tone": "process",
+      "title": "Compile & cache",
+      "lines": [
+        "CUDA graphs · 43 s"
+      ]
+    },
+    {
+      "id": "setup",
+      "x": 570,
+      "y": 144,
+      "w": 146,
+      "h": 68,
+      "tone": "process",
+      "title": "Other startup",
+      "lines": [
+        "Pod / API · 51 s"
+      ]
+    },
+    {
+      "id": "ready",
+      "x": 738,
+      "y": 144,
+      "w": 134,
+      "h": 68,
+      "tone": "boundary",
+      "title": "Cold ready",
+      "lines": [
+        "110 s total"
+      ]
+    },
+    {
+      "id": "capture",
+      "x": 48,
+      "y": 286,
+      "w": 224,
+      "h": 72,
+      "tone": "process",
+      "title": "Capture checkpoint once",
+      "lines": [
+        "vLLM sleep mode · Snapshot",
+        "163 s · ~20 GB on EFS"
+      ]
+    },
+    {
+      "id": "compat",
+      "x": 310,
+      "y": 286,
+      "w": 266,
+      "h": 72,
+      "tone": "check",
+      "title": "Compatibility fingerprint",
+      "lines": [
+        "GPU · driver · kernel · CPU · image",
+        "Mismatch falls back to cold start"
+      ]
+    },
+    {
+      "id": "restore",
+      "x": 656,
+      "y": 286,
+      "w": 216,
+      "h": 72,
+      "tone": "output",
+      "title": "Restored readiness",
+      "lines": [
+        "21 s / 21 s / 22 s (3 runs)",
+        "~89 s saved per restore"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "launch",
+      "to": "weights",
+      "fromSide": "r",
+      "toSide": "l"
+    },
+    {
+      "from": "weights",
+      "to": "compile",
+      "fromSide": "r",
+      "toSide": "l"
+    },
+    {
+      "from": "compile",
+      "to": "setup",
+      "fromSide": "r",
+      "toSide": "l"
+    },
+    {
+      "from": "setup",
+      "to": "ready",
+      "fromSide": "r",
+      "toSide": "l"
+    },
+    {
+      "from": "ready",
+      "to": "capture",
+      "fromSide": "b",
+      "toSide": "t",
+      "via": [
+        [
+          805,
+          240
+        ],
+        [
+          165,
+          240
+        ]
+      ],
+      "label": "capture once",
+      "labelPos": [
+        485,
+        240
+      ]
+    },
+    {
+      "from": "capture",
+      "to": "compat",
+      "fromSide": "r",
+      "toSide": "l"
+    },
+    {
+      "from": "compat",
+      "to": "restore",
+      "fromSide": "r",
+      "toSide": "l",
+      "tone": "teal",
+      "label": "match",
+      "labelPos": [
+        616,
+        322
+      ]
+    }
+  ],
+  "footer": "PR #747 checks the Modelplane lifecycle in TLA+ (2.6M states): compatible restores only, fallback on failed keys."
+}

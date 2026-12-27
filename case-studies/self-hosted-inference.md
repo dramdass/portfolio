@@ -27,7 +27,7 @@ The studies qualified a candidate serving recipe for a canary. See the linked ca
 
 ![Self-hosted inference | engineering feedback loop](../diagrams/self-hosted-inference.svg)
 
-*The two studies measure different properties of the same serving stack. Passing either one alone is insufficient to qualify a configuration.* [Diagram source](../diagrams/self-hosted-inference.dot).
+*The two studies measure different properties of the same serving stack. Passing either one alone is insufficient to qualify a configuration.* [Diagram spec](../diagrams/specs/self-hosted-inference.json).
 
 ## Sources
 

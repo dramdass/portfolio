@@ -20,7 +20,7 @@ A rate-limiting task illustrates the ambiguity: sliding-window and token-bucket 
 
 ![AgentFleet | parallel implementation tournament](../diagrams/agentfleet.svg)
 
-*Git worktrees isolate competing implementations; criteria precede coding, but generated tests still need scrutiny.* [Diagram source](../diagrams/agentfleet.dot).
+*Git worktrees isolate competing implementations; criteria precede coding, but generated tests still need scrutiny.* [Diagram spec](../diagrams/specs/agentfleet.json).
 
 ## Sources
 

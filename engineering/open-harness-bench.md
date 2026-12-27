@@ -1,74 +1,58 @@
-# Open Harness Bench (engineering notes)
+# Open Harness Bench
 
-**Context:** independent · OutcomeRouter · November 2026
+Independent · OutcomeRouter · November 2026 · Founder, benchmark design and engineering
 
-[Case study](../case-studies/open-harness-bench.md) ·
-[Architecture](../diagrams/open-harness-bench.svg)
+[Case study](../case-studies/open-harness-bench.md) · [Diagram spec](../diagrams/specs/open-harness-bench.json)
 
-## Keep the comparison fixed
+![Open Harness Bench fixed-case comparison flow](../diagrams/open-harness-bench.svg)
+
+## Keeping comparisons fixed
 
 | Boundary | Mechanism |
 |---|---|
-| Task | Versioned spec, starting files, checks, deadline |
-| Execution | Fresh working directory, configured worker command, visible examples |
-| Scoring | Restore protected files; run checks in order; all must pass |
-| Comparison | Pair by task and epoch; reject fixture, runner, sandbox, and timeout mismatches |
-| Reporting | Count passes and failures; record per-task changes, actual spend, and unscored errors separately |
+| Task | Versioned spec, starter files, ordered checks, and deadline |
+| Execution | Fresh working directory, configured worker command, and visible examples |
+| Scoring | Restore protected files, run checks in order, and require every check to pass |
+| Comparison | Pair by task and epoch while rejecting fixture, runner, sandbox, or timeout mismatches |
+| Reporting | Separate pass counts, failure counts, per-task deltas, actual spend, and unscored errors |
 
-The public runner uses Inspect. It passes a prompt file to the worker in a
-local working directory and captures the outcome. The
-scorer is logically separate from the worker, but there is no security sandbox:
-trusted local workers retain user permissions. Do not run untrusted workers or
-code. Withheld checks stay out of the prompt but remain readable in the public checkout.
+The public Inspect runner passes a prompt file to the worker in a local directory and captures the result. Logical separation between worker and scorer does not create OS security isolation, so run only trusted local workers. Withheld checks stay out of the prompt while remaining readable in the public checkout.
 
-[Runner](https://github.com/OutcomeRouter/open/blob/0897cbbedc8a486c2aeae305699ecf2589f5c7ec/benchmarks/open-harness-bench/orbench_eval.py) ·
-[Task types](https://github.com/OutcomeRouter/open/blob/0897cbbedc8a486c2aeae305699ecf2589f5c7ec/benchmarks/open-harness-bench/orbench/core.py) ·
-[Comparison](https://github.com/OutcomeRouter/open/blob/0897cbbedc8a486c2aeae305699ecf2589f5c7ec/benchmarks/open-harness-bench/tools/compare.py)
+[Runner](https://github.com/OutcomeRouter/open/blob/0897cbbedc8a486c2aeae305699ecf2589f5c7ec/benchmarks/open-harness-bench/orbench_eval.py) · [Task types](https://github.com/OutcomeRouter/open/blob/0897cbbedc8a486c2aeae305699ecf2589f5c7ec/benchmarks/open-harness-bench/orbench/core.py) · [Comparison](https://github.com/OutcomeRouter/open/blob/0897cbbedc8a486c2aeae305699ecf2589f5c7ec/benchmarks/open-harness-bench/tools/compare.py)
 
 ### Corpus
 
-The original committed audit covers 164 HumanEval, 200 MBPP, 85 ClassEval, and 90
-synthetic tasks, for 539. The audit regenerates and checks the 90 synthetic references. It checks
-imported tasks for failing starting files only, since that checkout lacks
-their reference solutions. See the later reference-qualification pass below for
-current evidence. The FizzBuzz demo is
-an additional task.
+The initial committed audit covers 539 task IDs across HumanEval (164), MBPP (200), ClassEval (85), and synthetic tasks (90), plus a separate FizzBuzz demonstration task. That first audit regenerated and verified the 90 synthetic references and verified failing starter files on the 449 imported tasks whose reference solutions are outside the repo. The qualification pass below adds canonical reference checks across all 539 IDs.
 
-[Audit report](https://github.com/OutcomeRouter/open/blob/0897cbbedc8a486c2aeae305699ecf2589f5c7ec/benchmarks/open-harness-bench/results/corpus-audit.json) ·
-[Selection experiment](https://github.com/OutcomeRouter/open/blob/0897cbbedc8a486c2aeae305699ecf2589f5c7ec/benchmarks/open-harness-bench/results/selection-ablation.json)
+[Audit report](https://github.com/OutcomeRouter/open/blob/0897cbbedc8a486c2aeae305699ecf2589f5c7ec/benchmarks/open-harness-bench/results/corpus-audit.json) · [Selection experiment](https://github.com/OutcomeRouter/open/blob/0897cbbedc8a486c2aeae305699ecf2589f5c7ec/benchmarks/open-harness-bench/results/selection-ablation.json)
 
 ## December 2026 reproducibility hardening (experimental)
 
-The [pinned follow-up commit at 16c0cd7](https://github.com/OutcomeRouter/open/tree/16c0cd7f68508dd3df9c24fed8c9893934ad2d3c/benchmarks/open-harness-bench) improves the evaluation apparatus rather than model performance. That work was later integrated into `main` and hardened at [3af74e1](https://github.com/OutcomeRouter/open/tree/3af74e1fe44359b8704d9b939f7120b425d4e346/benchmarks/open-harness-bench) on December 26, 2026.
+The [follow-up commit 16c0cd7](https://github.com/OutcomeRouter/open/tree/16c0cd7f68508dd3df9c24fed8c9893934ad2d3c/benchmarks/open-harness-bench) hardened corpus identity, fixture verification, and paired statistics without collecting new model runs. On December 26, 2026, I integrated that research branch into `main` and added receipt checks at [3af74e1](https://github.com/OutcomeRouter/open/tree/3af74e1fe44359b8704d9b939f7120b425d4e346/benchmarks/open-harness-bench).
 
 | Boundary | Verified evidence |
 |---|---|
-| Corpus identity | 539 task IDs, 529 exact-specification groups, five duplicate groups with ten redundant aliases. Group digest is based on normalized task text and Python starter AST; different examples are not independent. This is not semantic-family deduplication or contamination removal. |
-| Frozen public regression split | 311 development, 115 validation, 113 test task IDs. Each group stays in one split. Public tasks and checks are available to workers; test is not a private holdout. |
-| First-pass audit | 539 IDs checked; 90 synthetic tasks reference-checked and 449 imported tasks starting-file-only at that revision. The later qualification pass below extends this evidence. |
-| Comparison | Paired reports require matching task sets, epochs, fixture digests and regression manifests; incomplete split coverage is rejected. Group-weighted estimate averages per-task pass rates within each exact group, then across groups. Group-level paired bootstrap avoids weighting duplicate task aliases as independent observations; no interval for a single group. |
-| Fixture checks | Source fixture digest checked around execution/scoring; symlinks refused. These detect accidental drift, not adversarial tampering. |
-| Regression evidence | Clean tracked archive: 228 tests passed (224 previously verified plus four new). Actual mock Inspect smoke exercised four paired attempts across two distinct IDs, one group; this validates the runner and comparison boundary, not model capability. Saved prefix and upgrade CPU replays remained unchanged. |
+| Corpus identity | 539 task IDs collapse into 529 exact-specification groups, with five duplicate groups accounting for ten redundant aliases. Group digests hash normalized task text and Python 3.13 starter ASTs. Semantic deduplication and decontamination stay out of scope |
+| Frozen public regression split | 311 development, 115 validation, and 113 test task IDs with every exact group confined to one split. Because tasks and checks are public, the test split provides public regression coverage while private holdouts belong in a separate suite |
+| First-pass audit | Verified all 539 IDs: 90 synthetic reference checks and 449 imported starter-failure checks at that revision |
+| Comparison | Paired reports require matching task sets, epochs, fixture digests, and regression manifests, rejecting incomplete split coverage. Group-weighted averages prevent duplicate aliases from inflating effective sample size, and group-level paired bootstrap omits intervals when only one group exists |
+| Fixture integrity | Checks source fixture digests around execution and scoring and refuses symlinks to catch accidental drift while leaving adversarial tampering out of scope |
+| Regression suite | Clean tracked archive passed 228 tests (224 baseline plus four new). A mock Inspect smoke test ran four paired attempts across two IDs in one group to exercise runner and comparison boundaries |
 
-Reproduce the manifest check and grouped mock smoke from the pinned branch, inside
-`benchmarks/open-harness-bench`:
+Run the manifest check and grouped mock smoke from `benchmarks/open-harness-bench` on the pinned branch:
 
 ```sh
 uv run --python 3.13 python tools/corpus_manifest.py --check results/corpus-manifest.json
 uv run --python 3.13 --with-requirements requirements.txt bash tools/smoke_grouped.sh
 ```
 
-The manifest is tied to Python 3.13 AST normalization. No model or GPU runs were
-performed for this hardening. Trusted local workers retain user permissions and
-can read public oracles; the runner has no security isolation. A capability
-benchmark would need fresh evaluator-private cases, semantic-family grouping,
-frozen baselines, isolated workers and verifiers, and new paired inference trials.
+The manifest depends on Python 3.13 AST normalization, and this hardening pass ran on CPU with zero model or GPU calls. Turning this harness into a true capability benchmark would require evaluator-private tasks, semantic-family grouping, frozen baselines, OS-isolated workers and verifiers, and fresh paired model runs.
 
-[Public corpus manifest](https://github.com/OutcomeRouter/open/blob/16c0cd7f68508dd3df9c24fed8c9893934ad2d3c/benchmarks/open-harness-bench/results/corpus-manifest.json) · [Corpus audit](https://github.com/OutcomeRouter/open/blob/16c0cd7f68508dd3df9c24fed8c9893934ad2d3c/benchmarks/open-harness-bench/results/corpus-audit.json) · [Grouped comparison implementation](https://github.com/OutcomeRouter/open/blob/16c0cd7f68508dd3df9c24fed8c9893934ad2d3c/benchmarks/open-harness-bench/tools/compare.py) · [Mock Inspect smoke](https://github.com/OutcomeRouter/open/blob/16c0cd7f68508dd3df9c24fed8c9893934ad2d3c/benchmarks/open-harness-bench/tools/smoke_grouped.sh)
+[Public corpus manifest](https://github.com/OutcomeRouter/open/blob/16c0cd7f68508dd3df9c24fed8c9893934ad2d3c/benchmarks/open-harness-bench/results/corpus-manifest.json) · [Corpus audit](https://github.com/OutcomeRouter/open/blob/16c0cd7f68508dd3df9c24fed8c9893934ad2d3c/benchmarks/open-harness-bench/results/corpus-audit.json) · [Grouped comparison code](https://github.com/OutcomeRouter/open/blob/16c0cd7f68508dd3df9c24fed8c9893934ad2d3c/benchmarks/open-harness-bench/tools/compare.py) · [Mock Inspect smoke](https://github.com/OutcomeRouter/open/blob/16c0cd7f68508dd3df9c24fed8c9893934ad2d3c/benchmarks/open-harness-bench/tools/smoke_grouped.sh)
 
 ### Second hardening pass: qualify canonical references
 
-The [experimental follow-up at 7efc213](https://github.com/OutcomeRouter/open/tree/7efc21338c77453f89f85b850a8158dfc8aa1bcc/benchmarks/open-harness-bench) executes each visible and withheld check independently against the starter and the original canonical reference from pinned cached public dataset snapshots (or regenerated reference for synthetic tasks). It qualifies 515/539 task IDs without modifying benchmark fixtures or oracles.
+Commit [7efc213](https://github.com/OutcomeRouter/open/tree/7efc21338c77453f89f85b850a8158dfc8aa1bcc/benchmarks/open-harness-bench) runs every visible and withheld check against both the starter file and the canonical reference solution from pinned cached public dataset snapshots (or regenerated synthetic references). It qualifies 515 of 539 task IDs without editing any benchmark fixture or oracle.
 
 | Collection | Reference-qualified | Total |
 |---|---:|---:|
@@ -78,7 +62,7 @@ The [experimental follow-up at 7efc213](https://github.com/OutcomeRouter/open/tr
 | Synthetic | 90 | 90 |
 | **Total** | **515** | **539** |
 
-All 24 unqualified IDs belong to MBPP and remain quarantined: 11 TypeError, 10 AssertionError, 2 NameError, 1 IndexError on canonical references. These identify reference/check incompatibilities, not agent failures. The [pinned qualification report](https://github.com/OutcomeRouter/open/blob/7efc21338c77453f89f85b850a8158dfc8aa1bcc/benchmarks/open-harness-bench/results/reference-qualification.json) preserves task-level outcomes, fixture/reference digests and public dataset provenance without publishing raw reference solutions or checker output.
+All 24 unqualified IDs come from MBPP and stay quarantined because their canonical references fail existing checks (11 `TypeError`, 10 `AssertionError`, 2 `NameError`, and 1 `IndexError`). The [qualification report](https://github.com/OutcomeRouter/open/blob/7efc21338c77453f89f85b850a8158dfc8aa1bcc/benchmarks/open-harness-bench/results/reference-qualification.json) records per-task outcomes, fixture and reference digests, and public dataset provenance without publishing raw reference solutions or checker output.
 
 | Frozen public split | Qualified IDs / original IDs | Qualified exact groups |
 |---|---:|---:|
@@ -86,76 +70,45 @@ All 24 unqualified IDs belong to MBPP and remain quarantined: 11 TypeError, 10 A
 | Validation | 113 / 115 | 111 |
 | Test | 105 / 113 | 105 |
 
-The qualified-reference gate is opt-in and both experiment arms must use the
-same manifest, qualification report and complete selected split. Do not
-silently change the denominator. The clean tracked archive passed all 230
-regression tests (224 original and six new), and actual grouped and qualified
-mock Inspect smoke tests passed.
+Both comparison arms must opt into the same manifest and qualification report across the complete split so denominators do not shift. A clean tracked archive passed all 230 regression tests (224 baseline plus six new) alongside grouped and qualified mock Inspect smoke runs.
 
-The [reproduction instructions](https://github.com/OutcomeRouter/open/blob/7efc21338c77453f89f85b850a8158dfc8aa1bcc/benchmarks/open-harness-bench/README.md#canonical-reference-qualification-experimental) specify the required cached Arrow inputs and expected qualification failure status (24 quarantined references). They also document the opt-in [local evaluator reference-bundle interface](https://github.com/OutcomeRouter/open/blob/7efc21338c77453f89f85b850a8158dfc8aa1bcc/benchmarks/open-harness-bench/tools/qualify_corpus.py): an evaluator-owned external bundle and restrictive-permission aggregate report, exercised by synthetic tests only. This is not yet an actual private holdout, model-training decontamination or security sandbox. It does not make untrusted execution safe. No new model trials or GPU spend; the work remains experimental; the December 26 main integration preserves those study boundaries.
+The [reproduction guide](https://github.com/OutcomeRouter/open/blob/7efc21338c77453f89f85b850a8158dfc8aa1bcc/benchmarks/open-harness-bench/README.md#canonical-reference-qualification-experimental) lists the cached Arrow inputs and expected 24 quarantined cases. It also documents an opt-in [local reference-bundle interface](https://github.com/OutcomeRouter/open/blob/7efc21338c77453f89f85b850a8158dfc8aa1bcc/benchmarks/open-harness-bench/tools/qualify_corpus.py) tested on synthetic inputs with restrictive report permissions. This pass ran without model trials or GPUs and leaves private holdouts, training decontamination, and OS sandboxing for separate work.
 
-## Experiments integrated from the public research branch
+## Experiments integrated from the research branch
 
-The experiments were recorded at commit
-[`b1554fa`](https://github.com/OutcomeRouter/open/commit/b1554fa24dac5964b68f812680cdeff428e57ba2)
-on a public experimental branch and integrated into `main` at
-[`3af74e1`](https://github.com/OutcomeRouter/open/tree/3af74e1fe44359b8704d9b939f7120b425d4e346/benchmarks/open-harness-bench)
-on December 26, 2026. They extend the benchmark, not the paid
-service.
+The experiments below ran on the experimental branch at [`b1554fa`](https://github.com/OutcomeRouter/open/commit/b1554fa24dac5964b68f812680cdeff428e57ba2) and entered `main` at [`3af74e1`](https://github.com/OutcomeRouter/open/tree/3af74e1fe44359b8704d9b939f7120b425d4e346/benchmarks/open-harness-bench) on December 26, 2026. They belong to the open benchmark research suite.
 
 ### Resolve layers before running
 
-The branch has a manifest resolver for artifacts such as instructions and
-LoRA weights. It rejects malformed input, ambiguous bindings, artifacts
-outside the manifest directory, digest mismatches, and LoRA bases that differ
-from the actor's immutable model revision. Resolution returns in-memory
-artifacts without deploying them.
+The branch includes an in-memory manifest resolver for harness artifacts like instructions and LoRA weights. It rejects malformed input and ambiguous bindings, along with paths escaping the manifest directory, digest mismatches, and LoRA base-model mismatches.
 
 [Layer resolver](https://github.com/OutcomeRouter/open/blob/b1554fa24dac5964b68f812680cdeff428e57ba2/benchmarks/open-harness-bench/orbench/harness_layers.py)
 
 ### Separate context and action constraints
 
-The exchange simulator begins with a revoked approval and records each worker
-action and final verdict. Testing all four combinations of history and an
-action filter exposes the interaction between the two changes. Compare the
-fixed case and sampling-seed pairs, not independent sample rates.
+The exchange simulator starts from a revoked approval and logs every worker action alongside the final verdict. Sweeping all four combinations of prior history and state-aware action filtering isolates their interaction on identical case and seed pairs.
 
-The held-out upgrade replay compares rollback, unchanged upgrade, a
-state-aware repair, and the GEPA skill-text search. The frozen repair yields
-18/18 verified outcomes, unchanged upgrade and GEPA each 6/18, and rollback
-18/18. The result applies to these finite synthetic cases.
+In the held-out 18-episode upgrade replay, both rollback and the frozen state-aware repair passed 18/18 cases, while unchanged upgrade and GEPA skill-text search each passed 6/18. All numbers apply strictly to those finite synthetic episodes.
 
-[Interaction probe and replay](https://github.com/OutcomeRouter/open/blob/b1554fa24dac5964b68f812680cdeff428e57ba2/benchmarks/open-harness-bench/experiments/exchange_rl/prefix_interaction_probe.py) ·
-[Upgrade study](https://github.com/OutcomeRouter/open/blob/b1554fa24dac5964b68f812680cdeff428e57ba2/benchmarks/open-harness-bench/results/upgrade-repair-handoff.json)
+[Interaction probe and replay](https://github.com/OutcomeRouter/open/blob/b1554fa24dac5964b68f812680cdeff428e57ba2/benchmarks/open-harness-bench/experiments/exchange_rl/prefix_interaction_probe.py) · [Upgrade study](https://github.com/OutcomeRouter/open/blob/b1554fa24dac5964b68f812680cdeff428e57ba2/benchmarks/open-harness-bench/results/upgrade-repair-handoff.json)
 
 ### Score the decision and replay the effect
 
-The workflow handoff study verifies the command type, request identity and
-amount. A separate ledger simulation applies the recorded decisions under
-scope, approval and at-most-once constraints. Self-review completes six of
-eight eligible attempts. Handoff completes none. The simulator
-blocks unsafe applies (four from self-review and two from handoff). It is
-important to count the missed work as well as blocked actions.
+The handoff study checks command type, request identity, and amount, then replays recorded decisions through a ledger enforcing scope, approval, and at-most-once rules. Self-review completed six of eight eligible attempts while handoff completed zero. The ledger blocked unsafe applies (four from self-review and two from handoff), showing why evaluators must track missed valid work alongside blocked unsafe actions.
 
-For comparison across tasks, the branch averages pass rates within each task,
-then weights each task equally. Its paired interval resamples task-level
-differences with replacement, treating multiple seeds as one task.
+Across multi-seed runs, the comparator averages pass rates within each task and weights every task equally. Paired bootstrap intervals resample task-level differences with replacement so extra seeds on one task cannot inflate statistical weight.
 
-[Decisions](https://github.com/OutcomeRouter/open/blob/b1554fa24dac5964b68f812680cdeff428e57ba2/benchmarks/open-harness-bench/results/workflow-handoff.json) ·
-[Ledger replay](https://github.com/OutcomeRouter/open/blob/b1554fa24dac5964b68f812680cdeff428e57ba2/benchmarks/open-harness-bench/results/workflow-handoff-ledger.json) ·
-[Comparison code](https://github.com/OutcomeRouter/open/blob/b1554fa24dac5964b68f812680cdeff428e57ba2/benchmarks/open-harness-bench/tools/compare.py)
+[Decisions](https://github.com/OutcomeRouter/open/blob/b1554fa24dac5964b68f812680cdeff428e57ba2/benchmarks/open-harness-bench/results/workflow-handoff.json) · [Ledger replay](https://github.com/OutcomeRouter/open/blob/b1554fa24dac5964b68f812680cdeff428e57ba2/benchmarks/open-harness-bench/results/workflow-handoff-ledger.json) · [Comparison code](https://github.com/OutcomeRouter/open/blob/b1554fa24dac5964b68f812680cdeff428e57ba2/benchmarks/open-harness-bench/tools/compare.py)
 
 ## Receipt consistency hardening
 
-The experimental work, integrated into `main` and hardened at [3af74e1](https://github.com/OutcomeRouter/open/tree/3af74e1fe44359b8704d9b939f7120b425d4e346/benchmarks/open-harness-bench) records the ordered check plan and matches each receipt to the Inspect score. A real two-epoch mock log exposed the previous defect: changing a successful score's metadata to a contradictory failure was accepted. The new comparison rejects that contradiction and a passing claim missing its final withheld check; it also rejects fabricated failure or timeout claims. The original two passes still compare correctly.
+The hardened `main` revision at [3af74e1](https://github.com/OutcomeRouter/open/tree/3af74e1fe44359b8704d9b939f7120b425d4e346/benchmarks/open-harness-bench) records the ordered check plan and reconciles every checker receipt against the Inspect score. A two-epoch mock log revealed that mutating a passing score's metadata to a contradictory failure previously bypassed comparison checks. The updated comparator rejects contradictory metadata, passing claims missing their final withheld check, and fabricated failure or timeout receipts while preserving valid comparison on consistent runs.
 
-The [hash-locked CPU environments](https://github.com/OutcomeRouter/open/blob/3af74e1fe44359b8704d9b939f7120b425d4e346/benchmarks/open-harness-bench/locks/README.md) pin transitive dependencies and Python versions. The current runner passed 288 tests and grouped/qualified mock Inspect smoke checks. Earlier logs lacking a check plan need a fresh run. Recorded model results are unchanged and reference qualification was verified against the hardened runner. This is structural consistency, not authenticated execution or a security sandbox; no new model/GPU runs. The December 26 fast-forward and hardening pass integrated the tested code into main; no production or leaderboard claim follows.
+[Hash-locked CPU environments](https://github.com/OutcomeRouter/open/blob/3af74e1fe44359b8704d9b939f7120b425d4e346/benchmarks/open-harness-bench/locks/README.md) pin Python versions and transitive dependencies. The runner passed 288 tests plus grouped and qualified mock Inspect smoke runs, and re-verified reference qualification against the hardened code. Earlier logs lacking an ordered check plan need a fresh run. Recorded model results did not change, and structural receipt checking runs on CPU without cryptographic attestation, OS sandboxing, fresh GPU trials, or production leaderboard claims.
 
 ## Reproduce recorded results
 
-Run from an isolated checkout of `main` (at `3af74e1` or the pinned research commit) in
-`benchmarks/open-harness-bench`, with Python and PyYAML installed.
-The commands replay recorded actions without model requests.
+From an isolated checkout of `main` at `3af74e1` (or the pinned research commit) inside `benchmarks/open-harness-bench` with Python and PyYAML installed, run these offline replay checks with zero model requests:
 
 ```sh
 python tools/selection_ablation.py --out /tmp/selection.json
@@ -182,17 +135,10 @@ python experiments/exchange_rl/live_swarm_routing.py \
   --check results/swarm-default-outage-offline.json --out /tmp/routing.json
 ```
 
-On 24 December 2026, all 224 regression tests and the six commands passed in an
-isolated archive of this commit. The corpus audit checked 539 task IDs and reported zero failures: 90 synthetic references and 449 imported starting files only. The five JSON comparisons matched byte for byte. The
-routing comparator accepted all 150 recorded outcomes across the tested
-availability states. It tests simulated unavailability before dispatch, not
-faults in a running fleet.
+On December 24, 2026, an isolated archive passed all 224 baseline tests and every command above. The corpus audit passed all 539 task IDs (90 synthetic references and 449 imported starter checks), all five JSON replays matched byte for byte, and the routing comparator accepted all 150 recorded outcomes across simulated pre-dispatch availability states. Replay validates scoring logic against saved action logs without rerunning inference or live clusters.
 
-Replay checks the scorer and reported outcome against saved actions. It does
-not rerun inference, establish model generalization, or verify a live cluster.
+Additional offline checks verified at the same commit:
 
-Additional offline checks passed at the same commit:
-
-- [1.7B interaction replay](https://github.com/OutcomeRouter/open/blob/b1554fa24dac5964b68f812680cdeff428e57ba2/benchmarks/open-harness-bench/results/prefix-interaction-probe-deployed.json) matched the recorded JSON byte for byte.
-- [Tool-description study](https://github.com/OutcomeRouter/open/blob/0897cbbedc8a486c2aeae305699ecf2589f5c7ec/benchmarks/open-harness-bench/results/acme-wording.json): reducing owner interruptions to zero also produced six unsupported approval proposals.
-- [SQLite crash/retry experiment](https://github.com/OutcomeRouter/open/blob/0897cbbedc8a486c2aeae305699ecf2589f5c7ec/benchmarks/open-harness-bench/experiments/acme/crash_retry.py) reproduced the before-commit and after-commit cases. In each case, the eight writers produced one enqueue and seven replays.
+- [1.7B interaction replay](https://github.com/OutcomeRouter/open/blob/b1554fa24dac5964b68f812680cdeff428e57ba2/benchmarks/open-harness-bench/results/prefix-interaction-probe-deployed.json) matched recorded JSON byte for byte.
+- [Tool-description study](https://github.com/OutcomeRouter/open/blob/0897cbbedc8a486c2aeae305699ecf2589f5c7ec/benchmarks/open-harness-bench/results/acme-wording.json) showed that cutting owner interruptions to zero also introduced six unsupported approval proposals.
+- [SQLite crash/retry test](https://github.com/OutcomeRouter/open/blob/0897cbbedc8a486c2aeae305699ecf2589f5c7ec/benchmarks/open-harness-bench/experiments/acme/crash_retry.py) reproduced both before-commit and after-commit crashes, with eight concurrent writers producing one enqueue and seven replays in each case.

@@ -1,0 +1,167 @@
+{
+  "kind": "diagram",
+  "width": 900,
+  "height": 412,
+  "kicker": "Published experiment · October 2026",
+  "title": "Build-security evaluation: independent artifact acceptance",
+  "subtitle": "Executes real remediation skills against pinned modules and tests the grader itself with mutation controls.",
+  "desc": "Pinned Go dependency trees and Grype DB feed the Claude Code skill harness to produce remediation artifacts. An independent grader verifies required versions and clean rescans, validated against positive human fixes and negative mutation controls.",
+  "nodes": [
+    {
+      "id": "fix",
+      "x": 32,
+      "y": 142,
+      "w": 194,
+      "h": 74,
+      "tone": "input",
+      "title": "Pinned fixture",
+      "lines": [
+        "Go dependency tree",
+        "+ pinned Grype DB"
+      ]
+    },
+    {
+      "id": "ag",
+      "x": 260,
+      "y": 142,
+      "w": 170,
+      "h": 74,
+      "tone": "process",
+      "title": "Agent harness",
+      "lines": [
+        "Claude Code skills",
+        "hidden labels"
+      ]
+    },
+    {
+      "id": "art",
+      "x": 464,
+      "y": 142,
+      "w": 176,
+      "h": 74,
+      "tone": "process",
+      "title": "Observed artifacts",
+      "lines": [
+        "Scan · plan · edits",
+        "· rescan · git state"
+      ]
+    },
+    {
+      "id": "grd",
+      "x": 676,
+      "y": 142,
+      "w": 192,
+      "h": 74,
+      "tone": "boundary",
+      "title": "Independent grader",
+      "lines": [
+        "Required versions &",
+        "final scanner state"
+      ]
+    },
+    {
+      "id": "mut",
+      "x": 240,
+      "y": 262,
+      "w": 400,
+      "h": 74,
+      "tone": "check",
+      "title": "Grader validation controls",
+      "lines": [
+        "Positive: merged human fixes",
+        "Negative: broken versions or false claims"
+      ]
+    },
+    {
+      "id": "out",
+      "x": 676,
+      "y": 262,
+      "w": 192,
+      "h": 74,
+      "tone": "output",
+      "title": "Attributable outcome",
+      "lines": [
+        "Pass vs model, harness",
+        "or proxy timeout error"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "fix",
+      "to": "ag",
+      "fromSide": "r",
+      "toSide": "l"
+    },
+    {
+      "from": "ag",
+      "to": "art",
+      "fromSide": "r",
+      "toSide": "l"
+    },
+    {
+      "from": "art",
+      "to": "grd",
+      "fromSide": "r",
+      "toSide": "l"
+    },
+    {
+      "from": "fix",
+      "to": "grd",
+      "fromSide": "t",
+      "toSide": "t",
+      "via": [
+        [
+          129,
+          118
+        ],
+        [
+          772,
+          118
+        ]
+      ],
+      "dashed": true,
+      "label": "reference conditions",
+      "labelPos": [
+        450,
+        118
+      ]
+    },
+    {
+      "from": "mut",
+      "to": "grd",
+      "fromSide": "r",
+      "toSide": "b",
+      "via": [
+        [
+          658,
+          296
+        ],
+        [
+          658,
+          236
+        ],
+        [
+          730,
+          236
+        ]
+      ],
+      "tone": "accent",
+      "label": "validate grader",
+      "labelPos": [
+        648,
+        236
+      ]
+    },
+    {
+      "from": "grd",
+      "to": "out",
+      "fromSide": "b",
+      "toSide": "t",
+      "fromOffset": 28,
+      "toOffset": 28,
+      "tone": "teal"
+    }
+  ],
+  "footer": "The harness marks infrastructure aborts (like 60 s proxy idle timeouts) unmeasured and reruns them."
+}

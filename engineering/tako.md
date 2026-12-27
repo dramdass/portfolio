@@ -1,29 +1,29 @@
-# Tako: real-time search and data agents (engineering notes)
+# Tako: real-time search and data agents
 
-**Context:** Tako · Jul 2024–Jan 2026
+Tako · Jul 2024 to Jan 2026 · Founding engineer across search, applied AI, evaluation, and product delivery
 
-**My role:** Founding engineer, search, applied AI, evaluation and product delivery
+[Case study](../case-studies/tako.md) · [Diagram spec](../diagrams/specs/tako.json)
 
-[Case study and diagram](../case-studies/tako.md) · [Diagram source](../diagrams/tako.dot)
+![Tako four successive product capabilities](../diagrams/tako.svg)
 
 ## Four layers, four evaluation boundaries
 
-The systems were built in succession.
+We built these four product layers in sequence.
 
-| Capability | Concrete work | Evidence boundary |
+| Capability | Built system | Historical record |
 |---|---|---|
-| Search | Optimized LLM calls in the synchronous API | <1s p90 latency; 99.9% contractual uptime SLA |
-| Search agent | OpenSearch semantic knowledge graph + classifiers | nDCG, pass@k and side-by-side evaluation |
-| Analysis | Generated code run against warehouse data | Reproducible analysis artifacts, not a reported accuracy rate |
-| Proactive | Always-on intelligence | Capability, not a measured agent retention or alert-quality claim |
+| Search API | Optimized LLM calls inside a synchronous search endpoint | Under 1s p90 latency and 99.9% contractual uptime SLA |
+| Search agent | OpenSearch semantic knowledge graph with classifiers | Evaluated with nDCG, pass@k, and side-by-side comparisons |
+| Business analyst | Just-in-time code generation run against warehouse data | Reproducible code and data outputs at under 5s p90 latency, with task accuracy rates unpublished |
+| Proactive agent | Always-on monitoring and intelligence agent | Built capability with internal usage metrics unpublished |
 
-The product served more than 10 million queries through two integrations during its peak period. It is a historical figure; exact aggregation period and attribution are unspecified.
+At peak across two customer integrations, the product served more than 10 million queries. The original aggregation window, per-capability attribution, and trace logs remain private.
 
-## Why separate them?
+## Separate contracts per layer
 
-The search API has a fixed deadline. Retrieval must resolve entities and metrics before generation. Analysis requires computation and data lineage. The proactive agent must decide when to spend resources and interrupt users.
+Each layer enforced a different system constraint. The synchronous search API operated under a hard one-second deadline. Semantic retrieval had to resolve entities and metric definitions before generating charts or prose. The analyst agent needed deterministic computation and data lineage against warehouse tables. The always-on agent had to weigh compute spend and user interruption before acting.
 
-The linked public documentation describes current interfaces. The individual case studies distinguish historical work from proposed evaluation methods.
+Linked documentation below reflects Tako's public interfaces, while each note separates confirmed historical work from illustrative design patterns.
 
 ## Sources
 

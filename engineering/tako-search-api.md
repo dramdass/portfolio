@@ -1,31 +1,31 @@
-# Sub-second real-time natural-language search API (engineering notes)
+# Real-time natural-language search API
 
-**Context:** Tako · Jul 2024–Jan 2026 (employment)
+Tako · Jul 2024 to Jan 2026 · Founding engineer, search API development and launch
 
-**My role:** Founding engineer, search API development and launch
+[Case study](../case-studies/tako-search-api.md) · [Diagram spec](../diagrams/specs/tako-search-api.json)
 
-[Case study and diagram](../case-studies/tako-search-api.md) · [Diagram source](../diagrams/tako-search-api.dot)
+![Real-time search request path under a hard deadline](../diagrams/tako-search-api.svg)
 
 ## Hard deadline and response contract
 
-The service was a real-time natural-language search endpoint with optimized LLM requests. The hard external deadline was one second. The uptime SLA was 99.9%. The product-level query count is described in [Tako overview](tako.md).
+The synchronous natural-language search endpoint optimized LLM calls to meet a hard one-second customer proxy cutoff under a 99.9% contractual uptime SLA. Product-level query volume appears in the [Tako overview](tako.md).
 
-A request-path budget is constrained as follows (a design equation, not measured stage timings):
+The request budget had to fit every synchronous step inside that single-second ceiling (conceptual budget, without internal stage timings):
 
-```
+```text
 client/proxy overhead + API work + critical-path LLM time
 + structured-data lookup + serialization + network return < 1 second
 ```
 
-It follows that inference latency alone is an inadequate performance measure. The customer-visible outcome is whether there is a usable response before the cutoff. If an LLM call takes nearly the entire available time, improving its token generation speed might not address queueing, round trips, retrieval or the proxy.
+Raw model latency alone misses the operational metric. Users only saw whether a usable response cleared the proxy before cutoff. If an LLM call consumes nearly the whole budget, faster token streaming leaves queueing, round trips, retrieval, and proxy overhead untouched.
 
-## Response example (illustrative)
+## Grounded response shape
 
-A question such as "compare inflation in Canada and the US over the last five years" requires the matching entities, metric, time range, aligned observations and provenance. Returning fabricated figures is not recovery from timeout. The current public Search API documents data result cards and the underlying downloadable content. It provides an example of the product category, not confirmation of historical endpoint schemas.
+Take an illustrative query like comparing inflation in Canada and the US over five years. A valid response binds the right entities and metric definition across an aligned time range with verifiable observations and provenance. Returning guessed numbers cannot substitute for handling a timeout cleanly. Tako's public Search API documents structured result cards and downloadable backing data, illustrating the product category while historical internal schemas remain private.
 
-## What the public record can support
+## Scope of the public record
 
-The historical résumé records <1s p90 search latency and the customer proxy deadline, with a 99.9% uptime SLA. The model, call graph, cache hit rates, stage timings and uptime accounting window are unpublished.
+My résumé documents under 1s p90 latency, the one-second customer proxy cutoff, and the 99.9% uptime SLA. Model selection details, call graphs, cache hit rates, stage timings, and uptime accounting windows remain unpublished.
 
 ## Sources
 

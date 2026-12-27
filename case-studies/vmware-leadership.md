@@ -28,7 +28,7 @@ As director I combined investment decisions and technical delivery with hiring, 
 
 ![VMware | progression from platform to portfolio](../diagrams/vmware-leadership.svg)
 
-*A career and program map, not a software topology. Dates distinguish platform assignments from organization leadership and the overlapping acting role.* [Diagram source](../diagrams/vmware-leadership.dot).
+*A career and program map, not a software topology. Dates distinguish platform assignments from organization leadership and the overlapping acting role.* [Diagram spec](../diagrams/specs/vmware-leadership.json).
 
 ## Sources
 

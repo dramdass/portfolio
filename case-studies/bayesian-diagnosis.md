@@ -20,7 +20,7 @@ The structure can be debated independently of the parameter estimates, and infer
 
 ![Bayesian diagnosis | combine expertise and evidence](../diagrams/bayesian-diagnosis.svg)
 
-*Logical reconstruction of the thesis method; no historical diagnostic engine accuracy or deployment claim.* [Diagram source](../diagrams/bayesian-diagnosis.dot).
+*Logical reconstruction of the thesis method; no historical diagnostic engine accuracy or deployment claim.* [Diagram spec](../diagrams/specs/bayesian-diagnosis.json).
 
 ## Sources
 

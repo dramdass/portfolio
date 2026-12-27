@@ -1,48 +1,54 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 652" role="img" aria-labelledby="title desc">
-  <title id="title">Open Harness Bench: isolate a change, verify the result</title>
-  <desc id="desc">Fixed task and budget feed baseline and changed workers. Each worker's output reaches the separate corresponding verifier. A comparator pairs verdicts and records changed cases.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520" role="img" aria-labelledby="title desc">
+  <title id="title">Open Harness Bench: one isolated change, paired verification</title>
+  <desc id="desc">Fixed tasks and budgets feed baseline and changed harnesses in parallel. Both outputs run through the same independent verifier, and a paired comparator computes group-weighted deltas and total spend before release evaluation on reserved cases.</desc>
   <defs>
-    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#587087"/></marker>
-    <style>
-      text{font-family:DejaVu Sans,system-ui,sans-serif;fill:#152d4e;text-anchor:middle}
-      .heading{font-size:22px;font-weight:700}.sub{font-size:14px;fill:#43566a}
-      .label{font-size:17px;font-weight:650}.detail{font-size:13px}
-      .flow{fill:none;stroke:#587087;stroke-width:2;marker-end:url(#a)}
-      .box{fill:#eef4fb;stroke:#91a6bf;stroke-width:1.5}
-      .gate{fill:#fff4dd;stroke:#c2913f;stroke-width:1.5}
-      .result{fill:#e6f2ee;stroke:#57a18a;stroke-width:1.5}
-    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M1 1.5L9 5L1 8.5Z" fill="#524e47"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M1 1.5L9 5L1 8.5Z" fill="#b0461e"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M1 1.5L9 5L1 8.5Z" fill="#1f5951"/>
+    </marker>
   </defs>
-  <rect width="880" height="652" fill="white"/>
-  <text class="heading" x="440" y="35">Open Harness Bench | one change, paired cases</text>
-  <text class="sub" x="440" y="58">Public runner and research experiments · 2026</text>
-  <rect class="gate" x="218" y="83" width="444" height="67" rx="10"/>
-  <text class="label" x="440" y="110">Fixed cases + attempt budget</text>
-  <text class="detail" x="440" y="132">Task, fixture digest, seed, verifier, time limit</text>
-  <path class="flow" d="M440 150V173H220V200"/>
-  <path class="flow" d="M440 150V173H660V200"/>
-  <rect class="box" x="55" y="200" width="330" height="77" rx="10"/>
-  <rect class="box" x="495" y="200" width="330" height="77" rx="10"/>
-  <text class="label" x="220" y="227">Baseline harness</text>
-  <text class="detail" x="220" y="250">Worker · model · context · tools</text>
-  <text class="label" x="660" y="227">Changed harness</text>
-  <text class="detail" x="660" y="250">One factor or declared interaction</text>
-  <path class="flow" d="M220 277V314"/>
-  <path class="flow" d="M660 277V314"/>
-  <rect class="gate" x="55" y="314" width="330" height="72" rx="10"/>
-  <rect class="gate" x="495" y="314" width="330" height="72" rx="10"/>
-  <text class="label" x="220" y="342">Independent verifier</text>
-  <text class="detail" x="220" y="365">Observed artifact or replayed action</text>
-  <text class="label" x="660" y="342">Same independent verifier</text>
-  <text class="detail" x="660" y="365">Same checks and initial state</text>
-  <path class="flow" d="M220 386V418H440V450"/>
-  <path class="flow" d="M660 386V418H440V450"/>
-  <rect class="result" x="180" y="450" width="520" height="83" rx="10"/>
-  <text class="label" x="440" y="477">Paired comparator</text>
-  <text class="detail" x="440" y="500">Passes, failures, changed cases, task-level uncertainty</text>
-  <text class="detail" x="440" y="519">Record measured spend and unscored attempts</text>
-  <path class="flow" d="M440 533V565"/>
-  <rect class="box" x="218" y="565" width="444" height="55" rx="10"/>
-  <text class="label" x="440" y="588">Release decision on reserved cases</text>
-  <text class="detail" x="440" y="609">Freeze the candidate before independent evaluation</text>
+  <rect x="0.5" y="0.5" width="899" height="519" rx="3" fill="#faf9f6" stroke="#e2ddd2" stroke-width="1"/>
+  <text x="32" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600" letter-spacing="0.7" fill="#6d675e">PUBLIC BENCHMARK &amp; RESEARCH · INTEGRATED ON MAIN DEC 2026</text>
+  <text x="32" y="56" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="19.5" font-weight="650" letter-spacing="-0.3" fill="#171614">Open Harness Bench: one isolated change, paired verification</text>
+  <text x="32" y="76" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="12.2" fill="#524e47">Hold tasks, digests, seeds, and verifiers identical so deltas come from the harness change.</text>
+  <line x1="32" y1="91" x2="868" y2="91" stroke="#e2ddd2" stroke-width="1"/>
+  <rect x="32" y="198" width="836" height="168" rx="3.5" fill="#f5f2eb" stroke="#d5cec0" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="44" y="217" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.2" font-weight="650" letter-spacing="0.75" fill="#6d675e">PAIRED EXECUTION ARMS</text>
+  <path d="M340.0 176.0L340.0 197.0Q340.0 202.0 335.0 202.0L246.0 202.0Q241.0 202.0 241.0 207.0L241.0 228.0" fill="none" stroke="#524e47" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M560.0 176.0L560.0 197.0Q560.0 202.0 565.0 202.0L654.0 202.0Q659.0 202.0 659.0 207.0L659.0 228.0" fill="none" stroke="#524e47" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M241.0 284.0L241.0 300.0" fill="none" stroke="#524e47" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M659.0 284.0L659.0 300.0" fill="none" stroke="#524e47" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M241.0 352.0L241.0 386.0" fill="none" stroke="#524e47" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M659.0 352.0L659.0 364.0Q659.0 369.0 654.0 369.0L364.0 369.0Q359.0 369.0 359.0 374.0L359.0 386.0" fill="none" stroke="#524e47" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M480.0 422.0L514.0 422.0" fill="none" stroke="#1f5951" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-teal)"/>
+  <rect x="190" y="112" width="520" height="64" rx="3.5" fill="#fbf8f1" stroke="#8f6b29" stroke-width="1.25"/>
+  <text x="450.0" y="140.6" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="13.2" font-weight="600" fill="#171614">Fixed contract &amp; attempt budget</text>
+  <text x="450.0" y="157.2" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.2" fill="#5c461f">539 task IDs (515 reference-qualified) · fixture digest · seed · check plan</text>
+  <rect x="56" y="228" width="370" height="56" rx="3.5" fill="#ffffff" stroke="#c8c1b4" stroke-width="1.1"/>
+  <text x="241.0" y="252.6" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="13.2" font-weight="600" fill="#171614">Baseline harness</text>
+  <text x="241.0" y="269.2" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.2" fill="#524e47">Worker · model · context · tools</text>
+  <rect x="474" y="228" width="370" height="56" rx="3.5" fill="#f3f0e8" stroke="#b5aea0" stroke-width="1.1"/>
+  <text x="659.0" y="252.6" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="13.2" font-weight="600" fill="#171614">Changed harness</text>
+  <text x="659.0" y="269.2" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.2" fill="#4c4841">One factor or declared interaction</text>
+  <rect x="56" y="300" width="370" height="52" rx="3.5" fill="#fdf6f3" stroke="#b0461e" stroke-width="1.45"/>
+  <text x="241.0" y="322.6" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="13.2" font-weight="600" fill="#171614">Independent verifier</text>
+  <text x="241.0" y="339.2" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.2" fill="#753117">Restore protected files · ordered checks</text>
+  <rect x="474" y="300" width="370" height="52" rx="3.5" fill="#fdf6f3" stroke="#b0461e" stroke-width="1.45"/>
+  <text x="659.0" y="322.6" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="13.2" font-weight="600" fill="#171614">Same independent verifier</text>
+  <text x="659.0" y="339.2" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.2" fill="#753117">Same checks, receipts &amp; initial state</text>
+  <rect x="110" y="386" width="370" height="72" rx="3.5" fill="#f2f7f6" stroke="#1f5951" stroke-width="1.35"/>
+  <text x="295.0" y="411.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="13.2" font-weight="600" fill="#171614">Paired comparator</text>
+  <text x="295.0" y="427.6" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.2" fill="#1c4741">Group-weighted bootstrap · fail-closed</text>
+  <text x="295.0" y="442.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.2" fill="#1c4741">receipts · spend &amp; unscored errors</text>
+  <rect x="514" y="386" width="276" height="72" rx="3.5" fill="#ffffff" stroke="#c8c1b4" stroke-width="1.1"/>
+  <text x="652.0" y="411.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="13.2" font-weight="600" fill="#171614">Reserved-case decision</text>
+  <text x="652.0" y="427.6" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.2" fill="#524e47">Freeze candidate before</text>
+  <text x="652.0" y="442.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.2" fill="#524e47">independent evaluation</text>
+  <line x1="32" y1="483" x2="868" y2="483" stroke="#e2ddd2" stroke-width="1"/>
+  <text x="32" y="499" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11" fill="#6d675e">Hardened main (3af74e1): 288 regression tests, hash-locked CPU envs, and fail-closed receipt checks.</text>
 </svg>

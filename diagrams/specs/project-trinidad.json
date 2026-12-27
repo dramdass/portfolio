@@ -1,0 +1,203 @@
+{
+  "kind": "diagram",
+  "width": 900,
+  "height": 520,
+  "kicker": "Public patent & research synthesis · 2022 to 2023",
+  "title": "Project Trinidad: eBPF observation and federated learning",
+  "subtitle": "Separates kernel-level API telemetry (my contribution) from ML team federated training (OpenFL).",
+  "desc": "Microservice API traffic passes through an eBPF telemetry sensor into trace collection, single-call and sequence analysis, and an anomaly relevance decision boundary. Separately, participating applications train locally with OpenFL and share model updates.",
+  "zones": [
+    {
+      "id": "z-obs",
+      "x": 32,
+      "y": 112,
+      "w": 430,
+      "h": 352,
+      "label": "Observation & anomaly pipeline",
+      "tone": "slate"
+    },
+    {
+      "id": "z-fl",
+      "x": 492,
+      "y": 112,
+      "w": 376,
+      "h": 266,
+      "label": "Federated learning (OpenFL · ML team)",
+      "tone": "teal"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "api",
+      "x": 52,
+      "y": 146,
+      "w": 390,
+      "h": 52,
+      "tone": "input",
+      "title": "Microservice API traffic",
+      "lines": [
+        "External and service-to-service calls"
+      ]
+    },
+    {
+      "id": "ebpf",
+      "x": 52,
+      "y": 216,
+      "w": 390,
+      "h": 58,
+      "tone": "boundary",
+      "title": "eBPF telemetry sensor (my contribution)",
+      "lines": [
+        "Captures API activity without app-code rewrites"
+      ]
+    },
+    {
+      "id": "col",
+      "x": 52,
+      "y": 292,
+      "w": 184,
+      "h": 58,
+      "tone": "process",
+      "title": "Single-call analysis",
+      "lines": [
+        "Point anomalies"
+      ]
+    },
+    {
+      "id": "seq",
+      "x": 258,
+      "y": 292,
+      "w": 184,
+      "h": 58,
+      "tone": "process",
+      "title": "Sequence analysis",
+      "lines": [
+        "Multi-call patterns"
+      ]
+    },
+    {
+      "id": "rel",
+      "x": 52,
+      "y": 378,
+      "w": 390,
+      "h": 66,
+      "tone": "check",
+      "title": "Anomaly relevance decision",
+      "lines": [
+        "Separates benign novelty from real alerts"
+      ]
+    },
+    {
+      "id": "apps",
+      "x": 512,
+      "y": 146,
+      "w": 336,
+      "h": 52,
+      "tone": "input",
+      "title": "Participating applications",
+      "lines": [
+        "Aligned feature spaces across services"
+      ]
+    },
+    {
+      "id": "loc",
+      "x": 512,
+      "y": 216,
+      "w": 336,
+      "h": 58,
+      "tone": "process",
+      "title": "Local datasets & training",
+      "lines": [
+        "Raw interaction records remain local"
+      ]
+    },
+    {
+      "id": "upd",
+      "x": 512,
+      "y": 292,
+      "w": 336,
+      "h": 62,
+      "tone": "output",
+      "title": "Federated model updates",
+      "lines": [
+        "Yujing Chen & ML team (OpenFL demos)"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "api",
+      "to": "ebpf",
+      "fromSide": "b",
+      "toSide": "t"
+    },
+    {
+      "from": "ebpf",
+      "to": "col",
+      "fromSide": "b",
+      "toSide": "t",
+      "fromOffset": -80
+    },
+    {
+      "from": "ebpf",
+      "to": "seq",
+      "fromSide": "b",
+      "toSide": "t",
+      "fromOffset": 80
+    },
+    {
+      "from": "col",
+      "to": "rel",
+      "fromSide": "b",
+      "toSide": "t",
+      "toOffset": -103
+    },
+    {
+      "from": "seq",
+      "to": "rel",
+      "fromSide": "b",
+      "toSide": "t",
+      "toOffset": 103
+    },
+    {
+      "from": "apps",
+      "to": "loc",
+      "fromSide": "b",
+      "toSide": "t"
+    },
+    {
+      "from": "loc",
+      "to": "upd",
+      "fromSide": "b",
+      "toSide": "t"
+    },
+    {
+      "from": "upd",
+      "to": "seq",
+      "fromSide": "l",
+      "toSide": "r",
+      "dashed": true,
+      "tone": "teal",
+      "label": "shared model",
+      "labelPos": [
+        477,
+        322
+      ]
+    }
+  ],
+  "legend": [
+    {
+      "tone": "boundary",
+      "label": "My sensor work"
+    },
+    {
+      "tone": "output",
+      "label": "ML team OpenFL"
+    },
+    {
+      "tone": "dashed",
+      "label": "Learned model updates"
+    }
+  ],
+  "footer": "US20230409412A1 · US20230409714A1 · OpenFL blog"
+}

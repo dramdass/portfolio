@@ -44,7 +44,7 @@ The [v0.1.12 decision-receipt example](https://github.com/dramdass/atif-evals/tr
 
 ![ATIF-evals | trace to calibrated benchmark](../diagrams/atif-evals.svg)
 
-*Normalize once, annotate failures with evidence, and reuse the independently calibrated scorer across harnesses.* [Diagram source](../diagrams/atif-evals.dot).
+*Normalize once, annotate failures with evidence, and reuse the independently calibrated scorer across harnesses.* [Diagram spec](../diagrams/specs/atif-evals.json).
 
 ## Sources
 

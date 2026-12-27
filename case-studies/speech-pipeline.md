@@ -22,7 +22,7 @@ The experiment has three different evidence boundaries: multilingual transcripti
 
 ![Speech inference | multipart routing and extraction](../diagrams/speech-pipeline.svg)
 
-*The two-model workflow is a demonstration rather than a production claims system. The parity and direct-throughput tests use different measurement boundaries.* [Diagram source](../diagrams/speech-pipeline.dot).
+*The two-model workflow is a demonstration rather than a production claims system. The parity and direct-throughput tests use different measurement boundaries.* [Diagram spec](../diagrams/specs/speech-pipeline.json).
 
 ## Sources
 

@@ -1,0 +1,176 @@
+{
+  "kind": "diagram",
+  "width": 900,
+  "height": 390,
+  "kicker": "Historical architecture sketch · internal interfaces undisclosed",
+  "title": "Semantic search: query classification and graph retrieval",
+  "subtitle": "Resolve entities, metrics, and coverage over OpenSearch before assembling the final answer.",
+  "desc": "Classifier models interpret natural-language queries, and the search agent resolves entities against an OpenSearch semantic knowledge graph to produce a grounded structured response.",
+  "nodes": [
+    {
+      "id": "q",
+      "x": 32,
+      "y": 152,
+      "w": 184,
+      "h": 74,
+      "tone": "input",
+      "title": "Natural-language query",
+      "lines": [
+        "User or product",
+        "question"
+      ]
+    },
+    {
+      "id": "cls",
+      "x": 264,
+      "y": 116,
+      "w": 214,
+      "h": 64,
+      "tone": "check",
+      "title": "Classifier models",
+      "lines": [
+        "Entity, metric & intent"
+      ]
+    },
+    {
+      "id": "ag",
+      "x": 264,
+      "y": 212,
+      "w": 214,
+      "h": 72,
+      "tone": "process",
+      "title": "Search agent",
+      "lines": [
+        "Resolve IDs, align periods",
+        "and rank evidence"
+      ]
+    },
+    {
+      "id": "os",
+      "x": 574,
+      "y": 116,
+      "w": 294,
+      "h": 74,
+      "tone": "boundary",
+      "title": "OpenSearch semantic graph",
+      "lines": [
+        "Entities · relationships · observations"
+      ]
+    },
+    {
+      "id": "out",
+      "x": 574,
+      "y": 222,
+      "w": 294,
+      "h": 74,
+      "tone": "output",
+      "title": "Structured response",
+      "lines": [
+        "Grounded values, units & provenance"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "q",
+      "to": "cls",
+      "fromSide": "r",
+      "toSide": "l",
+      "via": [
+        [
+          238,
+          174
+        ],
+        [
+          238,
+          148
+        ]
+      ]
+    },
+    {
+      "from": "q",
+      "to": "ag",
+      "fromSide": "r",
+      "toSide": "l",
+      "via": [
+        [
+          238,
+          204
+        ],
+        [
+          238,
+          248
+        ]
+      ]
+    },
+    {
+      "from": "cls",
+      "to": "ag",
+      "fromSide": "b",
+      "toSide": "t",
+      "label": "classification",
+      "labelPos": [
+        371,
+        196
+      ]
+    },
+    {
+      "from": "ag",
+      "to": "os",
+      "fromSide": "r",
+      "toSide": "l",
+      "fromOffset": -16,
+      "via": [
+        [
+          526,
+          232
+        ],
+        [
+          526,
+          146
+        ]
+      ],
+      "label": "retrieve",
+      "labelPos": [
+        526,
+        174
+      ]
+    },
+    {
+      "from": "os",
+      "to": "ag",
+      "fromSide": "b",
+      "toSide": "r",
+      "fromOffset": -82,
+      "via": [
+        [
+          639,
+          208
+        ],
+        [
+          526,
+          208
+        ],
+        [
+          526,
+          240
+        ]
+      ],
+      "dashed": true,
+      "label": "matches",
+      "labelPos": [
+        596,
+        208
+      ]
+    },
+    {
+      "from": "ag",
+      "to": "out",
+      "fromSide": "r",
+      "toSide": "l",
+      "fromOffset": 12,
+      "tone": "teal"
+    }
+  ],
+  "footer": "Evaluated with nDCG, pass@k, and side-by-side reviews (informing Cerebras selection). Labeled sets remain private."
+}

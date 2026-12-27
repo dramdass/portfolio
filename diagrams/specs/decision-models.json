@@ -1,0 +1,180 @@
+{
+  "kind": "diagram",
+  "width": 920,
+  "height": 400,
+  "kicker": "Published experiment · December 2026",
+  "title": "Decision models: separate narrow probability signals from policy",
+  "subtitle": "Parallel one-token predicate calls share the input prefix. Explicit code combines binary verdicts.",
+  "desc": "Messages from a balanced 600-item set run through five parallel Yes/No predicates on OTel 26B (4-bit on one L40S). Normalized token probabilities feed explicit policy code to predict labels compared against held reference labels.",
+  "zones": [
+    {
+      "id": "z-inf",
+      "x": 32,
+      "y": 112,
+      "w": 856,
+      "h": 132,
+      "label": "Single-token inference & explicit policy path",
+      "tone": "slate"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "msg",
+      "x": 46,
+      "y": 148,
+      "w": 110,
+      "h": 72,
+      "tone": "input",
+      "title": "Message",
+      "lines": [
+        "Shared text",
+        "prefix"
+      ]
+    },
+    {
+      "id": "pred",
+      "x": 176,
+      "y": 148,
+      "w": 174,
+      "h": 72,
+      "tone": "process",
+      "title": "5 parallel predicates",
+      "lines": [
+        "Promo · prize · link",
+        "CTA · personal msg"
+      ]
+    },
+    {
+      "id": "mod",
+      "x": 370,
+      "y": 148,
+      "w": 154,
+      "h": 72,
+      "tone": "process",
+      "title": "OTel 26B (4-bit)",
+      "lines": [
+        "vLLM · 1× L40S",
+        "1 token · temp 0"
+      ]
+    },
+    {
+      "id": "prob",
+      "x": 544,
+      "y": 148,
+      "w": 152,
+      "h": 72,
+      "tone": "process",
+      "title": "Token score",
+      "lines": [
+        "P(Yes) /",
+        "[P(Yes)+P(No)]"
+      ]
+    },
+    {
+      "id": "pol",
+      "x": 716,
+      "y": 148,
+      "w": 156,
+      "h": 72,
+      "tone": "check",
+      "title": "Explicit policy",
+      "lines": [
+        "Deterministic rule",
+        "→ predicted label"
+      ]
+    },
+    {
+      "id": "set",
+      "x": 130,
+      "y": 282,
+      "w": 260,
+      "h": 64,
+      "tone": "process",
+      "title": "Held evaluation set",
+      "lines": [
+        "Balanced 600 items (seed 0)"
+      ]
+    },
+    {
+      "id": "ref",
+      "x": 490,
+      "y": 282,
+      "w": 320,
+      "h": 64,
+      "tone": "output",
+      "title": "Reference evaluation",
+      "lines": [
+        "Accuracy · FP/FN · cost per 1,000"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "msg",
+      "to": "pred",
+      "fromSide": "r",
+      "toSide": "l"
+    },
+    {
+      "from": "pred",
+      "to": "mod",
+      "fromSide": "r",
+      "toSide": "l"
+    },
+    {
+      "from": "mod",
+      "to": "prob",
+      "fromSide": "r",
+      "toSide": "l"
+    },
+    {
+      "from": "prob",
+      "to": "pol",
+      "fromSide": "r",
+      "toSide": "l"
+    },
+    {
+      "from": "set",
+      "to": "msg",
+      "fromSide": "l",
+      "toSide": "b",
+      "via": [
+        [
+          101,
+          314
+        ]
+      ],
+      "label": "sample",
+      "labelPos": [
+        101,
+        264
+      ]
+    },
+    {
+      "from": "set",
+      "to": "ref",
+      "fromSide": "r",
+      "toSide": "l",
+      "dashed": true,
+      "label": "labels",
+      "labelPos": [
+        440,
+        314
+      ]
+    },
+    {
+      "from": "pol",
+      "to": "ref",
+      "fromSide": "b",
+      "toSide": "t",
+      "toOffset": 144,
+      "tone": "teal",
+      "label": "compare",
+      "labelPos": [
+        794,
+        260
+      ]
+    }
+  ],
+  "footer": "Explicit nonpersonal gating cut SMS spam false positives from 55 to 3. Cost assumes queued GPU throughput."
+}

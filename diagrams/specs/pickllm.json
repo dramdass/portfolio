@@ -1,0 +1,152 @@
+{
+  "kind": "diagram",
+  "width": 920,
+  "height": 390,
+  "kicker": "Published research · 2024 preprint / AAAI SEAS 2025",
+  "title": "PickLLM: learning a per-session model-selection policy",
+  "subtitle": "Treats model routing as an online action problem updated from weighted quality, latency, and cost.",
+  "desc": "Application requests enter a stateless selection policy (gradient automaton or epsilon-greedy Q-learning) that picks from a four-model pool. Independent observations of quality, latency, and cost compute a normalized reward that updates the policy within the session.",
+  "nodes": [
+    {
+      "id": "req",
+      "x": 32,
+      "y": 142,
+      "w": 152,
+      "h": 72,
+      "tone": "input",
+      "title": "App request",
+      "lines": [
+        "State +",
+        "constraints"
+      ]
+    },
+    {
+      "id": "pol",
+      "x": 214,
+      "y": 142,
+      "w": 202,
+      "h": 72,
+      "tone": "boundary",
+      "title": "Selection policy",
+      "lines": [
+        "Gradient automaton or",
+        "ε-greedy Q-learning"
+      ]
+    },
+    {
+      "id": "pool",
+      "x": 448,
+      "y": 142,
+      "w": 184,
+      "h": 72,
+      "tone": "process",
+      "title": "Model pool",
+      "lines": [
+        "4 candidate LLMs",
+        "(e.g. Llama2, Mixtral)"
+      ]
+    },
+    {
+      "id": "resp",
+      "x": 664,
+      "y": 142,
+      "w": 224,
+      "h": 72,
+      "tone": "output",
+      "title": "Selected response",
+      "lines": [
+        "Returned to caller"
+      ]
+    },
+    {
+      "id": "obs",
+      "x": 664,
+      "y": 260,
+      "w": 224,
+      "h": 70,
+      "tone": "check",
+      "title": "Independent metrics",
+      "lines": [
+        "Quality · latency · cost"
+      ]
+    },
+    {
+      "id": "rew",
+      "x": 448,
+      "y": 260,
+      "w": 184,
+      "h": 70,
+      "tone": "process",
+      "title": "Weighted reward",
+      "lines": [
+        "Normalized to user",
+        "preference weights"
+      ]
+    },
+    {
+      "id": "upd",
+      "x": 214,
+      "y": 260,
+      "w": 202,
+      "h": 70,
+      "tone": "output",
+      "title": "Within-session update",
+      "lines": [
+        "Shift action probabilities",
+        "toward target trade-off"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "req",
+      "to": "pol",
+      "fromSide": "r",
+      "toSide": "l"
+    },
+    {
+      "from": "pol",
+      "to": "pool",
+      "fromSide": "r",
+      "toSide": "l"
+    },
+    {
+      "from": "pool",
+      "to": "resp",
+      "fromSide": "r",
+      "toSide": "l",
+      "tone": "teal"
+    },
+    {
+      "from": "resp",
+      "to": "obs",
+      "fromSide": "b",
+      "toSide": "t"
+    },
+    {
+      "from": "obs",
+      "to": "rew",
+      "fromSide": "l",
+      "toSide": "r"
+    },
+    {
+      "from": "rew",
+      "to": "upd",
+      "fromSide": "l",
+      "toSide": "r"
+    },
+    {
+      "from": "upd",
+      "to": "pol",
+      "fromSide": "t",
+      "toSide": "b",
+      "tone": "accent",
+      "label": "adapt",
+      "labelPos": [
+        315,
+        237
+      ]
+    }
+  ],
+  "footer": "Stateless per-session routing with fixed model weights. Observed 52% latency and ~60% cost drops depend on pool and weights."
+}

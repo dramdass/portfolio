@@ -1,0 +1,232 @@
+{
+  "kind": "diagram",
+  "width": 920,
+  "height": 482,
+  "kicker": "Published project synthesis · Sep to Nov 2026",
+  "title": "Self-hosted inference: dual-track engineering feedback loop",
+  "subtitle": "Correctness and serving capacity run as separate measurement tracks before any canary rollout.",
+  "desc": "Daily coding agents share a Modelplane endpoint evaluated along two tracks. Part 3 runs deterministic correctness checks and Part 5 tests closed-loop capacity targets, feeding a canary release decision that iterates back to serving.",
+  "zones": [
+    {
+      "id": "z-p3",
+      "x": 312,
+      "y": 112,
+      "w": 362,
+      "h": 134,
+      "label": "Part 3 · Task correctness",
+      "tone": "ochre"
+    },
+    {
+      "id": "z-p5",
+      "x": 312,
+      "y": 264,
+      "w": 362,
+      "h": 134,
+      "label": "Part 5 · Serving capacity",
+      "tone": "slate"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "agents",
+      "x": 32,
+      "y": 152,
+      "w": 230,
+      "h": 64,
+      "tone": "input",
+      "title": "Coding agents",
+      "lines": [
+        "Daily engineering pilot"
+      ]
+    },
+    {
+      "id": "mp",
+      "x": 32,
+      "y": 260,
+      "w": 230,
+      "h": 74,
+      "tone": "process",
+      "title": "Modelplane serving",
+      "lines": [
+        "Shared inference endpoint",
+        "MetricMapping across engines"
+      ]
+    },
+    {
+      "id": "p3",
+      "x": 328,
+      "y": 148,
+      "w": 156,
+      "h": 78,
+      "tone": "process",
+      "title": "Skill runs",
+      "lines": [
+        "Pinned Go repos",
+        "+ Grype DB"
+      ]
+    },
+    {
+      "id": "chk",
+      "x": 504,
+      "y": 148,
+      "w": 154,
+      "h": 78,
+      "tone": "check",
+      "title": "Artifact checks",
+      "lines": [
+        "Scan → plan → fix",
+        "→ rescan"
+      ]
+    },
+    {
+      "id": "p5",
+      "x": 328,
+      "y": 300,
+      "w": 156,
+      "h": 78,
+      "tone": "process",
+      "title": "Closed-loop load",
+      "lines": [
+        "AgentX replay",
+        "+ OTel telemetry"
+      ]
+    },
+    {
+      "id": "slo",
+      "x": 504,
+      "y": 300,
+      "w": 154,
+      "h": 78,
+      "tone": "check",
+      "title": "Service targets",
+      "lines": [
+        "TTFT · tail tok/s",
+        "errors · $/session"
+      ]
+    },
+    {
+      "id": "rel",
+      "x": 712,
+      "y": 208,
+      "w": 176,
+      "h": 96,
+      "tone": "output",
+      "title": "Release decision",
+      "lines": [
+        "Live canary with",
+        "concurrent",
+        "correctness checks"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "agents",
+      "to": "mp",
+      "fromSide": "b",
+      "toSide": "t"
+    },
+    {
+      "from": "mp",
+      "to": "p3",
+      "fromSide": "r",
+      "toSide": "l",
+      "via": [
+        [
+          286,
+          286
+        ],
+        [
+          286,
+          187
+        ]
+      ]
+    },
+    {
+      "from": "mp",
+      "to": "p5",
+      "fromSide": "r",
+      "toSide": "l",
+      "via": [
+        [
+          286,
+          308
+        ],
+        [
+          286,
+          339
+        ]
+      ]
+    },
+    {
+      "from": "p3",
+      "to": "chk",
+      "fromSide": "r",
+      "toSide": "l"
+    },
+    {
+      "from": "p5",
+      "to": "slo",
+      "fromSide": "r",
+      "toSide": "l"
+    },
+    {
+      "from": "chk",
+      "to": "rel",
+      "fromSide": "r",
+      "toSide": "l",
+      "via": [
+        [
+          690,
+          187
+        ],
+        [
+          690,
+          238
+        ]
+      ],
+      "tone": "teal"
+    },
+    {
+      "from": "slo",
+      "to": "rel",
+      "fromSide": "r",
+      "toSide": "l",
+      "via": [
+        [
+          690,
+          339
+        ],
+        [
+          690,
+          274
+        ]
+      ],
+      "tone": "teal"
+    },
+    {
+      "from": "rel",
+      "to": "mp",
+      "fromSide": "b",
+      "toSide": "b",
+      "via": [
+        [
+          800,
+          418
+        ],
+        [
+          147,
+          418
+        ]
+      ],
+      "dashed": true,
+      "tone": "accent",
+      "label": "iterate recipe & routing",
+      "labelPos": [
+        480,
+        418
+      ]
+    }
+  ],
+  "footer": "Throughput graphs alone missed malformed tool calls. Correctness checks run alongside serving load."
+}

@@ -1,7 +1,66 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" role="img" aria-labelledby="title desc"><title id="title">Project Trinidad conceptual architecture</title><desc id="desc">Microservice calls flow through an eBPF telemetry sensor into collection and separate event and sequence analysis. Local datasets remain in application environments during federated training, and model updates feed shared learning. Anomaly relevance is a separate decision. Historical implementation details are not represented.</desc>
-<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#587087"/></marker></defs>
-<rect width="760" height="520" fill="#fff" rx="10"/><g font-family="Arial, sans-serif" text-anchor="middle" fill="#14243b"><text x="380" y="31" font-size="19" font-weight="700">Project Trinidad | observation and learning</text><text x="380" y="52" font-size="12">Conceptual synthesis of public sources, not deployment topology</text>
-<g fill="#eef4fb" stroke="#91a6bf" stroke-width="1.3"><rect x="28" y="81" width="330" height="54" rx="8"/><rect x="28" y="159" width="330" height="64" rx="8" fill="#e0eeff" stroke="#427ac3"/><rect x="28" y="247" width="330" height="54" rx="8"/><rect x="28" y="325" width="154" height="55" rx="8"/><rect x="204" y="325" width="154" height="55" rx="8"/><rect x="402" y="81" width="330" height="54" rx="8"/><rect x="402" y="159" width="330" height="64" rx="8"/><rect x="402" y="247" width="330" height="54" rx="8" fill="#e6f2ee" stroke="#57a18a"/><rect x="28" y="410" width="330" height="58" rx="8" fill="#fff3d9" stroke="#c19b4f"/></g>
-<g font-size="14"><text x="193" y="103">Microservice API traffic</text><text x="193" y="121" font-size="12">external and service-to-service</text><text x="193" y="184" font-weight="700">eBPF telemetry sensor</text><text x="193" y="203" font-size="12">My engineering contribution</text><text x="193" y="278">Trace collection and feature processing</text><text x="105" y="357">Single-call analysis</text><text x="281" y="357">Sequence analysis</text><text x="193" y="435" font-weight="700">Anomaly relevance</text><text x="193" y="453" font-size="12">separate decision boundary</text><text x="567" y="103">Participating applications</text><text x="567" y="121" font-size="12">Aligned feature spaces</text><text x="567" y="184">Local datasets and training</text><text x="567" y="203" font-size="12">Original records stay local</text><text x="567" y="269">Federated model updates</text><text x="567" y="287" font-size="12">ML team research with OpenFL</text></g>
-<g fill="none" stroke="#587087" stroke-width="1.5" marker-end="url(#arrow)"><path d="M193 135V159"/><path d="M193 223V247"/><path d="M193 301V312H105V325"/><path d="M193 301V312H281V325"/><path d="M105 380V395H193V410"/><path d="M281 380V395H193V410"/><path d="M567 135V159"/><path d="M567 223V247"/><path d="M402 274H382V312H310V325" stroke-dasharray="5 4"/></g>
-<text x="380" y="501" font-size="12" fill="#43566a">Solid arrows: conceptual observation flow · dashed: learned model relationship</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520" role="img" aria-labelledby="title desc">
+  <title id="title">Project Trinidad: eBPF observation and federated learning</title>
+  <desc id="desc">Microservice API traffic passes through an eBPF telemetry sensor into trace collection, single-call and sequence analysis, and an anomaly relevance decision boundary. Separately, participating applications train locally with OpenFL and share model updates.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M1 1.5L9 5L1 8.5Z" fill="#524e47"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M1 1.5L9 5L1 8.5Z" fill="#b0461e"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M1 1.5L9 5L1 8.5Z" fill="#1f5951"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="899" height="519" rx="3" fill="#faf9f6" stroke="#e2ddd2" stroke-width="1"/>
+  <text x="32" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600" letter-spacing="0.7" fill="#6d675e">PUBLIC PATENT &amp; RESEARCH SYNTHESIS · 2022 TO 2023</text>
+  <text x="32" y="56" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="19.5" font-weight="650" letter-spacing="-0.3" fill="#171614">Project Trinidad: eBPF observation and federated learning</text>
+  <text x="32" y="76" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="12.2" fill="#524e47">Separates kernel-level API telemetry (my contribution) from ML team federated training (OpenFL).</text>
+  <line x1="32" y1="91" x2="868" y2="91" stroke="#e2ddd2" stroke-width="1"/>
+  <rect x="32" y="112" width="430" height="352" rx="3.5" fill="#f5f2eb" stroke="#d5cec0" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="44" y="131" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.2" font-weight="650" letter-spacing="0.75" fill="#6d675e">OBSERVATION &amp; ANOMALY PIPELINE</text>
+  <rect x="492" y="112" width="376" height="266" rx="3.5" fill="#f3f7f6" stroke="#c4d8d3" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="504" y="131" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.2" font-weight="650" letter-spacing="0.75" fill="#1f5951">FEDERATED LEARNING (OPENFL · ML TEAM)</text>
+  <path d="M247.0 198.0L247.0 216.0" fill="none" stroke="#524e47" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M167.0 274.0L167.0 278.9Q167.0 283.0 162.9 283.0L148.1 283.0Q144.0 283.0 144.0 287.1L144.0 292.0" fill="none" stroke="#524e47" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M327.0 274.0L327.0 278.9Q327.0 283.0 331.1 283.0L345.9 283.0Q350.0 283.0 350.0 287.1L350.0 292.0" fill="none" stroke="#524e47" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M144.0 350.0L144.0 378.0" fill="none" stroke="#524e47" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M350.0 350.0L350.0 378.0" fill="none" stroke="#524e47" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M680.0 198.0L680.0 216.0" fill="none" stroke="#524e47" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M680.0 274.0L680.0 292.0" fill="none" stroke="#524e47" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M512.0 323.0L477.9 323.0Q477.0 323.0 477.0 322.1L477.0 321.9Q477.0 321.0 476.1 321.0L442.0 321.0" fill="none" stroke="#1f5951" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3.5" marker-end="url(#arrow-teal)"/>
+  <rect x="52" y="146" width="390" height="52" rx="3.5" fill="#f3f0e8" stroke="#b5aea0" stroke-width="1.1"/>
+  <text x="247.0" y="168.6" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="13.2" font-weight="600" fill="#171614">Microservice API traffic</text>
+  <text x="247.0" y="185.2" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.2" fill="#4c4841">External and service-to-service calls</text>
+  <rect x="52" y="216" width="390" height="58" rx="3.5" fill="#fdf6f3" stroke="#b0461e" stroke-width="1.45"/>
+  <text x="247.0" y="241.6" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="13.2" font-weight="600" fill="#171614">eBPF telemetry sensor (my contribution)</text>
+  <text x="247.0" y="258.2" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.2" fill="#753117">Captures API activity without app-code rewrites</text>
+  <rect x="52" y="292" width="184" height="58" rx="3.5" fill="#ffffff" stroke="#c8c1b4" stroke-width="1.1"/>
+  <text x="144.0" y="317.6" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="13.2" font-weight="600" fill="#171614">Single-call analysis</text>
+  <text x="144.0" y="334.2" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.2" fill="#524e47">Point anomalies</text>
+  <rect x="258" y="292" width="184" height="58" rx="3.5" fill="#ffffff" stroke="#c8c1b4" stroke-width="1.1"/>
+  <text x="350.0" y="317.6" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="13.2" font-weight="600" fill="#171614">Sequence analysis</text>
+  <text x="350.0" y="334.2" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.2" fill="#524e47">Multi-call patterns</text>
+  <rect x="52" y="378" width="390" height="66" rx="3.5" fill="#fbf8f1" stroke="#8f6b29" stroke-width="1.25"/>
+  <text x="247.0" y="407.6" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="13.2" font-weight="600" fill="#171614">Anomaly relevance decision</text>
+  <text x="247.0" y="424.2" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.2" fill="#5c461f">Separates benign novelty from real alerts</text>
+  <rect x="512" y="146" width="336" height="52" rx="3.5" fill="#f3f0e8" stroke="#b5aea0" stroke-width="1.1"/>
+  <text x="680.0" y="168.6" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="13.2" font-weight="600" fill="#171614">Participating applications</text>
+  <text x="680.0" y="185.2" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.2" fill="#4c4841">Aligned feature spaces across services</text>
+  <rect x="512" y="216" width="336" height="58" rx="3.5" fill="#ffffff" stroke="#c8c1b4" stroke-width="1.1"/>
+  <text x="680.0" y="241.6" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="13.2" font-weight="600" fill="#171614">Local datasets &amp; training</text>
+  <text x="680.0" y="258.2" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.2" fill="#524e47">Raw interaction records remain local</text>
+  <rect x="512" y="292" width="336" height="62" rx="3.5" fill="#f2f7f6" stroke="#1f5951" stroke-width="1.35"/>
+  <text x="680.0" y="319.6" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="13.2" font-weight="600" fill="#171614">Federated model updates</text>
+  <text x="680.0" y="336.2" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="11.2" fill="#1c4741">Yujing Chen &amp; ML team (OpenFL demos)</text>
+  <rect x="436.7" y="314.5" width="80.7" height="15" rx="2" fill="#faf9f6"/>
+  <text x="477.0" y="325.2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="600" fill="#1f5951">shared model</text>
+  <line x1="32" y1="483" x2="868" y2="483" stroke="#e2ddd2" stroke-width="1"/>
+  <rect x="32.0" y="489.5" width="10" height="10" rx="2" fill="#fdf6f3" stroke="#b0461e" stroke-width="1.2"/>
+  <text x="47.0" y="499" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8" fill="#524e47">My sensor work</text>
+  <rect x="150.1" y="489.5" width="10" height="10" rx="2" fill="#f2f7f6" stroke="#1f5951" stroke-width="1.2"/>
+  <text x="165.1" y="499" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8" fill="#524e47">ML team OpenFL</text>
+  <line x1="268.1" y1="495.5" x2="286.1" y2="495.5" stroke="#524e47" stroke-width="1.35" stroke-dasharray="4 3"/>
+  <text x="291.1" y="499" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8" fill="#524e47">Learned model updates</text>
+  <text x="868" y="499" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="10.8" fill="#6d675e">US20230409412A1 · US20230409714A1 · OpenFL blog</text>
+</svg>

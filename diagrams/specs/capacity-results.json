@@ -1,0 +1,46 @@
+{
+  "kind": "capacity-chart",
+  "width": 880,
+  "height": 430,
+  "kicker": "Measured serving capacity · October 2026",
+  "title": "Concurrent sessions at service targets",
+  "subtitle": "Mixed AgentX closed-loop replay · TTFT p90 ≤ 5.3 s, slow tail ≥ 10 tok/s, errors < 2%.",
+  "desc": "Observed passing session counts and GPU cost per passing session-hour across five tested serving recipes against the 15-session target.",
+  "maxValue": 22,
+  "targetValue": 15,
+  "targetLabel": "15-session target",
+  "rows": [
+    {
+      "label": "vLLM baseline · 16 GPUs",
+      "value": 10,
+      "valueLabel": "~10",
+      "cost": "$2.88"
+    },
+    {
+      "label": "SGLang · 16 GPUs",
+      "value": 11,
+      "valueLabel": "~11",
+      "cost": "$2.72"
+    },
+    {
+      "label": "2 × vLLM · 32 GPUs",
+      "value": 14,
+      "valueLabel": "~14",
+      "cost": "$4.03"
+    },
+    {
+      "label": "2 × SGLang + HiCache · 32 GPUs",
+      "value": 19,
+      "valueLabel": "~19",
+      "cost": "$3.00"
+    },
+    {
+      "label": "2 × SGLang · 32 GPUs",
+      "value": 20,
+      "valueLabel": "≥20",
+      "cost": "≤$2.88",
+      "winner": true
+    }
+  ],
+  "footer": "Nominal capacity at $28.80/h (16 GPUs) and $57.60/h (32 GPUs). 20 concurrent sessions was the last tested step."
+}

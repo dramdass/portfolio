@@ -1,0 +1,241 @@
+{
+  "kind": "diagram",
+  "width": 920,
+  "height": 470,
+  "kicker": "Published experiment · October 2026",
+  "title": "Serving capacity: closed-loop replay and acceptance",
+  "subtitle": "Pilot usage shapes the replay workload. OTel metrics verify whether a recipe meets the session SLO.",
+  "desc": "Pilot usage characterizes an AgentX closed-loop replay driving vLLM and SGLang deployments behind Modelplane gateway. OTel metrics feed the 15-session target and 20-session stress acceptance gate.",
+  "zones": [
+    {
+      "id": "z1",
+      "x": 32,
+      "y": 112,
+      "w": 228,
+      "h": 300,
+      "label": "1. Workload profile",
+      "tone": "slate"
+    },
+    {
+      "id": "z2",
+      "x": 348,
+      "y": 112,
+      "w": 266,
+      "h": 300,
+      "label": "2. Serving under test",
+      "tone": "surface"
+    },
+    {
+      "id": "z3",
+      "x": 656,
+      "y": 112,
+      "w": 232,
+      "h": 300,
+      "label": "3. Telemetry & gate",
+      "tone": "ochre"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "usage",
+      "x": 46,
+      "y": 146,
+      "w": 200,
+      "h": 62,
+      "tone": "input",
+      "title": "Pilot usage summary",
+      "lines": [
+        "4,800 typical requests/day",
+        "59K median · 125K p90"
+      ]
+    },
+    {
+      "id": "agentx",
+      "x": 46,
+      "y": 234,
+      "w": 200,
+      "h": 62,
+      "tone": "process",
+      "title": "AgentX replay traces",
+      "lines": [
+        "Synthetic / hash-derived",
+        "long & short cohorts"
+      ]
+    },
+    {
+      "id": "loop",
+      "x": 46,
+      "y": 322,
+      "w": 200,
+      "h": 68,
+      "tone": "boundary",
+      "title": "Closed-loop replay",
+      "lines": [
+        "Sessions wait for replies",
+        "slow setups get fewer turns"
+      ]
+    },
+    {
+      "id": "vllm",
+      "x": 364,
+      "y": 146,
+      "w": 234,
+      "h": 58,
+      "tone": "process",
+      "title": "vLLM baseline & 2×",
+      "lines": [
+        "16 GPUs · 32 GPUs"
+      ]
+    },
+    {
+      "id": "sgl",
+      "x": 364,
+      "y": 224,
+      "w": 234,
+      "h": 58,
+      "tone": "output",
+      "title": "SGLang candidates",
+      "lines": [
+        "16 / 32 GPUs · + HiCache"
+      ]
+    },
+    {
+      "id": "gw",
+      "x": 364,
+      "y": 322,
+      "w": 234,
+      "h": 68,
+      "tone": "process",
+      "title": "Modelplane gateway",
+      "lines": [
+        "Uniform route & metrics",
+        "2-hour stepped load"
+      ]
+    },
+    {
+      "id": "met",
+      "x": 670,
+      "y": 168,
+      "w": 204,
+      "h": 84,
+      "tone": "process",
+      "title": "OTel measurements",
+      "lines": [
+        "TTFT p90 ≤ 5.3 s",
+        "Slow tail ≥ 10 tokens/s",
+        "Error rate < 2%"
+      ]
+    },
+    {
+      "id": "dec",
+      "x": 670,
+      "y": 302,
+      "w": 204,
+      "h": 86,
+      "tone": "check",
+      "title": "Acceptance gate",
+      "lines": [
+        "15-session target",
+        "20-session stress step",
+        "Cost / passing session-h"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "usage",
+      "to": "agentx",
+      "fromSide": "b",
+      "toSide": "t",
+      "label": "characterize"
+    },
+    {
+      "from": "agentx",
+      "to": "loop",
+      "fromSide": "b",
+      "toSide": "t"
+    },
+    {
+      "from": "loop",
+      "to": "gw",
+      "fromSide": "r",
+      "toSide": "l",
+      "fromOffset": -14,
+      "toOffset": -14,
+      "label": "requests",
+      "labelPos": [
+        305,
+        342
+      ]
+    },
+    {
+      "from": "gw",
+      "to": "loop",
+      "fromSide": "l",
+      "toSide": "r",
+      "fromOffset": 16,
+      "toOffset": 16,
+      "dashed": true,
+      "label": "responses",
+      "labelPos": [
+        305,
+        372
+      ]
+    },
+    {
+      "from": "vllm",
+      "to": "gw",
+      "fromSide": "r",
+      "toSide": "r",
+      "via": [
+        [
+          608,
+          175
+        ],
+        [
+          608,
+          340
+        ]
+      ],
+      "toOffset": -16,
+      "dashed": true
+    },
+    {
+      "from": "sgl",
+      "to": "gw",
+      "fromSide": "b",
+      "toSide": "t",
+      "tone": "teal"
+    },
+    {
+      "from": "gw",
+      "to": "met",
+      "fromSide": "r",
+      "toSide": "l",
+      "fromOffset": 10,
+      "via": [
+        [
+          636,
+          366
+        ],
+        [
+          636,
+          210
+        ]
+      ],
+      "label": "OTel",
+      "labelPos": [
+        636,
+        286
+      ]
+    },
+    {
+      "from": "met",
+      "to": "dec",
+      "fromSide": "b",
+      "toSide": "t",
+      "tone": "accent"
+    }
+  ],
+  "footer": "Testing stopped at the 20-session stress step without probing the hard upper ceiling."
+}

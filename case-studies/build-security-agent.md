@@ -28,7 +28,7 @@ Unattended remediation needs repeat reliability. Check intermediate state, sourc
 
 ![Build-security evaluation | independent acceptance](../diagrams/build-security-agent.svg)
 
-*The grader tests outcomes, not persuasive plans. Mutation controls test whether the grader itself detects a wrong artifact.* [Diagram source](../diagrams/build-security-agent.dot).
+*The grader tests outcomes, not persuasive plans. Mutation controls test whether the grader itself detects a wrong artifact.* [Diagram spec](../diagrams/specs/build-security-agent.json).
 
 ## Sources
 

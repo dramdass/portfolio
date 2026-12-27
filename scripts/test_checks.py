@@ -7,11 +7,13 @@ import unittest
 import zlib
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import check_diagrams
 import check_external_links
 import check_featured_work
 import check_hiring_pdfs
 import check_links
 import check_privacy
+import render_diagrams
 
 
 def _build_pdf(metadata: bytes = b'', stream_payload: bytes | None = None) -> bytes:
@@ -357,6 +359,112 @@ class HiringPdfAndExternalLinkTests(unittest.TestCase):
         errs_lab = check_featured_work.validate_featured_work(bad_lab, check_featured_work.ROOT)
         self.assertTrue(any('disallowed href' in e for e in errs_lab), errs_lab)
         self.assertTrue(any('invalid visual' in e for e in errs_lab), errs_lab)
+
+
+class DiagramCheckTests(unittest.TestCase):
+    def test_validate_svg_file_accepts_valid_and_rejects_broken_or_unsafe(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            good = root / 'good.svg'
+            good.write_text(
+                '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="400" '
+                'viewBox="0 0 800 400" role="img"><title>Sample diagram</title>'
+                '<text x="10" y="20">one = 1</text></svg>\n',
+                encoding='utf-8',
+            )
+            self.assertEqual(check_diagrams.validate_svg_file(good), [])
+
+            cases = [
+                ('badxml.svg', '<svg><unclosed>', 'invalid XML'),
+                (
+                    'fakesvg.svg',
+                    '<fakesvg width="100" height="100" viewBox="0 0 100 100" role="img"><faketitle>T</faketitle></fakesvg>',
+                    'root element must be <svg>',
+                ),
+                (
+                    'unsized.svg',
+                    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" role="img"><title>T</title></svg>',
+                    'missing explicit width',
+                ),
+                (
+                    'nan.svg',
+                    '<svg xmlns="http://www.w3.org/2000/svg" width="nan" height="100" viewBox="0 0 100 100" role="img"><title>T</title></svg>',
+                    'finite positive',
+                ),
+                (
+                    'badvb.svg',
+                    '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="garbage" role="img"><title>T</title></svg>',
+                    'viewBox must have four numbers',
+                ),
+                (
+                    'norole.svg',
+                    '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><title>T</title></svg>',
+                    'missing role="img"',
+                ),
+                (
+                    'notitle.svg',
+                    '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100" role="img"></svg>',
+                    'missing accessible <title>',
+                ),
+                (
+                    'script.svg',
+                    '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100" role="img"><title>T</title><script>alert(1)</script></svg>',
+                    'disallowed <script>',
+                ),
+                (
+                    'fo.svg',
+                    '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100" role="img"><title>T</title><foreignObject/></svg>',
+                    'disallowed <foreignobject>',
+                ),
+                (
+                    'onclick.svg',
+                    '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100" role="img"><title>T</title><rect onclick="alert(1)"/></svg>',
+                    'disallowed event handler',
+                ),
+                (
+                    'entity_js.svg',
+                    '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100" role="img"><title>T</title><a href="&#x6a;avascript:alert(1)"/></svg>',
+                    'disallowed external or active URL',
+                ),
+                (
+                    'entity_ext.svg',
+                    '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100" role="img"><title>T</title><image href="&#x68;ttps://evil.example/a.png"/></svg>',
+                    'disallowed external or active URL',
+                ),
+                (
+                    'ext_url.svg',
+                    '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100" role="img"><title>T</title><rect fill="url(https://evil.example/g)"/></svg>',
+                    'disallowed external url()',
+                ),
+            ]
+            for name, payload, expected in cases:
+                p = root / name
+                p.write_text(payload, encoding='utf-8')
+                errs = check_diagrams.validate_svg_file(p)
+                self.assertTrue(any(expected in e for e in errs), f'{name}: {errs}')
+
+            sym = root / 'sym.svg'
+            sym.symlink_to(good)
+            sym_errs = check_diagrams.validate_svg_file(sym)
+            self.assertTrue(any('symlink' in e for e in sym_errs), sym_errs)
+
+    def test_renderer_error_handling_and_repo_parity(self):
+        with self.assertRaises(ValueError):
+            render_diagrams.render_spec({'kind': 'unknown'})
+        with self.assertRaises(ValueError):
+            render_diagrams.render_diagram({
+                'width': 400,
+                'height': 200,
+                'kicker': 'Test',
+                'title': 'Dup',
+                'desc': 'Dup',
+                'nodes': [
+                    {'id': 'a', 'x': 10, 'y': 100, 'w': 80, 'h': 40, 'title': 'A'},
+                    {'id': 'a', 'x': 110, 'y': 100, 'w': 80, 'h': 40, 'title': 'B'},
+                ],
+                'edges': [],
+            })
+        self.assertEqual(check_diagrams.main(), 0)
 
 
 if __name__ == '__main__':

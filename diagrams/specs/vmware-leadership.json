@@ -1,0 +1,173 @@
+{
+  "kind": "diagram",
+  "width": 920,
+  "height": 400,
+  "kicker": "Career chronology · May 2018 to Jul 2024",
+  "title": "VMware: progression from Kubernetes platform to AI Labs portfolio",
+  "subtitle": "From individual contributor on cluster lifecycle to Director of Engineering scaling AI Labs from 15 to 25.",
+  "desc": "Career progression at VMware from AppDefense (2018), Project Pacific (2019 to 2020), VM Service (2020 to 2021), and Project Thunder / VM Operator GPU enablement (2021) to Director of Engineering for AI Labs Americas (2022 to 2024) and Acting Senior Director (2023).",
+  "zones": [
+    {
+      "id": "z-p1",
+      "x": 32,
+      "y": 112,
+      "w": 856,
+      "h": 112,
+      "label": "Phase 1 · Cloud security & Kubernetes platform (2018 to 2021)",
+      "tone": "slate"
+    },
+    {
+      "id": "z-p2",
+      "x": 32,
+      "y": 242,
+      "w": 856,
+      "h": 112,
+      "label": "Phase 2 · AI Labs Americas leadership (Mar 2022 to Jul 2024)",
+      "tone": "teal"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "ad",
+      "x": 48,
+      "y": 142,
+      "w": 176,
+      "h": 66,
+      "tone": "input",
+      "title": "AppDefense",
+      "lines": [
+        "May to Dec 2018",
+        "Multi-region AWS / Go"
+      ]
+    },
+    {
+      "id": "pac",
+      "x": 252,
+      "y": 142,
+      "w": 194,
+      "h": 66,
+      "tone": "process",
+      "title": "Project Pacific",
+      "lines": [
+        "Jan 2019 to Jun 2020",
+        "Core K8s / CAPI dev"
+      ]
+    },
+    {
+      "id": "vms",
+      "x": 474,
+      "y": 142,
+      "w": 182,
+      "h": 66,
+      "tone": "process",
+      "title": "VM Service",
+      "lines": [
+        "Jun 2020 to Feb 2021",
+        "Declarative VM APIs"
+      ]
+    },
+    {
+      "id": "thu",
+      "x": 684,
+      "y": 142,
+      "w": 188,
+      "h": 66,
+      "tone": "process",
+      "title": "Project Thunder",
+      "lines": [
+        "Feb 2021 onward",
+        "VM Operator · GPUs"
+      ]
+    },
+    {
+      "id": "dir",
+      "x": 48,
+      "y": 272,
+      "w": 260,
+      "h": 68,
+      "tone": "output",
+      "title": "Director, AI Labs Americas",
+      "lines": [
+        "Mar 2022 to Jul 2024",
+        "Grew team 15 → 25 engineers"
+      ]
+    },
+    {
+      "id": "tr",
+      "x": 348,
+      "y": 272,
+      "w": 274,
+      "h": 68,
+      "tone": "process",
+      "title": "Technical program tracks",
+      "lines": [
+        "Project Trinidad (eBPF) · Keswick",
+        "RAG & fine-tuned code assistants"
+      ]
+    },
+    {
+      "id": "sr",
+      "x": 658,
+      "y": 272,
+      "w": 214,
+      "h": 68,
+      "tone": "check",
+      "title": "Acting Senior Director",
+      "lines": [
+        "May to Sep 2023",
+        "Concurrent org scope"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "ad",
+      "to": "pac",
+      "fromSide": "r",
+      "toSide": "l"
+    },
+    {
+      "from": "pac",
+      "to": "vms",
+      "fromSide": "r",
+      "toSide": "l"
+    },
+    {
+      "from": "vms",
+      "to": "thu",
+      "fromSide": "r",
+      "toSide": "l"
+    },
+    {
+      "from": "thu",
+      "to": "dir",
+      "fromSide": "b",
+      "toSide": "t",
+      "via": [
+        [
+          778,
+          232
+        ],
+        [
+          178,
+          232
+        ]
+      ],
+      "tone": "teal"
+    },
+    {
+      "from": "dir",
+      "to": "tr",
+      "fromSide": "r",
+      "toSide": "l"
+    },
+    {
+      "from": "tr",
+      "to": "sr",
+      "fromSide": "r",
+      "toSide": "l",
+      "dashed": true
+    }
+  ],
+  "footer": "Grounded in public VMware announcements, open-source repositories, published patent applications, and career history."
+}

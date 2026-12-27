@@ -1,0 +1,136 @@
+{
+  "kind": "diagram",
+  "width": 920,
+  "height": 340,
+  "kicker": "Historical architecture sketch · stage timings undisclosed",
+  "title": "Real-time search API: request path under a hard 1-second cutoff",
+  "subtitle": "Customer proxy dropped requests exceeding 1,000 ms. End-to-end latency budgeted every stage.",
+  "desc": "External integration calls Search API, which runs critical-path LLM calls and structured data lookup before returning a grounded response prior to the 1-second proxy cutoff.",
+  "zones": [
+    {
+      "id": "z-bud",
+      "x": 230,
+      "y": 112,
+      "w": 658,
+      "h": 132,
+      "label": "Total request budget < 1,000 ms (external proxy hard cutoff)",
+      "tone": "accent"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "ext",
+      "x": 32,
+      "y": 148,
+      "w": 170,
+      "h": 74,
+      "tone": "input",
+      "title": "External integration",
+      "lines": [
+        "Proxy enforces",
+        "1,000 ms cutoff"
+      ]
+    },
+    {
+      "id": "api",
+      "x": 248,
+      "y": 148,
+      "w": 140,
+      "h": 74,
+      "tone": "process",
+      "title": "Search API",
+      "lines": [
+        "Request routing",
+        "& validation"
+      ]
+    },
+    {
+      "id": "llm",
+      "x": 408,
+      "y": 148,
+      "w": 146,
+      "h": 74,
+      "tone": "boundary",
+      "title": "Critical-path LLM",
+      "lines": [
+        "Optimized calls",
+        "under deadline"
+      ]
+    },
+    {
+      "id": "ret",
+      "x": 574,
+      "y": 148,
+      "w": 148,
+      "h": 74,
+      "tone": "process",
+      "title": "Structured lookup",
+      "lines": [
+        "Grounded entities",
+        "& observations"
+      ]
+    },
+    {
+      "id": "res",
+      "x": 742,
+      "y": 148,
+      "w": 132,
+      "h": 74,
+      "tone": "output",
+      "title": "Response",
+      "lines": [
+        "Data card +",
+        "provenance"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "ext",
+      "to": "api",
+      "fromSide": "r",
+      "toSide": "l"
+    },
+    {
+      "from": "api",
+      "to": "llm",
+      "fromSide": "r",
+      "toSide": "l"
+    },
+    {
+      "from": "llm",
+      "to": "ret",
+      "fromSide": "r",
+      "toSide": "l"
+    },
+    {
+      "from": "ret",
+      "to": "res",
+      "fromSide": "r",
+      "toSide": "l"
+    },
+    {
+      "from": "res",
+      "to": "ext",
+      "fromSide": "b",
+      "toSide": "b",
+      "via": [
+        [
+          808,
+          276
+        ],
+        [
+          117,
+          276
+        ]
+      ],
+      "tone": "teal",
+      "label": "grounded response before 1 s cutoff (<1 s p90 · 99.9% SLA)",
+      "labelPos": [
+        462,
+        276
+      ]
+    }
+  ],
+  "footer": "Stage-level timings, model choices, and cache hit rates remain private."
+}

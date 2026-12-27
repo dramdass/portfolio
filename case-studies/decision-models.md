@@ -28,7 +28,7 @@ A deployment would tune error costs and thresholds against its real base rate, r
 
 ![Decision model | separate signal from policy](../diagrams/decision-models.svg)
 
-*This documents the spam architecture; the toxicity experiment exposed why a broad OR policy can reduce accuracy. Classification policy is inspectable and replaceable.* [Diagram source](../diagrams/decision-models.dot).
+*This documents the spam architecture; the toxicity experiment exposed why a broad OR policy can reduce accuracy. Classification policy is inspectable and replaceable.* [Diagram spec](../diagrams/specs/decision-models.json).
 
 ## Measured results
 

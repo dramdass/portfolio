@@ -1,26 +1,26 @@
-# A business analyst agent that writes code against data (engineering notes)
+# Business analyst agent with warehouse code execution
 
-**Context:** Tako · Jul 2024–Jan 2026 (employment)
+Tako · Jul 2024 to Jan 2026 · Founding engineer, business analyst agent
 
-**My role:** Founding engineer, business analyst agent development
+[Case study](../case-studies/tako-business-analyst.md) · [Diagram spec](../diagrams/specs/tako-business-analyst.json)
 
-[Case study and diagram](../case-studies/tako-business-analyst.md) · [Diagram source](../diagrams/tako-business-analyst.dot)
+![Analyst agent just-in-time computation against warehouse data](../diagrams/tako-business-analyst.svg)
 
 ## Data-to-result boundary
 
-The core historical work was a code-execution analyst backed by warehouse data and semantic context. Instead of instructing an LLM to invent a derived answer, the agent created an executable computation against source data. The output could include analysis code and source artifacts.
+The analyst agent paired warehouse data and a semantic data layer with sandboxed code execution. Instead of asking an LLM to synthesize derived statistics in prose, the agent generated executable analysis code against source tables and returned both computed results and reproducible artifacts.
 
-The diagram illustrates the established functional relationships, not proprietary service deployment or security topology.
+The diagram captures those functional boundaries while omitting proprietary deployment and sandboxing internals.
 
-## Illustrated analytical test
+## Analytical failure modes
 
-Suppose a business wants month-over-month revenue growth by region, comparing comparable periods and showing the driver of change. One acceptable computation would retrieve aligned region/month rows; exclude incomplete periods; aggregate revenue in the same currency; calculate relative growth with zero-baseline handling; and return both the table and its chart. The visual discrepancy from incomplete or duplicated rows is a deterministic error regardless of whether a model writes polished prose.
+Take an illustrative question asking for month-over-month revenue growth by region with comparable periods and change drivers. A sound computation pulls aligned region and month rows while dropping incomplete trailing periods. It aggregates revenue in one currency while guarding zero baselines, then emits both the data table and chart. Duplicate joins or partial months produce deterministic errors regardless of how clean the prose looks.
 
-A proposed benchmark would preserve source rows, code, results and expected responses. The historical résumé records JIT code-based analysis, reproducible outputs and <5s p90 response latency for the analyst/visualization agent. The workload mix and task-success rate are unpublished.
+My résumé records just-in-time code-based analysis, reproducible outputs, and under 5s p90 latency for the analyst and visualization agent. Evaluating this class of agent requires saving source rows, generated code, execution output, and reference answers together. Internal workload mixes and historical task-success rates remain unpublished.
 
 ## Sources
 
 - [Tako Connect analytics product](https://tako.com/tako-connect/)
-- [Current public Tako Agent API](https://developer.tako.com/agent/)
+- [Public Tako Agent API](https://developer.tako.com/agent/)
 - [Semantic search agent](tako-search-agent.md)
 - [Case study](../case-studies/tako-business-analyst.md)

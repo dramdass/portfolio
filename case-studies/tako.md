@@ -23,7 +23,7 @@ These were successive systems. The search latency and uptime SLA apply to the AP
 
 ![Tako | four successive product capabilities](../diagrams/tako.svg)
 
-*Product evolution; customer identities and internal wiring omitted.* [Diagram source](../diagrams/tako.dot).
+*Product evolution; customer identities and internal wiring omitted.* [Diagram spec](../diagrams/specs/tako.json).
 
 ## Sources
 

@@ -1,30 +1,34 @@
-# Project Trinidad: eBPF telemetry and API anomaly detection (engineering notes)
+# Project Trinidad: eBPF telemetry and API anomaly detection
 
-[Case study](../case-studies/project-trinidad.md) · [Architecture](../diagrams/project-trinidad.svg)
+VMware xLabs / Office of the CTO · 2022 to 2023 · eBPF sensor author, technical delivery lead, and co-inventor
+
+[Case study](../case-studies/project-trinidad.md) · [Diagram spec](../diagrams/specs/project-trinidad.json)
+
+![Project Trinidad telemetry and federated learning boundaries](../diagrams/project-trinidad.svg)
 
 ## Design boundaries
 
-| Layer | Engineering responsibility | Evidence |
+| Layer | Responsibility | Public evidence |
 |---|---|---|
-| Observation | Capture telemetry around microservice API interactions, including internal service-to-service traffic. | I implemented the eBPF sensor; private source, hook selection and capture metrics are not disclosed. |
-| Collection | Represent events as traces, transform/filter them for analysis. | The public system application describes a collection layer, not an exact sensor implementation. |
-| Analysis | Establish expected behavior at individual-call and multi-call scopes. | Published patent applications describe alternative point and sequence models. |
-| Decision | Separate unexpected behavior from operationally relevant anomalies. | The published system application describes prediction validation; no production alert precision claimed. |
-| Learning | Train across participating applications with aligned feature spaces while keeping original datasets local. | Yujing Chen's OpenFL research reports preliminary demo-application experiments. |
+| Observation | Capture microservice API telemetry including internal service-to-service traffic | I built the eBPF sensor. Private source code, hook choices, and overhead numbers stay confidential |
+| Collection | Assemble traces and transform or filter events for downstream analysis | System patent application outlines trace collection at the architectural level |
+| Analysis | Model expected behavior across single API calls and multi-call sequences | Patent applications detail candidate point and sequence anomaly detectors |
+| Decision | Distinguish benign novelty from operationally relevant anomalies | System patent application describes prediction validation with no production precision figures claimed |
+| Learning | Train across applications sharing feature spaces while keeping raw datasets local | Yujing Chen's OpenFL article reports preliminary demonstration experiments |
 
-The distinction between single-event and sequence detection matters: individually plausible calls can still differ from an expected pattern when grouped. Grounding analysis in observed telemetry introduces coverage, event-correlation and schema constraints before any model evaluation is meaningful.
+Separating single-call anomalies from sequence anomalies matters because individually valid calls can violate an application's normal workflow when chained together. Grounding detection in eBPF telemetry also exposes capture coverage, event correlation, and schema alignment as prerequisites before any model metric holds meaning.
 
-## Federated learning and limits
+## Federated learning and validation boundaries
 
-Chen's team explored horizontal federated learning with OpenFL through point-anomaly experiments on Online Boutique and sequence-anomaly experiments on HotROD. The feature-processing and model work is hers and the ML team's, not solely mine. The article is preliminary; it does not establish a production false-positive rate, broad cross-application transfer, or a formal privacy guarantee.
+Yujing Chen and the ML team evaluated horizontal federated learning with OpenFL, running point-anomaly tests on Online Boutique and sequence-anomaly tests on HotROD. Feature engineering and model training belonged to Chen and the ML team while I built the telemetry sensor and led program delivery. Those published experiments report early feasibility on demo workloads and leave production false-positive rates, broad cross-application transfer, and formal privacy bounds open.
 
-A modern validation plan would measure sensor capture coverage and overhead separately from detection performance; evaluate on held-out application versions and workflows; and report precision and recall at a defined alert operating point. This is a proposed evaluation boundary, not a reconstructed historical benchmark. The patents also discuss retraining under drift and integrity checking as alternative embodiments, not actual operational guarantees.
+A production validation plan for this architecture would separate sensor coverage and runtime overhead benchmarks from detector accuracy. It would evaluate on held-out service releases and workflows while reporting precision and recall at a chosen alert threshold. The published patent applications also cover drift retraining and integrity checks as alternative embodiments without claiming deployed operational results.
 
-## Public primary evidence
+## Primary sources
 
-- [VMware Open Source blog, Yujing Chen, August 31, 2022](https://blogs.vmware.com/opensource/2022/08/31/federated-learning-with-openfl-for-microservices-applications-2/)
-- [US20230409412A1](https://patents.google.com/patent/US20230409412A1/en), system architecture, traces, validation and learning. Figure 2 outlines the system, Figures 6–8 the analyzers.
-- [US20230409714A1](https://patents.google.com/patent/US20230409714A1/en), ML techniques for API-call behavior. Named co-inventors include Dennis Ramdass; filed June 17, 2022, published December 21, 2023. Both records are published applications, not granted patents.
-- [VMware leadership engineering chronology](vmware-leadership.md)
-
-No confidential source code, customer traffic, internal measurements or exact sensor behavior are reproduced here.
+- [Federated learning with OpenFL for microservices, Yujing Chen (Aug 31, 2022)](https://blogs.vmware.com/opensource/2022/08/31/federated-learning-with-openfl-for-microservices-applications-2/)
+- [US20230409412A1](https://patents.google.com/patent/US20230409412A1/en) (system architecture, trace collection, validation, and learning. Figure 2 outlines the system and Figures 6 to 8 show the analyzers)
+- [US20230409714A1](https://patents.google.com/patent/US20230409714A1/en) (ML techniques for anomalous API calls)
+- Both `US20230409412A1` and `US20230409714A1` name Dennis Ramdass among co-inventors, filed Jun 17, 2022 and published Dec 21, 2023 as patent applications without granted-patent status asserted here.
+- [VMware leadership chronology](vmware-leadership.md)
+- [Case study](../case-studies/project-trinidad.md)

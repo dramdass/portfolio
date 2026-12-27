@@ -1,27 +1,27 @@
-# AgentFleet: competing engineering approaches (engineering notes)
+# AgentFleet: parallel branch tournament
 
-**Context:** Independent open-source prototype · public commit Dec 4, 2025
+Independent open-source prototype · Dec 4, 2025 · Author and maintainer
 
-**My role:** Author and maintainer
+[Case study](../case-studies/agentfleet.md) · [Diagram spec](../diagrams/specs/agentfleet.json)
 
-[Case study and diagram](../case-studies/agentfleet.md) · [Diagram source](../diagrams/agentfleet.dot)
+![AgentFleet parallel worktree tournament and decision trail](../diagrams/agentfleet.svg)
 
-## Components
+## Architecture components
 
 | Component | Responsibility |
 |---|---|
-| Supervisor / planner | Establish criteria, tests, metrics and weights before implementation |
-| Agent runner | Implement a named approach and iterate through evaluation failures |
-| Per-agent Git worktree | Keep concurrent modifications isolated; retain a branch for review |
-| Tournament | Apply weighted evaluation to the candidates and rank them |
-| Decision trail | Preserve interpretive choices for comparison and review |
-| CLI and PR integration | Surface results and optionally propose a winning branch |
+| Supervisor / planner | Define criteria, tests, metrics, and weights before coding starts |
+| Agent runner | Build a named approach and iterate against failing checks |
+| Per-agent Git worktree | Isolate concurrent edits and keep each candidate branch inspectable |
+| Tournament evaluator | Score and rank branches under the pre-agreed weights |
+| Decision trail | Record interpretive assumptions made during design and coding |
+| CLI and PR integration | Display scores and optionally open a pull request for the top branch |
 
-## Design decisions
+## Design choices and limits
 
-Branch isolation makes each candidate reproducible and reviewable without copying one agent's uncommitted changes into another candidate. Evaluation criteria precede the implementation so that the ranking is not chosen to favor the resulting code. The supervisor is not independent human ground truth: a generated test may still be incomplete or wrong, and weighted criteria reflect the chosen objective.
+Giving each worker its own Git worktree makes candidate patches reproducible and reviewable without leaking uncommitted edits across branches. Locking evaluation criteria before agents write code stops post-hoc scoring tweaks from favoring one branch.
 
-The public code supports interactive and speculative decision modes, persistent worktrees, local repositories or cloning a GitHub repository, and optional automatic pull requests. The ranking proposes a candidate. It does not demonstrate deployment readiness. Human review and independent hidden or adversarial checks remain valuable.
+Because the same supervisor generates initial checks and weights, automated scores reflect that chosen objective and can miss gaps that human code review or independent adversarial tests catch. The prototype supports interactive and speculative decision modes, persistent worktrees, local or cloned GitHub repositories, and optional pull-request creation to propose a candidate for review.
 
 ## Sources
 

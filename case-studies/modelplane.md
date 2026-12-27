@@ -28,7 +28,7 @@ The [engineering notes](../engineering/modelplane.md) link the code, validation 
 
 ![Modelplane | fleet and workload API](../diagrams/modelplane.svg)
 
-*The API separates platform fleet configuration from application workloads. Request routing and declarative reconciliation are separate planes.* [Diagram source](../diagrams/modelplane.dot).
+*The API separates platform fleet configuration from application workloads. Request routing and declarative reconciliation are separate planes.* [Diagram spec](../diagrams/specs/modelplane.json).
 
 ## Sources
 

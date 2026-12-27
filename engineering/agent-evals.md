@@ -1,36 +1,36 @@
-# Evaluating the whole agent harness (engineering notes)
+# OutcomeRouter: independent acceptance and settlement
 
-**Context:** Independent · OutcomeRouter · 2026
+Independent side project · OutcomeRouter · 2026 · Founder, evaluation and contract design
 
-**My role:** Founder, independent side project; evaluation design
+[Case study](../case-studies/agent-evals.md) · [Diagram spec](../diagrams/specs/agent-evals.json)
 
-[Case study and diagram](../case-studies/agent-evals.md) · [Diagram source](../diagrams/agent-evals.dot)
+![OutcomeRouter independent acceptance and settlement boundary](../diagrams/agent-evals.svg)
 
-## Open components
+## Public repository boundaries
 
-| Artifact | What it establishes |
+| Artifact | Verified scope |
 |---|---|
-| [Open Harness Bench](https://github.com/OutcomeRouter/open/tree/main/benchmarks/open-harness-bench) | 539 task IDs (515 reference-qualified in the integrated reference-qualification audit), check format and Inspect eval |
-| [Formal model](https://github.com/OutcomeRouter/open/tree/main/formal) | TLC-checked settlement properties |
-| [Interface](https://github.com/OutcomeRouter/open/tree/main/interface) | Agent and contract interface examples |
-| Routing, pricing, accounts | Not publicly implemented in this repo |
+| [Open Harness Bench](https://github.com/OutcomeRouter/open/tree/main/benchmarks/open-harness-bench) | 539 task IDs (515 reference-qualified in the integrated audit), check format, and Inspect evaluation runner |
+| [Formal model](https://github.com/OutcomeRouter/open/tree/main/formal) | TLC-checked settlement invariants and counterexample configs |
+| [Interface](https://github.com/OutcomeRouter/open/tree/main/interface) | Agent and task-contract interface examples |
+| Routing, pricing, accounts | Excluded from the public repository |
 
-A task and its acceptable state are distinct from the agent's execution. A deterministic check verifies whether the state matches the task. The result and associated spend can be compared across configurations. The TLA+ model addresses settlement logic: approval refers to a specific contract version; settlement must follow passing checks. It cannot happen twice.
+OutcomeRouter separates task definition and acceptance checks from agent execution. Deterministic verifiers decide whether the final workspace satisfies the task contract, allowing direct comparison of pass rate and spend across harnesses. The TLA+ model checks that buyer approval binds to a specific contract version and payout requires passing checks. Each accepted task settles at most once.
 
-## Cost metric
+## Cost per passing result
 
-For a fixed workload with independent trials, use total spend (including failures/retries) divided by the number of passing results. Report the pass rate alongside it. If there are no passing results, the cost per pass is undefined. A leaderboard should not quietly drop expensive failed runs or count partial success as a complete passing task.
+Across fixed workloads with independent trials, divide total spend (including failed attempts and retries) by passing results, and always report raw pass rate alongside cost. When zero attempts pass, report cost per pass as undefined. Dropping expensive failed runs or counting partial credit distorts harness comparisons.
 
-Independent side project. The public artifacts cover code and formal checks.
+## Reproducing the public experiments
 
-## Reproduce the public experiment
+Follow the benchmark README with Python 3.11+ to run the synthetic selection ablation script and diff its output against the committed JSON report, which logs paired outcomes, the one missed case, and fixture and check digests.
 
-The benchmark README exposes the synthetic selection ablation: use Python 3.11+, run the checked-in selection script and compare its output with the checked-in results. The report includes the paired outcomes, one missed case and the fixture/check digests. For model-driven evaluation, hold the task suite, attempt budget, fixture/scorer revision and per-attempt limit fixed. The local runner cannot enforce an external worker's actual model-call budget. Withheld checks are omitted from the prompt but readable in the public checkout, so they are not a security boundary. Record spend including unscored attempts.
+For live model comparisons, hold the task suite, attempt budget, fixture and scorer revisions, and per-attempt limits fixed, recording spend across unscored errors as well. The local runner cannot cap an external worker's private API calls, and withheld checks remain readable inside the public checkout.
 
-The TLA+ model includes both guard and no-guard configurations and exposes the counterexample when guards are omitted. [Settlement model and results](https://github.com/OutcomeRouter/open/tree/main/formal).
+The [TLA+ settlement model](https://github.com/OutcomeRouter/open/tree/main/formal) includes both guarded and unguarded configurations so TLC reproduces the counterexample whenever guards drop.
 
 ## Sources
 
-- [OutcomeRouter/open](https://github.com/OutcomeRouter/open)
+- [OutcomeRouter/open repository](https://github.com/OutcomeRouter/open)
+- [Open Harness Bench engineering notes](open-harness-bench.md)
 - [Case study](../case-studies/agent-evals.md)
-- [Open Harness Bench: paired harness experiments](open-harness-bench.md)

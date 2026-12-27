@@ -22,7 +22,7 @@ A useful comparison must match observation privileges and interaction budgets, t
 
 ![World-model research | information versus action](../diagrams/world-models.svg)
 
-*This is a research question and evaluation framework, not a released algorithm, benchmark result or trained system.* [Diagram source](../diagrams/world-models.dot).
+*This is a research question and evaluation framework, not a released algorithm, benchmark result or trained system.* [Diagram spec](../diagrams/specs/world-models.json).
 
 ## Sources
 
