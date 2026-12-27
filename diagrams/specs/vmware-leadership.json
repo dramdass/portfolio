@@ -4,8 +4,8 @@
   "height": 420,
   "kicker": "Career chronology · May 2018 to Jul 2024",
   "title": "VMware: platform engineering to AI Labs leadership",
-  "subtitle": "Six-year timeline separating cloud/Kubernetes platform engineering from AI Labs director tenure.",
-  "desc": "Scaled 2018 to 2024 timeline covering platform work across AppDefense and Project Pacific, plus VM Service and Project Thunder GPU enablement. A second track covers Director of Engineering for AI Labs Americas (Mar 2022 to Jul 2024, scaling 15 to 25 engineers) alongside Acting Senior Director (May to Sep 2023).",
+  "subtitle": "Six-year timeline separating cloud and Kubernetes platform engineering from AI Labs director tenure.",
+  "desc": "Scaled 2018 to 2024 timeline covering AppDefense cloud security, vSphere with Tanzu cluster lifecycle, VM Service, and Tanzu GPU enablement with VM Operator. A second track shows Director of Engineering for AI Labs Americas (Mar 2022 to Jul 2024, 15 to 25 engineers) and Acting Senior Director (May to Sep 2023) across eBPF API security plus Edge Cloud Orchestrator and VMware Private AI programs.",
   "axisLeft": 168,
   "axisRight": 886,
   "minYear": 2018.0,
@@ -20,35 +20,36 @@
         {
           "title": "AppDefense",
           "titleSize": 10.4,
-          "detail": "AWS / Go",
-          "start": 2018.28,
-          "end": 2019.0,
+          "detail": "Cloud security",
+          "start": 2018.25,
+          "end": 2018.96,
           "tone": "input",
           "yOffset": 14,
           "h": 46
         },
         {
-          "title": "Project Pacific",
-          "detail": "Core K8s / CAPI lead",
-          "start": 2019.05,
-          "end": 2020.48,
+          "title": "vSphere with Tanzu",
+          "detail": "K8s cluster lifecycle",
+          "start": 2019.0,
+          "end": 2020.4,
           "tone": "process",
           "yOffset": 14,
           "h": 46
         },
         {
-          "title": "VM Svc",
+          "title": "VM Service",
+          "titleSize": 10.2,
           "detail": "VM APIs",
-          "start": 2020.52,
-          "end": 2021.16,
+          "start": 2020.44,
+          "end": 2021.15,
           "tone": "process",
           "yOffset": 14,
           "h": 46
         },
         {
-          "title": "Thunder",
-          "detail": "VM Op · GPUs",
-          "start": 2021.2,
+          "title": "Tanzu GPUs",
+          "detail": "VM Operator · OSS",
+          "start": 2021.18,
           "end": 2022.15,
           "tone": "check",
           "yOffset": 14,
@@ -84,12 +85,12 @@
     },
     {
       "label": "AI Labs Programs",
-      "sublabel": "xLabs & Private AI",
+      "sublabel": "Security · Edge · AI",
       "height": 68,
       "items": [
         {
-          "title": "Trinidad",
-          "detail": "eBPF · patents",
+          "title": "API Security",
+          "detail": "eBPF sensor · ML",
           "start": 2022.2,
           "end": 2023.24,
           "tone": "boundary",
@@ -97,8 +98,8 @@
           "h": 44
         },
         {
-          "title": "Keswick & Private AI",
-          "detail": "Edge · RAG · code",
+          "title": "Edge & Private AI",
+          "detail": "Edge Cloud · RAG · code",
           "start": 2023.3,
           "end": 2024.55,
           "tone": "check",
@@ -108,5 +109,5 @@
       ]
     }
   ],
-  "footer": "Public VMware announcements (Pacific 2019, Tanzu GPUs 2021, Keswick 2023), open-source repos, patents, and career record."
+  "footer": "Public VMware announcements (vSphere with Tanzu 2019, Tanzu GPUs 2021, Edge Cloud Orchestrator 2023), OSS repos, patents, and résumé."
 }
