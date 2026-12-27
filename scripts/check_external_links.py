@@ -2,6 +2,7 @@
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import http.client
 import ipaddress
+import json
 from pathlib import Path
 import socket
 import ssl
@@ -46,6 +47,10 @@ def _is_disallowed_ip(ip: ipaddress.IPv4Address | ipaddress.IPv6Address) -> bool
     )
 
 
+class SecurityError(Exception):
+    """Raised when an outbound connection violates pinning or proxy-isolation invariants."""
+
+
 class _NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         return None
@@ -77,12 +82,12 @@ class _PinnedHTTPSConnection(http.client.HTTPSConnection):
 
     def connect(self) -> None:
         if self._tunnel_host:
-            raise urllib.error.URLError('HTTPS proxy tunneling is disabled')
+            raise SecurityError('HTTPS proxy tunneling is disabled')
         req_host = self.host
         if req_host.startswith('[') and req_host.endswith(']'):
             req_host = req_host[1:-1]
         if req_host.lower() != self._pinned_host.lower() or self.port != self._pinned_port:
-            raise urllib.error.URLError(
+            raise SecurityError(
                 f'pinned host mismatch: expected {self._pinned_host}:{self._pinned_port}, got {self.host}:{self.port}'
             )
         last_err: OSError | None = None
@@ -173,18 +178,35 @@ def extract_external_urls(text: str, is_markdown: bool = True) -> set[str]:
             candidates.append(m.group(1) or m.group(2) or m.group(3))
         for raw in candidates:
             cleaned = raw.strip().rstrip('.,;')
-            if cleaned.startswith('https://'):
+            if cleaned.lower().startswith(('https://', 'http://')):
                 urls.add(cleaned)
     return urls
 
 
 def collect_repo_external_urls(root: Path = ROOT) -> dict[str, list[str]]:
-    raw = subprocess.check_output(['git', '-C', str(root), 'ls-files', '-z', '--', '*.md', '*.html']).decode().strip('\0')
+    raw = subprocess.check_output(['git', '-C', str(root), 'ls-files', '-z', '--', '*.md', '*.html', 'featured-work.json']).decode().strip('\0')
     tracked = [rel for rel in raw.split('\0') if rel]
     url_sources: dict[str, list[str]] = {}
     for rel in sorted(tracked):
         path = root / rel
         if path.is_symlink() or not path.is_file():
+            continue
+        if rel == 'featured-work.json':
+            data = json.loads(path.read_text(encoding='utf-8'))
+            if isinstance(data, dict):
+                hrefs: list[str] = []
+                for item in data.get('items') or []:
+                    if isinstance(item, dict):
+                        for link in item.get('links') or []:
+                            if isinstance(link, dict) and isinstance(link.get('href'), str):
+                                hrefs.append(link['href'])
+                for lab in data.get('featured_labs') or []:
+                    if isinstance(lab, dict) and isinstance(lab.get('href'), str):
+                        hrefs.append(lab['href'])
+                for raw_href in sorted(set(hrefs)):
+                    cleaned = raw_href.strip()
+                    if cleaned.lower().startswith(('https://', 'http://')):
+                        url_sources.setdefault(cleaned, []).append(rel)
             continue
         is_md = rel.endswith('.md')
         for url in sorted(extract_external_urls(path.read_text(encoding='utf-8'), is_markdown=is_md)):
@@ -276,9 +298,13 @@ def check_url(url: str, timeout: float = 15.0) -> tuple[str, int | str]:
                 if code in SOFT_WARN_CODES:
                     return ('warn', code)
                 return ('fail', code)
+            except SecurityError as exc:
+                return ('fail', f'security-block: {exc}')
             except ssl.SSLError as exc:
                 return ('fail', f'SSLError: {exc}')
             except urllib.error.URLError as exc:
+                if isinstance(exc.reason, SecurityError):
+                    return ('fail', f'security-block: {exc.reason}')
                 if isinstance(exc.reason, ssl.SSLError):
                     return ('fail', f'SSLError: {exc.reason}')
                 if method == 'HEAD':

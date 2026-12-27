@@ -304,6 +304,17 @@ class LinkCheckTests(unittest.TestCase):
             _, errors = check_links.check_repo(root)
             self.assertEqual(sum('disallowed URI scheme' in e for e in errors), 4, errors)
             self.assertTrue(any('tracked symlink' in e for e in errors), errors)
+            # Intermediate symlink directory components rejected in both check_target and check_repo.
+            real_dir = root / 'real_dir'
+            real_dir.mkdir()
+            (real_dir / 'target.md').write_text('# Target\n', encoding='utf-8')
+            (root / 'sym_dir').symlink_to(real_dir)
+            (root / 'README.md').write_text('[via-sym](sym_dir/target.md)\n[via-dotdot](sym_dir/../README.md)\n', encoding='utf-8')
+            tracked_sym = {'README.md', 'real_dir/target.md', 'sym_dir/target.md'}
+            for link_target in ('sym_dir/target.md', 'sym_dir/../README.md'):
+                sym_errs: list[str] = []
+                check_links.check_target('README.md', 1, link_target, root / 'README.md', sym_errs, root, tracked_sym)
+                self.assertTrue(any('symlink target not permitted' in e for e in sym_errs), (link_target, sym_errs))
 
 
 class HiringPdfAndExternalLinkTests(unittest.TestCase):
@@ -471,7 +482,7 @@ class HiringPdfAndExternalLinkTests(unittest.TestCase):
             # DNS was resolved only once during target validation, never during connect().
             self.assertEqual(mock_dns.call_count, 1)
 
-            # Host mismatch on pinned connection fails closed.
+            # Host mismatch on pinned connection raises distinct SecurityError (not downgraded to warn).
             bad_conn = check_external_links._PinnedHTTPSConnection(
                 'other.example',
                 pinned_host=pinned_host,
@@ -479,8 +490,32 @@ class HiringPdfAndExternalLinkTests(unittest.TestCase):
                 pinned_addrs=pinned_addrs,
                 context=_FakeContext(),
             )
-            with self.assertRaises(check_external_links.urllib.error.URLError):
+            with self.assertRaises(check_external_links.SecurityError):
                 bad_conn.connect()
+
+            # check_url returns ('fail', ...) when opener raises SecurityError (never downgraded to 'warn').
+            class _SecFailOpener:
+                def open(self, req, timeout=15.0):
+                    raise check_external_links.SecurityError('pinned host mismatch')
+
+            with mock.patch.object(check_external_links, '_build_pinned_opener', return_value=_SecFailOpener()):
+                sec_status, sec_detail = check_external_links.check_url('https://example.com/path')
+            self.assertEqual(sec_status, 'fail')
+            self.assertIn('security-block', str(sec_detail))
+
+        # 4. Case-insensitive scheme extraction catches HTTP:// and http:// outside fences, and collects featured-work.json.
+        extracted = check_external_links.extract_external_urls(
+            '[plain](http://insecure.example/a) [upper](HTTP://INSECURE.EXAMPLE/b) [upsec](HTTPS://example.org/c)\n'
+            '```\n[fenced](http://ignored.example/x)\n```\n'
+        )
+        self.assertEqual(
+            extracted,
+            {'http://insecure.example/a', 'HTTP://INSECURE.EXAMPLE/b', 'HTTPS://example.org/c'},
+        )
+        http_status, _ = check_external_links.check_url('HTTP://insecure.example/a')
+        self.assertEqual(http_status, 'fail')
+        repo_urls = check_external_links.collect_repo_external_urls(check_external_links.ROOT)
+        self.assertTrue(any('featured-work.json' in srcs for srcs in repo_urls.values()))
 
     def test_featured_work_manifest_and_url_allowlist(self):
         import json
@@ -524,6 +559,39 @@ class HiringPdfAndExternalLinkTests(unittest.TestCase):
             for link in item['links']:
                 link.pop('min_depth', None)
         self.assertEqual(check_featured_work.validate_featured_work(minimal, check_featured_work.ROOT), [])
+
+        # Round 2 featured-work hardening: trailing newlines, //, .., credentials, encoded traversal, backslashes.
+        bad_hrefs = [
+            '//evil.example/payload',
+            '/labs/../secret',
+            '/labs//double',
+            '/labs/ok\n',
+            '/labs/ok\\bad',
+            '/labs/%2e%2e/secret',
+            '/labs/%2f/bad',
+            'https://github.com/dramdass/../evil/repo',
+            'https://github.com/dramdass/%2e%2e/evil',
+            'https://github.com/dramdass/portfolio\n',
+            'https://user:pass@github.com/dramdass/portfolio',
+            'https://github.com@evil.example/dramdass/',
+            'https://github.com:8443/dramdass/portfolio',
+            'https://github.com/dramdass/portfolio\\evil',
+        ]
+        for bad_href in bad_hrefs:
+            m_bad = json.loads(json.dumps(manifest))
+            m_bad['items'][0]['links'].append({'label': 'Attack', 'href': bad_href})
+            errs_bad = check_featured_work.validate_featured_work(m_bad, check_featured_work.ROOT)
+            self.assertTrue(errs_bad, f'Expected rejection for link href {bad_href!r}')
+
+        for bad_lab_href in ('/labs/ok\n', '/labs/../x', '/labs//x', '/labs/%2e%2e/x', '/labs/x\\y'):
+            m_bad = json.loads(json.dumps(manifest))
+            m_bad['featured_labs'][0]['href'] = bad_lab_href
+            errs_bad = check_featured_work.validate_featured_work(m_bad, check_featured_work.ROOT)
+            self.assertTrue(errs_bad, f'Expected rejection for lab href {bad_lab_href!r}')
+
+        m_nl_id = json.loads(json.dumps(manifest))
+        m_nl_id['items'][0]['id'] = 'valid-id\n'
+        self.assertTrue(check_featured_work.validate_featured_work(m_nl_id, check_featured_work.ROOT))
 
 
 class DiagramCheckTests(unittest.TestCase):
@@ -611,7 +679,40 @@ class DiagramCheckTests(unittest.TestCase):
                     '<!doctype svg [<!entity xxe "boom">]><svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100" role="img"><title>T</title></svg>',
                     'disallowed XML DOCTYPE/ENTITY',
                 ),
+                (
+                    'xml_stylesheet_pi.svg',
+                    '<?xml-stylesheet type="text/css" href="https://evil.example/x.css"?><svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100" role="img"><title>T</title></svg>',
+                    'disallowed XML processing instruction',
+                ),
+                (
+                    'xhtml_meta.svg',
+                    '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xhtml="http://www.w3.org/1999/xhtml" width="100" height="100" viewBox="0 0 100 100" role="img"><title>T</title><xhtml:meta http-equiv="refresh" content="0;url=https://evil.example"/></svg>',
+                    'disallowed XML namespace',
+                ),
+                (
+                    'forbidden_media.svg',
+                    '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100" role="img"><title>T</title><video/><audio/><discard/></svg>',
+                    'disallowed <video>',
+                ),
+                (
+                    'inline_style.svg',
+                    '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100" role="img"><title>T</title><rect style="fill:image-set(url(https://evil.example/a.png))"/></svg>',
+                    'disallowed inline style attribute',
+                ),
+                (
+                    'css_image_set.svg',
+                    '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100" role="img"><title>T</title><rect fill="image-set(a)"/></svg>',
+                    'disallowed CSS image function',
+                ),
             ]
+            # Standard <?xml version="1.0"?> declaration remains accepted.
+            xml_decl = root / 'xml_decl.svg'
+            xml_decl.write_text(
+                '<?xml version="1.0" encoding="UTF-8"?>\n'
+                '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100" role="img"><title>T</title></svg>\n',
+                encoding='utf-8',
+            )
+            self.assertEqual(check_diagrams.validate_svg_file(xml_decl), [])
             for name, payload, expected in cases:
                 p = root / name
                 p.write_text(payload, encoding='utf-8')
@@ -650,6 +751,30 @@ class DiagramCheckTests(unittest.TestCase):
                 'edges': [],
             })
         self.assertEqual(check_diagrams.main(), 0)
+
+        # render_diagrams safe I/O: rejects symlinks, FIFOs, oversize files, and writes atomically.
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            real = root / 'real.json'
+            real.write_text('{"ok": true}\n', encoding='utf-8')
+            sym = root / 'sym.json'
+            sym.symlink_to(real)
+            with self.assertRaises(ValueError):
+                render_diagrams._read_regular_utf8(sym)
+            with self.assertRaises(ValueError):
+                render_diagrams._read_regular_utf8(real, max_bytes=4)
+            fifo = root / 'pipe.json'
+            os.mkfifo(fifo)
+            with self.assertRaises(ValueError):
+                render_diagrams._read_regular_utf8(fifo)
+            out_svg = root / 'out.svg'
+            render_diagrams._write_atomic_utf8(out_svg, '<svg/>')
+            self.assertEqual(out_svg.read_text(encoding='utf-8'), '<svg/>')
+            sym_out = root / 'sym_out.svg'
+            sym_out.symlink_to(out_svg)
+            with self.assertRaises(ValueError):
+                render_diagrams._write_atomic_utf8(sym_out, '<svg>bad</svg>')
+            self.assertEqual(out_svg.read_text(encoding='utf-8'), '<svg/>')
 
 
 if __name__ == '__main__':

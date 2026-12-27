@@ -4,12 +4,13 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 VALID_CATEGORIES = {'production', 'home_only', 'benchmark', 'research'}
 VALID_LAB_TONES = {'default', 'featured', 'measured'}
 VALID_LAB_VISUALS = {'zpc', 'atif-cohort', 'modelplane-cutover', 'replays', 'atlas', 'fpl'}
-LAB_HREF_RE = re.compile(r'^/labs/[a-z0-9/_-]*(?:#[a-z0-9_-]+)?$')
+LAB_HREF_RE = re.compile(r'/labs/[a-z0-9/_-]*(?:#[a-z0-9_-]+)?\Z')
 PORTFOLIO_BLOB_PREFIX = 'https://github.com/dramdass/portfolio/blob/main/'
 ALLOWED_EXTERNAL_PREFIXES = (
     'https://github.com/dramdass/',
@@ -20,12 +21,49 @@ ALLOWED_EXTERNAL_PREFIXES = (
     'https://blogs.vmware.com/',
     'https://docs.tako.com/',
 )
-SAFE_INTERNAL_RE = re.compile(r'^/[a-z0-9/_-]*?(?:#[a-z0-9_-]+)?$')
-ID_RE = re.compile(r'^[a-z0-9][a-z0-9-]{0,47}$')
+SAFE_INTERNAL_RE = re.compile(r'/(?!/)[a-z0-9/_-]*?(?:#[a-z0-9_-]+)?\Z')
+ID_RE = re.compile(r'[a-z0-9][a-z0-9-]{0,47}\Z')
+UNSAFE_HREF_CHARS_RE = re.compile(r'[\s\x00-\x1f\x7f\\]|%(?:2e|2f|5c)', re.IGNORECASE)
 
 
 def _is_nonempty_str(val, max_len: int) -> bool:
     return isinstance(val, str) and bool(val.strip()) and len(val) <= max_len
+
+
+def _normalize_external_url(href: str) -> str | None:
+    if not href.startswith('https://') or UNSAFE_HREF_CHARS_RE.search(href):
+        return None
+    parsed = urlsplit(href)
+    if parsed.scheme != 'https' or not parsed.netloc or not parsed.hostname:
+        return None
+    if parsed.username is not None or parsed.password is not None:
+        return None
+    path = parsed.path or '/'
+    segments = path.split('/')
+    if '..' in segments or '.' in segments:
+        return None
+    if UNSAFE_HREF_CHARS_RE.search(unquote(path)):
+        return None
+    try:
+        port = parsed.port
+    except ValueError:
+        return None
+    host = parsed.hostname.lower()
+    if ':' in host:
+        host = f'[{host}]'
+    netloc = f'{host}:{port}' if port is not None and port != 443 else host
+    return f'https://{netloc}{path}'
+
+
+def _is_safe_internal_href(href: str, pattern: re.Pattern[str]) -> bool:
+    return (
+        isinstance(href, str)
+        and bool(href)
+        and not UNSAFE_HREF_CHARS_RE.search(href)
+        and '..' not in href
+        and '//' not in href
+        and pattern.fullmatch(href) is not None
+    )
 
 
 def validate_featured_work(data: object, root: Path | None = ROOT) -> list[str]:
@@ -51,7 +89,7 @@ def validate_featured_work(data: object, root: Path | None = ROOT) -> list[str]:
             errors.append(f'items[{idx}] must be an object')
             continue
         item_id = item.get('id')
-        if not isinstance(item_id, str) or not ID_RE.match(item_id):
+        if not isinstance(item_id, str) or not ID_RE.fullmatch(item_id):
             errors.append(f'items[{idx}] invalid id: {item_id!r}')
         elif item_id in seen_ids:
             errors.append(f'duplicate item id: {item_id!r}')
@@ -92,17 +130,18 @@ def validate_featured_work(data: object, root: Path | None = ROOT) -> list[str]:
             if not _is_nonempty_str(link.get('label'), 60):
                 errors.append(f'{item_id}.links[{l_idx}] invalid label')
             href = link.get('href')
-            if not isinstance(href, str) or not href or len(href) > 250:
+            if not isinstance(href, str) or not href or len(href) > 250 or UNSAFE_HREF_CHARS_RE.search(href):
                 errors.append(f'{item_id}.links[{l_idx}] invalid href')
                 continue
             if href.startswith('https://'):
-                if not any(href.startswith(prefix) for prefix in ALLOWED_EXTERNAL_PREFIXES):
+                normalized = _normalize_external_url(href)
+                if normalized is None or not any(normalized.startswith(prefix) for prefix in ALLOWED_EXTERNAL_PREFIXES):
                     errors.append(f'{item_id}.links[{l_idx}] non-allowlisted external URL: {href}')
-                elif href.startswith(PORTFOLIO_BLOB_PREFIX) and tracked is not None:
-                    rel = href[len(PORTFOLIO_BLOB_PREFIX):].split('#', 1)[0]
+                elif normalized.startswith(PORTFOLIO_BLOB_PREFIX) and tracked is not None:
+                    rel = normalized[len(PORTFOLIO_BLOB_PREFIX):]
                     if rel not in tracked:
                         errors.append(f'{item_id}.links[{l_idx}] missing portfolio file: {rel}')
-            elif not SAFE_INTERNAL_RE.match(href):
+            elif not _is_safe_internal_href(href, SAFE_INTERNAL_RE):
                 errors.append(f'{item_id}.links[{l_idx}] disallowed href: {href}')
             if 'external' in link and not isinstance(link['external'], bool):
                 errors.append(f'{item_id}.links[{l_idx}] external must be bool')
@@ -123,12 +162,12 @@ def validate_featured_work(data: object, root: Path | None = ROOT) -> list[str]:
                     errors.append(f'featured_labs[{idx}] must be an object')
                     continue
                 lid = lab.get('id')
-                if not isinstance(lid, str) or not ID_RE.match(lid) or lid in seen_labs:
+                if not isinstance(lid, str) or not ID_RE.fullmatch(lid) or lid in seen_labs:
                     errors.append(f'featured_labs[{idx}] invalid or duplicate id: {lid!r}')
                 else:
                     seen_labs.add(lid)
                 lhref = lab.get('href')
-                if not isinstance(lhref, str) or len(lhref) > 200 or not LAB_HREF_RE.match(lhref):
+                if not isinstance(lhref, str) or len(lhref) > 200 or not _is_safe_internal_href(lhref, LAB_HREF_RE):
                     errors.append(f'featured_labs[{idx}] disallowed href: {lhref!r}')
                 if lab.get('tone') not in VALID_LAB_TONES:
                     errors.append(f'featured_labs[{idx}] invalid tone: {lab.get("tone")!r}')

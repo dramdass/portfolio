@@ -65,6 +65,18 @@ def _parsed_scheme(raw_url: str) -> tuple[str, str]:
     return scheme, netloc
 
 
+def _has_symlink_component(start: Path, rel_parts: tuple[str, ...]) -> bool:
+    """Return True if any lexical path component traversed from start is a symlink."""
+    cur = start
+    for part in rel_parts:
+        if part in ('', '.'):
+            continue
+        cur = cur / part
+        if cur.is_symlink():
+            return True
+    return False
+
+
 def check_target(
     filename: str,
     line_no: int,
@@ -87,9 +99,21 @@ def check_target(
     if raw_url.strip().startswith('/'):
         errors.append(f'{filename}:{line_no}: root-relative local link outside checkout: {raw_url}')
         return True
-    raw_target = (source.parent / unquote(url.path)) if url.path else source
-    target = raw_target.resolve()
     resolved_root = root.resolve()
+    try:
+        rel_source = source.relative_to(root)
+    except ValueError:
+        rel_source = source.resolve().relative_to(resolved_root)
+    if _has_symlink_component(resolved_root, rel_source.parts):
+        errors.append(f'{filename}:{line_no}: symlink source path not permitted: {raw_url}')
+        return True
+    source_dir = resolved_root / rel_source.parent
+    rel_target_path = Path(unquote(url.path)) if url.path else None
+    if rel_target_path is not None and _has_symlink_component(source_dir, rel_target_path.parts):
+        errors.append(f'{filename}:{line_no}: symlink target not permitted: {raw_url}')
+        return True
+    raw_target = (source_dir / rel_target_path) if rel_target_path is not None else (resolved_root / rel_source)
+    target = raw_target.resolve()
     if not target.is_relative_to(resolved_root):
         errors.append(f'{filename}:{line_no}: outside repository: {raw_url}')
         return True
@@ -108,13 +132,14 @@ def check_target(
 def check_repo(root: Path = ROOT) -> tuple[int, list[str]]:
     raw = subprocess.check_output(['git', '-C', str(root), 'ls-files', '-z']).decode().strip('\0')
     tracked = {rel for rel in raw.split('\0') if rel}
+    resolved_root = root.resolve()
     errors: list[str] = []
     count = 0
     for filename in sorted(tracked):
         if not filename.endswith(('.md', '.html')):
             continue
         source = root / filename
-        if source.is_symlink():
+        if source.is_symlink() or _has_symlink_component(resolved_root, Path(filename).parts):
             errors.append(f'{filename}: tracked symlink not permitted')
             continue
         text = source.read_text(encoding='utf-8')

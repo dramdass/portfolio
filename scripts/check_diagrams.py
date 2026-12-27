@@ -30,12 +30,28 @@ FORBIDDEN_TAGS = frozenset({
     'set',
     'handler',
     'listener',
+    'meta',
+    'link',
+    'base',
+    'audio',
+    'video',
+    'source',
+    'track',
+    'discard',
 })
 URL_ATTRS = frozenset({'href', 'src', 'action', 'formaction', 'data'})
 UNSAFE_SCHEME_RE = re.compile(r'^(?:javascript|vbscript|data|file|https?):|^//', re.IGNORECASE)
 CSS_URL_RE = re.compile(r'url\(\s*["\']?([^"\')]+)["\']?\s*\)', re.IGNORECASE)
 CSS_IMPORT_RE = re.compile(r'@import\b', re.IGNORECASE)
+CSS_FUNC_RE = re.compile(r'\b(?:image-set|cross-fade)\s*\(', re.IGNORECASE)
 FORBIDDEN_XML_DECL_RE = re.compile(r'<!(?:DOCTYPE|ENTITY)', re.IGNORECASE)
+FORBIDDEN_PI_RE = re.compile(r'<\?(?!xml(?:\s|$))')
+
+
+def _namespace(tag: str) -> str:
+    if tag.startswith('{') and '}' in tag:
+        return tag[1:].split('}', 1)[0]
+    return ''
 
 
 def _local_name(tag: str) -> str:
@@ -51,6 +67,9 @@ def _normalize_uri(value: str) -> str:
 def _check_element_safety(svg_name: str, root: ET.Element) -> list[str]:
     errors: list[str] = []
     for elem in root.iter():
+        ns = _namespace(elem.tag)
+        if ns not in (SVG_NS, ''):
+            errors.append(f'{svg_name}: disallowed XML namespace {ns!r} on <{_local_name(elem.tag)}>')
         lname = _local_name(elem.tag)
         if lname in FORBIDDEN_TAGS:
             errors.append(f'{svg_name}: disallowed <{lname}> element')
@@ -58,6 +77,9 @@ def _check_element_safety(svg_name: str, root: ET.Element) -> list[str]:
             aname = _local_name(attr_key)
             if aname.startswith('on'):
                 errors.append(f'{svg_name}: disallowed event handler attribute {aname}')
+                continue
+            if aname == 'style':
+                errors.append(f'{svg_name}: disallowed inline style attribute')
                 continue
             cleaned = _normalize_uri(attr_val)
             if aname in URL_ATTRS:
@@ -68,6 +90,8 @@ def _check_element_safety(svg_name: str, root: ET.Element) -> list[str]:
                 continue
             if CSS_IMPORT_RE.search(attr_val):
                 errors.append(f'{svg_name}: disallowed CSS @import in {aname}')
+            if CSS_FUNC_RE.search(attr_val):
+                errors.append(f'{svg_name}: disallowed CSS image function in {aname}')
             for url_target in CSS_URL_RE.findall(attr_val):
                 target_clean = _normalize_uri(url_target)
                 if not target_clean.startswith('#'):
@@ -112,6 +136,8 @@ def validate_svg_file(svg_path: Path, max_bytes: int = MAX_SVG_BYTES) -> list[st
         return [read_err or f'{svg_path.name}: unreadable SVG']
     if FORBIDDEN_XML_DECL_RE.search(text):
         return [f'{svg_path.name}: disallowed XML DOCTYPE/ENTITY declaration']
+    if FORBIDDEN_PI_RE.search(text):
+        return [f'{svg_path.name}: disallowed XML processing instruction']
     try:
         root = ET.fromstring(text)
     except ET.ParseError as exc:

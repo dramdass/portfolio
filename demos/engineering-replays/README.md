@@ -52,6 +52,6 @@ The extracted source and test hashes (SHA-256) match the site's QA-approved asse
 
 | File | SHA-256 |
 |---|---|
-| [engineering-replays.js](static/assets/engineering-replays.js) | `b9a1448eab168680442703d326349f6d7443fdc2338d49ef2b0dfd1a36b4d448` |
+| [engineering-replays.js](static/assets/engineering-replays.js) | `bff13334de6239df1f7500f66ced6965ef71122de08e57a1cc57c25df2ed1fdc` |
 | [engineering-replays.css](static/assets/engineering-replays.css) | `b7986fd87b32ff0822b10c30f71441c98585cd56dae99fbfc06e2fe070c2c93f` |
 | [test-replays.mjs](scripts/test-replays.mjs) | `556dc82517060859511fe3ad681a3cb8192228a5b7d38624bcdb5ee202776bee` |

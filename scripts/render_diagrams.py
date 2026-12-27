@@ -24,11 +24,17 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import errno
 import html
 import json
 import math
+import os
 from pathlib import Path
+import stat
 import sys
+import tempfile
+
+MAX_FILE_BYTES = 2 * 1024 * 1024
 
 ROOT = Path(__file__).resolve().parents[1]
 SPECS_DIR = ROOT / 'diagrams' / 'specs'
@@ -1476,6 +1482,55 @@ def render_spec(spec: dict) -> str:
     return fn(spec)
 
 
+def _reject_nonfinite(value: str) -> None:
+    raise ValueError(f'nonfinite JSON constant: {value}')
+
+
+def _read_regular_utf8(path: Path, max_bytes: int = MAX_FILE_BYTES) -> str:
+    if path.is_symlink():
+        raise ValueError(f'{path.name}: symlink not permitted')
+    flags = os.O_RDONLY | getattr(os, 'O_NOFOLLOW', 0) | getattr(os, 'O_NONBLOCK', 0)
+    try:
+        fd = os.open(path, flags)
+    except OSError as exc:
+        if exc.errno == errno.ELOOP:
+            raise ValueError(f'{path.name}: symlink not permitted') from exc
+        raise
+    try:
+        st = os.fstat(fd)
+        if not stat.S_ISREG(st.st_mode):
+            raise ValueError(f'{path.name}: not a regular file')
+        if st.st_size > max_bytes:
+            raise ValueError(f'{path.name}: file exceeds {max_bytes} byte limit')
+        with os.fdopen(fd, 'rb') as f:
+            fd = -1
+            raw = f.read(max_bytes + 1)
+    finally:
+        if fd != -1:
+            os.close(fd)
+    if len(raw) > max_bytes:
+        raise ValueError(f'{path.name}: file exceeds {max_bytes} byte limit')
+    return raw.decode('utf-8')
+
+
+def _write_atomic_utf8(path: Path, text: str) -> None:
+    if path.parent.is_symlink() or path.is_symlink():
+        raise ValueError(f'{path.name}: symlink not permitted')
+    tmp_name: str | None = None
+    try:
+        with tempfile.NamedTemporaryFile(mode='w', encoding='utf-8', dir=path.parent, delete=False) as f:
+            tmp_name = f.name
+            f.write(text)
+        os.replace(tmp_name, path)
+        tmp_name = None
+    finally:
+        if tmp_name is not None:
+            try:
+                os.unlink(tmp_name)
+            except FileNotFoundError:
+                pass
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description='Render portfolio diagrams from JSON specs.')
     parser.add_argument('--check', action='store_true', help='Exit non-zero if any rendered SVG is out of date.')
@@ -1488,15 +1543,18 @@ def main(argv: list[str] | None = None) -> int:
 
     stale: list[str] = []
     for sp in spec_paths:
-        spec = json.loads(sp.read_text(encoding='utf-8'))
+        spec = json.loads(_read_regular_utf8(sp), parse_constant=_reject_nonfinite)
         svg = render_spec(spec)
         out_path = OUT_DIR / f'{sp.stem}.svg'
         if args.check:
-            current = out_path.read_text(encoding='utf-8') if out_path.is_file() else None
+            if out_path.is_symlink():
+                stale.append(out_path.name)
+                continue
+            current = _read_regular_utf8(out_path) if out_path.exists() else None
             if current != svg:
                 stale.append(out_path.name)
         else:
-            out_path.write_text(svg, encoding='utf-8')
+            _write_atomic_utf8(out_path, svg)
 
     if args.check:
         if stale:
