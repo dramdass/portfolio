@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 import stat
 import subprocess
+import sys
 import zlib
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -24,11 +25,6 @@ TEXT_EXTS = (
 # FORBIDDEN_PATTERNS_BEGIN
 FORBIDDEN = [
     ('local path', re.compile(r'(?:/Users/|/home/|(?i:C:[\\/]Users[\\/]))')),
-    (
-        'private codename',
-        re.compile(r'(?!)'),
-    ),
-    ('private rate', re.compile(r'(?!)')),
     ('private key header', re.compile(r'-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----')),
     (
         'credential token',
@@ -44,6 +40,34 @@ FORBIDDEN = [
     ),
 ]
 # FORBIDDEN_PATTERNS_END
+
+# Private terms never live in this repository. One Python regex per line, "#" for comments:
+# from the PRIVACY_DENYLIST variable (a CI secret), else the file named by
+# PRIVACY_DENYLIST_FILE, else the untracked .privacy-denylist at the repository root.
+DENYLIST_FILE = '.privacy-denylist'
+
+
+def load_denylist() -> list[tuple[str, re.Pattern]]:
+    text = os.environ.get('PRIVACY_DENYLIST', '')
+    if not text.strip():
+        named = os.environ.get('PRIVACY_DENYLIST_FILE')
+        path = Path(named) if named else ROOT / DENYLIST_FILE
+        if named or path.exists():
+            text = path.read_text(encoding='utf-8')
+    loaded = []
+    for number, line in enumerate(text.splitlines(), 1):
+        line = line.strip()
+        if not line or line.startswith('#'):
+            continue
+        try:
+            loaded.append(('private term', re.compile(line)))
+        except re.error:
+            raise SystemExit(f'privacy denylist line {number}: invalid regex') from None
+    return loaded
+
+
+def patterns() -> list[tuple[str, re.Pattern]]:
+    return FORBIDDEN + load_denylist()
 
 PDF_OBJ_RE = re.compile(rb'(\d+)\s+\d+\s+obj\b(.*?)endobj', re.S)
 PDF_STREAM_RE = re.compile(rb'stream\r?\n(.*?)\r?\n?endstream', re.S)
@@ -110,7 +134,7 @@ def scan_text(rel: str, text: str) -> list[str]:
         if is_replay_test and re.match(r'^\s*assert\.doesNotMatch\(', line):
             continue
         visible = ZERO_WIDTH_RE.sub('', html.unescape(line))
-        for label, pattern in FORBIDDEN:
+        for label, pattern in patterns():
             # Never echo the match: CI logs for a public repository are public.
             if pattern.search(line) or pattern.search(visible):
                 hits.append(f'{rel}:{line_no}: forbidden {label}')
@@ -377,7 +401,7 @@ def scan_pdf_bytes(
     seen: set[tuple[str, str]] = set()
 
     def _scan_chunk(source: str, text: str) -> None:
-        for label, pattern in FORBIDDEN:
+        for label, pattern in patterns():
             match = pattern.search(text)
             if match:
                 key = (label, match.group(0))
@@ -466,7 +490,7 @@ def scan_repo(root: Path = ROOT, max_file_bytes: int = MAX_FILE_BYTES) -> tuple[
     for index, rel in enumerate(sorted(tracked), 1):
         path = root / rel
         shown = rel
-        for label, pattern in FORBIDDEN:
+        for label, pattern in patterns():
             if pattern.search(rel):
                 shown = f'<tracked file #{index}>'
                 hits.append(f'{shown}: forbidden {label} in file name')
@@ -493,10 +517,19 @@ def scan_repo(root: Path = ROOT, max_file_bytes: int = MAX_FILE_BYTES) -> tuple[
 
 
 def main() -> int:
+    terms = len(load_denylist())
+    if not terms:
+        warning = (
+            'NO PRIVATE DENYLIST LOADED: private terms were NOT checked, only generic '
+            f'paths, keys and tokens. Set PRIVACY_DENYLIST or create {DENYLIST_FILE}.'
+        )
+        if os.environ.get('PRIVACY_REQUIRE_DENYLIST'):
+            raise SystemExit(warning)
+        print(f'WARNING: {warning}', file=sys.stderr)
     scanned, hits = scan_repo(ROOT)
     if hits:
         raise SystemExit('\n'.join(hits))
-    print(f'Privacy scan clean across {scanned} tracked files')
+    print(f'Privacy scan clean across {scanned} tracked files ({terms} private patterns loaded)')
     return 0
 
 

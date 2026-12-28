@@ -60,7 +60,7 @@ test('models are deterministic, bounded and all public sections render',()=>{
  assert.match(html,/Synthetic illustration/)
  assert.match(html,/Published measurement/)
  assert.match(html,/model design trade-offs/)
- assert.doesNotMatch(html,/\/Users\//)
+ assert.doesNotMatch(html,/\/Users\//) // private terms are scanned by scripts/check_privacy.py
  assert.match(html,/aria-label="Replay step/)
 })
 

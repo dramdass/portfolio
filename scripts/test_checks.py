@@ -1,4 +1,5 @@
 """Unit tests for portfolio privacy and link integrity checkers."""
+import io
 import os
 from pathlib import Path
 import socket
@@ -35,6 +36,29 @@ def _build_pdf(metadata: bytes = b'', stream_payload: bytes | None = None) -> by
 
 
 class PrivacyCheckTests(unittest.TestCase):
+    def test_private_terms_come_from_outside_the_repository(self):
+        term = 'zz' + 'example'
+        for variable in ('PRIVACY_DENYLIST', 'PRIVACY_DENYLIST_FILE'):
+            with self.subTest(variable), tempfile.TemporaryDirectory() as tmp:
+                value = '# comment\n(?i)' + term + '\n'
+                if variable.endswith('FILE'):
+                    (Path(tmp) / 'list').write_text(value, encoding='utf-8')
+                    value = str(Path(tmp) / 'list')
+                with mock.patch.dict(os.environ, {variable: value}, clear=True):
+                    hits = check_privacy.scan_text('notes.md', 'about ' + term.upper())
+                self.assertEqual(hits, ['notes.md:1: forbidden private term'])
+
+    def test_says_when_no_denylist_is_loaded(self):
+        nothing = mock.patch.object(check_privacy, 'DENYLIST_FILE', 'does-not-exist')
+        clean = mock.patch.object(check_privacy, 'scan_repo', return_value=(1, []))
+        with nothing, clean, mock.patch.dict(os.environ, {}, clear=True):
+            with mock.patch('sys.stderr', new_callable=io.StringIO) as err, mock.patch('sys.stdout', new_callable=io.StringIO):
+                self.assertEqual(check_privacy.main(), 0)
+            self.assertIn('NO PRIVATE DENYLIST LOADED', err.getvalue())
+            os.environ['PRIVACY_REQUIRE_DENYLIST'] = '1'
+            with self.assertRaisesRegex(SystemExit, 'NO PRIVATE DENYLIST LOADED'):
+                check_privacy.main()
+
     def test_expanded_path_codename_and_token_patterns(self):
         samples = [
             ('/' + 'Users/alice/repo', 'local path'),
