@@ -53,6 +53,41 @@ class PrivacyCheckTests(unittest.TestCase):
             self.assertEqual(len(hits), 1, f'Expected hit for {expected_label}')
             self.assertIn(expected_label, hits[0])
 
+    def test_hits_do_not_echo_the_matched_value(self):
+        token = 'sk-' + 'proj-' + 'AbCdEf123456'
+        for hits in (
+            check_privacy.scan_text('notes.md', token),
+            check_privacy.scan_pdf_bytes('a.pdf', _build_pdf(b'', ('BT (' + token + ') Tj ET').encode())),
+        ):
+            self.assertTrue(hits)
+            self.assertNotIn(token, ' '.join(hits))
+
+    def test_scan_repo_fails_closed_on_names_encodings_and_unscannable_content(self):
+        path = '/' + 'Users/alice'
+        token = 'sk-' + 'proj-' + 'AbCdEf123456'
+        encrypted = b'%PDF-1.4\n1 0 obj << /Encrypt 2 0 R >> endobj\n%%EOF\n'
+        ascii85 = b'%PDF-1.4\n1 0 obj << /Filter [/ASCII85Decode /FlateDecode] >>\nstream\nx\nendstream\nendobj\n%%EOF\n'
+        cases = {
+            'filename': (token + '.md', b'clean\n'),
+            'binary': ('blob.bin', b'\x00\x01' + path.encode()),
+            'utf16': ('a.md', path.encode('utf-16')),
+            'entity': ('a.md', ('&#47;' + 'Users&#47;alice').encode()),
+            'zero-width': ('a.md', '/Us\u200bers/alice'.encode()),
+            'pdf-hex': ('a.pdf', _build_pdf(b'/Author <' + path.encode().hex().encode() + b'>')),
+            'pdf-octal': ('a.pdf', _build_pdf(b'', b'BT (\\057Users\\057alice) Tj ET')),
+            'pdf-encrypted': ('a.pdf', encrypted),
+            'pdf-filter': ('a.pdf', ascii85),
+        }
+        for label, (name, data) in cases.items():
+            with self.subTest(label), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                subprocess.run(['git', 'init', '-q'], cwd=root, check=True)
+                (root / name).write_bytes(data)
+                subprocess.run(['git', 'add', '-f', '.'], cwd=root, check=True)
+                _, hits = check_privacy.scan_repo(root)
+                self.assertTrue(hits)
+                self.assertNotIn(token, ' '.join(hits))
+
     def test_narrow_self_exclusions(self):
         secret_path = '/' + 'Users/leak'
         self.assertEqual(

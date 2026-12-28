@@ -1,5 +1,6 @@
 """Scan tracked public portfolio files (text and PDF) for private paths, codenames, or secret patterns."""
 import errno
+import html
 import os
 from pathlib import Path
 import re
@@ -12,6 +13,8 @@ MAX_FILE_BYTES = 32 * 1024 * 1024
 MAX_STREAM_BYTES = 16 * 1024 * 1024
 MAX_TOTAL_DECOMPRESSED_BYTES = 64 * 1024 * 1024
 MAX_BFRANGE_SPAN = 65536
+ZERO_WIDTH_RE = re.compile('[\u00ad\u200b\u200c\u200d\u2060\ufeff]')
+UTF16_BOMS = (b'\xff\xfe', b'\xfe\xff')
 
 TEXT_EXTS = (
     '.md', '.html', '.js', '.mjs', '.css', '.yml', '.yaml', '.json',
@@ -64,6 +67,9 @@ PDF_TEXT_OP_RE = re.compile(
     r'|\b(T\*|ET)\b',
     re.S,
 )
+PDF_STREAM_BODY_RE = re.compile(rb'stream\r?\n.*?endstream', re.S)
+PDF_HEX_STRING_RE = re.compile(r'(?<!<)<([0-9A-Fa-f\s]{8,})>')
+PDF_FILTER_RE = re.compile(r'/Filter\s*(\[[^\]]*\]|/[A-Za-z0-9]+)')
 PDF_TJ_ITEM_RE = re.compile(r'<([0-9A-Fa-f\s]+)>|\(((?:\\.|[^\\()])*)\)|([-+]?\d*\.?\d+)')
 
 
@@ -72,7 +78,11 @@ class PdfStreamOversizeError(ValueError):
 
 
 def _unescape_pdf_literal(text: str) -> str:
-    return re.sub(r'\\([\\()])', r'\1', text)
+    return re.sub(
+        r'\\([0-7]{1,3}|[\\()])',
+        lambda m: chr(int(m.group(1), 8) & 0xFF) if m.group(1)[0] in '01234567' else m.group(1),
+        text,
+    )
 
 
 def _is_text_file(rel: str, data: bytes) -> bool:
@@ -99,10 +109,11 @@ def scan_text(rel: str, text: str) -> list[str]:
                 continue
         if is_replay_test and re.match(r'^\s*assert\.doesNotMatch\(', line):
             continue
+        visible = ZERO_WIDTH_RE.sub('', html.unescape(line))
         for label, pattern in FORBIDDEN:
-            match = pattern.search(line)
-            if match:
-                hits.append(f'{rel}:{line_no}: forbidden {label}: {match.group(0)!r}')
+            # Never echo the match: CI logs for a public repository are public.
+            if pattern.search(line) or pattern.search(visible):
+                hits.append(f'{rel}:{line_no}: forbidden {label}')
     return hits
 
 
@@ -372,9 +383,22 @@ def scan_pdf_bytes(
                 key = (label, match.group(0))
                 if key not in seen:
                     seen.add(key)
-                    hits.append(f'{rel} ({source}): forbidden {label}: {match.group(0)!r}')
+                    hits.append(f'{rel} ({source}): forbidden {label}')
 
-    _scan_chunk('raw/metadata', data.decode('latin-1', errors='replace'))
+    raw = data.decode('latin-1', errors='replace')
+    _scan_chunk('raw/metadata', raw)
+    # Fail closed on anything this parser cannot read.
+    dictionaries = PDF_STREAM_BODY_RE.sub(b'', data).decode('latin-1', errors='replace')
+    if '/Encrypt' in dictionaries:
+        hits.append(f'{rel}: encrypted PDF cannot be scanned')
+    for value in PDF_FILTER_RE.findall(dictionaries):
+        if set(re.findall(r'/([A-Za-z0-9]+)', value)) - {'FlateDecode'}:
+            hits.append(f'{rel}: PDF stream filter cannot be scanned')
+            break
+    _scan_chunk('strings', _unescape_pdf_literal(dictionaries))
+    for hex_text in PDF_HEX_STRING_RE.findall(dictionaries):
+        digits = re.sub(r'\s+', '', hex_text)
+        _scan_chunk('hex-string', bytes.fromhex(digits + '0' * (len(digits) % 2)).decode('latin-1'))
     for hex_match in PDF_HEX_UTF16_RE.finditer(data):
         try:
             decoded = bytes.fromhex(hex_match.group(1).decode('ascii')).decode('utf-16-be', errors='replace')
@@ -439,22 +463,32 @@ def scan_repo(root: Path = ROOT, max_file_bytes: int = MAX_FILE_BYTES) -> tuple[
     tracked = [rel for rel in raw.split('\0') if rel]
     hits: list[str] = []
     scanned = 0
-    for rel in sorted(tracked):
+    for index, rel in enumerate(sorted(tracked), 1):
         path = root / rel
+        shown = rel
+        for label, pattern in FORBIDDEN:
+            if pattern.search(rel):
+                shown = f'<tracked file #{index}>'
+                hits.append(f'{shown}: forbidden {label} in file name')
         data, err = _read_bounded_regular_bytes(path, rel, max_file_bytes)
         if err is not None:
-            hits.append(err)
+            hits.append(err.replace(rel, shown))
             continue
         if data is None:
             continue
         if rel.lower().endswith('.pdf'):
             scanned += 1
-            hits.extend(scan_pdf_bytes(rel, data))
+            hits.extend(h.replace(rel, shown, 1) for h in scan_pdf_bytes(rel, data))
             continue
-        if not _is_text_file(rel, data):
+        if data.startswith(UTF16_BOMS):
+            text = data.decode('utf-16', errors='replace')
+        elif _is_text_file(rel, data) and b'\x00' not in data:
+            text = data.decode('utf-8', errors='replace')
+        else:
+            hits.append(f'{shown}: binary file cannot be scanned')
             continue
         scanned += 1
-        hits.extend(scan_text(rel, data.decode('utf-8', errors='replace')))
+        hits.extend(h.replace(rel, shown, 1) for h in scan_text(rel, text))
     return scanned, hits
 
 
