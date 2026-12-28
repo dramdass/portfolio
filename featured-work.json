@@ -240,7 +240,7 @@
       "featured_on_home": false,
       "title": "Open Harness Bench",
       "stat": "515/539 tasks · 18/18",
-      "builder": "Paired coding-agent harness runs and held-out replays with independent verifiers. Context resets passed 32/32 on Qwen3-4B, an upgraded harness improved a held-out suite from 6/18 to 18/18, and an audit qualified 515 of 539 tasks on main.",
+      "builder": "Paired coding-agent harness runs and held-out replays with independent verifiers. A context reset plus a state-aware action filter passed 32/32 on Qwen3-4B, a harness repair improved a simulated held-out suite from 6/18 to 18/18 (as did model rollback), and an audit qualified 515 of 539 tasks on main.",
       "links": [
         {
           "label": "Case study",
