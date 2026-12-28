@@ -654,6 +654,40 @@ class HiringPdfAndExternalLinkTests(unittest.TestCase):
         self.assertTrue(check_featured_work.validate_featured_work(m_nl_id, check_featured_work.ROOT))
 
 
+class FeaturedWorkSiteParityTests(unittest.TestCase):
+    """The site validates in JavaScript; anything it rejects must also fail here."""
+
+    def test_rejects_what_the_site_rejects(self):
+        import json
+        base = json.loads((check_featured_work.ROOT / 'featured-work.json').read_text(encoding='utf-8'))
+
+        def edit(change):
+            manifest = json.loads(json.dumps(base))
+            change(manifest)
+            return json.dumps(manifest, ensure_ascii=False)
+
+        def title(value):
+            return lambda d: d['items'][0].__setitem__('title', value)
+
+        cases = {
+            'utf16-length': edit(title('\U0001F600' * 61)),
+            'bom-only': edit(title('\ufeff')),
+            'bom-href': edit(lambda d: d['items'][0]['links'][0].__setitem__(
+                'href', 'https://github.com/dramdass/portfolio\ufeff')),
+            'nan': edit(lambda d: d.__setitem__('extra', float('nan'))),
+            'too-big': edit(lambda d: d.__setitem__('extra', 'a' * 70000)),
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'featured-work.json'
+            for label, text in cases.items():
+                with self.subTest(label):
+                    path.write_text(text, encoding='utf-8')
+                    data, errors = check_featured_work.load_manifest(path)
+                    if not errors:
+                        errors = check_featured_work.validate_featured_work(data, None)
+                    self.assertTrue(errors)
+
+
 class DiagramCheckTests(unittest.TestCase):
     def test_validate_svg_file_accepts_valid_and_rejects_broken_or_unsafe(self):
         with tempfile.TemporaryDirectory() as tmp:

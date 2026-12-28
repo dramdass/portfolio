@@ -7,6 +7,9 @@ import sys
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
+# The site's validator (dramdass-site worker/featured-work.js) is the reference for these limits.
+MAX_MANIFEST_BYTES = 65536
+BLANK_RE = re.compile(r'[\s\ufeff]*\Z')
 VALID_CATEGORIES = {'production', 'home_only', 'benchmark', 'research'}
 VALID_LAB_TONES = {'default', 'featured', 'measured'}
 VALID_LAB_VISUALS = {'zpc', 'atif-cohort', 'modelplane-cutover', 'replays', 'atlas', 'fpl'}
@@ -24,11 +27,31 @@ ALLOWED_EXTERNAL_PREFIXES = (
 )
 SAFE_INTERNAL_RE = re.compile(r'/(?!/)[a-z0-9/_-]*?(?:#[a-z0-9_-]+)?\Z')
 ID_RE = re.compile(r'[a-z0-9][a-z0-9-]{0,47}\Z')
-UNSAFE_HREF_CHARS_RE = re.compile(r'[\s\x00-\x1f\x7f\\]|%(?:2e|2f|5c)', re.IGNORECASE)
+UNSAFE_HREF_CHARS_RE = re.compile(r'[\s\ufeff\x00-\x1f\x7f\\]|%(?:2e|2f|5c)', re.IGNORECASE)
+
+
+def _js_length(val: str) -> int:
+    """JavaScript counts UTF-16 code units, not code points."""
+    return len(val.encode('utf-16-le', errors='surrogatepass')) // 2
 
 
 def _is_nonempty_str(val, max_len: int) -> bool:
-    return isinstance(val, str) and bool(val.strip()) and len(val) <= max_len
+    return isinstance(val, str) and not BLANK_RE.match(val) and _js_length(val) <= max_len
+
+
+def _reject_constant(value: str):
+    raise ValueError(f'{value} is not valid JSON')
+
+
+def load_manifest(path: Path) -> tuple[object, list[str]]:
+    """Read the manifest, rejecting what the site's size cap and JSON.parse reject."""
+    raw = path.read_bytes()
+    if len(raw) > MAX_MANIFEST_BYTES:
+        return None, [f'{path.name} exceeds {MAX_MANIFEST_BYTES} bytes']
+    try:
+        return json.loads(raw.decode('utf-8'), parse_constant=_reject_constant), []
+    except ValueError as exc:
+        return None, [f'{path.name} is not valid JSON: {exc}']
 
 
 def _normalize_external_url(href: str) -> str | None:
@@ -131,7 +154,7 @@ def validate_featured_work(data: object, root: Path | None = ROOT) -> list[str]:
             if not _is_nonempty_str(link.get('label'), 60):
                 errors.append(f'{item_id}.links[{l_idx}] invalid label')
             href = link.get('href')
-            if not isinstance(href, str) or not href or len(href) > 250 or UNSAFE_HREF_CHARS_RE.search(href):
+            if not isinstance(href, str) or not href or _js_length(href) > 250 or UNSAFE_HREF_CHARS_RE.search(href):
                 errors.append(f'{item_id}.links[{l_idx}] invalid href')
                 continue
             if href.startswith('https://'):
@@ -168,7 +191,7 @@ def validate_featured_work(data: object, root: Path | None = ROOT) -> list[str]:
                 else:
                     seen_labs.add(lid)
                 lhref = lab.get('href')
-                if not isinstance(lhref, str) or len(lhref) > 200 or not _is_safe_internal_href(lhref, LAB_HREF_RE):
+                if not isinstance(lhref, str) or _js_length(lhref) > 200 or not _is_safe_internal_href(lhref, LAB_HREF_RE):
                     errors.append(f'featured_labs[{idx}] disallowed href: {lhref!r}')
                 if lab.get('tone') not in VALID_LAB_TONES:
                     errors.append(f'featured_labs[{idx}] invalid tone: {lab.get("tone")!r}')
@@ -196,8 +219,8 @@ def main() -> int:
     if not path.is_file():
         print('ERROR: missing featured-work.json', file=sys.stderr)
         return 1
-    data = json.loads(path.read_text(encoding='utf-8'))
-    errors = validate_featured_work(data, ROOT)
+    data, errors = load_manifest(path)
+    errors = errors or validate_featured_work(data, ROOT)
     if errors:
         for err in errors:
             print(f'ERROR: {err}', file=sys.stderr)
