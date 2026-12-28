@@ -119,8 +119,8 @@
       "kicker": "Benchmarks & open source · 2026",
       "title": "Inference benchmarks, agent harnesses, and evals",
       "stat": "20 sessions · 18/18 · 113/334 false completions",
-      "overview": "Published 32-GPU SGLang capacity and 21–22\u00a0s checkpoint-restore studies, Open Harness Bench, ATIF-evals, TLA+/Lean 4 proofs, and Tinker usage and tinker-cookbook PR.",
-      "builder": "Two SGLang replicas on 32 GPUs sustained 20 concurrent coding-agent sessions at or below $2.88/session-hour, and single-L4 checkpoint restores cut Qwen3-8B readiness from 110\u00a0s to 21\u2060–\u206022\u00a0s. Built Open Harness Bench (6/18 to 18/18 held-out), ATIF-evals (113/334 completion claims failed independent verifiers), and TLA+ and Lean 4 contract proofs. Tinker user and contributor (Modal-sandbox Harbor grading PR to tinker-cookbook).",
+      "overview": "Published 32-GPU SGLang capacity and 21–22\u00a0s checkpoint-restore studies, Open Harness Bench, ATIF-evals, TLA+/Lean 4 proofs, and Tinker usage and an open tinker-cookbook PR.",
+      "builder": "Two SGLang replicas on 32 GPUs sustained 20 concurrent coding-agent sessions at or below $2.88/session-hour, and single-L4 checkpoint restores cut Qwen3-8B readiness from 110\u00a0s to 21\u2060–\u206022\u00a0s. Built Open Harness Bench (6/18 to 18/18 held-out), ATIF-evals (113/334 completion claims failed independent verifiers), and TLA+ and Lean 4 contract proofs. Tinker user (open Modal-sandbox Harbor grading PR to tinker-cookbook).",
       "deep": "2×SGLang (≤ $2.88/session-hr) · 21–22\u00a0s L4 restore · Open Harness Bench 18/18 · 42 Lean 4 theorems · tinker-cookbook#1035",
       "links": [
         {
@@ -210,7 +210,7 @@
       "featured_on_home": false,
       "title": "Build-security, sandboxed grading, and speech",
       "stat": "Isolated verifiers",
-      "builder": "Evaluated generated build-security artifacts in isolated verifiers separating model, harness, infrastructure, and verifier failures. Tinker user and contributor (Modal-sandbox Harbor grading PR to Thinking Machines’ tinker-cookbook), alongside decision-model and speech-inference studies.",
+      "builder": "Evaluated generated build-security artifacts in isolated verifiers separating model, harness, infrastructure, and verifier failures. Tinker user (open Modal-sandbox Harbor grading PR to Thinking Machines’ tinker-cookbook), alongside decision-model and speech-inference studies.",
       "links": [
         {
           "label": "Build-security",
