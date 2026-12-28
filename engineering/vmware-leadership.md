@@ -31,7 +31,7 @@ My technical work covered the eBPF telemetry sensor and program leadership, whil
 
 ## Inspectable platform repositories
 
-- [VM Operator API](https://github.com/vmware-tanzu/vm-operator-api) defines declarative Kubernetes resources for virtual machines, classes, and images separating desired state from observed status.
+- [VM Operator API](https://github.com/vmware-archive/vm-operator-api) defines declarative Kubernetes resources for virtual machines, classes, and images separating desired state from observed status.
 - [VM Operator](https://github.com/vmware-tanzu/vm-operator) houses the Go controllers reconciling virtual machines on vSphere. Both repositories reflect team output from the VM Service and Tanzu GPU enablement periods, while my résumé records my leadership and GPU enablement timeline.
 
 The leadership record spans individual platform engineering through director-level portfolio ownership while keeping internal personnel records, budgets, and private adoption figures confidential.

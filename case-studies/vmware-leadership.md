@@ -16,7 +16,7 @@ My technical contribution and the wider team's work are different things. Trinid
 
 ## Platform lifecycle engineering preceded the director role
 
-vSphere with Tanzu placed declarative Kubernetes controllers between desired cluster objects and underlying vSphere infrastructure. VM Service extended this approach to virtual machines, and the open [VM Operator API](https://github.com/vmware-tanzu/vm-operator-api) illustrates declarative resource configuration and observed status. Storage, networking and compute dependencies must converge through controller reconciliation. I was an early core developer and technical lead on the cluster lifecycle and later VM Operator/GPU enablement work. These assignments predate AI Labs. The [public VM Operator repository](https://github.com/vmware-tanzu/vm-operator) is evidence of the team project, not a claim I alone authored it.
+vSphere with Tanzu placed declarative Kubernetes controllers between desired cluster objects and underlying vSphere infrastructure. VM Service extended this approach to virtual machines, and the open [VM Operator API](https://github.com/vmware-archive/vm-operator-api) illustrates declarative resource configuration and observed status. Storage, networking and compute dependencies must converge through controller reconciliation. I was an early core developer and technical lead on the cluster lifecycle and later VM Operator/GPU enablement work. These assignments predate AI Labs. The [public VM Operator repository](https://github.com/vmware-tanzu/vm-operator) is evidence of the team project, not a claim I alone authored it.
 
 ## Research-to-product delivery
 
