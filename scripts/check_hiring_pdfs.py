@@ -5,6 +5,8 @@ import re
 import subprocess
 import sys
 
+from check_privacy import extract_pdf_text
+
 ROOT = Path(__file__).resolve().parents[1]
 
 EXPECTED_DOCS = (
@@ -12,6 +14,9 @@ EXPECTED_DOCS = (
     ('Dennis-Ramdass-Cover-Letter', 1),
 )
 
+# Headings the PDF template leaves out.
+OMITTED_HEADING_RE = re.compile(r'(?m)^#+\s*\**Profile\**\s*$')
+MD_LINK_LABEL_RE = re.compile(r'\[([^\]]*)\]\([^)]*\)')
 MD_URL_RE = re.compile(r'https?://[^\s\)\]>]+')
 PDF_URI_LIT_RE = re.compile(rb'/URI\s*\(((?:\\.|[^\\()])+)\)')
 PDF_URI_HEX_RE = re.compile(rb'/URI\s*<([0-9A-Fa-f\s]+)>')
@@ -20,6 +25,16 @@ PDF_PAGE_RE = re.compile(rb'/Type\s*/Page\b')
 
 def _norm_url(url: str) -> str:
     return url.rstrip('.,;').rstrip('/')
+
+
+def _letters(text: str) -> str:
+    return ''.join(ch for ch in text.lower() if ch.isalnum())
+
+
+def body_text_matches(markdown: str, pdf: bytes) -> bool:
+    """Compare letters and digits only, so layout, wrapping and markup do not matter."""
+    source = MD_LINK_LABEL_RE.sub(r'\1', OMITTED_HEADING_RE.sub('', markdown))
+    return _letters(source) == _letters(' '.join(text for _, text in extract_pdf_text(pdf)))
 
 
 def extract_markdown_urls(text: str) -> set[str]:
@@ -107,6 +122,13 @@ def check_hiring_pdfs(root: Path = ROOT, require_git_history: bool | None = None
         extra = sorted(pdf_uris - md_urls)
         if extra:
             errors.append(f'{pdf_rel}: stale extra URI(s) not in {md_rel}: {", ".join(extra)}')
+        try:
+            same_text = body_text_matches(md_path.read_text(encoding='utf-8'), data)
+        except ValueError as exc:
+            errors.append(f'{pdf_rel}: unable to read text ({exc})')
+        else:
+            if not same_text:
+                errors.append(f'{pdf_rel}: body text differs from {md_rel} (regenerate PDF)')
         md_ts = _git_last_commit_ts(root, md_rel)
         pdf_ts = _git_last_commit_ts(root, pdf_rel)
         if require_git_history and (md_ts is None or pdf_ts is None):
@@ -126,7 +148,7 @@ def main() -> int:
         for err in errors:
             print(f'ERROR: {err}', file=sys.stderr)
         return 1
-    print(f'Verified {len(EXPECTED_DOCS)} hiring PDFs (validity, page count, symmetric URI parity, freshness)')
+    print(f'Verified {len(EXPECTED_DOCS)} hiring PDFs (validity, page count, symmetric URI parity, text parity, freshness)')
     return 0
 
 

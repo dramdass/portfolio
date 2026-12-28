@@ -396,12 +396,14 @@ class HiringPdfAndExternalLinkTests(unittest.TestCase):
                 b'2 0 obj << /Type /Page >> endobj\n'
                 b'3 0 obj << /URI (https://dramdass.com/) >> endobj\n'
                 b'4 0 obj << /URI (https://github.com/dramdass/portfolio) >> endobj\n'
+                b'5 0 obj << >>\nstream\nBT (Site GitHub) Tj ET\nendstream\nendobj\n'
                 b'%%EOF\n'
             )
             good_cover = (
                 b'%PDF-1.4\n'
                 b'1 0 obj << /Type /Page >> endobj\n'
                 b'2 0 obj << /URI (https://dramdass.com/) >> endobj\n'
+                b'3 0 obj << >>\nstream\nBT (Site) Tj ET\nendstream\nendobj\n'
                 b'%%EOF\n'
             )
             (hiring / 'Dennis-Ramdass-Resume.pdf').write_bytes(good_resume)
@@ -422,9 +424,19 @@ class HiringPdfAndExternalLinkTests(unittest.TestCase):
             bad_cover = b'%PDF-1.4\n1 0 obj << /Type /Page >> endobj\n2 0 obj << /Type /Page >> endobj\n%%EOF\n'
             (hiring / 'Dennis-Ramdass-Cover-Letter.pdf').write_bytes(bad_cover)
             errors = check_hiring_pdfs.check_hiring_pdfs(root, require_git_history=False)
-            self.assertEqual(len(errors), 2)
+            self.assertEqual(len(errors), 3)
             self.assertTrue(any('expected 1 page' in e for e in errors))
             self.assertTrue(any('missing Markdown link' in e for e in errors))
+            self.assertTrue(any('body text differs' in e for e in errors))
+
+            # Same links and page count, but the Markdown body moved on without the PDF.
+            (hiring / 'Dennis-Ramdass-Cover-Letter.pdf').write_bytes(good_cover)
+            (hiring / 'Dennis-Ramdass-Cover-Letter.md').write_text(
+                '[Site](https://dramdass.com)\n\nA new claim.\n', encoding='utf-8'
+            )
+            drift = check_hiring_pdfs.check_hiring_pdfs(root, require_git_history=False)
+            self.assertEqual(len(drift), 1, drift)
+            self.assertIn('body text differs', drift[0])
 
     def test_external_url_extractor_and_ssrf_guard(self):
         md = '\n'.join([
