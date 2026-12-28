@@ -10,7 +10,7 @@ Upbound · Modelplane · Dec 10, 2026 · Principal AI Engineer, deployment, vali
 
 Cohere's 2B vLLM transcription checkpoint occupies ~4 GB on a 48 GB L40S GPU and exposes the OpenAI transcription endpoint from the publisher's compatible container image. Traffic flows from client through the gateway and per-model endpoint picker to vLLM ASR, then sends the resulting transcript back through the same gateway to MiMo for structured extraction.
 
-The default endpoint picker lacked multipart form parsing. Overriding to v1.1.0 enabled routing, though 84 concurrent gateway requests still hit two multipart parsing errors that direct engine calls avoided. [Issue #692](https://github.com/modelplaneai/modelplane/issues/692) and [PR #728](https://github.com/modelplaneai/modelplane/pull/728) record the gateway path.
+The default endpoint picker lacked multipart form parsing. Overriding to v1.1.0 enabled routing, though two of 84 gateway requests, sent 28 at a time, still hit multipart parsing errors that direct engine calls avoided. [Issue #692](https://github.com/modelplaneai/modelplane/issues/692) and [PR #728](https://github.com/modelplaneai/modelplane/pull/728) record the gateway path.
 
 | Validation check | Measured result |
 |---|---|

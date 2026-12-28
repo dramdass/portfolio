@@ -6,7 +6,7 @@
 
 **I wanted to know whether a newly released speech model worked through our infrastructure and whether it was usable in a larger workflow.** I served Cohere Transcribe 2 on one L40S, compared it with the publisher's reference output, then connected transcription to MiMo for a structured claim demonstration.
 
-The first problem was routing, not model quality: the endpoint picker could not parse the multipart speech request. An override to llm-d-router v1.1.0 made it work, although two of 84 parallel uploads failed and succeeded on retry.
+The first problem was routing, not model quality: the endpoint picker could not parse the multipart speech request. An override to llm-d-router v1.1.0 made it work, although two of 84 uploads, sent 28 at a time, failed and succeeded on retry.
 
 On 28 FLEURS clips, the error rate across seven runs was 11.46–11.73%, compared with Cohere's reference output at 11.55%. The separate GPU sweep plateaued around 978 audio hours/hour, implying about $0.0019 per audio hour for a continuously busy on-demand L40S.
 
