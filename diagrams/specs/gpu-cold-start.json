@@ -110,7 +110,7 @@
       "title": "Compatibility fingerprint",
       "lines": [
         "GPU · driver · kernel · CPU · image",
-        "Mismatch falls back to cold start"
+        "Proposed: mismatch starts cold"
       ]
     },
     {

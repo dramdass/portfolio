@@ -13,7 +13,7 @@
       "stat": "CNCF Sandbox · v0.8",
       "overview": "Core maintainer and API co-designer of Modelplane, an open-source Kubernetes control plane for GPU inference fleets (CNCF Sandbox, v0.8).",
       "builder": "Core maintainer and co-designer of Modelplane’s open-source Kubernetes API separating GPU pool operations from model deployment across vLLM, SGLang, and Dynamo (CNCF Sandbox, v0.8). Built node-local NVMe storage, B300 engine passthrough, high-availability endpoint routing, DRA GPU telemetry, and safe multi-copy GPU rollouts.",
-      "portfolio_builder": "Core maintainer and co-designer of Modelplane’s Kubernetes API separating platform GPU pools from model deployments across serving engines, accepted into CNCF Sandbox through v0.8. Built node-local NVMe storage, engine volume and probe passthrough for B300 deployments, high-availability endpoint pickers, DRA GPU telemetry, spec-hashed claim rollouts, and generation-scoped readiness, plus merged designs for rank routing and session affinity, and a checkpoint-restore proposal.",
+      "portfolio_builder": "Core maintainer and co-designer of Modelplane’s Kubernetes API separating platform GPU pools from model deployments across serving engines (CNCF Sandbox, v0.8). Built node-local NVMe storage, engine volume and probe passthrough for B300 deployments, high-availability endpoint pickers, DRA GPU telemetry, spec-hashed claim rollouts, and generation-scoped readiness, plus merged designs for rank routing and session affinity, and a checkpoint-restore proposal.",
       "deep": "CNCF Sandbox v0.8 · PRs #570, #572, #573, #575, #613, #691, #717, #719 · 21 to 22\u00a0s checkpoint RFC #747 (2.6M-state TLA+) · rank-routing & session-affinity RFCs (#721, #722)",
       "links": [
         {
