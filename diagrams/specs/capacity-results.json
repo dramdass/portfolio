@@ -5,7 +5,7 @@
   "kicker": "Upbound Part 5 capacity study · October 2026",
   "title": "Concurrent sessions at service targets",
   "subtitle": "Mixed AgentX closed-loop replay · TTFT p90 ≤ 5.3 s, slow tail ≥ 10 tok/s, errors < 2%.",
-  "desc": "Observed passing session counts, limiting bottlenecks, and GPU cost per passing session-hour across five tested serving recipes against the 15-session target.",
+  "desc": "Passing concurrent sessions and GPU cost per session-hour against the 15-session target. vLLM, 16 GPUs: about 10, $2.88. SGLang, 16 GPUs: about 11, $2.72. 2 x vLLM, 32 GPUs: about 14, $4.03. 2 x SGLang with HiCache, 32 GPUs: about 19, $3.00. 2 x SGLang, 32 GPUs: at least 20, at most $2.88.",
   "maxValue": 22,
   "targetValue": 15,
   "targetLabel": "15-session target",

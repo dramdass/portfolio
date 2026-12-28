@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="420" viewBox="0 0 880 420" role="img" aria-labelledby="title desc">
   <title id="title">Concurrent sessions at service targets</title>
-  <desc id="desc">Observed passing session counts, limiting bottlenecks, and GPU cost per passing session-hour across five tested serving recipes against the 15-session target.</desc>
+  <desc id="desc">Passing concurrent sessions and GPU cost per session-hour against the 15-session target. vLLM, 16 GPUs: about 10, $2.88. SGLang, 16 GPUs: about 11, $2.72. 2 x vLLM, 32 GPUs: about 14, $4.03. 2 x SGLang with HiCache, 32 GPUs: about 19, $3.00. 2 x SGLang, 32 GPUs: at least 20, at most $2.88.</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
       <path d="M1 1.5L9 5L1 8.5Z" fill="#524e47"/>
