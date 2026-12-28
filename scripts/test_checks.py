@@ -1,5 +1,8 @@
 """Unit tests for portfolio privacy and link integrity checkers."""
 from pathlib import Path
+import io
+import os
+from unittest import mock
 import subprocess
 import sys
 import tempfile
@@ -30,6 +33,29 @@ def _build_pdf(metadata: bytes = b'', stream_payload: bytes | None = None) -> by
 
 
 class PrivacyCheckTests(unittest.TestCase):
+    def test_private_terms_come_from_outside_the_repository(self):
+        term = 'zz' + 'example'
+        for variable in ('PRIVACY_DENYLIST', 'PRIVACY_DENYLIST_FILE'):
+            with self.subTest(variable), tempfile.TemporaryDirectory() as tmp:
+                value = '# comment\n(?i)' + term + '\n'
+                if variable.endswith('FILE'):
+                    (Path(tmp) / 'list').write_text(value, encoding='utf-8')
+                    value = str(Path(tmp) / 'list')
+                with mock.patch.dict(os.environ, {variable: value}, clear=True):
+                    hits = check_privacy.scan_text('notes.md', 'about ' + term.upper())
+                self.assertEqual(hits, ['notes.md:1: forbidden private term'])
+
+    def test_says_when_no_denylist_is_loaded(self):
+        nothing = mock.patch.object(check_privacy, 'DENYLIST_FILE', 'does-not-exist')
+        clean = mock.patch.object(check_privacy, 'scan_repo', return_value=(1, []))
+        with nothing, clean, mock.patch.dict(os.environ, {}, clear=True):
+            with mock.patch('sys.stderr', new_callable=io.StringIO) as err, mock.patch('sys.stdout', new_callable=io.StringIO):
+                self.assertEqual(check_privacy.main(), 0)
+            self.assertIn('NO PRIVATE DENYLIST LOADED', err.getvalue())
+            os.environ['PRIVACY_REQUIRE_DENYLIST'] = '1'
+            with self.assertRaisesRegex(SystemExit, 'NO PRIVATE DENYLIST LOADED'):
+                check_privacy.main()
+
     def test_expanded_path_codename_and_token_patterns(self):
         samples = [
             ('/' + 'Users/alice/repo', 'local path'),
@@ -47,6 +73,41 @@ class PrivacyCheckTests(unittest.TestCase):
             hits = check_privacy.scan_text('notes.yml', f'line: {payload}\n')
             self.assertEqual(len(hits), 1, f'Expected hit for {expected_label}')
             self.assertIn(expected_label, hits[0])
+
+    def test_hits_do_not_echo_the_matched_value(self):
+        token = 'sk-' + 'proj-' + 'AbCdEf123456'
+        for hits in (
+            check_privacy.scan_text('notes.md', token),
+            check_privacy.scan_pdf_bytes('a.pdf', _build_pdf(b'', ('BT (' + token + ') Tj ET').encode())),
+        ):
+            self.assertTrue(hits)
+            self.assertNotIn(token, ' '.join(hits))
+
+    def test_scan_repo_fails_closed_on_names_encodings_and_unscannable_content(self):
+        path = '/' + 'Users/alice'
+        token = 'sk-' + 'proj-' + 'AbCdEf123456'
+        encrypted = b'%PDF-1.4\n1 0 obj << /Encrypt 2 0 R >> endobj\n%%EOF\n'
+        ascii85 = b'%PDF-1.4\n1 0 obj << /Filter [/ASCII85Decode /FlateDecode] >>\nstream\nx\nendstream\nendobj\n%%EOF\n'
+        cases = {
+            'filename': (token + '.md', b'clean\n'),
+            'binary': ('blob.bin', b'\x00\x01' + path.encode()),
+            'utf16': ('a.md', path.encode('utf-16')),
+            'entity': ('a.md', ('&#47;' + 'Users&#47;alice').encode()),
+            'zero-width': ('a.md', '/Us\u200bers/alice'.encode()),
+            'pdf-hex': ('a.pdf', _build_pdf(b'/Author <' + path.encode().hex().encode() + b'>')),
+            'pdf-octal': ('a.pdf', _build_pdf(b'', b'BT (\\057Users\\057alice) Tj ET')),
+            'pdf-encrypted': ('a.pdf', encrypted),
+            'pdf-filter': ('a.pdf', ascii85),
+        }
+        for label, (name, data) in cases.items():
+            with self.subTest(label), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                subprocess.run(['git', 'init', '-q'], cwd=root, check=True)
+                (root / name).write_bytes(data)
+                subprocess.run(['git', 'add', '-f', '.'], cwd=root, check=True)
+                _, hits = check_privacy.scan_repo(root)
+                self.assertTrue(hits)
+                self.assertNotIn(token, ' '.join(hits))
 
     def test_narrow_self_exclusions(self):
         secret_path = '/' + 'Users/leak'
@@ -154,6 +215,50 @@ class PrivacyCheckTests(unittest.TestCase):
             subprocess.run(['git', 'add', 'ok.md', 'link.md'], cwd=root, check=True)
             _, hits = check_privacy.scan_repo(root)
             self.assertTrue(any('tracked symlink' in h for h in hits), hits)
+
+    def test_pdf_aggregate_decompression_cap_single_pass_and_file_size_limit(self):
+        # 1. Aggregate decompressed PDF budget catches multi-stream zip bombs even when
+        # each individual stream stays below max_stream_bytes.
+        chunk = zlib.compress(b'A' * 400)
+        parts = [b'%PDF-1.4\n']
+        for obj_num in range(1, 5):
+            parts.append(
+                f'{obj_num} 0 obj\n<< /Filter /FlateDecode /Length {len(chunk)} >>\nstream\n'.encode()
+                + chunk
+                + b'\nendstream\nendobj\n'
+            )
+        parts.append(b'%%EOF\n')
+        multi_stream_pdf = b''.join(parts)
+
+        # Within aggregate budget -> passes and decompresses each stream exactly once.
+        real_decompress = check_privacy._decompress_stream
+        with mock.patch.object(check_privacy, '_decompress_stream', wraps=real_decompress) as spy:
+            ok_hits = check_privacy.scan_pdf_bytes(
+                'multi.pdf',
+                multi_stream_pdf,
+                max_stream_bytes=512,
+                max_total_bytes=2000,
+            )
+        self.assertEqual(ok_hits, [])
+        self.assertEqual(spy.call_count, 4)
+
+        # Exceeding aggregate budget (4 * 400 = 1600 > 1000) fails closed.
+        agg_hits = check_privacy.scan_pdf_bytes(
+            'multi-bomb.pdf',
+            multi_stream_pdf,
+            max_stream_bytes=512,
+            max_total_bytes=1000,
+        )
+        self.assertTrue(any('aggregate decompressed PDF streams' in h for h in agg_hits), agg_hits)
+
+        # 2. scan_repo enforces bounded per-file raw byte limit.
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            subprocess.run(['git', 'init', '-q'], cwd=root, check=True)
+            (root / 'big.md').write_text('x' * 512, encoding='utf-8')
+            subprocess.run(['git', 'add', 'big.md'], cwd=root, check=True)
+            _, size_hits = check_privacy.scan_repo(root, max_file_bytes=256)
+            self.assertTrue(any('exceeds maximum scan size' in h for h in size_hits), size_hits)
 
 
 class LinkCheckTests(unittest.TestCase):

@@ -1,12 +1,21 @@
 """Scan tracked public portfolio files (text and PDF) for private paths, codenames, or secret patterns."""
+import errno
+import html
+import os
 from pathlib import Path
 import re
+import stat
 import subprocess
+import sys
 import zlib
 
 ROOT = Path(__file__).resolve().parents[1]
+MAX_FILE_BYTES = 32 * 1024 * 1024
 MAX_STREAM_BYTES = 16 * 1024 * 1024
+MAX_TOTAL_DECOMPRESSED_BYTES = 64 * 1024 * 1024
 MAX_BFRANGE_SPAN = 65536
+ZERO_WIDTH_RE = re.compile('[\u00ad\u200b\u200c\u200d\u2060\ufeff]')
+UTF16_BOMS = (b'\xff\xfe', b'\xfe\xff')
 
 TEXT_EXTS = (
     '.md', '.html', '.js', '.mjs', '.css', '.yml', '.yaml', '.json',
@@ -16,11 +25,6 @@ TEXT_EXTS = (
 # FORBIDDEN_PATTERNS_BEGIN
 FORBIDDEN = [
     ('local path', re.compile(r'(?:/Users/|/home/|(?i:C:[\\/]Users[\\/]))')),
-    (
-        'private codename',
-        re.compile(r'(?!)'),
-    ),
-    ('private rate', re.compile(r'(?!)')),
     ('private key header', re.compile(r'-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----')),
     (
         'credential token',
@@ -36,6 +40,34 @@ FORBIDDEN = [
     ),
 ]
 # FORBIDDEN_PATTERNS_END
+
+# Private terms never live in this repository. One Python regex per line, "#" for comments:
+# from the PRIVACY_DENYLIST variable (a CI secret), else the file named by
+# PRIVACY_DENYLIST_FILE, else the untracked .privacy-denylist at the repository root.
+DENYLIST_FILE = '.privacy-denylist'
+
+
+def load_denylist() -> list[tuple[str, re.Pattern]]:
+    text = os.environ.get('PRIVACY_DENYLIST', '')
+    if not text.strip():
+        named = os.environ.get('PRIVACY_DENYLIST_FILE')
+        path = Path(named) if named else ROOT / DENYLIST_FILE
+        if named or path.exists():
+            text = path.read_text(encoding='utf-8')
+    loaded = []
+    for number, line in enumerate(text.splitlines(), 1):
+        line = line.strip()
+        if not line or line.startswith('#'):
+            continue
+        try:
+            loaded.append(('private term', re.compile(line)))
+        except re.error:
+            raise SystemExit(f'privacy denylist line {number}: invalid regex') from None
+    return loaded
+
+
+def patterns() -> list[tuple[str, re.Pattern]]:
+    return FORBIDDEN + load_denylist()
 
 PDF_OBJ_RE = re.compile(rb'(\d+)\s+\d+\s+obj\b(.*?)endobj', re.S)
 PDF_STREAM_RE = re.compile(rb'stream\r?\n(.*?)\r?\n?endstream', re.S)
@@ -59,15 +91,22 @@ PDF_TEXT_OP_RE = re.compile(
     r'|\b(T\*|ET)\b',
     re.S,
 )
+PDF_STREAM_BODY_RE = re.compile(rb'stream\r?\n.*?endstream', re.S)
+PDF_HEX_STRING_RE = re.compile(r'(?<!<)<([0-9A-Fa-f\s]{8,})>')
+PDF_FILTER_RE = re.compile(r'/Filter\s*(\[[^\]]*\]|/[A-Za-z0-9]+)')
 PDF_TJ_ITEM_RE = re.compile(r'<([0-9A-Fa-f\s]+)>|\(((?:\\.|[^\\()])*)\)|([-+]?\d*\.?\d+)')
 
 
 class PdfStreamOversizeError(ValueError):
-    """Raised when a compressed PDF stream exceeds MAX_STREAM_BYTES."""
+    """Raised when compressed PDF streams exceed per-stream or aggregate byte budgets."""
 
 
 def _unescape_pdf_literal(text: str) -> str:
-    return re.sub(r'\\([\\()])', r'\1', text)
+    return re.sub(
+        r'\\([0-7]{1,3}|[\\()])',
+        lambda m: chr(int(m.group(1), 8) & 0xFF) if m.group(1)[0] in '01234567' else m.group(1),
+        text,
+    )
 
 
 def _is_text_file(rel: str, data: bytes) -> bool:
@@ -94,10 +133,11 @@ def scan_text(rel: str, text: str) -> list[str]:
                 continue
         if is_replay_test and re.match(r'^\s*assert\.doesNotMatch\(', line):
             continue
-        for label, pattern in FORBIDDEN:
-            match = pattern.search(line)
-            if match:
-                hits.append(f'{rel}:{line_no}: forbidden {label}: {match.group(0)!r}')
+        visible = ZERO_WIDTH_RE.sub('', html.unescape(line))
+        for label, pattern in patterns():
+            # Never echo the match: CI logs for a public repository are public.
+            if pattern.search(line) or pattern.search(visible):
+                hits.append(f'{rel}:{line_no}: forbidden {label}')
     return hits
 
 
@@ -217,26 +257,60 @@ def _extract_pdf_tj_text(stream_text: str) -> list[str]:
     return extracted
 
 
-def extract_pdf_text(data: bytes, max_stream_bytes: int = MAX_STREAM_BYTES) -> list[tuple[str, str]]:
-    """Extract decoded text chunks from PDF content streams using /ToUnicode CMaps and literals."""
-    objs: dict[int, bytes] = {}
-    for m in PDF_OBJ_RE.finditer(data):
-        objs[int(m.group(1))] = m.group(2)
+def _extract_pdf_streams(
+    data: bytes,
+    max_stream_bytes: int = MAX_STREAM_BYTES,
+    max_total_bytes: int = MAX_TOTAL_DECOMPRESSED_BYTES,
+) -> list[tuple[int, int, bytes]]:
+    """Decompress each PDF stream at most once, enforcing per-stream and aggregate budgets."""
+    streams: list[tuple[int, int, bytes]] = []
+    total_decompressed = 0
+    for match in PDF_STREAM_RE.finditer(data):
+        raw_stream = match.group(1)
+        remaining = max_total_bytes - total_decompressed
+        limit = min(max_stream_bytes, remaining)
+        try:
+            dec = _decompress_stream(raw_stream, max_bytes=limit)
+        except PdfStreamOversizeError as exc:
+            if remaining < max_stream_bytes:
+                raise PdfStreamOversizeError(
+                    f'aggregate decompressed PDF streams exceed {max_total_bytes} bytes'
+                ) from exc
+            raise
+        if dec is not None:
+            total_decompressed += len(dec)
+            if total_decompressed > max_total_bytes:
+                raise PdfStreamOversizeError(
+                    f'aggregate decompressed PDF streams exceed {max_total_bytes} bytes'
+                )
+            payload = dec
+        else:
+            payload = raw_stream
+        streams.append((match.start(1), match.end(1), payload))
+    return streams
 
-    # 1. Decompress all numbered object streams and parse any /ToUnicode CMaps.
+
+def _extract_pdf_text_from_streams(
+    data: bytes,
+    streams: list[tuple[int, int, bytes]],
+) -> list[tuple[str, str]]:
+    """Extract decoded text chunks using pre-decompressed PDF streams and /ToUnicode CMaps."""
+    objs: dict[int, tuple[int, int, bytes]] = {}
+    for m in PDF_OBJ_RE.finditer(data):
+        objs[int(m.group(1))] = (m.start(2), m.end(2), m.group(2))
+
+    # 1. Parse any /ToUnicode CMaps from already-decompressed streams inside numbered objects.
     cmaps_by_obj: dict[int, tuple[dict[tuple[int, int], str], list[int]]] = {}
     merged_cmap: dict[tuple[int, int], str] = {}
     merged_widths: set[int] = set()
-    decompressed_objs: dict[int, bytes] = {}
 
-    for obj_num, body in objs.items():
-        sm = PDF_STREAM_RE.search(body)
-        if not sm:
+    for obj_num, (obj_start, obj_end, _) in objs.items():
+        payload = next(
+            (s_payload for s_start, s_end, s_payload in streams if obj_start <= s_start and s_end <= obj_end),
+            None,
+        )
+        if payload is None:
             continue
-        raw_stream = sm.group(1)
-        dec = _decompress_stream(raw_stream, max_bytes=max_stream_bytes)
-        payload = dec if dec is not None else raw_stream
-        decompressed_objs[obj_num] = payload
         if b'begincmap' in payload and (b'beginbfchar' in payload or b'beginbfrange' in payload):
             mapping, widths = _parse_tounicode_cmap(payload.decode('latin-1', errors='replace'))
             if mapping:
@@ -246,7 +320,7 @@ def extract_pdf_text(data: bytes, max_stream_bytes: int = MAX_STREAM_BYTES) -> l
 
     # 2. Map PDF font objects -> /ToUnicode CMap, then font resource names (/F4) -> CMap.
     font_obj_to_cmap: dict[int, tuple[dict[tuple[int, int], str], list[int]]] = {}
-    for obj_num, body in objs.items():
+    for obj_num, (_, _, body) in objs.items():
         tm = PDF_TOUNICODE_RE.search(body)
         if tm:
             cmap_obj = int(tm.group(1))
@@ -254,7 +328,7 @@ def extract_pdf_text(data: bytes, max_stream_bytes: int = MAX_STREAM_BYTES) -> l
                 font_obj_to_cmap[obj_num] = cmaps_by_obj[cmap_obj]
 
     font_name_to_cmap: dict[str, tuple[dict[tuple[int, int], str], list[int]]] = {}
-    for body in objs.values():
+    for _, _, body in objs.values():
         if b'/Font' not in body:
             continue
         for fname_b, ref_b in PDF_FONT_REF_RE.findall(body):
@@ -264,12 +338,9 @@ def extract_pdf_text(data: bytes, max_stream_bytes: int = MAX_STREAM_BYTES) -> l
 
     fallback_cmap = (merged_cmap, sorted(merged_widths, reverse=True)) if merged_cmap else ({}, [2, 1])
 
-    # 3. Decode content streams (both numbered objects and any unnumbered streams).
+    # 3. Decode content streams (reusing already-decompressed payloads).
     decoded_chunks: list[tuple[str, str]] = []
-    for idx, match in enumerate(PDF_STREAM_RE.finditer(data), 1):
-        raw_stream = match.group(1)
-        dec = _decompress_stream(raw_stream, max_bytes=max_stream_bytes)
-        payload = dec if dec is not None else raw_stream
+    for idx, (_, _, payload) in enumerate(streams, 1):
         stream_text = payload.decode('latin-1', errors='replace')
         if 'begincmap' in stream_text:
             continue
@@ -306,20 +377,52 @@ def extract_pdf_text(data: bytes, max_stream_bytes: int = MAX_STREAM_BYTES) -> l
     return decoded_chunks
 
 
-def scan_pdf_bytes(rel: str, data: bytes, max_stream_bytes: int = MAX_STREAM_BYTES) -> list[str]:
+def extract_pdf_text(
+    data: bytes,
+    max_stream_bytes: int = MAX_STREAM_BYTES,
+    max_total_bytes: int = MAX_TOTAL_DECOMPRESSED_BYTES,
+) -> list[tuple[str, str]]:
+    """Extract decoded text chunks from PDF content streams using /ToUnicode CMaps and literals."""
+    streams = _extract_pdf_streams(
+        data,
+        max_stream_bytes=max_stream_bytes,
+        max_total_bytes=max_total_bytes,
+    )
+    return _extract_pdf_text_from_streams(data, streams)
+
+
+def scan_pdf_bytes(
+    rel: str,
+    data: bytes,
+    max_stream_bytes: int = MAX_STREAM_BYTES,
+    max_total_bytes: int = MAX_TOTAL_DECOMPRESSED_BYTES,
+) -> list[str]:
     hits: list[str] = []
     seen: set[tuple[str, str]] = set()
 
     def _scan_chunk(source: str, text: str) -> None:
-        for label, pattern in FORBIDDEN:
+        for label, pattern in patterns():
             match = pattern.search(text)
             if match:
                 key = (label, match.group(0))
                 if key not in seen:
                     seen.add(key)
-                    hits.append(f'{rel} ({source}): forbidden {label}: {match.group(0)!r}')
+                    hits.append(f'{rel} ({source}): forbidden {label}')
 
-    _scan_chunk('raw/metadata', data.decode('latin-1', errors='replace'))
+    raw = data.decode('latin-1', errors='replace')
+    _scan_chunk('raw/metadata', raw)
+    # Fail closed on anything this parser cannot read.
+    dictionaries = PDF_STREAM_BODY_RE.sub(b'', data).decode('latin-1', errors='replace')
+    if '/Encrypt' in dictionaries:
+        hits.append(f'{rel}: encrypted PDF cannot be scanned')
+    for value in PDF_FILTER_RE.findall(dictionaries):
+        if set(re.findall(r'/([A-Za-z0-9]+)', value)) - {'FlateDecode'}:
+            hits.append(f'{rel}: PDF stream filter cannot be scanned')
+            break
+    _scan_chunk('strings', _unescape_pdf_literal(dictionaries))
+    for hex_text in PDF_HEX_STRING_RE.findall(dictionaries):
+        digits = re.sub(r'\s+', '', hex_text)
+        _scan_chunk('hex-string', bytes.fromhex(digits + '0' * (len(digits) % 2)).decode('latin-1'))
     for hex_match in PDF_HEX_UTF16_RE.finditer(data):
         try:
             decoded = bytes.fromhex(hex_match.group(1).decode('ascii')).decode('utf-16-be', errors='replace')
@@ -327,10 +430,12 @@ def scan_pdf_bytes(rel: str, data: bytes, max_stream_bytes: int = MAX_STREAM_BYT
         except ValueError:
             pass
     try:
-        for idx, match in enumerate(PDF_STREAM_RE.finditer(data), 1):
-            raw_stream = match.group(1)
-            decompressed = _decompress_stream(raw_stream, max_bytes=max_stream_bytes)
-            payload = decompressed if decompressed is not None else raw_stream
+        streams = _extract_pdf_streams(
+            data,
+            max_stream_bytes=max_stream_bytes,
+            max_total_bytes=max_total_bytes,
+        )
+        for idx, (_, _, payload) in enumerate(streams, 1):
             stream_text = payload.decode('latin-1', errors='replace')
             _scan_chunk(f'stream#{idx}', stream_text)
             utf8_text = payload.decode('utf-8', errors='replace')
@@ -339,42 +444,92 @@ def scan_pdf_bytes(rel: str, data: bytes, max_stream_bytes: int = MAX_STREAM_BYT
             tj_lines = _extract_pdf_tj_text(stream_text)
             if tj_lines:
                 _scan_chunk(f'stream#{idx}:TJ', '\n'.join(tj_lines))
-        for source, decoded_text in extract_pdf_text(data, max_stream_bytes=max_stream_bytes):
+        for source, decoded_text in _extract_pdf_text_from_streams(data, streams):
             _scan_chunk(source, decoded_text)
     except PdfStreamOversizeError as exc:
         hits.append(f'{rel}: rejected oversize compressed PDF stream ({exc})')
     return hits
 
 
-def scan_repo(root: Path = ROOT) -> tuple[int, list[str]]:
+def _read_bounded_regular_bytes(path: Path, rel: str, max_bytes: int) -> tuple[bytes | None, str | None]:
+    if path.is_symlink():
+        return None, f'{rel}: tracked symlink not permitted'
+    flags = os.O_RDONLY | getattr(os, 'O_NOFOLLOW', 0) | getattr(os, 'O_NONBLOCK', 0)
+    try:
+        fd = os.open(path, flags)
+    except OSError as exc:
+        if exc.errno == errno.ELOOP:
+            return None, f'{rel}: tracked symlink not permitted'
+        if exc.errno == errno.ENOENT:
+            return None, None
+        return None, f'{rel}: failed to open regular file ({exc})'
+    try:
+        st = os.fstat(fd)
+        if stat.S_ISDIR(st.st_mode):
+            return None, None
+        if not stat.S_ISREG(st.st_mode):
+            return None, f'{rel}: non-regular file not permitted'
+        if st.st_size > max_bytes:
+            return None, f'{rel}: file exceeds maximum scan size ({max_bytes} bytes)'
+        with os.fdopen(fd, 'rb') as f:
+            fd = -1
+            data = f.read(max_bytes + 1)
+    finally:
+        if fd != -1:
+            os.close(fd)
+    if len(data) > max_bytes:
+        return None, f'{rel}: file exceeds maximum scan size ({max_bytes} bytes)'
+    return data, None
+
+
+def scan_repo(root: Path = ROOT, max_file_bytes: int = MAX_FILE_BYTES) -> tuple[int, list[str]]:
     raw = subprocess.check_output(['git', '-C', str(root), 'ls-files', '-z']).decode().strip('\0')
     tracked = [rel for rel in raw.split('\0') if rel]
     hits: list[str] = []
     scanned = 0
-    for rel in sorted(tracked):
+    for index, rel in enumerate(sorted(tracked), 1):
         path = root / rel
-        if path.is_symlink():
-            hits.append(f'{rel}: tracked symlink not permitted')
+        shown = rel
+        for label, pattern in patterns():
+            if pattern.search(rel):
+                shown = f'<tracked file #{index}>'
+                hits.append(f'{shown}: forbidden {label} in file name')
+        data, err = _read_bounded_regular_bytes(path, rel, max_file_bytes)
+        if err is not None:
+            hits.append(err.replace(rel, shown))
             continue
-        if not path.is_file():
+        if data is None:
             continue
-        data = path.read_bytes()
         if rel.lower().endswith('.pdf'):
             scanned += 1
-            hits.extend(scan_pdf_bytes(rel, data))
+            hits.extend(h.replace(rel, shown, 1) for h in scan_pdf_bytes(rel, data))
             continue
-        if not _is_text_file(rel, data):
+        if data.startswith(UTF16_BOMS):
+            text = data.decode('utf-16', errors='replace')
+        elif _is_text_file(rel, data) and b'\x00' not in data:
+            text = data.decode('utf-8', errors='replace')
+        else:
+            hits.append(f'{shown}: binary file cannot be scanned')
             continue
         scanned += 1
-        hits.extend(scan_text(rel, data.decode('utf-8', errors='replace')))
+        hits.extend(h.replace(rel, shown, 1) for h in scan_text(rel, text))
     return scanned, hits
 
 
 def main() -> int:
+    terms = len(load_denylist())
+    if not terms:
+        warning = (
+            'NO PRIVATE DENYLIST LOADED: private terms were NOT checked, only generic '
+            f'paths, keys and tokens. Set PRIVACY_DENYLIST or create {DENYLIST_FILE}.'
+        )
+        if os.environ.get('PRIVACY_REQUIRE_DENYLIST'):
+            raise SystemExit(warning)
+        print(f'WARNING: {warning}', file=sys.stderr)
     scanned, hits = scan_repo(ROOT)
     if hits:
         raise SystemExit('\n'.join(hits))
-    print(f'Privacy scan clean across {scanned} tracked files')
+    print(f'Privacy scan clean across {scanned} tracked files ({terms} private patterns loaded)')
     return 0
 
 
