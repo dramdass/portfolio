@@ -25,8 +25,8 @@ In a separate vLLM 0.31 loader trial, Model Streamer and the default loader both
 
 ## Upstream contributions
 
-- Model Streamer [#520](https://github.com/dsx-ai-factory/model-streamer/pull/520) introduced shared S3 transfer scheduling across objects. Median load time across three runs dropped from 0.54s to 0.29s for eight files and from 37.5s to 34.5s for a 16.4 GB model.
-- Snapshot [#1544](https://github.com/ai-dynamo/snapshot/issues/1544) and [#1547](https://github.com/ai-dynamo/snapshot/pull/1547) moved compatibility fingerprinting into Snapshot itself so the capture layer enforces matching engine images, commands, hardware, and drivers before attempting restore.
+- Model Streamer [#520](https://github.com/dsx-ai-factory/model-streamer/pull/520) (open) proposes shared S3 transfer scheduling across objects. Median load time across three runs dropped from 0.54s to 0.29s for eight files and from 37.5s to 34.5s for a 16.4 GB model.
+- Snapshot [#1544](https://github.com/ai-dynamo/snapshot/issues/1544) and [#1547](https://github.com/ai-dynamo/snapshot/pull/1547) (open) propose moving compatibility fingerprinting into Snapshot itself, so that restores are attempted only where engine images, commands, hardware, and drivers match.
 - KAI Scheduler GPU-sharing contributions came from Nic Cope's separate work stream.
 
 ## Break-even arithmetic
