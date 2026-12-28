@@ -2,7 +2,7 @@
   "kind": "diagram",
   "width": 920,
   "height": 430,
-  "kicker": "Public code · ATIF-evals v0.1.12",
+  "kicker": "Public code · pinned at ATIF-evals v0.1.12",
   "title": "ATIF-evals: agent traces to calibrated benchmarks",
   "subtitle": "Deterministic conversion, blind human labeling, held-out calibration, and live Harbor reuse.",
   "desc": "Multi-harness logs normalize into ATIF files, undergo trace-linked human review and deterministic dev/test splitting, calibrate Inspect scorers via TPR and TNR on held-out labels, and transfer unchanged into live Harbor benchmarks.",

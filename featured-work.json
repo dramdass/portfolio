@@ -329,7 +329,7 @@
     },
     {
       "title": "Agent audit pipeline",
-      "body": "atif-evals v0.1.12 joins candidate ATIF trajectories with independent verifier receipts. atif-analytics v0.4.0 enforces joint k-anonymity (semantic-v3, min count and session support 5) across paired flow and semantic snapshots."
+      "body": "As of v0.1.12, atif-evals joins candidate ATIF trajectories with independent verifier receipts. atif-analytics v0.4.0 enforces joint k-anonymity (semantic-v3, min count and session support 5) across paired flow and semantic snapshots."
     },
     {
       "title": "Formal & harness methods",

@@ -16,7 +16,7 @@
     </marker>
   </defs>
   <rect x="0.5" y="0.5" width="919" height="429" rx="3" fill="#faf9f6" stroke="#e2ddd2" stroke-width="1"/>
-  <text x="32" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600" letter-spacing="0.7" fill="#6d675e">PUBLIC CODE · ATIF-EVALS V0.1.12</text>
+  <text x="32" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600" letter-spacing="0.7" fill="#6d675e">PUBLIC CODE · PINNED AT ATIF-EVALS V0.1.12</text>
   <text x="32" y="56" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="19.5" font-weight="650" letter-spacing="-0.3" fill="#171614">ATIF-evals: agent traces to calibrated benchmarks</text>
   <text x="32" y="76" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif" font-size="12.2" fill="#524e47">Deterministic conversion, blind human labeling, held-out calibration, and live Harbor reuse.</text>
   <line x1="32" y1="91" x2="888" y2="91" stroke="#e2ddd2" stroke-width="1"/>
